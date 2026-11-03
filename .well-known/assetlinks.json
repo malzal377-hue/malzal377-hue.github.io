@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.netcomx.maliqai",
+      "sha256_cert_fingerprints": [
+        "4F:F5:57:AE:B9:2B:3D:B5:4D:DB:9D:45:76:46:3D:34:CA:97:92:C6:4F:02:C0:69:01:3F:CA:7B:25:2E:EE:72"
+      ]
+    }
+  }
+]
