@@ -1,0 +1,97 @@
+GT.add(4, 'pn', [
+['Pengenalan kepada Perniagaan', [
+  'Perniagaan: aktiviti mengeluar/menjual barang & perkhidmatan untuk keuntungan.',
+  'Jenis: **perdagangan** (runcit, borong, import, eksport), **pengeluaran** (primer, sekunder), **perkhidmatan**.',
+  'Persekitaran **dalaman** (pekerja, modal, budaya organisasi) dan **luaran** — PESTEL: politik, ekonomi, sosial, teknologi, alam sekitar, undang-undang.',
+  '**Tanggungjawab sosial korporat (CSR)**: terhadap pelanggan, pekerja, masyarakat, alam sekitar, pemegang saham.',
+  'Etika perniagaan: jujur, adil, tidak menipu, menghormati hak pengguna.',
+  '💡 Perniagaan beretika membina kepercayaan pelanggan dan kelestarian jangka panjang.'
+], [
+  ['Faktor persekitaran luaran perniagaan ialah', ['keadaan ekonomi negara', 'kemahiran pekerja', 'modal pemilik', 'budaya kerja dalaman'], ''],
+  ['Kedai runcit tergolong dalam perniagaan', ['perdagangan', 'pengeluaran primer', 'pembuatan', 'perlombongan'], ''],
+  ['CSR bermaksud', ['tanggungjawab sosial korporat', 'cukai syarikat', 'kos jualan', 'kredit syarikat'], ''],
+  ['Huruf "T" dalam PESTEL bermaksud', ['teknologi', 'tenaga', 'tanah', 'tempat'], ''],
+  ['Syarikat kilang menanam semula pokok di kawasan sekitarnya. Ini contoh', ['tanggungjawab sosial terhadap alam sekitar', 'pemasaran langsung', 'monopoli', 'pengurusan kewangan'], '', 1],
+  ['Peniaga menaikkan harga topeng muka berlipat kali ganda semasa wabak. Tindakan ini', ['tidak beretika dan boleh dikenakan tindakan di bawah undang-undang', 'strategi pemasaran baik', 'CSR', 'dibenarkan'], '', 1]
+]],
+['Keusahawanan', [
+  '**Usahawan**: individu yang mengenal pasti peluang, mengambil risiko dan menggembleng sumber untuk memulakan perniagaan.',
+  'Ciri: kreatif, inovatif, berani mengambil risiko terkira, berdisiplin, berorientasikan matlamat, gigih, yakin diri.',
+  'Sumber idea: hobi, masalah harian, trend, pengalaman kerja, teknologi baharu.',
+  'Penilaian idea: analisis **SWOT** (Strengths, Weaknesses, Opportunities, Threats).',
+  'Agensi sokongan: **MARA**, **TEKUN Nasional**, **SME Corp**, **MDEC**, **BSN**, **PUNB**, **Bank Rakyat**.',
+  'Keusahawanan sosial: menyelesaikan masalah masyarakat sambil mendapat untung.',
+  '💡 Tokoh usahawan: Tan Sri Syed Mokhtar Al-Bukhary, Datuk Seri Vincent Tan, Tony Fernandes.'
+], [
+  ['Ciri utama usahawan ialah', ['berani mengambil risiko', 'takut mencuba', 'bergantung kepada orang lain', 'mengelak perubahan'], ''],
+  ['Agensi yang menyediakan pembiayaan mikro kepada usahawan kecil ialah', ['TEKUN', 'LHDN', 'SPRM', 'JPJ'], ''],
+  ['Huruf "O" dalam SWOT bermaksud', ['Opportunities (peluang)', 'Objectives', 'Operations', 'Owners'], ''],
+  ['Ancaman dalam SWOT ialah faktor', ['luaran', 'dalaman', 'kewangan sahaja', 'pemilik'], ''],
+  ['Pelajar melihat ramai pekerja pejabat tiada masa memasak lalu memulakan perkhidmatan bekal makanan sihat. Sumber ideanya ialah', ['masalah harian masyarakat', 'hobi', 'warisan', 'paksaan'], '', 1],
+  ['Perniagaan yang mengupah ibu tunggal untuk menjahit dan menyumbang sebahagian untung kepada komuniti ialah contoh', ['keusahawanan sosial', 'monopoli', 'francais', 'oligopoli'], '', 1]
+]],
+['Bentuk Pemilikan Perniagaan', [
+  '**Milikan tunggal**: seorang pemilik, mudah ditubuhkan (daftar dengan **SSM**), liabiliti **tidak terhad**, semua untung milik pemilik.',
+  '**Perkongsian**: 2–20 rakan kongsi; perjanjian perkongsian; liabiliti tidak terhad (kecuali **Perkongsian Liabiliti Terhad — PLT**).',
+  '**Syarikat Sendirian Berhad (Sdn. Bhd.)**: entiti undang-undang berasingan, liabiliti **terhad**, saham tidak dijual kepada orang awam.',
+  '**Syarikat Berhad (Bhd.)**: saham dijual kepada orang awam di **Bursa Malaysia**; laporan kewangan diterbitkan.',
+  '**Koperasi**: berasaskan keahlian, satu ahli satu undi, dividen kepada ahli — Suruhanjaya Koperasi Malaysia.',
+  '**Francais**: francaisor memberi hak jenama & sistem kepada francaisi (contoh restoran makanan segera).',
+  '💡 Liabiliti terhad: pemegang saham hanya kehilangan jumlah modal yang dilaburkan.'
+], [
+  ['Pemilik milikan tunggal mempunyai liabiliti', ['tidak terhad', 'terhad', 'sifar', 'dikongsi kerajaan'], ''],
+  ['Syarikat yang sahamnya dijual kepada orang awam ialah', ['Syarikat Berhad', 'Syarikat Sendirian Berhad', 'Milikan tunggal', 'Perkongsian'], ''],
+  ['Badan pendaftaran perniagaan di Malaysia ialah', ['SSM', 'SPR', 'JPJ', 'SPRM'], ''],
+  ['Prinsip "satu ahli satu undi" diamalkan dalam', ['koperasi', 'syarikat berhad', 'milikan tunggal', 'francais'], ''],
+  ['Perniagaan Ali bankrap dengan hutang RM200 000. Sebagai pemilik tunggal, risikonya ialah', ['harta peribadinya boleh digunakan untuk membayar hutang', 'tiada kesan kepadanya', 'kerajaan membayar', 'hutang dihapuskan'], '', 1],
+  ['Usahawan yang mahu mengembangkan perniagaan dengan cepat menggunakan jenama terkenal dan sistem terbukti patut memilih', ['francais', 'koperasi', 'milikan tunggal baharu', 'perkongsian tanpa perjanjian'], '', 1]
+]],
+['Pengurusan', [
+  'Fungsi pengurusan **POLC**: **Perancangan** (matlamat & strategi), **Organisasi** (struktur & tugas), **Kepimpinan** (motivasi & arahan), **Kawalan** (pantau & perbetulkan).',
+  'Tahap pengurusan: **atasan** (strategik — CEO), **pertengahan** (taktikal — pengurus jabatan), **bawahan** (operasi — penyelia).',
+  'Kemahiran: teknikal (bawahan), kemanusiaan (semua), konseptual (atasan).',
+  'Gaya kepimpinan: **autokratik** (keputusan sendiri), **demokratik** (berbincang), **laissez-faire** (bebas).',
+  'Carta organisasi: garis kuasa, rentang kawalan.',
+  'Teori motivasi: **Hierarki Keperluan Maslow** (fisiologi → keselamatan → sosial → penghargaan → kesempurnaan kendiri).',
+  '💡 Gaya autokratik sesuai dalam kecemasan; demokratik sesuai untuk pekerja berpengalaman.'
+], [
+  ['Fungsi pengurusan POLC bermula dengan', ['perancangan', 'kawalan', 'kepimpinan', 'organisasi'], ''],
+  ['Gaya kepimpinan yang membuat keputusan tanpa berbincang ialah', ['autokratik', 'demokratik', 'laissez-faire', 'partisipatif'], ''],
+  ['Pengurusan atasan bertanggungjawab membuat keputusan', ['strategik', 'operasi harian', 'teknikal sahaja', 'kerani'], ''],
+  ['Tahap tertinggi dalam Hierarki Maslow ialah', ['kesempurnaan kendiri', 'keselamatan', 'sosial', 'fisiologi'], ''],
+  ['Ketika kebakaran di kilang, gaya kepimpinan paling sesuai ialah', ['autokratik — arahan segera dan jelas', 'laissez-faire', 'demokratik — mesyuarat dahulu', 'tiada kepimpinan'], '', 1],
+  ['Pengurus membandingkan jualan sebenar dengan sasaran setiap bulan. Ini fungsi', ['kawalan', 'perancangan', 'organisasi', 'kepimpinan'], '', 1]
+]],
+['Pemasaran', [
+  'Pemasaran: proses mengenal pasti dan memenuhi keperluan pelanggan secara menguntungkan.',
+  '**Campuran pemasaran 4P**: **Produk** (kualiti, jenama, pembungkusan), **Harga** (penembusan, peluncuran, psikologi RM9.99), **Tempat** (saluran edaran — langsung, peruncit, dalam talian), **Promosi** (iklan, jualan peribadi, promosi jualan, publisiti).',
+  '**Segmentasi pasaran**: demografi (umur, jantina), geografi, psikografi (gaya hidup), tingkah laku.',
+  '**Kitaran hayat produk**: pengenalan → pertumbuhan → kematangan (jualan puncak) → kemerosotan.',
+  'Kajian pasaran: soal selidik, temu bual, pemerhatian, data sekunder.',
+  'Pemasaran digital: media sosial, SEO, influencer, e-mel.',
+  '💡 Harga penembusan (rendah) untuk menarik pelanggan dengan cepat; harga peluncuran (tinggi) untuk produk inovatif.'
+], [
+  ['4P dalam campuran pemasaran ialah', ['Produk, Harga, Tempat, Promosi', 'Pekerja, Pelanggan, Pasaran, Pelaburan', 'Perancangan, Organisasi, Kepimpinan, Kawalan', 'Produk, Pekerja, Pasaran, Pinjaman'], ''],
+  ['Peringkat kitaran hayat produk apabila jualan mencapai kemuncak ialah', ['kematangan', 'pengenalan', 'pertumbuhan', 'kemerosotan'], ''],
+  ['Membahagikan pasaran mengikut umur dan jantina ialah segmentasi', ['demografi', 'geografi', 'psikografi', 'tingkah laku'], ''],
+  ['Promosi jualan contohnya', ['kupon diskaun', 'gaji pekerja', 'pinjaman bank', 'carta organisasi'], ''],
+  ['Syarikat baharu menjual minuman dengan harga lebih rendah daripada pesaing untuk menarik pelanggan. Strategi harga ini ialah', ['harga penembusan', 'harga peluncuran', 'harga premium', 'harga siling'], '', 1],
+  ['Jualan telefon model lama menurun kerana model baharu dilancarkan. Strategi terbaik ialah', ['memberi diskaun atau menghentikan produk secara berperingkat', 'menaikkan harga', 'menambah stok', 'mengabaikan'], 'Peringkat kemerosotan.', 1]
+]],
+['Kewangan Perniagaan', [
+  'Sumber kewangan **dalaman**: modal pemilik, untung tertahan, jualan aset.',
+  'Sumber **luaran**: pinjaman bank, overdraf, sewa beli, pajakan, kredit perdagangan, pemfaktoran, terbitan saham/bon, geran kerajaan.',
+  'Jangka **pendek** (< 1 tahun — overdraf, kredit perdagangan) vs **panjang** (pinjaman bertempoh, saham).',
+  '**Belanjawan**: rancangan pendapatan & perbelanjaan; **belanjawan tunai** meramal aliran tunai.',
+  '**Aliran tunai**: perniagaan menguntungkan masih boleh gagal jika kekurangan tunai.',
+  'Rekod kewangan: penyata pendapatan, penyata kedudukan kewangan, penyata aliran tunai.',
+  '💡 Pemfaktoran: menjual akaun belum terima kepada syarikat pemfaktoran untuk tunai segera.'
+], [
+  ['Overdraf bank ialah sumber kewangan', ['jangka pendek', 'jangka panjang', 'modal sendiri', 'subsidi'], ''],
+  ['Contoh sumber kewangan dalaman ialah', ['untung tertahan', 'pinjaman bank', 'overdraf', 'terbitan saham'], ''],
+  ['Menjual akaun belum terima untuk mendapat tunai segera dipanggil', ['pemfaktoran', 'pajakan', 'sewa beli', 'overdraf'], ''],
+  ['Rancangan yang meramal aliran masuk dan keluar tunai ialah', ['belanjawan tunai', 'carta organisasi', 'analisis SWOT', 'kitaran hayat produk'], ''],
+  ['Perniagaan untung di atas kertas tetapi tidak dapat membayar gaji. Punca paling mungkin ialah', ['masalah aliran tunai kerana pelanggan lambat membayar', 'jualan terlalu tinggi', 'tiada pesaing', 'cukai rendah'], '', 1],
+  ['Syarikat ingin membeli mesin RM500 000 untuk digunakan 10 tahun. Sumber kewangan paling sesuai ialah', ['pinjaman bertempoh jangka panjang', 'overdraf', 'kredit perdagangan 30 hari', 'wang runcit'], '', 1]
+]]
+]);

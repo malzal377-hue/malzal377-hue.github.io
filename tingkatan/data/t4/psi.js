@@ -1,0 +1,62 @@
+GT.add(4, 'psi', [
+['Pengenalan Syariah dan Hukum', [
+  '**Syariah**: hukum Allah yang mengatur hubungan manusia dengan Allah, manusia dan alam.',
+  '**Fiqh**: kefahaman hukum syarak yang bersifat amali, diambil daripada dalil terperinci.',
+  'Sumber: al-Quran, Sunnah, ijmak, qiyas; sumber lain: istihsan, maslahah mursalah, uruf.',
+  'Mazhab: **Hanafi**, **Maliki**, **Syafi\'i** (diamalkan di Malaysia), **Hanbali**.',
+  'Hukum taklifi: wajib (fardu ain & kifayah), sunat, harus, makruh, haram.',
+  '💡 Fardu kifayah: kewajipan kolektif — gugur jika sebahagian masyarakat melaksanakannya (contoh solat jenazah).'
+], [
+  ['Mazhab yang diamalkan secara rasmi di Malaysia ialah', ['Syafi\'i', 'Hanafi', 'Maliki', 'Hanbali'], ''],
+  ['Kewajipan kolektif masyarakat dipanggil', ['fardu kifayah', 'fardu ain', 'sunat muakkad', 'harus'], ''],
+  ['Kesepakatan ulama tentang sesuatu hukum dipanggil', ['ijmak', 'qiyas', 'uruf', 'istihsan'], ''],
+  ['Menyamakan hukum perkara baharu dengan perkara yang ada nas dipanggil', ['qiyas', 'ijmak', 'tafsir', 'takhrij'], ''],
+  ['Hukum dadah diharamkan melalui qiyas dengan arak kerana persamaan', ['memabukkan dan merosakkan akal', 'warna', 'harga', 'cara penjualan'], '', 1],
+  ['Jika tiada seorang pun di kampung yang belajar menguruskan jenazah, maka', ['semua penduduk berdosa kerana fardu kifayah tidak dilaksanakan', 'tiada siapa berdosa', 'hanya imam berdosa', 'hukumnya harus'], '', 1]
+]],
+['Ibadah: Taharah dan Solat Lanjutan', [
+  'Taharah: air (mutlak, musta\'mal, mutanajjis), najis (mukhaffafah, mutawassitah, mughallazah), istinjak.',
+  'Solat berjemaah: syarat sah ikut imam — niat ikut imam, tidak mendahului imam, mengetahui pergerakan imam.',
+  '**Makmum masbuq** (lewat) dan **muwafiq**.',
+  'Solat Jumaat: wajib bagi lelaki baligh, merdeka, bermukim; syarat — 40 orang (mazhab Syafi\'i), dua khutbah.',
+  '**Sujud sahwi** (lupa), **sujud tilawah** (ayat sajdah), **sujud syukur**.',
+  '💡 Makmum masbuq mesti menyempurnakan rakaat tertinggal selepas imam memberi salam.'
+], [
+  ['Makmum yang terlewat mengikuti imam dipanggil', ['masbuq', 'muwafiq', 'munfarid', 'imam'], ''],
+  ['Sujud kerana terlupa dalam solat dipanggil sujud', ['sahwi', 'tilawah', 'syukur', 'iktidal'], ''],
+  ['Bilangan khutbah Jumaat ialah', ['2', '1', '3', '4'], ''],
+  ['Sujud apabila membaca ayat sajdah dipanggil sujud', ['tilawah', 'sahwi', 'syukur', 'rukuk'], ''],
+  ['Ahmad tiba ketika imam rukuk pada rakaat ketiga solat Isyak. Selepas imam salam, Ahmad perlu', ['menambah satu rakaat lagi', 'terus memberi salam', 'mengulang solat', 'menambah tiga rakaat'], 'Dia mendapat rakaat 3 dan 4.', 1],
+  ['Imam terlupa tahiyat awal. Tindakan yang betul ialah', ['sujud sahwi sebelum salam', 'membatalkan solat', 'mengulang dari awal', 'tidak perlu apa-apa'], '', 1]
+]],
+['Muamalat dan Kewangan Islam', [
+  'Akad: jual beli (bai\'), sewa (ijarah), pinjaman (qard), gadaian (rahn — Ar-Rahnu), wakalah (perwakilan), kafalah (jaminan).',
+  'Larangan: **riba** (fadl & nasi\'ah), **gharar**, **maisir** (judi), penipuan, ihtikar.',
+  '**Khiyar**: hak memilih untuk meneruskan atau membatalkan jual beli (khiyar majlis, syarat, aib).',
+  'Instrumen: **sukuk** (bon Islam), takaful, wakaf korporat.',
+  '**Ar-Rahnu**: pajak gadai Islam berasaskan rahn + ujrah (upah simpan).',
+  '💡 Malaysia ialah peneraju dunia dalam penerbitan sukuk.'
+], [
+  ['Pajak gadai Islam dikenali sebagai', ['Ar-Rahnu', 'Takaful', 'Sukuk', 'Wadiah'], ''],
+  ['Bon Islam dipanggil', ['sukuk', 'rahn', 'qard', 'ijarah'], ''],
+  ['Hak pembeli membatalkan jual beli kerana barang rosak dipanggil', ['khiyar aib', 'khiyar majlis', 'riba', 'gharar'], ''],
+  ['Perjudian dalam Islam disebut', ['maisir', 'gharar', 'wakalah', 'kafalah'], ''],
+  ['Pembeli mendapati telefon yang dibeli rosak sejak awal dan penjual menyembunyikannya. Hak pembeli ialah', ['memulangkan barang melalui khiyar aib', 'tiada hak', 'membayar lebih', 'menerima sahaja'], '', 1],
+  ['Skim "laburkan RM1000, dapat RM2000 dalam sebulan tanpa risiko" berkemungkinan', ['penipuan yang mengandungi unsur gharar dan riba', 'sukuk', 'takaful', 'wakaf'], '', 1]
+]],
+['Munakahat dan Jinayah Asas', [
+  '**Munakahat**: hukum perkahwinan — rukun nikah (suami, isteri, wali, dua saksi, ijab qabul).',
+  'Mahar, nafkah, hak & tanggungjawab suami isteri; talak, idah, rujuk.',
+  '**Jinayah**: undang-undang jenayah Islam — hudud (hukuman ditetapkan), qisas (balasan setimpal), takzir (budi bicara hakim).',
+  'Tujuan jinayah: menjaga maqasid syariah, keadilan, pencegahan.',
+  'Di Malaysia, mahkamah syariah di bawah bidang kuasa negeri.',
+  '💡 Takzir memberi ruang hakim menentukan hukuman sesuai dengan keadaan.'
+], [
+  ['Rukun nikah termasuk', ['wali dan dua saksi', 'kenduri besar', 'cincin emas', 'pelamin'], ''],
+  ['Hukuman yang ditentukan kadarnya oleh syarak ialah', ['hudud', 'takzir', 'denda biasa', 'nasihat'], ''],
+  ['Hukuman yang diserahkan kepada budi bicara hakim ialah', ['takzir', 'hudud', 'qisas', 'diat'], ''],
+  ['Tempoh menunggu bagi wanita selepas bercerai dipanggil', ['idah', 'mahar', 'nafkah', 'talak'], ''],
+  ['Mahkamah syariah di Malaysia berada di bawah bidang kuasa', ['kerajaan negeri', 'Majlis Keselamatan Negara', 'Bank Negara', 'SPR'], '', 1],
+  ['Tujuan utama undang-undang jinayah Islam ialah', ['menjaga keadilan dan keselamatan masyarakat', 'menakutkan rakyat semata-mata', 'mengutip wang', 'menghukum tanpa bukti'], '', 1]
+]]
+]);

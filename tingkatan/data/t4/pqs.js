@@ -1,0 +1,62 @@
+GT.add(4, 'pqs', [
+['Ulum al-Quran', [
+  '**Wahyu**: kalam Allah disampaikan kepada Nabi melalui Jibril; cara: mimpi benar, Jibril menyerupai manusia, bunyi loceng.',
+  'Al-Quran diturunkan **sekali gus** ke Baitul Izzah (langit dunia) pada malam **Lailatulqadar**, kemudian **beransur-ansur** selama ~23 tahun.',
+  'Hikmah beransur: menetapkan hati Nabi, mudah dihafal, berperingkat dalam hukum, menjawab peristiwa.',
+  '**Surah Makkiyyah** (sebelum hijrah — akidah, ayat pendek) dan **Madaniyyah** (selepas hijrah — hukum, masyarakat).',
+  '**Asbab al-nuzul**: sebab penurunan ayat; **nasikh mansukh**.',
+  'Pengumpulan: zaman Nabi (hafazan & tulisan), Abu Bakar (satu mushaf), Uthman (Mushaf Uthmani — penyeragaman).',
+  '💡 Pengharaman arak diturunkan secara berperingkat — contoh hikmah penurunan beransur-ansur.'
+], [
+  ['Al-Quran diturunkan sekali gus ke Baitul Izzah pada malam', ['Lailatulqadar', 'Israk Mikraj', 'Nisfu Syaaban', 'Aidilfitri'], ''],
+  ['Surah yang diturunkan sebelum hijrah dipanggil', ['Makkiyyah', 'Madaniyyah', 'Mufassal', 'Mathani'], ''],
+  ['Sebab penurunan sesuatu ayat dipanggil', ['asbab al-nuzul', 'nasikh mansukh', 'tafsir', 'tajwid'], ''],
+  ['Mushaf al-Quran diseragamkan pada zaman', ['Uthman bin Affan', 'Abu Bakar', 'Umar', 'Ali'], ''],
+  ['Pengharaman arak secara berperingkat menunjukkan hikmah', ['memudahkan masyarakat menerima hukum', 'Allah tidak tegas', 'arak tidak berbahaya', 'hukum boleh diabaikan'], '', 1],
+  ['Ciri utama surah Makkiyyah ialah', ['menekankan akidah dan tauhid', 'banyak hukum jenayah', 'membincangkan perang', 'tentang zakat sahaja'], '', 1]
+]],
+['Ulum al-Hadis', [
+  '**Hadis/Sunnah**: perkataan, perbuatan, pengakuan (taqrir) dan sifat Nabi SAW.',
+  'Struktur hadis: **sanad** (rantaian perawi) dan **matan** (teks).',
+  'Kategori: **sahih** (sanad bersambung, perawi adil & dabit, tiada syaz & illah), **hasan**, **daif** (lemah), **maudu\'** (palsu).',
+  '**Kutub al-Sittah**: Sahih al-Bukhari, Sahih Muslim, Sunan Abu Daud, al-Tirmizi, al-Nasa\'i, Ibnu Majah.',
+  'Fungsi sunnah: mengukuhkan, menghuraikan, mengkhususkan hukum al-Quran.',
+  '💡 Menyebarkan hadis palsu ialah dosa besar — semak sumber sebelum berkongsi.'
+], [
+  ['Rantaian perawi hadis dipanggil', ['sanad', 'matan', 'rawi', 'takhrij'], ''],
+  ['Hadis palsu dipanggil', ['maudu\'', 'sahih', 'hasan', 'mutawatir'], ''],
+  ['Kitab hadis paling sahih ialah', ['Sahih al-Bukhari', 'Sunan Ibnu Majah', 'Muwatta\'', 'Musnad Ahmad'], ''],
+  ['Teks atau isi hadis dipanggil', ['matan', 'sanad', 'perawi', 'syarah'], ''],
+  ['Mesej WhatsApp menyebarkan "hadis" tanpa sumber yang menjanjikan syurga jika dikongsi. Tindakan terbaik ialah', ['tidak menyebarkannya sehingga disahkan sumbernya', 'kongsi segera', 'mengubah teksnya', 'mencetak dan edar'], '', 1],
+  ['Cara solat diterangkan secara terperinci dalam sunnah. Ini menunjukkan fungsi sunnah', ['menghuraikan perintah umum al-Quran', 'membatalkan al-Quran', 'menambah rukun iman', 'tiada kaitan'], '', 1]
+]],
+['Tafsir Ayat Pilihan', [
+  'Kaedah tafsir: **bil ma\'thur** (dengan riwayat) dan **bil ra\'yi** (dengan ijtihad yang terpuji).',
+  'Kitab tafsir: Tafsir Ibnu Kathir, al-Tabari, al-Qurtubi; di Malaysia: Tafsir Pimpinan ar-Rahman.',
+  'Surah al-Hujurat: adab dengan Rasul, tabayyun (ayat 6), larangan mengejek, buruk sangka, mengintip, mengumpat (ayat 11–12), persaudaraan.',
+  'Surah Luqman (ayat 12–19): wasiat Luqman — tauhid, berbuat baik kepada ibu bapa, solat, amar makruf, sabar, tidak sombong.',
+  '💡 Wasiat Luqman ialah panduan lengkap mendidik anak.'
+], [
+  ['Tafsir berdasarkan riwayat dipanggil tafsir', ['bil ma\'thur', 'bil ra\'yi', 'isyari', 'ilmi'], ''],
+  ['Wasiat Luqman kepada anaknya termasuk', ['jangan menyekutukan Allah', 'kumpul harta sebanyaknya', 'abaikan solat', 'bersikap sombong'], ''],
+  ['Surah yang melarang mengumpat dan mengintip ialah', ['al-Hujurat', 'al-Fatihah', 'al-Kahfi', 'Yasin'], ''],
+  ['Tafsir Pimpinan ar-Rahman disediakan di', ['Malaysia', 'Mesir', 'Arab Saudi', 'Turki'], ''],
+  ['Prinsip Surah al-Hujurat ayat 12 yang paling relevan dengan budaya "stalk" media sosial orang lain ialah', ['larangan mengintip keaiban orang', 'galakan berdagang', 'kewajipan solat', 'hukum zakat'], '', 1],
+  ['Nasihat Luqman "jangan berjalan dengan sombong" relevan kepada remaja yang', ['berbangga dengan kejayaan hingga memandang rendah orang lain', 'rajin belajar', 'bersedekah', 'menghormati guru'], '', 1]
+]],
+['Hadis Pilihan dan Pengamalannya', [
+  'Hadis niat: "Sesungguhnya setiap amalan bergantung kepada niat" (riwayat Bukhari & Muslim).',
+  'Hadis Jibril: Islam, iman, ihsan.',
+  'Hadis kebersihan, menuntut ilmu ("Menuntut ilmu fardu atas setiap Muslim"), berbuat baik kepada jiran, larangan marah.',
+  'Hadis "Sebaik-baik manusia ialah yang paling bermanfaat kepada manusia lain".',
+  'Pengamalan: niat ikhlas dalam belajar, membantu masyarakat, mengawal marah.',
+  '💡 Niat yang betul menukar aktiviti harian menjadi ibadah.'
+], [
+  ['Hadis "setiap amalan bergantung kepada niat" menekankan', ['keikhlasan niat', 'kuantiti amalan', 'kekayaan', 'kedudukan'], ''],
+  ['Hadis Jibril menerangkan', ['Islam, iman dan ihsan', 'puasa sahaja', 'sejarah nabi', 'hukum jual beli'], ''],
+  ['Menurut hadis, sebaik-baik manusia ialah', ['yang paling bermanfaat kepada orang lain', 'yang paling kaya', 'yang paling kuat', 'yang paling terkenal'], ''],
+  ['Hukum menuntut ilmu fardu ain ialah', ['wajib atas setiap Muslim', 'sunat', 'harus', 'makruh'], ''],
+  ['Pelajar belajar bersungguh-sungguh dengan niat membantu keluarga dan masyarakat. Menurut hadis niat, usahanya', ['dikira ibadah dan berpahala', 'sia-sia', 'hanya urusan dunia', 'tidak bermakna'], '', 1],
+  ['Seseorang dimarahi rakan tetapi memilih bertenang dan memaafkan. Ini mengamalkan hadis', ['larangan marah', 'kewajipan zakat', 'puasa sunat', 'hijrah'], '', 1]
+]]
+]);

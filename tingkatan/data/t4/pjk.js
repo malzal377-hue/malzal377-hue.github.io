@@ -1,0 +1,62 @@
+GT.add(4, 'pjk', [
+['Kecergasan dan Prinsip Latihan', [
+  'Komponen kecergasan berasaskan kesihatan & lakuan motor; ujian SEGAK.',
+  'Prinsip latihan: **beban lampau**, **progresif**, **kekhususan**, **kebolehbalikan**, **individu**, **variasi**.',
+  'Sistem tenaga: **ATP-PC** (0–10 s — pecut), **asid laktik** (10 s – 2 min), **aerobik** (> 2 min — maraton).',
+  'Kaedah: latihan litar, jeda (HIIT), fartlek, bebanan, plaiometrik (lompatan — kuasa).',
+  'Zon latihan kadar nadi: 60–80% kadar nadi maksimum (220 − umur); kaedah **Karvonen** menggunakan kadar nadi rehat.',
+  '💡 Plaiometrik melatih kuasa — gabungan kekuatan dan kepantasan.'
+], [
+  ['Sistem tenaga utama untuk lari pecut 100 m ialah', ['ATP-PC', 'aerobik', 'asid laktik sahaja', 'lemak'], ''],
+  ['Latihan lompatan untuk meningkatkan kuasa ialah', ['plaiometrik', 'regangan statik', 'yoga', 'meditasi'], ''],
+  ['Prinsip "latihan mesti sesuai dengan keperluan sukan" ialah', ['kekhususan', 'kebolehbalikan', 'variasi', 'beban lampau'], ''],
+  ['Pelari maraton bergantung terutamanya pada sistem tenaga', ['aerobik', 'ATP-PC', 'asid laktik', 'anaerobik pecut'], ''],
+  ['Pemain bola tampar ingin melompat lebih tinggi untuk rejaman. Latihan paling sesuai ialah', ['plaiometrik seperti lompat kotak', 'larian jarak jauh perlahan', 'regangan sahaja', 'berenang santai'], '', 1],
+  ['Atlet berhenti berlatih 2 bulan dan prestasinya merosot. Prinsip yang menerangkannya ialah', ['kebolehbalikan', 'progresif', 'individu', 'variasi'], '', 1]
+]],
+['Sains Sukan Asas', [
+  '**Biomekanik**: pusat graviti, keseimbangan, tuas, daya, Hukum Newton dalam sukan.',
+  'Pusat graviti rendah dan tapak sokongan luas → lebih stabil (posisi bertahan).',
+  'Hukum Newton Ketiga: menolak blok permulaan ke belakang → badan ke hadapan.',
+  'Sudut lepasan optimum lontaran ~45° (lebih rendah jika titik lepasan tinggi).',
+  '**Psikologi sukan**: penetapan matlamat, visualisasi, kawalan kebimbangan, motivasi intrinsik & ekstrinsik.',
+  '💡 Visualisasi — membayangkan pergerakan sempurna — meningkatkan keyakinan atlet.'
+], [
+  ['Kestabilan meningkat apabila', ['pusat graviti rendah dan tapak sokongan luas', 'pusat graviti tinggi', 'tapak sokongan kecil', 'berdiri hujung jari'], ''],
+  ['Pelari menolak blok permulaan ke belakang untuk bergerak ke hadapan — ini Hukum Newton', ['Ketiga', 'Pertama', 'Kedua', 'Kegravitian'], ''],
+  ['Sudut lepasan optimum teori untuk jarak maksimum ialah', ['45°', '90°', '15°', '60°'], ''],
+  ['Membayangkan lakuan sempurna sebelum bertanding dipanggil', ['visualisasi', 'regangan', 'memanaskan badan', 'pemulihan'], ''],
+  ['Penjaga gol merendahkan badan dan membuka kaki sebelum sepakan penalti untuk', ['meningkatkan kestabilan dan reaksi', 'kelihatan besar sahaja', 'berehat', 'mengelirukan pengadil'], '', 1],
+  ['Atlet gementar sebelum final. Strategi psikologi terbaik ialah', ['pernafasan dalam dan visualisasi kejayaan', 'berlatih berlebihan sejam sebelum', 'tidak tidur', 'mengabaikan perasaan'], '', 1]
+]],
+['Rekreasi dan Kepimpinan', [
+  'Aktiviti rekreasi luar: perkhemahan, mendaki, orienteering, berkayak, memanjat dinding.',
+  'Perancangan aktiviti: matlamat, lokasi, permit, peralatan, risiko, pelan kecemasan.',
+  '**Pengurusan risiko**: kenal pasti bahaya → nilai risiko → kawalan → pantau.',
+  'Kepimpinan dalam aktiviti: komunikasi, membuat keputusan, kerja berpasukan.',
+  'Etika alam: Leave No Trace.',
+  '💡 Sentiasa maklumkan pihak lain tentang laluan dan masa jangkaan pulang.'
+], [
+  ['Langkah pertama pengurusan risiko ialah', ['mengenal pasti bahaya', 'membeli peralatan', 'bertolak segera', 'mengambil gambar'], ''],
+  ['Sebelum mendaki gunung, peserta perlu', ['memaklumkan laluan dan masa pulang kepada pihak lain', 'merahsiakan perjalanan', 'pergi seorang diri tanpa persiapan', 'membawa barang berlebihan'], ''],
+  ['Prinsip Leave No Trace menekankan', ['tidak meninggalkan sampah dan kesan', 'mengukir nama di pokok', 'memetik bunga', 'membakar sampah'], ''],
+  ['Kemahiran penting pemimpin aktiviti luar ialah', ['komunikasi dan membuat keputusan', 'menyanyi', 'melukis', 'memasak sahaja'], ''],
+  ['Ketika berkayak, angin kencang dan ombak membesar. Keputusan terbaik ketua ialah', ['kembali ke darat dengan segera', 'meneruskan perjalanan', 'berpecah', 'menunggu di tengah laut'], '', 1],
+  ['Seorang peserta perkhemahan cedera buku lali di hutan. Tindakan pertama ketua ialah', ['menilai keadaan, memberi pertolongan cemas dan menghubungi bantuan', 'meninggalkannya', 'menyuruhnya berlari', 'membatalkan semua tanpa rawatan'], '', 1]
+]],
+['Pendidikan Kesihatan Remaja', [
+  'Kesihatan mental: kenal pasti tekanan, kebimbangan, kemurungan; dapatkan bantuan (kaunselor, **Talian Kasih 15999**, Befrienders).',
+  'Penyalahgunaan bahan: dadah, alkohol, rokok, vape — kesan fizikal, mental, sosial, undang-undang.',
+  'Pemakanan atlet: karbohidrat (tenaga), protein (pemulihan otot), hidrasi.',
+  '**Doping**: penggunaan bahan terlarang meningkatkan prestasi — dilarang **WADA**, membahayakan kesihatan.',
+  'Kesihatan reproduktif & perhubungan sihat; kemahiran asertif.',
+  '💡 Hidrasi: minum sebelum, semasa dan selepas bersenam; air kencing jernih tanda cukup air.'
+], [
+  ['Badan antidoping dunia ialah', ['WADA', 'FIFA', 'WHO', 'UNESCO'], ''],
+  ['Nutrien utama untuk pemulihan otot ialah', ['protein', 'gula', 'garam', 'lemak trans'], ''],
+  ['Tanda badan cukup air ialah', ['air kencing jernih', 'air kencing gelap', 'kepala pening', 'bibir kering'], ''],
+  ['Kesan jangka panjang vape termasuk', ['ketagihan nikotin dan kerosakan paru-paru', 'stamina bertambah', 'tidur lebih nyenyak', 'tiada kesan'], ''],
+  ['Atlet ditawarkan "suplemen ajaib" yang belum disahkan. Tindakan terbaik ialah', ['merujuk doktor sukan dan menyemak senarai larangan WADA', 'terus mengambil', 'berkongsi dengan rakan', 'mengambil dos berganda'], '', 1],
+  ['Rakan menunjukkan tanda kemurungan berpanjangan. Tindakan paling membantu ialah', ['mendengar tanpa menghakimi dan menggalakkan mendapatkan bantuan profesional', 'mengabaikannya', 'mengejeknya', 'menyebarkan masalahnya'], '', 1]
+]]
+]);

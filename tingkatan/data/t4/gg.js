@@ -1,0 +1,81 @@
+GT.add(4, 'gg', [
+['Kemahiran Geografi: Peta Topografi', [
+  'Rujukan grid **enam angka**: timuran (3 digit) + utaraan (3 digit).',
+  'Bearing sudutan dari utara mengikut arah jam; jarak lurus & bengkang-bengkok dengan skala.',
+  'Mengira luas: bilangan petak penuh + ½ petak separa × luas satu petak.',
+  'Mentafsir hubungan bentuk muka bumi dengan petempatan, guna tanah, pengangkutan.',
+  'Keratan rentas & **kebolehnampakan** antara dua titik.',
+  'Kecerunan = beza ketinggian ÷ jarak mengufuk.',
+  '💡 Pada peta 1 : 50 000, satu petak grid 2 cm × 2 cm mewakili 1 km².'
+], [
+  ['Dalam rujukan grid enam angka, tiga digit pertama ialah', ['timuran', 'utaraan', 'ketinggian', 'bearing'], ''],
+  ['Pada peta 1 : 50 000, petak grid 2 cm × 2 cm mewakili', ['1 km²', '4 km²', '0.5 km²', '2 km²'], ''],
+  ['Kecerunan dikira dengan', ['beza ketinggian ÷ jarak mengufuk', 'jarak × ketinggian', 'bearing ÷ jarak', 'luas ÷ jarak'], ''],
+  ['Kebolehnampakan ditentukan menggunakan', ['keratan rentas', 'carta pai', 'graf iklim', 'rujukan grid sahaja'], ''],
+  ['Titik A 400 m dan B 100 m dari aras laut, jarak mengufuk 3 km. Kecerunan AB ialah', ['1 : 10', '1 : 30', '1 : 3', '3 : 1'], '300 m : 3000 m.', 1],
+  ['Petempatan tertumpu di sepanjang sungai pada peta. Sebab paling mungkin ialah', ['bekalan air dan tanah pamah subur', 'cerun curam', 'tanah tinggi berhutan', 'kawasan paya'], '', 1]
+]],
+['Bentuk Muka Bumi dan Proses Geomorfologi', [
+  '**Tektonik plat**: litosfera terbahagi kepada plat yang bergerak atas astenosfera.',
+  'Sempadan **mencapah** (rabung tengah lautan, lurah gelinciran), **menumpu** (gunung lipat — Himalaya, gunung berapi, palung), **transform** (gempa bumi — San Andreas).',
+  '**Luluhawa**: fizikal (pengembangan-pengecutan), kimia (karbonasi batu kapur → gua), biologi (akar).',
+  '**Hakisan** sungai: hulu → lurah V, air terjun, jeram. Hilir → **liku sungai**, **tasik ladam**, **dataran banjir**, **tetambak**, **delta**.',
+  'Pinggir laut: hakisan (tanjung, gua laut, gerbang laut, tunggul) & pemendapan (pantai, tetanjung, anak tanjung).',
+  'Kawasan kapur: **gua**, **stalaktit** & **stalagmit** (Gua Mulu, Batu Caves).',
+  '💡 Malaysia terletak di Plat Sunda yang stabil, jauh dari sempadan plat aktif.'
+], [
+  ['Gunung lipat terbentuk di sempadan plat', ['menumpu', 'mencapah', 'transform', 'tengah plat'], ''],
+  ['Pemecahan batuan in-situ tanpa dipindahkan dipanggil', ['luluhawa', 'hakisan', 'pemendapan', 'pengangkutan'], ''],
+  ['Tasik ladam terbentuk di peringkat sungai', ['hilir', 'hulu', 'tengah sahaja', 'mata air'], ''],
+  ['Struktur kapur yang tergantung dari bumbung gua ialah', ['stalaktit', 'stalagmit', 'tiang', 'delta'], ''],
+  ['Gua di kawasan batu kapur seperti Batu Caves terbentuk terutamanya melalui', ['luluhawa kimia (karbonasi)', 'letusan gunung berapi', 'gempa bumi', 'hakisan angin'], '', 1],
+  ['Delta jarang terbentuk di muara sungai yang mempunyai arus laut kuat kerana', ['sedimen dihanyutkan oleh arus sebelum sempat mendap', 'sungai terlalu pendek', 'tiada sedimen', 'air laut tawar'], '', 1]
+]],
+['Cuaca dan Iklim', [
+  'Lapisan atmosfera: **troposfera** (cuaca berlaku), **stratosfera** (ozon), mesosfera, termosfera.',
+  '**Kadar susut sekitaran**: suhu turun ~**6.5 °C setiap 1000 m**.',
+  'Faktor suhu: latitud, ketinggian, jarak dari laut, arus laut, awan.',
+  'Jenis hujan: **perolakan** (petang di Malaysia), **bentuk muka bumi/orografi** (cerun angin & lindungan hujan), **perenggan** (pertemuan jisim udara).',
+  'Tekanan & angin: angin bertiup dari tekanan tinggi ke rendah; **bayu laut** (siang), **bayu darat** (malam); **monsun**.',
+  'Klasifikasi iklim dunia: khatulistiwa, tropika monsun, gurun panas, Mediterranean, sederhana, kutub.',
+  '💡 Kawasan lindungan hujan menerima hujan sedikit kerana udara turun dan memanas.'
+], [
+  ['Lapisan atmosfera tempat berlakunya cuaca ialah', ['troposfera', 'stratosfera', 'mesosfera', 'termosfera'], ''],
+  ['Jika suhu aras laut 30 °C, suhu pada 2000 m kira-kira', ['17 °C', '24 °C', '13 °C', '30 °C'], ''],
+  ['Hujan petang yang biasa di Malaysia ialah hujan', ['perolakan', 'perenggan', 'bentuk muka bumi', 'monsun sahaja'], ''],
+  ['Bayu laut bertiup pada waktu', ['siang', 'malam', 'subuh sahaja', 'tengah malam'], ''],
+  ['Kawasan di sebelah cerun bukit yang membelakangi angin lembap menerima hujan sedikit kerana', ['berada di kawasan lindungan hujan', 'lebih dekat laut', 'lebih tinggi', 'banyak awan'], '', 1],
+  ['Bandar A di tepi pantai mempunyai julat suhu tahunan lebih kecil daripada bandar B di pedalaman kerana', ['laut menyederhanakan suhu', 'A lebih tinggi', 'B dekat Khatulistiwa', 'A tiada hujan'], '', 1]
+]],
+['Ekosistem dan Biogeografi', [
+  'Ekosistem: komponen biosis & abiosis; aliran tenaga dan kitar nutrien.',
+  '**Biom dunia**: hutan hujan tropika (biodiversiti tertinggi), savana (rumput, pokok jarang — Afrika), gurun, Mediterranean, hutan iklim sederhana, **taiga** (konifer), **tundra** (lumut, permafrost).',
+  'Penyesuaian: kaktus (daun tirus/duri, batang menyimpan air), unta (bonggol lemak), beruang kutub (lemak tebal).',
+  'Ancaman: penggondolan hutan, pemburuan, spesies invasif, perubahan iklim.',
+  'Pemuliharaan: taman negara, hutan simpan, rizab hidupan liar, bank gen, CITES.',
+  '💡 Hutan hujan tropika dikenali sebagai "paru-paru dunia".'
+], [
+  ['Biom dengan rumput tinggi dan pokok jarang ialah', ['savana', 'tundra', 'taiga', 'hutan hujan tropika'], ''],
+  ['Biom hutan konifer di kawasan sejuk dipanggil', ['taiga', 'savana', 'tundra', 'gurun'], ''],
+  ['Kaktus mempunyai duri bagi', ['mengurangkan kehilangan air', 'menarik serangga', 'menyerap cahaya', 'membiak'], ''],
+  ['Konvensyen antarabangsa mengawal perdagangan spesies terancam ialah', ['CITES', 'ASEAN', 'OPEC', 'WHO'], ''],
+  ['Pembukaan hutan hujan tropika secara besar-besaran memberi kesan global iaitu', ['peningkatan CO₂ dan pemanasan global', 'hujan bertambah di gurun', 'ozon bertambah', 'suhu dunia menurun'], '', 1],
+  ['Spesies invasif mengancam ekosistem tempatan kerana', ['bersaing dan menghapuskan spesies asli', 'menambah biodiversiti', 'menjadi makanan semua haiwan', 'tidak membiak'], '', 1]
+]],
+['Sumber dan Pengurusan Alam Sekitar', [
+  'Sumber: air, tanih, hutan, mineral, tenaga — perlu diurus secara **lestari**.',
+  'Isu: pencemaran sungai, hakisan tanah, tanah runtuh, banjir kilat, jerebu, pemanasan global.',
+  'Undang-undang: **Akta Kualiti Alam Sekeliling 1974**, **EIA** (Penilaian Kesan Alam Sekitar) wajib bagi projek besar.',
+  'Agensi: Jabatan Alam Sekitar (JAS), NAHRIM, Jabatan Perhutanan.',
+  'Kerjasama antarabangsa: Protokol Kyoto, **Perjanjian Paris (2015)**, Perjanjian ASEAN mengenai Pencemaran Jerebu Rentas Sempadan.',
+  'Penglibatan individu: 3R, jimat tenaga, kempen kesedaran.',
+  '💡 EIA menilai kesan projek sebelum pembinaan bermula.'
+], [
+  ['EIA bermaksud', ['Penilaian Kesan Alam Sekitar', 'Indeks Ekonomi Asia', 'Agensi Industri Elektrik', 'Indeks Kualiti Udara'], ''],
+  ['Akta yang mengawal pencemaran di Malaysia ialah', ['Akta Kualiti Alam Sekeliling 1974', 'Akta Pendidikan 1996', 'Akta Kerja 1955', 'Akta Hasutan'], ''],
+  ['Perjanjian antarabangsa tentang perubahan iklim pada 2015 ialah', ['Perjanjian Paris', 'Protokol Montreal', 'Perjanjian Pangkor', 'Perjanjian Bangkok'], ''],
+  ['Agensi yang memantau kualiti alam sekitar di Malaysia ialah', ['Jabatan Alam Sekitar', 'JPJ', 'SPR', 'LHDN'], ''],
+  ['Pemaju ingin membina resort di kawasan hutan tanah tinggi. Langkah wajib sebelum kelulusan ialah', ['menjalankan EIA', 'terus membersihkan tapak', 'membina dahulu', 'menebang semua pokok'], '', 1],
+  ['Jerebu rentas sempadan memerlukan penyelesaian', ['kerjasama serantau antara negara ASEAN', 'tindakan satu negara sahaja', 'membiarkannya', 'menutup sempadan'], '', 1]
+]]
+]);

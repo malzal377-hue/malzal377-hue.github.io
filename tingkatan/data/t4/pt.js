@@ -1,0 +1,63 @@
+GT.add(4, 'pt', [
+['Industri Pertanian dan Tanih', [
+  'Kepentingan pertanian: makanan, bahan mentah industri, pekerjaan, eksport (sawit, getah, koko).',
+  'Dasar: **Dasar Agromakanan Negara**, keselamatan makanan.',
+  '**Tanih**: bahan galian, bahan organik (humus), air, udara, organisma.',
+  'Tekstur tanih: **pasir** (saliran baik, kurang nutrien), **liat** (simpan air, saliran lemah), **lom** (seimbang — terbaik).',
+  'pH tanih: kebanyakan tanaman suka pH 5.5–6.5; tanih masam ditambah kapur.',
+  'Pemuliharaan tanih: teres, tanaman penutup bumi, sungkupan, putaran tanaman.',
+  '💡 Tanih lom paling sesuai untuk kebanyakan tanaman kerana seimbang antara saliran dan simpanan nutrien.'
+], [
+  ['Tanih yang paling sesuai untuk kebanyakan tanaman ialah', ['lom', 'pasir', 'liat', 'kerikil'], ''],
+  ['Bahan untuk meneutralkan tanih masam ialah', ['kapur', 'urea', 'garam', 'gula'], ''],
+  ['Bahan organik terurai dalam tanih dipanggil', ['humus', 'pasir', 'kelodak', 'batu'], ''],
+  ['Kaedah mengawal hakisan di cerun bukit ialah', ['teres', 'pembakaran', 'membajak menegak', 'membiarkan tanah terdedah'], ''],
+  ['Tanaman di tanih liat mati kerana akar reput selepas hujan lebat. Punca dan penyelesaian ialah', ['saliran lemah — tambah bahan organik dan buat parit', 'tanih terlalu kering — siram lagi', 'pH tinggi — tambah kapur', 'terlalu banyak cahaya'], '', 1],
+  ['Penanaman kekacang sebagai tanaman penutup bumi di ladang sawit bertujuan', ['mengawal hakisan dan menambah nitrogen tanih', 'menghalang sawit berbuah', 'menarik serangga perosak', 'menambah kemasinan tanih'], '', 1]
+]],
+['Tanaman dan Pembiakan', [
+  'Pembiakan **seks** (biji benih) dan **aseks/vegetatif**: keratan (ubi kayu), cantuman (durian, rambutan), tut (mangga), sulaman, **kultur tisu** (orkid, pisang).',
+  'Kelebihan vegetatif: ciri sama dengan induk, cepat berbuah.',
+  'Penyediaan tapak semaian, kawalan rumpai, penyiraman, pembajaan.',
+  'Baja makro: **N** (pertumbuhan daun), **P** (akar, bunga), **K** (buah, ketahanan penyakit).',
+  'Tanaman: sayur (cili, bayam), buah (durian, pisang), hiasan (orkid), industri (sawit, getah).',
+  '💡 Kultur tisu menghasilkan ribuan anak pokok seragam bebas penyakit daripada sedikit tisu.'
+], [
+  ['Kaedah menghasilkan ribuan anak orkid seragam di makmal ialah', ['kultur tisu', 'keratan batang', 'tut', 'biji benih'], ''],
+  ['Unsur baja yang menggalakkan pertumbuhan daun ialah', ['nitrogen', 'fosforus', 'kalium', 'kalsium'], ''],
+  ['Cantuman biasanya digunakan untuk', ['pokok buah seperti durian', 'padi', 'rumput', 'bayam'], ''],
+  ['Kalium (K) penting untuk', ['perkembangan buah dan ketahanan penyakit', 'warna daun sahaja', 'akar sahaja', 'tiada fungsi'], ''],
+  ['Petani ingin pokok durian berbuah cepat dengan kualiti sama seperti induk. Kaedah terbaik ialah', ['cantuman', 'menanam biji benih', 'kultur tisu sahaja', 'spora'], '', 1],
+  ['Daun pokok cili menguning dan pertumbuhan terbantut. Baja yang paling mungkin diperlukan ialah', ['baja kaya nitrogen', 'baja kaya kalium sahaja', 'kapur', 'racun serangga'], '', 1]
+]],
+['Ternakan dan Akuakultur', [
+  'Ternakan: ayam pedaging & penelur, lembu, kambing, itik.',
+  'Pengurusan: kandang bersih & berudara, makanan seimbang, air bersih, vaksinasi, kawalan penyakit (biosekuriti).',
+  '**Akuakultur**: ternakan ikan (tilapia, keli, patin), udang, kerang — kolam, sangkar, tangki.',
+  'Kualiti air: oksigen terlarut, pH, suhu, ammonia rendah.',
+  '**Akuaponik**: ikan + tanaman — kitar nutrien.',
+  '💡 Biosekuriti mengelak penyakit seperti selesema burung masuk ke ladang.'
+], [
+  ['Ternakan ikan dan hidupan air dipanggil', ['akuakultur', 'hortikultur', 'apikultur', 'sericulture'], ''],
+  ['Langkah mengelak penyakit masuk ke ladang ternakan dipanggil', ['biosekuriti', 'pembajaan', 'cantuman', 'tut'], ''],
+  ['Faktor kualiti air penting dalam akuakultur ialah', ['oksigen terlarut', 'warna kolam', 'bentuk kolam', 'nama ikan'], ''],
+  ['Ayam penelur diternak untuk', ['telur', 'daging sahaja', 'bulu', 'tenaga'], ''],
+  ['Ikan dalam kolam banyak yang timbul tercungap-cungap pada waktu pagi. Punca paling mungkin ialah', ['kekurangan oksigen terlarut', 'terlalu banyak cahaya', 'air terlalu jernih', 'makanan terlalu sedikit sahaja'], '', 1],
+  ['Penternak menghadkan pelawat dan menyediakan kolam celup kaki di pintu masuk. Tujuannya ialah', ['biosekuriti untuk mencegah penyakit', 'hiasan', 'menjimatkan air', 'menambah berat ayam'], '', 1]
+]],
+['Teknologi Pertanian Moden dan Keusahawanan', [
+  'Teknologi: **fertigasi**, **hidroponik**, **rumah hijau**, **dron** (semburan, pemantauan), **IoT** (penderia lembapan, sistem siram automatik), **pertanian jitu**.',
+  'Bioteknologi: tanaman tahan penyakit, kultur tisu, biobaja, biopestisid.',
+  '**Kawalan perosak bersepadu (IPM)**: gabungan kawalan biologi, kultur, mekanikal dan kimia minimum.',
+  'Agroperniagaan: pemprosesan (kerepek, sos), pembungkusan, pemasaran (FAMA, Agrobazaar, dalam talian).',
+  'Agensi: MARDI (penyelidikan), FAMA (pemasaran), Jabatan Pertanian, Agrobank.',
+  '💡 Nilai tambah (memproses cili segar menjadi sos) meningkatkan pendapatan petani.'
+], [
+  ['Agensi penyelidikan pertanian Malaysia ialah', ['MARDI', 'FAMA', 'SPR', 'LHDN'], ''],
+  ['Agensi yang membantu pemasaran hasil pertanian ialah', ['FAMA', 'MARDI', 'JPJ', 'SPRM'], ''],
+  ['Gabungan pelbagai kaedah kawalan perosak dengan racun minimum dipanggil', ['IPM', 'IoT', 'GPS', 'IPU'], ''],
+  ['Teknologi yang menggunakan dron dan penderia untuk pertanian tepat dipanggil', ['pertanian jitu', 'pertanian pindah', 'pertanian sara diri', 'pertanian tradisional'], ''],
+  ['Petani cili mendapat harga rendah ketika musim lambakan. Strategi agroperniagaan terbaik ialah', ['memproses cili menjadi sos atau serbuk untuk nilai tambah', 'membuang hasil', 'berhenti menanam', 'menjual dengan harga lebih rendah lagi'], '', 1],
+  ['Sistem siram automatik berasaskan penderia lembapan tanah memberi kelebihan', ['jimat air dan tenaga kerja', 'menambah penggunaan air', 'merosakkan tanaman', 'memerlukan siraman manual'], '', 1]
+]]
+]);
