@@ -1,0 +1,110 @@
+GT.add(4, 'fz', [
+['Pengukuran', [
+  '**Kuantiti asas** (7): panjang (m), jisim (kg), masa (s), suhu termodinamik (K), arus elektrik (A), keamatan berluminositi (cd), kuantiti bahan (mol).',
+  '**Kuantiti terbitan**: laju (m s⁻¹), daya (N = kg m s⁻²), tenaga (J), ketumpatan (kg m⁻³).',
+  '**Skalar** (magnitud: jarak, laju, jisim, tenaga) vs **vektor** (magnitud + arah: sesaran, halaju, pecutan, daya, momentum).',
+  'Imbuhan: tera (10¹²), giga (10⁹), mega (10⁶), kilo (10³), desi (10⁻¹), senti (10⁻²), mili (10⁻³), mikro (10⁻⁶), nano (10⁻⁹), piko (10⁻¹²).',
+  '## Analisis Graf',
+  'Pemboleh ubah dimanipulasi di paksi-x; bergerak balas di paksi-y.',
+  'Kecerunan dan luas di bawah graf memberi maklumat fizik; persamaan garis y = mx + c.',
+  'Hubungan: berkadar terus (garis lurus melalui asalan), bertambah secara linear, songsang.',
+  '💡 Lukis segi tiga kecerunan yang besar (lebih ½ panjang garis) untuk ketepatan.'
+], [
+  ['Antara berikut, yang manakah kuantiti vektor?', ['halaju', 'laju', 'jisim', 'tenaga'], ''],
+  ['1 mikrometer bersamaan dengan', ['10⁻⁶ m', '10⁻³ m', '10⁻⁹ m', '10⁶ m'], ''],
+  ['Unit asas bagi suhu termodinamik ialah', ['kelvin', 'darjah Celsius', 'joule', 'Fahrenheit'], ''],
+  ['Unit newton dalam unit asas ialah', ['kg m s⁻²', 'kg m s⁻¹', 'kg m² s⁻²', 'kg s⁻²'], ''],
+  ['Graf panjang spring melawan beban ialah garis lurus yang tidak melalui asalan. Hubungannya ialah', ['panjang bertambah secara linear dengan beban', 'berkadar terus', 'berkadar songsang', 'tiada hubungan'], '', 1],
+  ['5.2 GHz dalam Hz ialah', ['5.2 × 10⁹ Hz', '5.2 × 10⁶ Hz', '5.2 × 10³ Hz', '5.2 × 10¹² Hz'], '', 1]
+]],
+['Daya dan Gerakan I', [
+  'Gerakan linear: jarak & sesaran, laju & halaju, pecutan a = (v − u)/t.',
+  '**Persamaan gerakan**: v = u + at; s = ½(u + v)t; s = ut + ½at²; v² = u² + 2as.',
+  'Graf s-t: kecerunan = halaju. Graf v-t: kecerunan = pecutan, luas = sesaran.',
+  '**Jatuh bebas**: hanya graviti bertindak; g ≈ 9.81 m s⁻².',
+  '**Inersia**: kecenderungan objek mengekalkan keadaan pegun/gerakan; bertambah dengan jisim (Hukum Newton Pertama).',
+  '**Momentum** p = mv; **prinsip keabadian momentum**: m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂ (perlanggaran & letupan).',
+  '**Hukum Newton Kedua**: F = ma. **Impuls** = FΔt = mv − mu. Daya impuls besar jika masa hentaman singkat.',
+  'Aplikasi: zon renyuk, beg udara, tilam lompat tinggi memanjangkan masa hentaman → daya impuls berkurang.',
+  '**Berat** W = mg.',
+  '💡 Tali pinggang keledar menghalang badan terhumban ke depan akibat inersia.'
+], [
+  ['Kereta bermula dari pegun dan memecut 2 m s⁻² selama 5 s. Halaju akhir ialah', ['10 m s⁻¹', '2.5 m s⁻¹', '7 m s⁻¹', '25 m s⁻¹'], ''],
+  ['Inersia sesuatu objek bergantung pada', ['jisim', 'laju', 'warna', 'isi padu sahaja'], ''],
+  ['Momentum objek 2 kg bergerak 3 m s⁻¹ ialah', ['6 kg m s⁻¹', '1.5 kg m s⁻¹', '5 kg m s⁻¹', '9 kg m s⁻¹'], ''],
+  ['Daya paduan pada objek 5 kg yang memecut 4 m s⁻² ialah', ['20 N', '1.25 N', '9 N', '0.8 N'], ''],
+  ['Peluru 0.02 kg ditembak pada 400 m s⁻¹ dari senapang 4 kg yang pegun. Halaju sentakan senapang ialah', ['2 m s⁻¹ ke belakang', '8 m s⁻¹ ke belakang', '0.2 m s⁻¹', '20 m s⁻¹'], '0.02 × 400 = 4v.', 1],
+  ['Beg udara kereta mengurangkan kecederaan kerana', ['memanjangkan masa hentaman sehingga daya impuls berkurang', 'menambah momentum', 'mengurangkan jisim penumpang', 'menghentikan kereta lebih cepat'], '', 1]
+]],
+['Kegravitian', [
+  '**Hukum Kegravitian Semesta Newton**: F = Gm₁m₂/r², G = 6.67 × 10⁻¹¹ N m² kg⁻².',
+  'Daya graviti berkadar songsang dengan kuasa dua jarak: jarak ×2 → daya ¼.',
+  'Pecutan graviti g = GM/r²; berkurang apabila jauh dari pusat Bumi.',
+  'Daya memusat F = mv²/r disediakan oleh daya graviti bagi satelit.',
+  '**Hukum Kepler**: (1) orbit planet berbentuk elips; (2) garis Matahari–planet menyapu luas sama dalam masa sama; (3) T² ∝ r³.',
+  '**Satelit geopegun**: tempoh 24 jam, di atas Khatulistiwa, arah putaran sama dengan Bumi (contoh MEASAT).',
+  '**Halaju lepas** Bumi ≈ 11.2 km s⁻¹: v = √(2GM/r).',
+  '💡 Satelit lebih jauh bergerak lebih perlahan dan tempohnya lebih panjang.'
+], [
+  ['Jika jarak antara dua jasad digandakan, daya graviti menjadi', ['¼ daripada asal', '½ daripada asal', '2 kali', '4 kali'], ''],
+  ['Tempoh orbit satelit geopegun ialah', ['24 jam', '12 jam', '1 jam', '365 hari'], ''],
+  ['Hukum Kepler pertama menyatakan orbit planet berbentuk', ['elips', 'bulatan sempurna', 'parabola', 'garis lurus'], ''],
+  ['Halaju lepas Bumi ialah kira-kira', ['11.2 km s⁻¹', '3 × 10⁸ m s⁻¹', '9.81 m s⁻¹', '340 m s⁻¹'], ''],
+  ['Planet X berada 4 kali lebih jauh dari Matahari berbanding planet Y. Nisbah tempoh orbit Tₓ : Tᵧ ialah', ['8 : 1', '4 : 1', '16 : 1', '2 : 1'], 'T² ∝ r³ → T ∝ r^1.5 = 8.', 1],
+  ['Satelit komunikasi geopegun sesuai untuk siaran TV kerana', ['kelihatan pegun dari Bumi jadi antena tidak perlu dilaras', 'bergerak paling laju', 'paling dekat dengan Bumi', 'tiada graviti'], '', 1]
+]],
+['Haba', [
+  '**Keseimbangan terma**: tiada pemindahan haba bersih antara dua objek bersentuhan — suhu sama. Prinsip termometer.',
+  '**Muatan haba** C: haba untuk menaikkan suhu objek 1 °C. **Muatan haba tentu** c: Q = mcθ (J kg⁻¹ °C⁻¹). Air c = 4200 (tinggi — penyejuk enjin, bayu laut).',
+  '**Haba pendam tentu** l: Q = ml. Pelakuran ais 3.36 × 10⁵ J kg⁻¹; pengewapan air 2.26 × 10⁶ J kg⁻¹.',
+  'Semasa perubahan fasa, haba digunakan untuk memutuskan ikatan antara molekul — suhu malar.',
+  'Kelecuran wap lebih teruk daripada air mendidih kerana wap membebaskan haba pendam.',
+  '## Hukum Gas (suhu dalam kelvin, T = θ + 273)',
+  '**Boyle**: PV = malar (suhu tetap). **Charles**: V/T = malar (tekanan tetap). **Gay-Lussac**: P/T = malar (isi padu tetap).',
+  'Teori kinetik: tekanan gas akibat perlanggaran molekul dengan dinding bekas.',
+  '💡 Tekanan tayar bertambah selepas perjalanan jauh kerana suhu udara meningkat (Gay-Lussac).'
+], [
+  ['Haba untuk menaikkan suhu 2 kg air sebanyak 10 °C (c = 4200 J kg⁻¹ °C⁻¹) ialah', ['84 000 J', '8400 J', '42 000 J', '21 000 J'], ''],
+  ['Semasa air mendidih, suhunya tidak berubah kerana haba digunakan sebagai', ['haba pendam', 'muatan haba tentu', 'tenaga kinetik', 'sinaran'], ''],
+  ['Hukum Boyle menyatakan pada suhu malar,', ['PV malar', 'V/T malar', 'P/T malar', 'PT malar'], ''],
+  ['27 °C dalam kelvin ialah', ['300 K', '246 K', '27 K', '373 K'], ''],
+  ['Air digunakan sebagai agen penyejuk dalam enjin kereta kerana', ['muatan haba tentunya tinggi', 'mudah mendidih', 'murah sahaja', 'berwarna'], '', 1],
+  ['Gas dalam bekas tertutup pada 27 °C bertekanan 100 kPa. Pada 127 °C, tekanannya ialah', ['133 kPa', '470 kPa', '75 kPa', '127 kPa'], 'P₂ = 100 × 400/300.', 1]
+]],
+['Gelombang', [
+  'Gelombang memindahkan tenaga tanpa memindahkan jirim.',
+  '**Melintang**: zarah bergetar berserenjang dengan arah perambatan (cahaya, air). **Membujur**: selari (bunyi) — mampatan & regangan.',
+  'Amplitud (A), tempoh (T), frekuensi (f = 1/T), panjang gelombang (λ). **v = fλ**.',
+  '**Pelembapan**: amplitud berkurang akibat kehilangan tenaga. **Resonans**: frekuensi paksaan = frekuensi asli → amplitud maksimum.',
+  '**Pantulan**: λ, f, v tidak berubah. **Pembiasan**: v dan λ berubah, f tetap (air cetek → v berkurang).',
+  '**Pembelauan**: gelombang tersebar melalui celah/sekatan — paling ketara jika saiz celah ≈ λ.',
+  '**Interferens**: superposisi — konstruktif (puncak + puncak) & destruktif. Young: λ = ax/D.',
+  '**Spektrum elektromagnet**: radio, mikro, inframerah, cahaya nampak, ultraungu, sinar-X, gama — laju 3 × 10⁸ m s⁻¹ dalam vakum.',
+  '💡 Tsunami bertambah tinggi menghampiri pantai kerana laju berkurang di air cetek.'
+], [
+  ['Bunyi ialah contoh gelombang', ['membujur', 'melintang', 'elektromagnet', 'pegun'], ''],
+  ['Gelombang 50 Hz dengan λ = 2 m mempunyai laju', ['100 m s⁻¹', '25 m s⁻¹', '52 m s⁻¹', '0.04 m s⁻¹'], ''],
+  ['Gelombang elektromagnet dengan frekuensi paling tinggi ialah', ['sinar gama', 'gelombang radio', 'inframerah', 'cahaya nampak'], ''],
+  ['Semasa pembiasan, kuantiti yang TIDAK berubah ialah', ['frekuensi', 'laju', 'panjang gelombang', 'arah'], ''],
+  ['Jambatan bergegar kuat apabila tentera berkawad seirama. Fenomena ini ialah', ['resonans', 'pelembapan', 'pembelauan', 'pantulan'], '', 1],
+  ['Bunyi dapat didengar dari sebalik bangunan walaupun penyebutnya tidak kelihatan kerana', ['bunyi mempunyai λ panjang lalu mudah terbelau', 'bunyi lebih laju daripada cahaya', 'cahaya terbelau lebih kuat', 'bunyi dipantul oleh awan'], '', 1]
+]],
+['Cahaya dan Optik', [
+  '**Pembiasan**: n = sin i / sin r = c/v. Indeks biasan air ≈ 1.33, kaca ≈ 1.5.',
+  '**Dalam nyata**: n = dalam nyata ÷ dalam ketara (kolam kelihatan cetek).',
+  '**Pantulan dalam penuh**: cahaya dari medium tumpat ke kurang tumpat, i > **sudut genting c**; sin c = 1/n. Aplikasi: gentian optik, periskop prisma, logamaya, kilauan berlian.',
+  '**Kanta cembung** (penumpu, f +) dan **cekung** (pencapah, f −). Formula kanta: 1/f = 1/u + 1/v; pembesaran m = v/u.',
+  '**Kuasa kanta** P = 1/f (f dalam meter, unit diopter D).',
+  'Imej kanta cembung: u > 2f → nyata, songsang, kecil (kamera); f < u < 2f → besar (projektor); u < f → maya, tegak, besar (kanta pembesar).',
+  'Instrumen: mikroskop majmuk (dua kanta cembung, f objektif pendek), teleskop astronomi (f objektif panjang).',
+  '**Cermin melengkung**: cekung (penumpu — lampu suluh, pencukur), cembung (pandangan luas).',
+  '💡 Rabun jauh → kanta cekung; rabun dekat → kanta cembung.'
+], [
+  ['Gentian optik menggunakan prinsip', ['pantulan dalam penuh', 'pembelauan', 'interferens', 'penyebaran'], ''],
+  ['Kuasa kanta dengan panjang fokus 0.25 m ialah', ['4 D', '0.25 D', '25 D', '2.5 D'], ''],
+  ['Kanta cembung digunakan sebagai kanta pembesar apabila objek diletakkan', ['kurang daripada f', 'lebih daripada 2f', 'pada 2f', 'pada infiniti'], ''],
+  ['Indeks biasan kaca 1.5. Sudut genting kaca ialah kira-kira', ['41.8°', '30°', '48.6°', '60°'], 'sin c = 1/1.5.'],
+  ['Kolam sedalam 2.0 m kelihatan 1.5 m dalam. Indeks biasan air ialah', ['1.33', '0.75', '3.5', '0.5'], '2.0 ÷ 1.5.', 1],
+  ['Objek 30 cm dari kanta cembung f = 10 cm. Jarak imej ialah', ['15 cm', '20 cm', '30 cm', '7.5 cm'], '1/10 = 1/30 + 1/v.', 1]
+]]
+]);

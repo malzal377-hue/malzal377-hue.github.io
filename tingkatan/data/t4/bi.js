@@ -1,0 +1,94 @@
+GT.add(4, 'bi', [
+['SPM English Format and Skills', [
+  '**Paper 1 (Reading)**: multiple choice, matching, gapped text, short answers — tests gist, detail, inference, vocabulary.',
+  '**Paper 2 (Writing)**: Part 1 short message/email reply, Part 2 guided writing (email/article/report), Part 3 extended writing (article, review, story, essay).',
+  '**Paper 3 (Listening)** and **Paper 4 (Speaking)** — CEFR-aligned.',
+  'Writing is assessed on **content**, **communicative achievement**, **organisation** and **language**.',
+  '💡 Read every task point and tick them off as you include them.'
+], [
+  ['Extended writing in SPM English is in', ['Paper 2', 'Paper 1', 'Paper 3', 'Paper 4'], ''],
+  ['Inference means', ['understanding implied meaning', 'copying text', 'counting words', 'scanning for dates'], ''],
+  ['Writing is assessed on content, communicative achievement, organisation and', ['language', 'handwriting', 'length only', 'title'], ''],
+  ['Listening is tested in', ['Paper 3', 'Paper 1', 'Paper 2', 'Paper 4'], ''],
+  ['A candidate writes an excellent essay but ignores one task point. The likely effect is', ['lower marks for content', 'full marks', 'no effect', 'bonus marks'], '', 1],
+  ['Which strategy is best for gapped-text questions?', ['Check linking words and pronouns before and after the gap', 'Choose the longest sentence', 'Skip the questions', 'Guess randomly'], '', 1]
+]],
+['Grammar Review: Tenses', [
+  'Present perfect continuous: I **have been studying** for two hours (duration up to now).',
+  'Past perfect: When we arrived, the film **had started** (earlier past action).',
+  'Past perfect continuous: She **had been waiting** for an hour before the bus came.',
+  'Future continuous: This time tomorrow, I **will be flying** to Sabah.',
+  'Future perfect: By 2030, I **will have graduated**.',
+  'Keep tenses consistent within a narrative.',
+  '💡 "By the time + past" usually needs past perfect in the main clause.'
+], [
+  ['By the time we reached the station, the train ___.', ['had left', 'has left', 'leaves', 'was leaving'], ''],
+  ['I ___ English for five years now.', ['have been learning', 'am learning', 'learned', 'had learned'], ''],
+  ['This time next week, we ___ on the beach.', ['will be relaxing', 'relaxed', 'have relaxed', 'had relaxed'], ''],
+  ['By 2030, she ___ her degree.', ['will have completed', 'completes', 'has completed', 'completed'], ''],
+  ['"She was tired because she ___ all night." Choose the best answer.', ['had been studying', 'studies', 'will study', 'is studying'], '', 1],
+  ['Which sentence is correct?', ['When I arrived, the guests had already eaten.', 'When I arrived, the guests have already eaten.', 'When I arrive, the guests had eaten.', 'When I arrived, the guests already eat.'], '', 1]
+]],
+['Gerunds, Infinitives and Phrasal Verbs', [
+  'Verbs + **-ing**: enjoy, avoid, finish, mind, suggest, consider, keep (I enjoy reading).',
+  'Verbs + **to-infinitive**: want, decide, hope, plan, refuse, agree, manage (She decided to leave).',
+  'After prepositions use -ing: interested in learning, good at swimming, despite being tired.',
+  'Meaning change: stop smoking (quit) vs stop to smoke (in order to); remember doing (memory) vs remember to do (task).',
+  'Phrasal verbs: give up, look after, put off, carry out, come across, look forward to (+ -ing), run out of, turn down.',
+  '💡 "Look forward to" takes -ing: I look forward to meeting you.'
+], [
+  ['She enjoys ___ novels.', ['reading', 'to read', 'read', 'reads'], ''],
+  ['They decided ___ the project early.', ['to finish', 'finishing', 'finish', 'finished'], ''],
+  ['He is good at ___.', ['drawing', 'draw', 'to draw', 'drew'], ''],
+  ['I look forward to ___ from you.', ['hearing', 'hear', 'heard', 'be heard'], ''],
+  ['"The company ___ my application because I lacked experience." Choose the phrasal verb.', ['turned down', 'turned up', 'looked after', 'gave in'], 'Rejected.', 1],
+  ['"Please remember ___ the lights before you leave." The best answer is', ['to switch off', 'switching off', 'switch off', 'switched off'], 'A task to do.', 1]
+]],
+['Writing: Essays, Articles and Reports', [
+  '**Opinion essay**: introduction with a clear stance, 2–3 body paragraphs (reason + explanation + example), conclusion restating view.',
+  '**Discussion essay**: advantages and disadvantages, balanced, conclusion with opinion.',
+  '**Article**: catchy headline, engaging opening, subheadings optional, direct address to readers.',
+  '**Report**: title, introduction (purpose), findings (with headings), recommendations, conclusion — formal tone.',
+  'Cohesion: firstly, furthermore, on the other hand, consequently, in conclusion.',
+  'Language: variety of sentence structures (complex, conditionals, passive), precise vocabulary.',
+  '💡 Avoid repeating the same connector — vary them.'
+], [
+  ['A suitable ending for an opinion essay is', ['In conclusion, …', 'Once upon a time, …', 'Dear Sir, …', 'Firstly, …'], ''],
+  ['Which connector introduces a contrasting idea?', ['On the other hand,', 'Furthermore,', 'Firstly,', 'In addition,'], ''],
+  ['A report should include', ['findings and recommendations', 'dialogue', 'a poem', 'a greeting card'], ''],
+  ['A discussion essay should be', ['balanced, showing both sides', 'one-sided only', 'a story', 'a list of jokes'], ''],
+  ['Which sentence is best as a topic sentence for a paragraph about the benefits of reading?', ['Reading regularly broadens our knowledge of the world.', 'I like reading.', 'Books are sold in shops.', 'My sister has a book.'], '', 1],
+  ['Which sentence shows the most sophisticated language?', ['Had the government acted earlier, the problem could have been avoided.', 'The government did not act early.', 'Government act late.', 'It was late.'], '', 1]
+]],
+['Reading Comprehension Strategies', [
+  'Question types: gist, specific detail, inference, writer\'s attitude/purpose, vocabulary in context, reference (it, they, this).',
+  'Skim for the main idea, scan for details.',
+  '**Inference**: use clues to work out implied meaning.',
+  'Writer\'s attitude: critical, supportive, neutral, sarcastic, optimistic.',
+  'Matching headings: identify each paragraph\'s main idea.',
+  'Distractors often use the same words as the text but change the meaning.',
+  '💡 Find the evidence line for every answer.'
+], [
+  ['Reading between the lines to understand implied meaning is called', ['inference', 'scanning', 'skimming', 'paraphrasing'], ''],
+  ['In "The scientists tested the drug. It proved effective.", "It" refers to', ['the drug', 'the scientists', 'the test', 'the result'], ''],
+  ['The word "meticulous" means', ['very careful', 'careless', 'fast', 'lazy'], ''],
+  ['Matching headings to paragraphs requires finding the', ['main idea of each paragraph', 'longest word', 'first name mentioned', 'number of sentences'], ''],
+  ['"Despite the heavy rain, thousands turned up for the concert." What can be inferred?', ['The concert was very popular.', 'The concert was cancelled.', 'Nobody came.', 'It was sunny.'], '', 1],
+  ['A writer says "Of course, junk food is perfectly healthy — if you never want to see 40." The writer\'s tone is', ['sarcastic', 'supportive', 'neutral', 'confused'], '', 1]
+]],
+['Speaking Skills', [
+  'Part 1: personal questions — give extended answers with reasons.',
+  'Part 2: long turn — describe, compare, give opinions.',
+  'Part 3: discussion with partner — agree, disagree, suggest, reach a decision.',
+  'Useful phrases: "I believe… because…", "That\'s a good point, but…", "What do you think about…?", "Shall we go for…?"',
+  'Fluency, pronunciation, range of vocabulary and interaction are assessed.',
+  '💡 Don\'t memorise scripts — respond naturally to your partner.'
+], [
+  ['Which phrase politely disagrees?', ['I see your point, but I think…', 'You are totally wrong.', 'That\'s stupid.', 'Whatever.'], ''],
+  ['Which phrase invites your partner\'s opinion?', ['What do you think about this?', 'Be quiet.', 'I don\'t care.', 'Next.'], ''],
+  ['A good answer in Part 1 should be', ['extended with reasons', 'one word', 'silent', 'memorised from a script'], ''],
+  ['Which phrase is used to reach a decision?', ['Shall we go for the first option?', 'I hate this.', 'No idea.', 'Goodbye.'], ''],
+  ['Asked "Do you like reading?", the best response is', ['Yes, I do, especially mystery novels because they keep me guessing.', 'Yes.', 'No.', 'Maybe.'], '', 1],
+  ['Your partner keeps talking and you have no chance to speak. The best strategy is', ['politely interject: "Sorry to interrupt, but I\'d like to add…"', 'stay silent', 'shout over them', 'leave the room'], '', 1]
+]]
+]);

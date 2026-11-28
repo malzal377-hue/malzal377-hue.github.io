@@ -1,0 +1,163 @@
+GT.add(4, 'mt', [
+['Fungsi dan Persamaan Kuadratik dalam Satu Pemboleh Ubah', [
+  'Ungkapan kuadratik: ax² + bx + c, a ≠ 0, kuasa tertinggi 2.',
+  'Graf fungsi kuadratik berbentuk **parabola**: a > 0 → ∪ (titik minimum); a < 0 → ∩ (titik maksimum).',
+  '|a| besar → parabola lebih sempit. c ialah **pintasan-y**.',
+  '**Paksi simetri**: x = −b/2a; titik pusingan terletak pada paksi simetri.',
+  'Selesaikan persamaan kuadratik dengan **pemfaktoran**: x² − 5x + 6 = 0 → (x − 2)(x − 3) = 0 → x = 2 atau 3.',
+  '**Punca** persamaan = pintasan-x graf.',
+  'Bentuk am mesti disusun dahulu: x² = 3x + 10 → x² − 3x − 10 = 0.',
+  '💡 Masalah luas: panjang/lebar mesti positif — tolak punca negatif.'
+], [
+  ['Punca bagi x² − 5x + 6 = 0 ialah', ['2 dan 3', '−2 dan −3', '1 dan 6', '−1 dan 6'], ''],
+  ['Graf f(x) = −2x² + 3x + 1 mempunyai titik', ['maksimum', 'minimum', 'tiada titik pusingan', 'dua titik minimum'], ''],
+  ['Paksi simetri bagi y = x² − 4x + 1 ialah', ['x = 2', 'x = −2', 'x = 4', 'x = 1'], ''],
+  ['Pintasan-y bagi y = 3x² − 2x + 5 ialah', ['5', '3', '−2', '0'], ''],
+  ['Panjang segi empat tepat 3 cm lebih daripada lebarnya dan luasnya 40 cm². Lebarnya ialah', ['5 cm', '8 cm', '−8 cm', '10 cm'], 'x(x + 3) = 40 → x = 5.', 1],
+  ['Bola dilontar mengikut h = −5t² + 20t. Masa bola mencapai tinggi maksimum ialah', ['2 s', '4 s', '20 s', '5 s'], 't = −b/2a = 2.', 1]
+]],
+['Asas Nombor', [
+  'Asas n menggunakan digit 0 hingga n − 1 (asas 2: 0, 1; asas 8: 0–7; asas 5: 0–4).',
+  'Nilai tempat: … n³, n², n¹, n⁰.',
+  'Asas n → asas 10: darab setiap digit dengan nilai tempat — 213₅ = 2(25) + 1(5) + 3 = 58.',
+  'Asas 10 → asas n: bahagi dengan n berulang kali, baca baki dari bawah ke atas.',
+  'Asas 2 ↔ asas 8: kumpulkan 3 digit binari dari kanan (110 101₂ = 65₈).',
+  'Tambah/tolak dalam asas sama: 1 + 1 = 10₂; 7 + 1 = 10₈.',
+  '💡 Komputer menggunakan asas 2; asas 8 dan 16 meringkaskan perwakilan binari.'
+], [
+  ['Nilai 1101₂ dalam asas sepuluh ialah', ['13', '11', '9', '1101'], ''],
+  ['Tukarkan 10₁₀ kepada asas dua.', ['1010₂', '1100₂', '1001₂', '1110₂'], ''],
+  ['Nilai 213₅ dalam asas sepuluh ialah', ['58', '213', '33', '43'], ''],
+  ['Digit yang TIDAK wujud dalam asas lapan ialah', ['8', '0', '7', '5'], ''],
+  ['101₂ + 11₂ =', ['1000₂', '112₂', '110₂', '1100₂'], '5 + 3 = 8.', 1],
+  ['Tukarkan 110101₂ kepada asas lapan.', ['65₈', '53₈', '35₈', '56₈'], '110 = 6, 101 = 5.', 1]
+]],
+['Penaakulan Logik', [
+  '**Pernyataan**: ayat yang benar atau palsu sahaja (bukan soalan/perintah).',
+  '**Penafian** (bukan p): menukar nilai kebenaran.',
+  '**Pernyataan majmuk**: "p dan q" benar jika kedua-dua benar; "p atau q" benar jika sekurang-kurangnya satu benar.',
+  '**Implikasi** "jika p, maka q" palsu hanya apabila p benar dan q palsu.',
+  '**Akas**: jika q, maka p. **Songsangan**: jika bukan p, maka bukan q. **Kontrapositif**: jika bukan q, maka bukan p (setara implikasi).',
+  '**Hujah deduktif**: umum → khusus (Premis 1: Semua…; Premis 2: … ; Kesimpulan: …). **Induktif**: khusus → umum.',
+  'Hujah deduktif **sah** jika mengikut bentuk betul; **munasabah** jika sah dan semua premis benar.',
+  '💡 Bentuk sah: Jika p maka q; p benar → q benar. Jika p maka q; bukan q → bukan p.'
+], [
+  ['Antara berikut, yang manakah BUKAN pernyataan?', ['Tolong tutup pintu.', '5 ialah nombor perdana.', '2 + 2 = 5.', 'Semua segi empat sama mempunyai 4 sisi.'], ''],
+  ['Kontrapositif bagi "Jika x = 2, maka x² = 4" ialah', ['Jika x² ≠ 4, maka x ≠ 2', 'Jika x² = 4, maka x = 2', 'Jika x ≠ 2, maka x² ≠ 4', 'x = 2 dan x² = 4'], ''],
+  ['"7 ialah nombor ganjil dan 4 ialah nombor perdana" ialah pernyataan', ['palsu', 'benar', 'bukan pernyataan', 'implikasi'], ''],
+  ['Akas bagi "Jika hujan, maka jalan basah" ialah', ['Jika jalan basah, maka hujan', 'Jika tidak hujan, maka jalan tidak basah', 'Jika jalan tidak basah, maka tidak hujan', 'Hujan dan jalan basah'], ''],
+  ['Premis 1: Jika sebuah poligon ialah heksagon, maka ia mempunyai 6 sisi. Premis 2: Poligon P ialah heksagon. Kesimpulan:', ['Poligon P mempunyai 6 sisi.', 'Poligon P bukan heksagon.', 'Semua poligon ialah heksagon.', 'P mempunyai 5 sisi.'], '', 1],
+  ['5, 7, 9, 11 mengikut pola 2n + 3. Kesimpulan "semua sebutan = 2n + 3" ialah hujah', ['induktif', 'deduktif', 'tidak sah', 'kontrapositif'], '', 1]
+]],
+['Operasi Set', [
+  '**Persilangan** A ∩ B: unsur sepunya.',
+  '**Kesatuan** A ∪ B: semua unsur dalam A atau B.',
+  '**Pelengkap** A\': unsur dalam ξ yang bukan dalam A. (A ∪ B)\' = A\' ∩ B\'.',
+  'n(A ∪ B) = n(A) + n(B) − n(A ∩ B).',
+  'Gambar rajah Venn untuk 2 dan 3 set; lorek kawasan mengikut operasi.',
+  'Masalah: tinjauan pelajar yang meminati beberapa aktiviti.',
+  '💡 Selesaikan dari bahagian tengah (persilangan) dahulu apabila mengisi gambar rajah Venn.'
+], [
+  ['Jika n(A) = 8, n(B) = 5 dan n(A ∩ B) = 3, maka n(A ∪ B) =', ['10', '13', '16', '5'], ''],
+  ['A = {1, 2, 3, 4}, B = {3, 4, 5}. A ∩ B =', ['{3, 4}', '{1, 2, 3, 4, 5}', '{1, 2}', '{5}'], ''],
+  ['A = {1, 2, 3}, B = {3, 4}. A ∪ B =', ['{1, 2, 3, 4}', '{3}', '{1, 2}', '{4}'], ''],
+  ['(A ∪ B)\' bersamaan dengan', ['A\' ∩ B\'', 'A\' ∪ B\'', 'A ∩ B', 'A ∪ B'], ''],
+  ['Dalam kelas 40 murid, 25 suka bola sepak, 18 suka badminton dan 7 tidak suka kedua-duanya. Berapa suka kedua-duanya?', ['10', '7', '15', '3'], '25 + 18 − x = 33.', 1],
+  ['Daripada 50 pelajar, 30 menyertai kelab sains, 20 kelab matematik dan 8 menyertai kedua-duanya. Bilangan yang tidak menyertai mana-mana kelab ialah', ['8', '0', '12', '42'], '50 − 42.', 1]
+]],
+['Rangkaian dalam Teori Graf', [
+  'Graf: **bucu** (titik) dan **tepi** (garis penghubung).',
+  '**Darjah** bucu = bilangan tepi yang bertemu. **Jumlah darjah = 2 × bilangan tepi**.',
+  'Gelung (tepi bermula dan berakhir pada bucu sama) menyumbang 2 darjah.',
+  '**Graf terarah**: tepi mempunyai arah. **Graf berpemberat**: tepi mempunyai nilai (jarak, kos, masa).',
+  '**Subgraf**: sebahagian graf asal. **Pokok**: graf terkait tanpa kitaran — bilangan tepi = bucu − 1.',
+  'Aplikasi: laluan terpendek, rangkaian sosial, peta pengangkutan, rangkaian komputer.',
+  '💡 Pokok merentang minimum menghubungkan semua bucu dengan jumlah pemberat terkecil.'
+], [
+  ['Graf dengan 6 tepi mempunyai jumlah darjah', ['12', '6', '3', '36'], ''],
+  ['Pokok dengan 7 bucu mempunyai bilangan tepi', ['6', '7', '8', '14'], ''],
+  ['Graf yang tepinya mempunyai nilai jarak dipanggil graf', ['berpemberat', 'terarah', 'tidak terkait', 'kosong'], ''],
+  ['Satu gelung pada bucu menyumbang darjah sebanyak', ['2', '1', '0', '3'], ''],
+  ['Bandar A–B 5 km, B–D 4 km, A–C 3 km, C–D 7 km. Laluan terpendek dari A ke D ialah', ['A–B–D (9 km)', 'A–C–D (10 km)', 'A–D terus', 'A–C–B–D'], '', 1],
+  ['Majlis ingin menyambung 5 kampung dengan kabel minimum tanpa kitaran. Bilangan sambungan minimum ialah', ['4', '5', '10', '3'], 'Pokok: bucu − 1.', 1]
+]],
+['Ketaksamaan Linear dalam Dua Pemboleh Ubah', [
+  'Contoh: y > 2x + 1, x + y ≤ 10, x ≥ 0.',
+  'Garis sempadan **putus-putus** untuk > atau <; **garis penuh** untuk ≥ atau ≤.',
+  'y > mx + c: rantau **di atas** garis; y < mx + c: rantau **di bawah** garis.',
+  'x > k: kanan garis x = k; x < k: kiri.',
+  'Uji titik (0, 0) untuk menentukan rantau jika garis tidak melalui asalan.',
+  'Rantau penyelesaian ketaksamaan serentak: kawasan yang memenuhi semua syarat.',
+  '💡 Aplikasi: perancangan bajet, pengeluaran barang dengan sumber terhad.'
+], [
+  ['Garis sempadan bagi y > 2x + 1 dilukis sebagai', ['garis putus-putus', 'garis penuh', 'garis tebal berwarna', 'tidak dilukis'], ''],
+  ['Rantau bagi y < x − 3 terletak', ['di bawah garis y = x − 3', 'di atas garis', 'pada garis', 'di kiri paksi-y'], ''],
+  ['Titik manakah memuaskan y ≥ 2x?', ['(1, 3)', '(2, 1)', '(3, 4)', '(4, 2)'], ''],
+  ['Titik (0, 0) memuaskan ketaksamaan', ['x + y ≤ 5', 'y > 3', 'x > 2', 'y ≥ x + 1'], ''],
+  ['Kantin menjual x nasi lemak (RM3) dan y mi (RM4) dengan modal maksimum RM120. Ketaksamaan yang betul ialah', ['3x + 4y ≤ 120', '3x + 4y ≥ 120', 'x + y ≤ 120', '4x + 3y < 120'], '', 1],
+  ['Bas boleh membawa sekurang-kurangnya 2 kali bilangan guru (x) bagi murid (y). Ketaksamaan ialah', ['y ≥ 2x', 'y ≤ 2x', 'x ≥ 2y', 'y < x'], '', 1]
+]],
+['Graf Gerakan', [
+  '**Graf jarak-masa**: kecerunan = **laju**. Garis mengufuk = pegun. Kecerunan negatif = bergerak balik.',
+  'Laju purata = jumlah jarak ÷ jumlah masa.',
+  '**Graf laju-masa**: kecerunan = **pecutan**; kecerunan negatif = nyahpecutan; garis mengufuk = laju seragam.',
+  '**Luas di bawah graf laju-masa = jarak dilalui** (gunakan luas segi tiga, segi empat, trapezium).',
+  'Tukar unit: minit → jam (÷ 60).',
+  '💡 Graf jarak-masa: tinggi graf ialah jarak dari titik mula, bukan jumlah jarak.'
+], [
+  ['Dalam graf laju-masa, luas di bawah graf mewakili', ['jarak dilalui', 'pecutan', 'laju', 'masa'], ''],
+  ['Kecerunan graf jarak-masa mewakili', ['laju', 'pecutan', 'jarak', 'masa'], ''],
+  ['Garis mengufuk pada graf jarak-masa menunjukkan objek', ['pegun', 'memecut', 'bergerak laju seragam', 'nyahpecut'], ''],
+  ['Kereta memecut dari 0 ke 20 m/s dalam 5 s. Pecutannya ialah', ['4 m/s²', '100 m/s²', '25 m/s²', '0.25 m/s²'], ''],
+  ['Kereta bergerak 20 m/s selama 10 s kemudian berhenti seragam dalam 4 s. Jumlah jarak ialah', ['240 m', '200 m', '280 m', '40 m'], '200 + ½(4)(20).', 1],
+  ['Graf jarak-masa menunjukkan Ali bergerak 6 km dalam 30 minit kemudian berhenti 15 minit. Laju 30 minit pertama ialah', ['12 km/j', '6 km/j', '3 km/j', '0.2 km/j'], '', 1]
+]],
+['Sukatan Serakan Data Tak Terkumpul', [
+  'Serakan mengukur sejauh mana data tersebar.',
+  '**Julat** = nilai terbesar − terkecil.',
+  '**Kuartil**: Q₁ (25%), Q₂ = median, Q₃ (75%). **Julat antara kuartil** = Q₃ − Q₁ (tidak dipengaruhi pencilan).',
+  '**Varians** σ² = Σx²/N − x̄²; **sisihan piawai** σ = √σ².',
+  '**Plot kotak**: minimum, Q₁, median, Q₃, maksimum. **Plot titik** dan **plot batang-dan-daun**.',
+  '**Pencilan**: nilai jauh berbeza — boleh menjejaskan julat & sisihan piawai.',
+  'Menambah k kepada setiap data: min + k, serakan tidak berubah. Mendarab dengan k: min × k, σ × k.',
+  '💡 Sisihan piawai kecil → data lebih konsisten (contoh pemain lebih konsisten).'
+], [
+  ['Julat bagi 4, 9, 2, 7, 12 ialah', ['10', '8', '12', '7'], ''],
+  ['Julat antara kuartil ialah', ['Q₃ − Q₁', 'Q₂ − Q₁', 'maksimum − minimum', 'Q₃ + Q₁'], ''],
+  ['Sukatan serakan yang tidak dipengaruhi pencilan ialah', ['julat antara kuartil', 'julat', 'varians', 'min'], ''],
+  ['Jika varians ialah 16, sisihan piawai ialah', ['4', '16', '256', '8'], ''],
+  ['Dua pemain bola keranjang mempunyai min mata sama. Pemain A σ = 2, pemain B σ = 7. Pemain yang lebih konsisten ialah', ['A', 'B', 'sama', 'tidak dapat ditentukan'], '', 1],
+  ['Setiap markah ujian ditambah 5 markah bonus. Kesan kepada sisihan piawai ialah', ['tidak berubah', 'bertambah 5', 'berkurang 5', 'menjadi sifar'], '', 1]
+]],
+['Kebarangkalian Peristiwa Bergabung', [
+  '**Peristiwa bersandar**: kesudahan satu mempengaruhi yang lain (cabutan tanpa pengembalian).',
+  '**Tak bersandar**: tidak mempengaruhi (lambungan duit syiling & dadu). P(A dan B) = P(A) × P(B).',
+  '**Saling eksklusif**: tidak boleh berlaku serentak — P(A atau B) = P(A) + P(B).',
+  '**Tidak saling eksklusif**: P(A ∪ B) = P(A) + P(B) − P(A ∩ B).',
+  'Gambar rajah pokok dan jadual kesudahan untuk menyenaraikan ruang sampel.',
+  '💡 Cabutan tanpa pengembalian: penyebut berkurang 1 bagi cabutan kedua.'
+], [
+  ['Dua duit syiling dilambung. P(dua kepala) ialah', ['¼', '½', '¾', '⅓'], ''],
+  ['Lambungan duit syiling dan dadu ialah peristiwa', ['tak bersandar', 'bersandar', 'saling eksklusif', 'mustahil'], ''],
+  ['Bagi peristiwa saling eksklusif, P(A atau B) =', ['P(A) + P(B)', 'P(A) × P(B)', 'P(A) − P(B)', '1'], ''],
+  ['P(A) = 0.5, P(B) = 0.4, P(A ∩ B) = 0.2. P(A ∪ B) =', ['0.7', '0.9', '0.2', '1.1'], ''],
+  ['Kotak ada 4 bola merah dan 6 biru. Dua bola dicabut tanpa pengembalian. P(kedua-dua merah) ialah', ['2/15', '4/25', '1/5', '2/5'], '4/10 × 3/9.', 1],
+  ['P(hujan) = 0.3 dan P(bas lewat jika hujan) = 0.6. P(hujan dan bas lewat) ialah', ['0.18', '0.9', '0.3', '0.6'], '', 1]
+]],
+['Matematik Pengguna: Pengurusan Kewangan', [
+  'Proses: **tetapkan matlamat** → **nilai kedudukan kewangan** → **bina pelan** → **laksana** → **semak semula**.',
+  'Matlamat **SMART**: Specific, Measurable, Attainable, Realistic, Time-bound.',
+  'Matlamat jangka pendek (< 1 tahun), sederhana, panjang (> 5 tahun).',
+  'Pendapatan aktif (gaji) & pasif (sewa, dividen). Perbelanjaan **tetap** (sewa, ansuran) & **tidak tetap** (makanan, hiburan).',
+  '**Aliran tunai** = pendapatan − perbelanjaan; positif = lebihan.',
+  'Prinsip simpanan: simpan sekurang-kurangnya **10%** pendapatan; dana kecemasan 3–6 bulan perbelanjaan.',
+  '💡 Bezakan keperluan (makanan, tempat tinggal) dan kehendak (gajet terkini).'
+], [
+  ['Huruf "T" dalam SMART bermaksud', ['Time-bound (tempoh masa)', 'Target', 'Total', 'Tax'], ''],
+  ['Sewa rumah ialah perbelanjaan', ['tetap', 'tidak tetap', 'pasif', 'tidak penting'], ''],
+  ['Aliran tunai positif bermaksud', ['pendapatan melebihi perbelanjaan', 'perbelanjaan melebihi pendapatan', 'tiada pendapatan', 'hutang bertambah'], ''],
+  ['Contoh pendapatan pasif ialah', ['sewa rumah', 'gaji', 'upah lebih masa', 'komisen jualan'], ''],
+  ['Gaji Amir RM3000; perbelanjaan tetap RM1800, tidak tetap RM900. Jika menyimpan 10%, adakah pelannya berdaya maju?', ['Ya, lebihan RM300 cukup untuk simpanan 10%', 'Tidak, defisit RM300', 'Ya, lebihan RM900', 'Tidak cukup maklumat'], '', 1],
+  ['Matlamat paling SMART ialah', ['Menyimpan RM2400 dalam 12 bulan dengan RM200 sebulan untuk membeli komputer riba', 'Mahu kaya', 'Simpan duit bila ada lebih', 'Beli kereta suatu hari nanti'], '', 1]
+]]
+]);

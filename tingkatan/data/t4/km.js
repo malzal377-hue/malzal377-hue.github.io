@@ -1,0 +1,138 @@
+GT.add(4, 'km', [
+['Pengenalan kepada Kimia', [
+  'Kimia: kajian komposisi, struktur, sifat dan interaksi jirim.',
+  'Bidang: kimia organik, tak organik, fizikal, analisis, biokimia. Kerjaya: ahli farmasi, jurutera kimia, ahli forensik.',
+  'Kaedah saintifik: pemerhatian → inferens → hipotesis → eksperimen (kawal PU) → analisis → kesimpulan.',
+  'Peralatan perlindungan: kebuk wasap (gas toksik), pancur keselamatan, pembasuh mata, alat pemadam api, kaca mata keselamatan.',
+  'Pengendalian bahan kimia: label bahaya GHS, buang sisa mengikut kategori, jangan hidu terus.',
+  '💡 Bahan meruap toksik seperti bromin mesti dikendalikan dalam kebuk wasap.'
+], [
+  ['Peralatan untuk mengendalikan gas toksik ialah', ['kebuk wasap', 'pancur keselamatan', 'kertas litmus', 'buret'], ''],
+  ['Langkah pertama kaedah saintifik ialah', ['membuat pemerhatian', 'membuat kesimpulan', 'menulis laporan', 'menganalisis data'], ''],
+  ['Jika bahan kimia terpercik ke mata, tindakan segera ialah', ['bilas dengan air di pembasuh mata', 'gosok mata', 'tutup mata dan tunggu', 'titis ubat mata'], ''],
+  ['Ahli kimia yang menganalisis bukti di tempat jenayah ialah ahli', ['kimia forensik', 'farmasi', 'geologi', 'astronomi'], ''],
+  ['Pelajar mendapati hasil eksperimen berbeza setiap kali diulang. Langkah terbaik ialah', ['memastikan pemboleh ubah dimalarkan dikawal', 'mengubah hipotesis setiap kali', 'membuang data', 'menukar semua alat'], '', 1],
+  ['Asid pekat tertumpah di atas meja. Tindakan paling selamat ialah', ['meneutralkan dengan natrium hidrogen karbonat dan bersihkan dengan sarung tangan', 'mengelap dengan tangan', 'menyiram dengan alkali pekat', 'membiarkannya'], '', 1]
+]],
+['Jirim dan Struktur Atom', [
+  'Jirim terdiri daripada zarah: **atom**, **molekul** atau **ion**.',
+  'Teori kinetik: pepejal (tersusun rapat, bergetar), cecair, gas. Takat lebur & takat beku ditentukan daripada lengkung pemanasan/penyejukan (bahagian mendatar).',
+  'Model atom: **Dalton** (sfera pejal) → **Thomson** (elektron, model roti kismis) → **Rutherford** (nukleus) → **Bohr** (petala) → **Chadwick** (neutron).',
+  'Zarah subatom: **proton** (+1, jisim 1), **neutron** (0, jisim 1), **elektron** (−1, jisim ≈ 1/1840).',
+  '**Nombor proton** (Z) = bilangan proton. **Nombor nukleon** (A) = proton + neutron. Neutron = A − Z.',
+  '**Isotop**: atom sama unsur, neutron berbeza — sifat kimia sama. Kegunaan: C-14 (pentarikhan), Co-60 (radioterapi), I-131 (tiroid).',
+  'Susunan elektron: 2.8.8.2… — elektron valens menentukan sifat kimia. Contoh Na (11) = 2.8.1; Cl (17) = 2.8.7.',
+  '💡 Lengkung pemanasan mendatar → suhu malar kerana haba digunakan untuk mengatasi daya tarikan antara zarah.'
+], [
+  ['Zarah subatom bercas negatif ialah', ['elektron', 'proton', 'neutron', 'nukleus'], ''],
+  ['Atom dengan 11 proton dan 12 neutron mempunyai nombor nukleon', ['23', '11', '12', '1'], ''],
+  ['Susunan elektron natrium (11) ialah', ['2.8.1', '2.8.2', '2.9', '2.1.8'], ''],
+  ['Ahli sains yang menemui nukleus ialah', ['Rutherford', 'Dalton', 'Thomson', 'Chadwick'], ''],
+  ['Klorin-35 dan klorin-37 mempunyai sifat kimia sama kerana', ['bilangan elektron valens sama', 'bilangan neutron sama', 'jisim sama', 'nombor nukleon sama'], '', 1],
+  ['Atom X mempunyai nombor nukleon 27 dan 14 neutron. Susunan elektron X ialah', ['2.8.3', '2.8.4', '2.8.8.1', '2.8.6'], 'Proton = 13.', 1]
+]],
+['Konsep Mol, Formula dan Persamaan Kimia', [
+  '**Jisim atom relatif (JAR)** berbanding ¹/₁₂ jisim karbon-12. **Jisim molekul relatif (JMR)** = jumlah JAR.',
+  '1 mol = **6.02 × 10²³** zarah (pemalar Avogadro, Nₐ).',
+  'Bilangan mol = jisim ÷ jisim molar = bilangan zarah ÷ Nₐ = isi padu gas ÷ isi padu molar.',
+  'Isi padu molar gas: **24 dm³ mol⁻¹** (keadaan bilik), **22.4 dm³ mol⁻¹** (STP).',
+  '**Formula empirik**: nisbah teringkas atom (CH₂O). **Formula molekul**: bilangan sebenar (C₆H₁₂O₆).',
+  'Formula ion: Na⁺ + Cl⁻ → NaCl; Al³⁺ + SO₄²⁻ → Al₂(SO₄)₃.',
+  '**Persamaan kimia seimbang**: bilangan atom setiap unsur sama di kiri & kanan: 2H₂ + O₂ → 2H₂O. Pekali = nisbah mol.',
+  '💡 Langkah stoikiometri: jisim → mol → nisbah mol → mol hasil → jisim/isi padu.'
+], [
+  ['Bilangan zarah dalam 1 mol bahan ialah', ['6.02 × 10²³', '3.01 × 10²³', '24', '22.4'], ''],
+  ['Bilangan mol dalam 36 g air (JMR 18) ialah', ['2 mol', '0.5 mol', '18 mol', '648 mol'], ''],
+  ['Isi padu 2 mol gas pada suhu bilik ialah', ['48 dm³', '24 dm³', '44.8 dm³', '12 dm³'], ''],
+  ['Formula empirik bagi C₆H₁₂O₆ ialah', ['CH₂O', 'C₆H₁₂O₆', 'C₂H₄O₂', 'CHO'], ''],
+  ['Dalam 2Mg + O₂ → 2MgO, jisim MgO terhasil daripada 4.8 g Mg ialah (JAR Mg 24, O 16)', ['8.0 g', '4.8 g', '16.0 g', '9.6 g'], '0.2 mol Mg → 0.2 mol MgO × 40.', 1],
+  ['Formula bagi aluminium oksida (Al³⁺, O²⁻) ialah', ['Al₂O₃', 'AlO', 'Al₃O₂', 'AlO₃'], '', 1]
+]],
+['Jadual Berkala Unsur', [
+  'Sejarah: Lavoisier, Döbereiner (triad), Newlands (oktaf), **Mendeleev** (ramal unsur belum ditemui), **Moseley** (susun ikut nombor proton).',
+  '18 **kumpulan** (lajur) dan 7 **kala** (baris). Kumpulan = elektron valens (1, 2) atau +10 (13–18); kala = bilangan petala berisi elektron.',
+  '**Kumpulan 18 (gas adi)**: lengai — duplet/oktet stabil. He (belon), Ne (lampu iklan), Ar (mentol).',
+  '**Kumpulan 1 (logam alkali)**: lembut, ketumpatan rendah, kereaktifan **bertambah** menuruni kumpulan (Li < Na < K) kerana elektron valens lebih jauh dari nukleus dan mudah dilepaskan. Disimpan dalam minyak parafin.',
+  '2Na + 2H₂O → 2NaOH + H₂.',
+  '**Kumpulan 17 (halogen)**: diatom, kereaktifan **berkurang** menuruni kumpulan (F > Cl > Br > I) kerana sukar menarik elektron.',
+  'Merentasi **Kala 3**: saiz atom berkurang, keelektronegatifan bertambah; sifat oksida: bes → amfoterik (Al₂O₃) → asid.',
+  '**Unsur peralihan**: pelbagai nombor pengoksidaan, sebatian berwarna, mangkin (Fe dalam proses Haber).',
+  '💡 Logam alkali disimpan dalam minyak parafin kerana bertindak balas dengan air dan oksigen di udara.'
+], [
+  ['Kereaktifan logam Kumpulan 1 apabila menuruni kumpulan', ['bertambah', 'berkurang', 'tidak berubah', 'menjadi sifar'], ''],
+  ['Gas adi bersifat lengai kerana', ['susunan elektron yang stabil', 'banyak proton', 'berjisim besar', 'berwarna'], ''],
+  ['Unsur dengan susunan elektron 2.8.7 terletak dalam kumpulan', ['17', '7', '3', '1'], ''],
+  ['Oksida yang bersifat amfoterik dalam Kala 3 ialah', ['aluminium oksida', 'natrium oksida', 'sulfur dioksida', 'magnesium oksida'], ''],
+  ['Kalium lebih reaktif daripada natrium kerana', ['elektron valens kalium lebih jauh dari nukleus dan mudah dilepaskan', 'kalium lebih ringan', 'kalium mempunyai lebih sedikit petala', 'kalium ialah gas'], '', 1],
+  ['Gas argon diisi dalam mentol lampu filamen kerana', ['lengai dan tidak bertindak balas dengan filamen panas', 'mudah terbakar', 'berwarna terang', 'murah sahaja'], '', 1]
+]],
+['Ikatan Kimia', [
+  'Atom bergabung untuk mencapai susunan elektron stabil (duplet/oktet).',
+  '**Ikatan ion**: pemindahan elektron dari logam ke bukan logam → ion positif & negatif tertarik secara elektrostatik (NaCl, MgO).',
+  'Sifat sebatian ion: takat lebur/didih tinggi, larut dalam air, mengkonduksi elektrik dalam keadaan **leburan atau akueus** (ion bebas bergerak).',
+  '**Ikatan kovalen**: perkongsian elektron antara bukan logam — tunggal (H₂), ganda dua (O₂), ganda tiga (N₂).',
+  'Sifat sebatian kovalen (molekul ringkas): takat lebur rendah (daya Van der Waals lemah), tidak mengkonduksi elektrik, larut dalam pelarut organik.',
+  '**Ikatan datif**: kedua-dua elektron dari satu atom (NH₄⁺, H₃O⁺).',
+  '**Ikatan hidrogen**: H terikat pada N, O atau F — air mempunyai takat didih tinggi.',
+  '**Ikatan logam**: ion logam dalam lautan elektron dinyahsetempat → konduktor, mulur.',
+  '💡 Berlian & grafit (kovalen raksasa): takat lebur sangat tinggi; grafit mengkonduksi kerana elektron bebas.'
+], [
+  ['Natrium klorida terbentuk melalui ikatan', ['ion', 'kovalen', 'logam', 'hidrogen'], ''],
+  ['Sebatian kovalen ringkas biasanya', ['tidak mengkonduksi elektrik', 'bertakat lebur sangat tinggi', 'mengkonduksi dalam keadaan pepejal', 'larut dalam semua pelarut'], ''],
+  ['Molekul nitrogen (N₂) mempunyai ikatan', ['kovalen ganda tiga', 'kovalen tunggal', 'ion', 'logam'], ''],
+  ['Logam mengkonduksi elektrik kerana', ['elektron dinyahsetempat bebas bergerak', 'ion negatif bergerak', 'tiada elektron', 'molekul bergetar'], ''],
+  ['Natrium klorida pepejal tidak mengkonduksi elektrik tetapi larutannya boleh kerana', ['ion bebas bergerak dalam larutan', 'elektron bebas terbentuk', 'molekul air mengkonduksi', 'klorin menjadi logam'], '', 1],
+  ['Air (JMR 18) mempunyai takat didih lebih tinggi daripada H₂S (JMR 34) kerana', ['ikatan hidrogen antara molekul air', 'air lebih berat', 'ikatan ion dalam air', 'H₂S ialah logam'], '', 1]
+]],
+['Asid, Bes dan Garam', [
+  '**Asid** mengion dalam air menghasilkan **H⁺ (H₃O⁺)**; **alkali** (bes larut) menghasilkan **OH⁻**.',
+  'Asid **kuat** mengion lengkap (HCl, HNO₃, H₂SO₄); **lemah** separa (CH₃COOH). Kekuatan ≠ kepekatan.',
+  'pH = −log[H⁺]; pOH = −log[OH⁻]; pH + pOH = 14.',
+  'Sifat kimia asid: + logam reaktif → garam + H₂; + bes → garam + air; + karbonat → garam + air + CO₂.',
+  'Kepekatan: mol dm⁻³ = mol ÷ isi padu (dm³); **pencairan** M₁V₁ = M₂V₂. Larutan piawai dengan kelalang volumetrik.',
+  '**Pentitratan**: penunjuk fenolftalein/metil jingga; MₐVₐ/MᵦVᵦ = a/b.',
+  'Penyediaan garam: **terlarut** (asid + alkali/oksida/karbonat logam; garam Na, K, NH₄ melalui pentitratan) dan **tak terlarut** (penguraian ganda dua/pemendakan — contoh PbSO₄, AgCl, BaSO₄).',
+  'Ujian anion: Cl⁻ → AgNO₃ (mendakan putih); SO₄²⁻ → BaCl₂ (putih); CO₃²⁻ → asid (CO₂ mengeruhkan air kapur); NO₃⁻ → ujian cincin perang.',
+  '💡 Semua garam nitrat, natrium, kalium dan ammonium larut dalam air.'
+], [
+  ['Contoh asid lemah ialah', ['asid etanoik', 'asid hidroklorik', 'asid sulfurik', 'asid nitrik'], ''],
+  ['pH larutan dengan [H⁺] = 0.01 mol dm⁻³ ialah', ['2', '1', '0.01', '12'], ''],
+  ['Mendakan putih apabila AgNO₃ ditambah menunjukkan kehadiran ion', ['Cl⁻', 'SO₄²⁻', 'NO₃⁻', 'CO₃²⁻'], ''],
+  ['Garam tak terlarut disediakan melalui', ['tindak balas penguraian ganda dua', 'pentitratan', 'penghabluran sahaja', 'penyulingan'], ''],
+  ['50 cm³ HCl 2.0 mol dm⁻³ dicairkan kepada 0.5 mol dm⁻³. Isi padu akhir larutan ialah', ['200 cm³', '100 cm³', '25 cm³', '150 cm³'], 'M₁V₁ = M₂V₂.', 1],
+  ['HCl 0.1 mol dm⁻³ mempunyai pH lebih rendah daripada CH₃COOH 0.1 mol dm⁻³ kerana', ['HCl mengion lengkap menghasilkan lebih banyak H⁺', 'HCl lebih pekat', 'CH₃COOH ialah alkali', 'CH₃COOH mengion lengkap'], '', 1]
+]],
+['Kadar Tindak Balas', [
+  'Kadar = perubahan kuantiti bahan tindak balas/hasil ÷ masa (contoh cm³ s⁻¹).',
+  'Kadar purata vs kadar seketika (kecerunan tangen pada graf).',
+  'Faktor: **saiz zarah** (serbuk → luas permukaan besar), **kepekatan**, **suhu**, **mangkin**, **tekanan** (gas).',
+  '**Teori perlanggaran**: tindak balas berlaku apabila zarah berlanggar dengan tenaga ≥ **tenaga pengaktifan (Eₐ)** dan orientasi betul → perlanggaran berkesan.',
+  'Suhu tinggi → tenaga kinetik bertambah → frekuensi perlanggaran berkesan meningkat.',
+  '**Mangkin** menyediakan laluan alternatif dengan Eₐ lebih rendah; tidak berubah secara kimia.',
+  'Aplikasi: memasak dengan periuk tekanan, simpan makanan dalam peti sejuk, potong kecil kentang, mangkin dalam industri.',
+  '💡 Jumlah hasil hanya bergantung kuantiti bahan tindak balas pengehad, bukan kadar.'
+], [
+  ['Kadar tindak balas bertambah apabila saiz zarah', ['dikecilkan', 'dibesarkan', 'tidak berubah', 'dikekalkan'], ''],
+  ['Mangkin meningkatkan kadar dengan', ['merendahkan tenaga pengaktifan', 'menaikkan suhu', 'menambah bahan', 'mengubah hasil'], ''],
+  ['Tenaga minimum yang diperlukan untuk tindak balas ialah', ['tenaga pengaktifan', 'entalpi', 'haba pendam', 'tenaga kinetik'], ''],
+  ['Kadar seketika ditentukan daripada', ['kecerunan tangen pada graf', 'luas di bawah graf', 'titik akhir graf', 'paksi-x sahaja'], ''],
+  ['Makanan disimpan dalam peti sejuk lebih tahan lama kerana', ['suhu rendah mengurangkan kadar tindak balas pereputan', 'peti sejuk membunuh semua bakteria', 'oksigen dikeluarkan', 'mangkin ditambah'], '', 1],
+  ['Eksperimen I: 5 g CaCO₃ ketulan + HCl berlebihan. Eksperimen II: 5 g serbuk CaCO₃ + HCl sama. Perbandingan yang betul ialah', ['II lebih cepat tetapi isi padu CO₂ akhir sama', 'II lebih cepat dan lebih banyak CO₂', 'I lebih cepat', 'kedua-dua sama kadar'], '', 1]
+]],
+['Bahan Buatan dalam Industri', [
+  '**Aloi**: campuran logam dengan unsur lain — lebih keras, kuat, tahan kakisan.',
+  'Atom asing berbeza saiz mengganggu susunan teratur logam tulen → lapisan atom sukar menggelongsor.',
+  'Contoh: **keluli** (Fe + C — binaan), **keluli nirkarat** (Fe + Cr + Ni — sudu), **gangsa** (Cu + Sn — pingat, tugu), **loyang** (Cu + Zn — alat muzik), **piuter** (Sn + Cu + Sb — cenderamata), **duralumin** (Al + Cu + Mg + Mn — badan kapal terbang).',
+  '**Kaca**: silika + bahan lain — kaca soda kapur (tingkap), borosilikat (alat makmal, tahan haba), plumbum kristal.',
+  '**Seramik**: tanah liat dipanaskan — tradisional (tembikar) & termaju (superkonduktor, cip).',
+  '**Bahan komposit**: konkrit bertetulang, gentian kaca, gentian optik, superkonduktor, kaca fotokromik.',
+  '💡 Kaca fotokromik menjadi gelap di bawah cahaya matahari — kanta cermin mata.'
+], [
+  ['Keluli ialah aloi besi dengan', ['karbon', 'kuprum', 'timah', 'zink'], ''],
+  ['Gangsa ialah aloi kuprum dengan', ['timah', 'zink', 'karbon', 'besi'], ''],
+  ['Kaca yang sesuai untuk alat makmal tahan haba ialah', ['kaca borosilikat', 'kaca soda kapur', 'kaca plumbum', 'kaca fotokromik'], ''],
+  ['Aloi ringan untuk badan kapal terbang ialah', ['duralumin', 'loyang', 'piuter', 'gangsa'], ''],
+  ['Aloi lebih keras daripada logam tulen kerana', ['atom asing mengganggu susunan sehingga lapisan atom sukar menggelongsor', 'aloi lebih ringan', 'aloi tiada elektron', 'aloi ialah sebatian ion'], '', 1],
+  ['Jurutera memilih konkrit bertetulang untuk jambatan kerana', ['gabungan kekuatan mampatan konkrit dan kekuatan regangan keluli', 'murah dan ringan sahaja', 'tahan air sepenuhnya', 'mudah dibengkokkan'], '', 1]
+]]
+]);
