@@ -1,0 +1,73 @@
+GT.add(2, 'pm', [
+['Kesukarelaan', [
+  'Kesukarelaan: melakukan sesuatu dengan ikhlas tanpa mengharapkan balasan.',
+  'Bentuk: aktiviti amal, bantuan mangsa bencana, menjaga alam sekitar, membantu warga emas, menjadi pembimbing rakan sebaya.',
+  'Pertubuhan: Bulan Sabit Merah, St. John Ambulans, Persatuan Pandu Puteri, Kadet Remaja Sekolah.',
+  'Kebaikan: memupuk empati, perpaduan, kemahiran insaniah dan kepuasan diri.',
+  'Nilai: baik hati, kerjasama, tanggungjawab, semangat bermasyarakat.'
+], [
+  ['Melakukan kerja amal tanpa bayaran menunjukkan nilai', ['kesukarelaan', 'kebebasan', 'keberanian', 'kesederhanaan'], ''],
+  ['Membantu mangsa banjir ialah contoh', ['kesukarelaan', 'pembaziran', 'persaingan', 'perkauman'], ''],
+  ['Kebaikan menjadi sukarelawan kepada diri ialah', ['memupuk empati dan kemahiran insaniah', 'mendapat gaji tinggi', 'mengelak belajar', 'menjadi popular sahaja'], ''],
+  ['Pertubuhan sukarela yang menyediakan bantuan perubatan ialah', ['Bulan Sabit Merah', 'SPRM', 'LHDN', 'SPR'], ''],
+  ['Kelab ingin membantu rumah orang tua. Aktiviti paling bermakna ialah', ['meluangkan masa berbual dan membantu keperluan harian mereka', 'mengambil gambar untuk media sosial sahaja', 'menghantar wang tanpa datang', 'membuat bising'], '', 1],
+  ['Seorang sukarelawan berhenti separuh jalan kerana tiada sijil. Ini menunjukkan', ['niat yang tidak ikhlas', 'nilai kesukarelaan yang tinggi', 'kerjasama', 'kebijaksanaan'], '', 1]
+]],
+['Hak dan Tanggungjawab', [
+  'Hak asasi: pendidikan, keselamatan, kesihatan, bersuara, beragama (dalam batas undang-undang).',
+  'Hak kanak-kanak dilindungi **Akta Kanak-kanak 2001** dan **Konvensyen Hak Kanak-kanak (CRC)**.',
+  'Setiap hak disertai tanggungjawab: hak belajar ↔ tanggungjawab hadir dan berusaha.',
+  'Menghormati hak orang lain: privasi, harta, pendapat.',
+  'Nilai: keadilan, hormat, rasional.'
+], [
+  ['Hak untuk mendapat pendidikan ialah hak', ['asasi', 'istimewa sahaja', 'pilihan', 'luar negara'], ''],
+  ['Akta yang melindungi kanak-kanak di Malaysia ialah', ['Akta Kanak-kanak 2001', 'Akta Pendidikan 1996', 'Akta Kerja 1955', 'Akta Jalan 1987'], ''],
+  ['Tanggungjawab utama seorang pelajar ialah', ['belajar bersungguh-sungguh', 'bermain sepanjang masa', 'ponteng sekolah', 'mengabaikan kerja rumah'], ''],
+  ['Membaca diari adik tanpa izin melanggar hak', ['privasi', 'bersuara', 'pendidikan', 'beragama'], ''],
+  ['Ali berhak bersuara dalam mesyuarat kelab tetapi menghina ahli lain. Ini menunjukkan', ['hak digunakan tanpa tanggungjawab', 'nilai demokrasi yang baik', 'toleransi', 'keadilan'], '', 1],
+  ['Seorang kanak-kanak dipaksa bekerja dan tidak bersekolah. Pihak yang paling sesuai dimaklumkan ialah', ['Jabatan Kebajikan Masyarakat', 'Jabatan Bomba', 'Jabatan Meteorologi', 'JKR'], '', 1]
+]],
+['Etika Digital', [
+  'Kewarganegaraan digital: menggunakan teknologi secara bertanggungjawab, selamat dan beretika.',
+  'Elakkan **buli siber**, berita palsu, ucapan kebencian, plagiarisme.',
+  'Lindungi data peribadi: kata laluan, alamat, nombor kad pengenalan.',
+  '**Jejak digital** kekal — fikir sebelum memuat naik.',
+  'Akta berkaitan: Akta Komunikasi dan Multimedia 1998.',
+  'Nilai: jujur, berhemah tinggi, bertanggungjawab.'
+], [
+  ['Menghantar mesej menghina rakan di media sosial ialah', ['buli siber', 'kesukarelaan', 'etika digital', 'toleransi'], ''],
+  ['Mengakui hasil kerja orang lain sebagai milik sendiri ialah', ['plagiarisme', 'kreativiti', 'kerjasama', 'inovasi'], ''],
+  ['Kata laluan sepatutnya', ['dirahsiakan', 'dikongsi dengan rakan', 'ditulis di papan kenyataan', 'mudah diteka'], ''],
+  ['Rekod aktiviti dalam talian yang kekal dipanggil', ['jejak digital', 'perisian', 'virus', 'kata laluan'], ''],
+  ['Sebuah syarikat menolak permohonan kerja kerana hantaran kasar calon di media sosial bertahun lalu. Ini menunjukkan', ['jejak digital memberi kesan jangka panjang', 'media sosial tidak penting', 'syarikat tidak adil', 'hantaran boleh dipadam sepenuhnya'], '', 1],
+  ['Rakan sekelas berkongsi gambar memalukan seorang murid. Tindakan beretika ialah', ['tidak berkongsi dan melaporkan kepada guru', 'berkongsi dalam kumpulan lain', 'menambah komen lucu', 'menyimpan gambar'], '', 1]
+]],
+['Perpaduan dan Keharmonian', [
+  'Malaysia masyarakat majmuk: Melayu, Cina, India, Bumiputera Sabah & Sarawak, Orang Asli dan lain-lain.',
+  'Asas perpaduan: Perlembagaan, Rukun Negara, bahasa kebangsaan, sekolah.',
+  'Amalan: rumah terbuka, menghormati agama & budaya, aktiviti bersama, gotong-royong.',
+  'Ancaman: prasangka, perkauman, berita palsu, ekstremisme.',
+  'Nilai: toleransi, saling menghormati, kasih sayang, patriotisme.'
+], [
+  ['Rumah terbuka semasa perayaan memupuk', ['perpaduan', 'persaingan', 'pengasingan', 'keegoan'], ''],
+  ['Masyarakat yang terdiri daripada pelbagai kaum dipanggil masyarakat', ['majmuk', 'tunggal', 'homogen', 'asing'], ''],
+  ['Ancaman kepada perpaduan ialah', ['prasangka perkauman', 'gotong-royong', 'rumah terbuka', 'sukan bersama'], ''],
+  ['Mendengar pendapat orang lain walaupun berbeza menunjukkan', ['hormat-menghormati', 'kebencian', 'pentingkan diri', 'tamak'], ''],
+  ['Kumpulan projek terdiri daripada pelajar pelbagai kaum yang tidak bertegur. Cara terbaik ketua kumpulan ialah', ['mengadakan aktiviti suai kenal dan membahagikan tugas bercampur', 'membahagikan kumpulan mengikut kaum', 'membiarkan sahaja', 'membuat semua tugasan sendiri'], '', 1],
+  ['Satu hantaran berunsur perkauman tular. Sikap warganegara bertanggungjawab ialah', ['tidak menyebarkannya dan melaporkan kepada pihak berkuasa', 'berkongsi dengan komen marah', 'membalas dengan hinaan', 'menambah cerita'], '', 1]
+]],
+['Kepimpinan dan Negara', [
+  'Ciri pemimpin: jujur, adil, berani, mendengar, bertanggungjawab, menjadi teladan.',
+  'Pemimpin pelajar: pengawas, ketua kelas, pengerusi kelab.',
+  'Menyumbang kepada negara: belajar bersungguh-sungguh, mematuhi undang-undang, menjaga harta awam.',
+  'Simbol negara: Jalur Gemilang, Negaraku, Jata Negara, bunga raya (bunga kebangsaan).',
+  'Nilai: patriotisme, tanggungjawab, keadilan.'
+], [
+  ['Bunga kebangsaan Malaysia ialah', ['bunga raya', 'bunga orkid', 'bunga mawar', 'bunga melur'], ''],
+  ['Ciri pemimpin yang baik ialah', ['adil dan mendengar pendapat', 'pentingkan diri', 'memerintah tanpa alasan', 'pilih kasih'], ''],
+  ['Merosakkan telefon awam ialah perbuatan', ['vandalisme', 'kesukarelaan', 'patriotisme', 'kerjasama'], ''],
+  ['Contoh sikap patriotik ialah', ['menghormati lagu Negaraku', 'membakar bendera', 'merosakkan harta awam', 'mengkritik tanpa asas'], ''],
+  ['Ketua kelas mendapati rakan rapatnya melanggar peraturan. Tindakan pemimpin berintegriti ialah', ['menegur dan melaporkan secara adil seperti murid lain', 'merahsiakannya', 'menyalahkan murid lain', 'turut melanggar peraturan'], '', 1],
+  ['Cara remaja menyumbang kepada pembangunan negara ialah', ['menguasai ilmu dan kemahiran untuk kerjaya masa depan', 'menghabiskan masa di media sosial', 'merosakkan kemudahan awam', 'mengabaikan pelajaran'], '', 1]
+]]
+]);

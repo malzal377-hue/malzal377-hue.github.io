@@ -1,0 +1,82 @@
+GT.add(2, 'pi', [
+['Tilawah: Hukum Mim Sakinah dan Mad', [
+  '**Ikhfa\' syafawi**: mim sakinah bertemu **ب** — dibaca samar di bibir dengan dengung.',
+  '**Idgham mithlain (mutamathilain)**: mim sakinah bertemu **م** — dimasukkan dengan dengung.',
+  '**Izhar syafawi**: mim sakinah bertemu huruf selain ب dan م — dibaca jelas tanpa dengung (berhati-hati dengan و dan ف).',
+  '**Mad asli/tabi\'i**: 2 harakat (alif selepas fathah, ya selepas kasrah, wau selepas dhammah).',
+  '**Mad wajib muttasil**: mad bertemu hamzah dalam satu kalimah — 4 atau 5 harakat.',
+  '**Mad jaiz munfasil**: mad bertemu hamzah di kalimah lain — 2, 4 atau 5 harakat.',
+  '**Mad arid lissukun**: waqaf pada huruf selepas mad — 2, 4 atau 6 harakat.',
+  '💡 Ghunnah (dengung) dibaca sekadar 2 harakat.'
+], [
+  ['Mim sakinah bertemu ب dibaca dengan hukum', ['ikhfa\' syafawi', 'izhar syafawi', 'idgham mithlain', 'iqlab'], ''],
+  ['Mim sakinah bertemu م dibaca dengan hukum', ['idgham mithlain', 'ikhfa\' syafawi', 'izhar syafawi', 'idgham bila ghunnah'], ''],
+  ['Mad asli dibaca sepanjang', ['2 harakat', '4 harakat', '6 harakat', '1 harakat'], ''],
+  ['Mad bertemu hamzah dalam satu kalimah ialah mad', ['wajib muttasil', 'jaiz munfasil', 'asli', 'arid lissukun'], ''],
+  ['Dalam "أَمْ لَمْ", mim sakinah bertemu lam. Hukumnya ialah', ['izhar syafawi', 'ikhfa\' syafawi', 'idgham mithlain', 'iqlab'], '', 1],
+  ['Bacaan "جَاءَ" dipanjangkan 4–5 harakat kerana', ['mad bertemu hamzah dalam satu kalimah (wajib muttasil)', 'mad asli', 'ada tasydid', 'waqaf'], '', 1]
+]],
+['Akidah: Beriman kepada Malaikat dan Kitab', [
+  'Malaikat dicipta daripada **nur**, tidak makan, minum, tidur atau berjantina; sentiasa taat.',
+  '10 malaikat wajib diketahui: **Jibril** (wahyu), **Mikail** (rezeki/hujan), **Israfil** (sangkakala), **Izrail** (mencabut nyawa), **Munkar & Nakir** (soalan kubur), **Raqib** (catat amalan baik), **Atid** (catat amalan buruk), **Malik** (penjaga neraka), **Ridwan** (penjaga syurga).',
+  'Kitab: **Taurat** (Nabi Musa), **Zabur** (Nabi Daud), **Injil** (Nabi Isa), **al-Quran** (Nabi Muhammad SAW) — juga suhuf Nabi Ibrahim dan Musa.',
+  'Al-Quran: kitab terakhir, dipelihara keasliannya, mukjizat, panduan seluruh manusia.',
+  'Kesan beriman: berhati-hati dalam tindakan, beramal dengan al-Quran.',
+  '💡 Iman kepada Raqib dan Atid mendorong remaja menjaga tingkah laku walaupun bersendirian.'
+], [
+  ['Malaikat dicipta daripada', ['cahaya', 'api', 'tanah', 'air'], ''],
+  ['Malaikat yang meniup sangkakala ialah', ['Israfil', 'Mikail', 'Jibril', 'Munkar'], ''],
+  ['Malaikat yang mencatat amalan baik ialah', ['Raqib', 'Atid', 'Malik', 'Ridwan'], ''],
+  ['Kitab Taurat diturunkan kepada Nabi', ['Musa', 'Daud', 'Isa', 'Ibrahim'], ''],
+  ['Kesan beriman kepada malaikat Raqib dan Atid ialah', ['sentiasa berhati-hati dalam setiap perbuatan', 'tidak perlu beribadat', 'boleh berbuat sesuka hati', 'takut kepada manusia'], '', 1],
+  ['Al-Quran berbeza daripada kitab terdahulu kerana', ['dipelihara keasliannya oleh Allah hingga kiamat', 'diturunkan untuk satu kaum sahaja', 'ditulis oleh manusia', 'tiada hukum'], '', 1]
+]],
+['Ibadah: Solat Sunat dan Solat Jamak Qasar', [
+  'Solat sunat **rawatib** (qabliah & ba\'diah), **dhuha**, **tahajjud**, **witir**, **tarawih**, **hari raya**.',
+  'Solat sunat muakkad: sangat dituntut — witir, dua rakaat sebelum Subuh.',
+  '**Solat jamak**: menghimpun dua solat dalam satu waktu — Zohor + Asar, Maghrib + Isyak. Jamak **taqdim** (waktu pertama) dan **takhir** (waktu kedua).',
+  '**Solat qasar**: memendekkan solat 4 rakaat kepada 2 (Zohor, Asar, Isyak).',
+  'Syarat musafir: perjalanan ≥ **2 marhalah** (~81 km), tujuan harus, bukan maksiat.',
+  'Solat **jamak taqdim**: berniat jamak dalam solat pertama, tertib, berturut-turut.',
+  '💡 Rukhsah (keringanan) menunjukkan Islam agama yang memudahkan.'
+], [
+  ['Solat qasar bermaksud', ['memendekkan solat empat rakaat kepada dua rakaat', 'menghimpunkan dua solat', 'solat berjemaah', 'solat sunat'], ''],
+  ['Solat yang tidak boleh diqasar ialah', ['Maghrib', 'Zohor', 'Asar', 'Isyak'], ''],
+  ['Jarak minimum musafir untuk jamak qasar ialah', ['2 marhalah (~81 km)', '10 km', '500 km', '1 marhalah'], ''],
+  ['Jamak taqdim bagi Zohor dan Asar dilakukan pada waktu', ['Zohor', 'Asar', 'Maghrib', 'Subuh'], ''],
+  ['Ahmad bermusafir 150 km ke rumah nenek untuk bercuti. Pada waktu Zohor dia boleh', ['menjamak dan mengqasar Zohor dengan Asar', 'meninggalkan solat', 'mengqasar Maghrib', 'solat Subuh 1 rakaat'], '', 1],
+  ['Hikmah rukhsah jamak dan qasar ialah', ['memberi kemudahan tanpa meninggalkan kewajipan', 'membolehkan solat ditinggalkan', 'mengurangkan pahala', 'hanya untuk orang sakit'], '', 1]
+]],
+['Sirah: Dakwah di Mekah, Israk Mikraj dan Hijrah', [
+  'Penentangan Quraisy: penyeksaan (Bilal bin Rabah, keluarga Yasir), tawaran harta dan kuasa, **pemulauan Bani Hasyim** (3 tahun).',
+  '**Hijrah ke Habsyah** (5 & 7 kenabian): sahabat berlindung dengan Raja **Najasyi**.',
+  '**Tahun Dukacita**: wafatnya Abu Talib dan Khadijah.',
+  '**Israk dan Mikraj**: perjalanan dari Masjidil Haram ke Masjidil Aqsa, kemudian ke Sidratul Muntaha — perintah **solat 5 waktu**.',
+  '**Baiah Aqabah** I & II dengan penduduk Yathrib.',
+  '**Hijrah ke Madinah** (622 M) bersama **Abu Bakar**; bersembunyi di **Gua Thur** 3 hari; Ali tidur di tempat tidur Rasulullah.',
+  'Masjid pertama dibina: **Masjid Quba\'**.',
+  '💡 Hijrah mengajar perancangan teliti, pengorbanan dan tawakal.'
+], [
+  ['Perintah solat lima waktu diterima ketika', ['Israk dan Mikraj', 'Hijrah', 'Perang Badar', 'Fathu Makkah'], ''],
+  ['Raja yang melindungi sahabat di Habsyah ialah', ['Najasyi', 'Heraklius', 'Kisra', 'Muqauqis'], ''],
+  ['Gua tempat Rasulullah bersembunyi ketika hijrah ialah', ['Gua Thur', 'Gua Hira\'', 'Gua Uhud', 'Gua Kahfi'], ''],
+  ['Masjid pertama yang dibina Rasulullah ialah', ['Masjid Quba\'', 'Masjid Nabawi', 'Masjidil Haram', 'Masjid al-Aqsa'], ''],
+  ['Tindakan Saidina Ali tidur di tempat tidur Rasulullah pada malam hijrah menunjukkan', ['keberanian dan pengorbanan', 'ketakutan', 'kelalaian', 'kemalasan'], '', 1],
+  ['Pengajaran perancangan hijrah yang boleh diaplikasi pelajar ialah', ['merancang dengan teliti dan bertawakal kepada Allah', 'bergantung pada nasib', 'tidak membuat persediaan', 'menyerah kalah'], '', 1]
+]],
+['Adab dan Akhlak: Jiran, Sahabat dan Majlis Ilmu', [
+  'Adab terhadap jiran: memberi salam, berkongsi makanan, membantu ketika susah, tidak menyakiti.',
+  'Adab bersahabat: memilih sahabat soleh, setia, saling menasihati, menjaga rahsia.',
+  'Adab dalam majlis ilmu: datang awal, berpakaian kemas, mendengar dengan teliti, bertanya dengan sopan.',
+  'Menjauhi mazmumah: **hasad** (dengki), **takbur** (sombong), **riak** (menunjuk-nunjuk), **ghibah** (mengumpat), **namimah** (mengadu domba).',
+  'Adab bermedia sosial: tabayyun (semak kesahihan), tidak memfitnah, bahasa sopan.',
+  '💡 Sabda Nabi: "Seseorang itu mengikut agama sahabatnya."'
+], [
+  ['Sifat menunjuk-nunjuk dalam ibadah ialah', ['riak', 'ikhlas', 'tawaduk', 'qanaah'], ''],
+  ['Mengadu domba antara dua pihak dipanggil', ['namimah', 'ghibah', 'tabayyun', 'syura'], ''],
+  ['Menyemak kesahihan berita sebelum menyebarkannya disebut', ['tabayyun', 'hasad', 'riak', 'takbur'], ''],
+  ['Adab terhadap jiran ialah', ['membantu ketika mereka susah', 'membuat bising pada waktu malam', 'membuang sampah di hadapan rumah jiran', 'tidak bertegur sapa'], ''],
+  ['Siti menerima mesej viral tentang seorang guru yang belum disahkan. Tindakan sesuai dengan adab Islam ialah', ['tidak menyebarkannya dan menyemak kesahihan', 'terus berkongsi', 'menambah komen negatif', 'menyimpan untuk diumpat'], '', 1],
+  ['Hadis "seseorang mengikut agama sahabatnya" mengingatkan remaja supaya', ['memilih sahabat yang baik', 'tidak berkawan', 'berkawan dengan sesiapa sahaja tanpa had', 'meniru semua tingkah laku kawan'], '', 1]
+]]
+]);
