@@ -79,3 +79,25 @@ GT.add(3, 'pi', [
   ['Siti menghabiskan 8 jam sehari bermain permainan video. Nasihat berdasarkan Islam ialah', ['mengurus masa dengan mengutamakan solat, belajar dan keluarga', 'bermain lebih lama', 'tidak perlu mengubah apa-apa', 'tidur lebih lewat'], '', 1]
 ]]
 ]);
+GT.more(3, 'pi', {
+0: [{d: 'table', cap: 'Hukum lam dan ra', h: ['Hukum', 'Keadaan', 'Bacaan'], r: [['Lam jalalah tafkhim', 'sebelumnya baris atas/depan (اللهُ)', 'tebal'], ['Lam jalalah tarqiq', 'sebelumnya baris bawah (بِاللهِ)', 'nipis'], ['Ra tafkhim', 'ra berbaris atas/depan', 'tebal'], ['Ra tarqiq', 'ra berbaris bawah', 'nipis']]}, {d: 'icons', cap: 'Huruf qalqalah: قطب جد', items: [['ق', 'Qaf'], ['ط', 'Ta'], ['ب', 'Ba'], ['ج', 'Jim'], ['د', 'Dal']]}],
+2: [{d: 'table', cap: 'Kadar zakat', h: ['Jenis zakat', 'Nisab', 'Kadar'], r: [['Fitrah', 'setiap Muslim yang mampu', '1 gantang Baghdad (≈ RM7–RM15 ikut negeri)'], ['Pendapatan', 'bersamaan 85 g emas setahun', '2.5%'], ['Simpanan', '85 g emas, haul 1 tahun', '2.5%'], ['Padi', '1300 kg', '10% (tadahan hujan) / 5% (pengairan)']]}, {d: 'icons', cap: 'Lapan asnaf zakat', items: [['🍚', 'Fakir'], ['🧺', 'Miskin'], ['🧾', 'Amil'], ['🤲', 'Muallaf'], ['⛓️', 'Riqab'], ['💳', 'Gharimin'], ['⚔️', 'Fisabilillah'], ['🧳', 'Ibnu sabil']]}],
+3: [{d: 'icons', cap: 'Asas pembinaan negara Madinah', items: [['🕌', 'Masjid Nabawi', 'pusat ibadah & pentadbiran'], ['🤝', 'Persaudaraan', 'Muhajirin & Ansar'], ['📜', 'Piagam Madinah', 'perlembagaan bertulis pertama'], ['🏪', 'Pasar Islam', 'ekonomi adil']]}],
+add: [
+  ['Pengurusan Jenazah', [
+    'Mengurus jenazah hukumnya **fardu kifayah**.',
+    {d: 'flow', cap: 'Empat kewajipan terhadap jenazah', items: ['Memandikan', 'Mengkafankan', 'Menyembahyangkan', 'Mengebumikan']},
+    {d: 'table', cap: 'Solat jenazah (4 takbir, tanpa rukuk & sujud)', h: ['Takbir', 'Bacaan'], r: [['1', 'al-Fatihah'], ['2', 'selawat ke atas Nabi'], ['3', 'doa untuk jenazah'], ['4', 'doa untuk yang hidup & jenazah, kemudian salam']]},
+    'Kain kafan: lelaki 3 lapis, perempuan 5 helai (kain basahan, baju, tudung, 2 lapis).',
+    'Sunat: menziarahi keluarga si mati, mendoakan, menghantar makanan.',
+    '💡 Segerakan pengebumian sebagaimana sabda Nabi SAW.'
+  ], [
+    ['Hukum menguruskan jenazah ialah', ['fardu kifayah', 'fardu ain', 'sunat', 'harus'], ''],
+    ['Bilangan takbir dalam solat jenazah ialah', ['4', '2', '3', '7'], ''],
+    ['Selawat dibaca selepas takbir', ['kedua', 'pertama', 'ketiga', 'keempat'], ''],
+    ['Bilangan lapis kain kafan lelaki ialah', ['3', '5', '1', '7'], ''],
+    ['Di sebuah kampung, tiada seorang pun tahu memandikan jenazah. Kesannya ialah', ['seluruh penduduk berdosa kerana fardu kifayah tidak ditunaikan', 'tiada dosa', 'hanya imam berdosa', 'jenazah boleh dibiarkan'], '', 1],
+    ['Pihak surau mengadakan kursus pengurusan jenazah. Tujuan terbaik ialah', ['memastikan ada ahli masyarakat yang mampu menunaikan fardu kifayah', 'mendapat sijil sahaja', 'mengisi masa lapang', 'menggantikan solat'], '', 1]
+  ]]
+]
+});

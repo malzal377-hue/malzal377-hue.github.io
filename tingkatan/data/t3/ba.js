@@ -58,3 +58,23 @@ GT.add(3, 'ba', [
   ['Rakan Arab mengucapkan "كُلُّ عَامٍ وَأَنْتُمْ بِخَيْرٍ". Balasan paling sesuai ialah', ['وَأَنْتُمْ بِخَيْرٍ', 'اِسْمِيْ عَلِيٌّ', 'أَنَا جَائِعٌ', 'لَا شُكْرًا'], '', 1]
 ]]
 ]);
+GT.more(3, 'ba', {
+0: [{d: 'icons', cap: 'Kenderaan', items: [['🚗', 'سَيَّارَةٌ', 'kereta'], ['🚌', 'حَافِلَةٌ', 'bas'], ['✈️', 'طَائِرَةٌ', 'kapal terbang'], ['🚆', 'قِطَارٌ', 'kereta api'], ['🚢', 'سَفِينَةٌ', 'kapal']]}],
+1: [{d: 'table', cap: 'Anggota badan dan sakit', h: ['Arab', 'Maksud'], r: [['رَأْسٌ', 'kepala'], ['بَطْنٌ', 'perut'], ['يَدٌ', 'tangan'], ['رِجْلٌ', 'kaki'], ['أَشْعُرُ بِالصُّدَاعِ', 'saya sakit kepala'], ['طَبِيبٌ', 'doktor']]}],
+add: [
+  ['الْفِعْلُ الْمَاضِي وَالْمُضَارِعُ (Kata Kerja Lampau dan Kini)', [
+    {d: 'table', cap: 'Fi\'il madhi (lampau) dan mudhari\' (kini/akan datang)', h: ['Madhi', 'Mudhari\'', 'Maksud'], r: [['كَتَبَ', 'يَكْتُبُ', 'menulis'], ['قَرَأَ', 'يَقْرَأُ', 'membaca'], ['ذَهَبَ', 'يَذْهَبُ', 'pergi'], ['أَكَلَ', 'يَأْكُلُ', 'makan'], ['شَرِبَ', 'يَشْرَبُ', 'minum']]},
+    {d: 'table', cap: 'Tasrif mudhari\' كَتَبَ', h: ['Dhamir', 'Fi\'il'], r: [['أَنَا', 'أَكْتُبُ'], ['أَنْتَ', 'تَكْتُبُ'], ['هُوَ', 'يَكْتُبُ'], ['هِيَ', 'تَكْتُبُ'], ['نَحْنُ', 'نَكْتُبُ']]},
+    'Huruf mudhara\'ah: أ ن ي ت (أنيت) di awal fi\'il mudhari\'.',
+    'Contoh: ذَهَبَ أَحْمَدُ إِلَى الْمَدْرَسَةِ أَمْسِ (Ahmad pergi ke sekolah semalam).',
+    '💡 سَـ / سَوْفَ + mudhari\' = akan datang: سَأَذْهَبُ (saya akan pergi).'
+  ], [
+    ['Fi\'il madhi bagi يَقْرَأُ ialah', ['قَرَأَ', 'كَتَبَ', 'ذَهَبَ', 'أَكَلَ'], ''],
+    ['"Saya menulis" ialah', ['أَكْتُبُ', 'يَكْتُبُ', 'نَكْتُبُ', 'كَتَبَ'], ''],
+    ['نَحْنُ + شَرِبَ (kini) menjadi', ['نَشْرَبُ', 'يَشْرَبُ', 'أَشْرَبُ', 'تَشْرَبُ'], ''],
+    ['سَأَذْهَبُ bermaksud', ['saya akan pergi', 'saya telah pergi', 'dia pergi', 'kami pergi'], ''],
+    ['Ayat yang betul untuk "Fatimah makan nasi sekarang" ialah', ['تَأْكُلُ فَاطِمَةُ الْأَرُزَّ الْآنَ', 'يَأْكُلُ فَاطِمَةُ الْأَرُزَّ الْآنَ', 'أَكَلَتْ فَاطِمَةُ الْأَرُزَّ أَمْسِ', 'نَأْكُلُ فَاطِمَةُ الْأَرُزَّ'], 'هِيَ → تَـ.', 1],
+    ['Perkataan أَمْسِ dalam ayat menunjukkan fi\'il yang sesuai ialah', ['madhi', 'mudhari\'', 'amar', 'masdar'], 'أَمْسِ = semalam.', 1]
+  ]]
+]
+});

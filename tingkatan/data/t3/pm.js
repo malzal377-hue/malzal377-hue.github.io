@@ -57,3 +57,23 @@ GT.add(3, 'pm', [
   ['Remaja boleh menyumbang kepada kesejahteraan negara dengan', ['menguasai ilmu dan menjadi warganegara berguna', 'menghabiskan masa di jalanan', 'mengabaikan pelajaran', 'merosakkan kemudahan awam'], '', 1]
 ]]
 ]);
+GT.more(3, 'pm', {
+1: [{d: 'table', cap: 'Bentuk rasuah (Akta SPRM 2009)', h: ['Bentuk', 'Contoh'], r: [['Meminta/menerima suapan', 'pegawai minta wang untuk luluskan lesen'], ['Menawar/memberi suapan', 'beri wang supaya saman dibatalkan'], ['Tuntutan palsu', 'claim perjalanan yang tidak dibuat'], ['Salah guna kuasa', 'beri kontrak kepada keluarga']]}, {d: 'box', t: 'Hukuman rasuah', b: ['Penjara sehingga 20 tahun', 'Denda ≥ 5 kali nilai suapan atau RM10 000', 'Lapor: SPRM 1-800-88-6000']}],
+3: [{d: 'icons', cap: 'Ciri negara sejahtera', items: [['🕊️', 'Aman'], ['⚖️', 'Adil'], ['📈', 'Ekonomi kukuh'], ['🤝', 'Rakyat bersatu']]}],
+add: [
+  ['Kepenggunaan dan Hak Pengguna', [
+    'Pengguna bijak membuat keputusan pembelian secara rasional dan mengetahui hak mereka.',
+    {d: 'table', cap: 'Hak pengguna', h: ['Hak', 'Maksud'], r: [['Keperluan asas', 'makanan, pakaian, tempat tinggal'], ['Keselamatan', 'barang tidak membahayakan'], ['Maklumat', 'label & harga jelas'], ['Memilih', 'pelbagai pilihan harga'], ['Bersuara', 'didengar oleh pihak berkuasa'], ['Ganti rugi', 'pampasan untuk barang rosak'], ['Pendidikan pengguna', 'tahu hak & tanggungjawab'], ['Alam sekitar sihat', 'persekitaran selamat']]},
+    {d: 'flow', cap: 'Membuat aduan pengguna', items: ['Simpan resit', 'Rujuk peniaga', 'Aduan KPDN (e-Aduan)', 'Tribunal Tuntutan Pengguna (≤ RM50 000)']},
+    'Akta Perlindungan Pengguna 1999 melindungi pengguna daripada penipuan.',
+    '💡 Bandingkan harga per unit: RM5.00/500 g lebih murah daripada RM3.50/300 g.'
+  ], [
+    ['Akta yang melindungi pengguna di Malaysia ialah', ['Akta Perlindungan Pengguna 1999', 'Akta Kanak-kanak 2001', 'Akta Pendidikan 1996', 'Akta Hak Cipta 1987'], ''],
+    ['Bukti utama untuk membuat aduan ialah', ['resit pembelian', 'gambar diri', 'kad pelajar', 'surat jemputan'], ''],
+    ['Tribunal Tuntutan Pengguna mendengar tuntutan sehingga', ['RM50 000', 'RM500', 'RM1 juta', 'tiada had'], ''],
+    ['Hak mendapat label harga yang jelas ialah hak', ['maklumat', 'memilih', 'ganti rugi', 'bersuara'], ''],
+    ['Pek A: RM5.00 untuk 500 g. Pek B: RM3.50 untuk 300 g. Pilihan lebih jimat ialah', ['Pek A', 'Pek B', 'sama harga', 'tidak dapat ditentukan'], 'A = RM1.00/100 g, B ≈ RM1.17/100 g.', 1],
+    ['Siti membeli pengering rambut yang mengeluarkan percikan api. Tindakan terbaik ialah', ['berhenti guna dan buat aduan dengan resit kepada peniaga/KPDN', 'terus menggunakannya', 'membuangnya tanpa aduan', 'menjual kepada orang lain'], '', 1]
+  ]]
+]
+});

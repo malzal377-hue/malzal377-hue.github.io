@@ -61,3 +61,23 @@ GT.add(3, 'pjk', [
   ['Rakan diugut supaya menghantar gambar peribadi. Tindakan terbaik ialah', ['simpan bukti, jangan hantar, laporkan kepada ibu bapa/polis', 'hantar supaya ugutan berhenti', 'padam semua bukti', 'merahsiakan'], '', 1]
 ]]
 ]);
+GT.more(3, 'pjk', {
+0: [{d: 'box', t: 'Zon latihan kadar nadi', b: ['Kadar nadi maksimum = 220 − umur', 'Umur 15 → 205 dpm', 'Zon sasaran 60–80% → 123–164 dpm']}, {d: 'line', cap: 'Kesan latihan 8 minggu ke atas nadi rehat', xl: 'Minggu', yl: 'Nadi rehat (dpm)', xr: [0, 8], yr: [60, 85], series: [{n: 'Nadi rehat', p: [[0, 80], [2, 78], [4, 75], [6, 72], [8, 70]]}]}],
+2: [{d: 'icons', cap: 'Aktiviti rekreasi luar', items: [['⛺', 'Perkhemahan'], ['🧗', 'Mendaki'], ['🧭', 'Orienteering'], ['🛶', 'Berkayak']]}, {d: 'table', cap: 'Simbol peta orienteering', h: ['Warna', 'Maksud'], r: [['Hitam', 'binaan, laluan, batu'], ['Biru', 'air'], ['Hijau', 'tumbuhan tebal'], ['Coklat', 'kontur'], ['Kuning', 'kawasan lapang']]}],
+add: [
+  ['Bahaya Penyalahgunaan Bahan', [
+    {d: 'table', cap: 'Bahan dan kesan', h: ['Bahan', 'Kandungan', 'Kesan'], r: [['Rokok', 'nikotin, tar, CO', 'kanser paru-paru, penyakit jantung'], ['Vape', 'nikotin, logam berat', 'kecederaan paru-paru (EVALI), ketagihan'], ['Alkohol', 'etanol', 'kerosakan hati, kemalangan'], ['Dadah (syabu)', 'metamfetamin', 'halusinasi, kerosakan otak']]},
+    {d: 'flow', cap: 'Kitaran ketagihan', items: ['Cuba (tekanan rakan)', 'Guna berulang', 'Toleransi meningkat', 'Ketagihan', 'Gejala tarikan']},
+    {d: 'icons', cap: 'Kemahiran menolak', items: [['🙅', 'Katakan "Tidak" dengan tegas'], ['🚶', 'Beredar'], ['🔄', 'Tukar topik'], ['👨‍👩‍👧', 'Pilih rakan positif']]},
+    'Bantuan: AADK (Agensi Antidadah Kebangsaan), talian 1800-88-1001.',
+    '💡 Akta Kawalan Produk Merokok demi Kesihatan Awam 2024 melarang jualan rokok & vape kepada bawah 18 tahun.'
+  ], [
+    ['Bahan ketagihan dalam rokok ialah', ['nikotin', 'tar', 'karbon dioksida', 'oksigen'], ''],
+    ['Organ yang paling terjejas akibat alkohol ialah', ['hati', 'kulit', 'rambut', 'kuku'], ''],
+    ['Agensi yang membantu penagih dadah ialah', ['AADK', 'JPJ', 'LHDN', 'PERKESO'], ''],
+    ['Toleransi bermaksud', ['memerlukan dos lebih tinggi untuk kesan sama', 'berhenti terus', 'tidak suka bahan', 'alahan'], ''],
+    ['Rakan mendesak Amir mencuba vape "sekali sahaja". Tindak balas terbaik ialah', ['menolak dengan tegas dan beredar', 'mencuba supaya tidak dipulaukan', 'membeli sendiri', 'merakam video'], '', 1],
+    ['Mengapa remaja lebih mudah ketagih nikotin berbanding dewasa?', ['otak remaja masih berkembang dan lebih sensitif', 'remaja lebih kuat', 'nikotin tidak memberi kesan pada dewasa', 'remaja tidur lebih'], '', 1]
+  ]]
+]
+});

@@ -60,3 +60,24 @@ GT.add(3, 'psv', [
   ['Kritikan terbaik pada peringkat penilaian ialah', ['"Karya ini berjaya menyampaikan mesej alam sekitar melalui kontra warna yang kuat."', '"Ada pokok."', '"Pelukis tinggal di Ipoh."', '"Saya tidak suka warna biru."'], '', 1]
 ]]
 ]);
+GT.more(3, 'psv', {
+0: [{d: 'icons', cap: 'Elemen komunikasi visual', items: [['🔣', 'Simbol / ikon'], ['🖼️', 'Imej'], ['🔤', 'Tipografi'], ['🎨', 'Warna']]}],
+1: [{d: 'table', cap: 'Format imej digital', h: ['Format', 'Jenis', 'Kegunaan'], r: [['JPEG', 'raster, termampat', 'foto'], ['PNG', 'raster, lutsinar', 'logo, grafik web'], ['SVG', 'vektor', 'ikon boleh skala'], ['GIF', 'raster, animasi ringkas', 'animasi kecil']]}, {d: 'venn', cap: 'Raster vs vektor', a: 'Raster', b: 'Vektor', ao: 'Piksel, pecah bila besar', ab: 'Imej digital', bo: 'Matematik, skala tanpa kabur'}],
+2: [{d: 'table', cap: 'Ciri rumah tradisional Melayu', h: ['Ciri', 'Fungsi'], r: [['Bertiang tinggi', 'elak banjir & binatang buas'], ['Bumbung curam', 'air hujan cepat mengalir'], ['Tingkap banyak', 'pengudaraan semula jadi'], ['Ukiran kerawang', 'estetika & pengudaraan']]}],
+add: [
+  ['Animasi Asas', [
+    'Animasi ialah ilusi gerakan daripada siri imej yang dimainkan berturutan.',
+    {d: 'table', cap: 'Jenis animasi', h: ['Jenis', 'Teknik', 'Contoh'], r: [['2D tradisional', 'lukis setiap bingkai', 'Upin & Ipin (awal)'], ['Stop motion', 'gerak objek & foto', 'animasi tanah liat'], ['3D', 'model komputer', 'Ejen Ali'], ['Flipbook', 'lukisan di tepi buku', 'projek kelas']]},
+    {d: 'box', t: 'Kadar bingkai', b: ['24 fps = filem', '12 fps = animasi ringkas', '10 saat × 12 fps = 120 lukisan']},
+    {d: 'flow', cap: 'Proses penghasilan animasi', items: ['Idea & skrip', 'Papan cerita (storyboard)', 'Reka watak', 'Animasi', 'Suara & muzik', 'Suntingan']},
+    '💡 Prinsip "squash and stretch" menjadikan gerakan lebih hidup.'
+  ], [
+    ['Siri lakaran yang merancang adegan animasi ialah', ['papan cerita', 'palet', 'kanvas', 'arca'], ''],
+    ['Animasi menggerakkan objek sedikit demi sedikit dan mengambil foto ialah', ['stop motion', '3D', 'tipografi', 'kolaj'], ''],
+    ['fps bermaksud', ['bingkai sesaat', 'fail per saat', 'fon per skrin', 'foto per siri'], ''],
+    ['Contoh animasi 3D tempatan ialah', ['Ejen Ali', 'Wayang kulit', 'Batik', 'Songket'], ''],
+    ['Animasi 5 saat pada 12 fps memerlukan', ['60 bingkai', '17 bingkai', '120 bingkai', '12 bingkai'], '5 × 12.', 1],
+    ['Gerakan bola melantun kelihatan kaku. Penambahbaikan terbaik ialah', ['gunakan prinsip squash and stretch', 'kurangkan bingkai kepada 2', 'buang latar', 'tukar warna bola'], '', 1]
+  ]]
+]
+});

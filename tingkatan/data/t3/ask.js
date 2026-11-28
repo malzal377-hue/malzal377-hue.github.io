@@ -63,3 +63,25 @@ GT.add(3, 'ask', [
   ['Langkah paling berkesan mencegah akaun digodam walaupun kata laluan bocor ialah', ['mengaktifkan pengesahan dua faktor (2FA)', 'menggunakan kata laluan pendek', 'berkongsi kata laluan', 'mematikan antivirus'], '', 1]
 ]]
 ]);
+GT.more(3, 'ask', {
+0: [{d: 'box', t: 'Senarai (list) Python', b: ['markah = [70, 85, 60]', 'markah[0] → 70', 'markah.append(90)', 'len(markah) → 4']}, {d: 'box', t: 'Fungsi', b: ['def luas(p, l):', '    return p * l', 'print(luas(4, 5))  # 20']}],
+1: [{d: 'table', cap: 'Perbandingan algoritma', h: ['Algoritma', 'Cara', 'Syarat'], r: [['Carian linear', 'semak satu demi satu', 'tiada'], ['Carian perduaan', 'bahagi dua berulang', 'data mesti diisih'], ['Isihan buih', 'tukar pasangan bersebelahan', '—'], ['Isihan pilihan', 'pilih terkecil, letak di depan', '—']]}, {d: 'bar', cap: 'Bilangan perbandingan maksimum untuk 1000 data', unit: 'perbandingan', data: [['Carian linear', 1000], ['Carian perduaan', 10]]}],
+2: [{d: 'table', cap: 'Contoh jadual pangkalan data MURID', h: ['ID (kunci primer)', 'Nama', 'Kelas', 'Umur'], r: [['M001', 'Aina', '3A', '15'], ['M002', 'Ben', '3B', '15'], ['M003', 'Chandra', '3A', '15']]}, {d: 'box', t: 'SQL asas', b: ['SELECT Nama FROM MURID WHERE Kelas = \'3A\';', '→ Aina, Chandra']}],
+add: [
+  ['Pengkomputeran Awan dan Data Raya', [
+    '**Pengkomputeran awan**: menggunakan sumber pengkomputeran (storan, perisian) melalui Internet.',
+    {d: 'table', cap: 'Model perkhidmatan awan', h: ['Model', 'Maksud', 'Contoh'], r: [['SaaS', 'perisian melalui Internet', 'Google Docs, Gmail'], ['PaaS', 'platform pembangunan', 'Google App Engine'], ['IaaS', 'infrastruktur (pelayan, storan)', 'AWS EC2']]},
+    {d: 'icons', cap: '3V Data raya', items: [['📦', 'Volume', 'jumlah sangat besar'], ['⚡', 'Velocity', 'dijana pantas'], ['🧩', 'Variety', 'pelbagai jenis']]},
+    {d: 'bar', cap: 'Anggaran data dunia dijana (zetabait)', unit: 'ZB', data: [['2015', 15], ['2018', 33], ['2020', 64], ['2025', 180]]},
+    'Kelebihan awan: capai di mana-mana, kongsi mudah, sandaran automatik. Kelemahan: perlu Internet, isu privasi.',
+    '💡 1 zetabait = 1 bilion terabait.'
+  ], [
+    ['Google Docs ialah contoh', ['SaaS', 'IaaS', 'PaaS', 'perkakasan'], ''],
+    ['Antara 3V data raya ialah', ['Volume', 'Virus', 'Visual', 'Voltan'], ''],
+    ['Kelemahan pengkomputeran awan ialah', ['memerlukan sambungan Internet', 'tidak boleh dikongsi', 'tiada storan', 'hanya untuk satu komputer'], ''],
+    ['Carian perduaan memerlukan data', ['diisih', 'rawak', 'berulang', 'kosong'], ''],
+    ['Sekolah mahu murid menyiapkan tugasan bersama dari rumah. Penyelesaian terbaik ialah', ['dokumen awan yang dikongsi', 'pemacu pena', 'cetakan kertas', 'CD-ROM'], '', 1],
+    ['Berapakah perbandingan maksimum carian perduaan untuk 1024 data?', ['10', '1024', '512', '100'], '2¹⁰ = 1024.', 1]
+  ]]
+]
+});

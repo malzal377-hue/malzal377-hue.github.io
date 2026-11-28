@@ -61,3 +61,24 @@ GT.add(3, 'rbt', [
   ['Sistem siram pokok automatik yang menyiram hanya apabila tanah kering ialah sistem gelung', ['tertutup kerana menggunakan maklum balas penderia kelembapan', 'terbuka kerana menggunakan pemasa', 'manual', 'tiada'], '', 1]
 ]]
 ]);
+GT.more(3, 'rbt', {
+0: [{d: 'flow', cap: 'Pengkomersialan produk', items: ['Idea & prototaip', 'Kajian pasaran', 'Paten / harta intelek', 'Pengeluaran', 'Pemasaran', 'Jualan']}, {d: 'box', t: 'Kos & harga jualan', b: ['Kos seunit = (kos bahan + kos buruh + overhed) ÷ unit', 'Harga jualan = kos seunit + margin untung', 'Cth: kos RM8, untung 25% → RM10']}],
+1: [{d: 'table', cap: 'Ukuran antropometri meja belajar (anggaran remaja)', h: ['Ukuran', 'Nilai'], r: [['Tinggi tempat duduk', '40–45 cm'], ['Tinggi meja', '65–75 cm'], ['Jarak mata ke skrin', '50–70 cm'], ['Sudut lutut', '≈ 90°']]}],
+3: [{d: 'flow', cap: 'Sistem kawalan', items: ['Input (sensor)', 'Proses (mikropengawal)', 'Output (motor/LED)', 'Suap balik']}, {d: 'table', cap: 'Sistem gelung terbuka vs tertutup', h: ['Ciri', 'Terbuka', 'Tertutup'], r: [['Suap balik', 'tiada', 'ada'], ['Contoh', 'pembakar roti bermasa', 'penyaman udara bertermostat'], ['Ketepatan', 'rendah', 'tinggi']]}],
+add: [
+  ['Pengenalan Internet Pelbagai Benda (IoT)', [
+    '**IoT**: peranti fizikal yang bersambung ke Internet untuk menghantar dan menerima data.',
+    {d: 'flow', cap: 'Seni bina IoT', items: ['Sensor (suhu, kelembapan)', 'Mikropengawal (cth. ESP32)', 'Wi-Fi / Internet', 'Awan (data)', 'Aplikasi telefon']},
+    {d: 'icons', cap: 'Aplikasi IoT', items: [['🏠', 'Rumah pintar', 'lampu & kunci'], ['🌱', 'Pertanian pintar', 'siraman automatik'], ['🚗', 'Pengangkutan', 'tempat letak kereta pintar'], ['⌚', 'Kesihatan', 'jam pintar']]},
+    {d: 'table', cap: 'Sensor lazim', h: ['Sensor', 'Mengesan'], r: [['DHT11', 'suhu & kelembapan'], ['LDR', 'cahaya'], ['PIR', 'pergerakan'], ['Ultrasonik', 'jarak'], ['Kelembapan tanah', 'air tanah']]},
+    '💡 Keselamatan IoT: tukar kata laluan lalai peranti dan kemas kini perisian.'
+  ], [
+    ['IoT bermaksud', ['Internet Pelbagai Benda', 'Internet Sahaja', 'Input Output Teknologi', 'Imej Optik Terus'], ''],
+    ['Sensor yang mengesan pergerakan ialah', ['PIR', 'LDR', 'DHT11', 'termistor'], ''],
+    ['Peranti yang memproses data sensor ialah', ['mikropengawal', 'bateri', 'wayar', 'perintang'], ''],
+    ['Contoh aplikasi IoT dalam pertanian ialah', ['siraman automatik berdasarkan kelembapan tanah', 'cangkul', 'baja organik', 'pagar kayu'], ''],
+    ['Sistem siraman IoT menyiram walaupun hujan. Penambahbaikan terbaik ialah', ['tambah sensor kelembapan tanah atau hujan sebagai suap balik', 'buang sensor', 'siram dua kali', 'matikan Wi-Fi'], '', 1],
+    ['Kamera IoT rumah diceroboh penggodam. Punca paling mungkin ialah', ['kata laluan lalai tidak ditukar', 'kamera terlalu kecil', 'cahaya terlalu terang', 'kamera warna hitam'], '', 1]
+  ]]
+]
+});

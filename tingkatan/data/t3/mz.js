@@ -59,3 +59,23 @@ GT.add(3, 'mz', [
   ['Pelajar menggunakan muzik rancak berlirik semasa mengulang kaji dan sukar fokus. Cadangan terbaik ialah', ['menggunakan muzik instrumental perlahan atau senyap', 'menguatkan lagi muzik', 'menyanyi bersama', 'menonton video muzik'], '', 1]
 ]]
 ]);
+GT.more(3, 'mz', {
+0: [{d: 'table', cap: 'Kord primer dalam C major', h: ['Kord', 'Not', 'Darjah'], r: [['C', 'C – E – G', 'I (tonik)'], ['F', 'F – A – C', 'IV (subdominan)'], ['G', 'G – B – D', 'V (dominan)']]}],
+2: [{d: 'table', cap: 'Muzik dunia', h: ['Muzik', 'Asal', 'Ciri'], r: [['Gamelan', 'Indonesia/Malaysia', 'idiofon gangsa'], ['Flamenco', 'Sepanyol', 'gitar, tepukan'], ['Samba', 'Brazil', 'perkusi rancak'], ['Taiko', 'Jepun', 'gendang besar'], ['Raga', 'India', 'sitar, tabla']]}],
+add: [
+  ['Bentuk dan Struktur Lagu', [
+    'Bentuk muzik ialah susunan bahagian dalam sesebuah lagu.',
+    {d: 'table', cap: 'Bentuk lagu', h: ['Bentuk', 'Susunan', 'Contoh'], r: [['Binari', 'A B', 'lagu rakyat pendek'], ['Ternari', 'A B A', 'Twinkle Twinkle'], ['Rondo', 'A B A C A', 'Für Elise'], ['Lagu popular', 'Verse – Chorus – Verse – Chorus – Bridge – Chorus', 'lagu radio']]},
+    {d: 'flow', cap: 'Struktur lagu popular', items: ['Intro', 'Verse', 'Pre-chorus', 'Chorus', 'Bridge', 'Outro']},
+    'Chorus biasanya mengandungi tajuk lagu dan melodi paling mudah diingat (hook).',
+    '💡 Kenal pasti bentuk dengan mendengar bahagian yang berulang.'
+  ], [
+    ['Bentuk ternari ialah', ['A B A', 'A B', 'A B A C A', 'A A A'], ''],
+    ['Bahagian lagu popular yang paling diulang ialah', ['chorus', 'intro', 'bridge', 'outro'], ''],
+    ['Bentuk rondo mempunyai tema', ['A yang kembali berulang kali', 'tiada ulangan', 'B sahaja', 'dua bahagian sahaja'], ''],
+    ['Bahagian yang memberi kelainan sebelum chorus akhir ialah', ['bridge', 'verse pertama', 'intro', 'tajuk'], ''],
+    ['Lagu dengan susunan A B A C A B A ialah bentuk', ['rondo', 'binari', 'ternari', 'strofik'], '', 1],
+    ['Penggubah mahu lagu kempen mudah diingat. Strategi terbaik ialah', ['chorus pendek berulang dengan hook menarik', 'tiada ulangan', 'lirik panjang tanpa melodi', 'tempo berubah setiap bar'], '', 1]
+  ]]
+]
+});
