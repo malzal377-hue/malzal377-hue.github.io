@@ -1,0 +1,63 @@
+GT.add(5, 'psi', [
+['Qawa\'id Fiqhiyyah (Kaedah Fiqh)', [
+  'Lima kaedah utama:',
+  '1. **الأمور بمقاصدها** — setiap perkara dinilai berdasarkan niat.',
+  '2. **اليقين لا يزال بالشك** — keyakinan tidak hilang dengan keraguan (ragu sudah berwuduk atau belum).',
+  '3. **المشقة تجلب التيسير** — kesukaran membawa kemudahan (jamak qasar, tayamum).',
+  '4. **الضرر يزال** — kemudaratan mesti dihapuskan.',
+  '5. **العادة محكمة** — adat boleh dijadikan hukum (jika tidak bercanggah syarak).',
+  '💡 Kaedah fiqh membantu menyelesaikan masalah baharu secara konsisten.'
+], [
+  ['Kaedah "kesukaran membawa kemudahan" menjadi asas kepada', ['solat jamak dan qasar bagi musafir', 'pengharaman riba', 'kewajipan zakat', 'larangan judi'], ''],
+  ['Seseorang yakin telah berwuduk tetapi ragu sama ada batal. Hukumnya', ['wuduknya kekal sah', 'wajib berwuduk semula', 'solat batal', 'perlu mandi wajib'], 'Keyakinan tidak hilang dengan keraguan.'],
+  ['Kaedah "adat boleh dijadikan hukum" dipanggil', ['al-\'adah muhakkamah', 'al-umur bi maqasidiha', 'al-darar yuzal', 'al-yaqin la yuzal'], ''],
+  ['Kaedah yang menilai perbuatan berdasarkan niat ialah', ['al-umur bi maqasidiha', 'al-masyaqqah tajlib al-taysir', 'al-darar yuzal', 'al-\'adah muhakkamah'], ''],
+  ['Kerajaan mengharamkan pembinaan kilang di kawasan tadahan air kerana mencemarkan bekalan air. Kaedah fiqh yang berkaitan ialah', ['kemudaratan mesti dihapuskan', 'adat boleh dijadikan hukum', 'keyakinan tidak hilang dengan syak', 'niat menentukan amalan'], '', 1],
+  ['Kadar mas kahwin berbeza mengikut negeri berdasarkan amalan setempat. Ini selaras dengan kaedah', ['adat boleh dijadikan hukum', 'kemudaratan dihapuskan', 'kesukaran membawa kemudahan', 'niat'], '', 1]
+]],
+['Muamalat Kontemporari', [
+  'Produk kewangan Islam: **tawarruq** (pembiayaan peribadi), **bai\' bithaman ajil (BBA)** — jualan harga tangguh (rumah), **ijarah thumma al-bai\'** (sewa beli kenderaan), **musyarakah mutanaqisah** (perkongsian berkurang — rumah).',
+  '**Sukuk**: sijil pelaburan patuh syariah; Malaysia peneraju dunia.',
+  '**Takaful**: am & keluarga; prinsip tabarru\' (derma).',
+  'E-dagang menurut Islam: akad jelas, barang jelas, tiada gharar, khiyar.',
+  'Mata wang kripto: isu syariah — gharar, spekulasi; rujuk Majlis Penasihat Syariah.',
+  '💡 Majlis Penasihat Syariah (Bank Negara & Suruhanjaya Sekuriti) menentukan patuh syariah produk kewangan.'
+], [
+  ['Pembiayaan kenderaan secara Islam biasanya menggunakan akad', ['ijarah thumma al-bai\'', 'riba', 'maisir', 'qard sahaja'], ''],
+  ['Prinsip asas takaful ialah', ['tabarru\' (derma) dan saling membantu', 'riba', 'perjudian', 'monopoli'], ''],
+  ['Badan yang menentukan produk kewangan patuh syariah di Malaysia ialah', ['Majlis Penasihat Syariah', 'SPR', 'JPJ', 'Majlis Daerah'], ''],
+  ['Perkongsian pemilikan rumah yang beransur berkurang dipanggil', ['musyarakah mutanaqisah', 'wadiah', 'rahn', 'hibah'], ''],
+  ['Membeli barang dalam talian tanpa maklumat jelas tentang keadaan barang mengandungi unsur', ['gharar', 'zakat', 'takaful', 'wakaf'], '', 1],
+  ['Pelaburan "pasti untung 50% sebulan" yang dipromosi di media sosial perlu dielakkan kerana', ['berkemungkinan penipuan dan mengandungi unsur gharar/riba', 'patuh syariah', 'diluluskan Bank Negara', 'berisiko rendah'], '', 1]
+]],
+['Jinayah dan Kehakiman Islam', [
+  '**Jinayah**: hudud (zina, qazaf, minum arak, mencuri, rompakan, murtad, bughah), **qisas** (balasan setimpal — bunuh, cedera; boleh diganti **diat**), **takzir** (budi bicara hakim).',
+  'Syarat sabitan hudud ketat: saksi, pengakuan, keraguan menggugurkan hudud.',
+  'Tujuan: keadilan, pencegahan, pemulihan, menjaga maqasid syariah.',
+  '**Kehakiman Islam**: hakim (qadi) adil, berilmu; prinsip bukti (bayyinah), sumpah.',
+  'Di Malaysia: **Mahkamah Syariah** (negeri) — kekeluargaan, harta pusaka, kesalahan jenayah syariah (takzir).',
+  '💡 Kaedah: "Gugurkan hudud dengan keraguan".'
+], [
+  ['Hukuman balas setimpal bagi kesalahan membunuh dipanggil', ['qisas', 'takzir', 'hudud', 'kafarah'], ''],
+  ['Pampasan yang dibayar sebagai ganti qisas dipanggil', ['diat', 'mahar', 'zakat', 'nafkah'], ''],
+  ['Mahkamah Syariah di Malaysia berada di bawah bidang kuasa', ['negeri', 'Persekutuan sepenuhnya', 'antarabangsa', 'majlis daerah'], ''],
+  ['Menuduh orang berzina tanpa bukti dipanggil', ['qazaf', 'bughah', 'riddah', 'takzir'], ''],
+  ['Mengapakah Islam menetapkan syarat ketat untuk sabitan hudud?', ['Untuk memastikan keadilan dan mengelak hukuman ke atas orang tidak bersalah', 'Supaya hudud tidak pernah dilaksanakan', 'Kerana hudud tidak penting', 'Untuk melindungi penjenayah'], '', 1],
+  ['Keluarga mangsa memaafkan pembunuh dan menerima diat. Hukumannya', ['qisas gugur dan diganti diat', 'qisas tetap wajib', 'pembunuh dibebaskan tanpa apa-apa', 'kes dibawa ke mahkamah sivil sahaja'], '', 1]
+]],
+['Siyasah Syar\'iyyah dan Hubungan Antarabangsa', [
+  '**Siyasah syar\'iyyah**: pengurusan negara berasaskan maslahat dalam batas syarak.',
+  'Prinsip: keadilan, syura, amanah, maslahah, persamaan di sisi undang-undang.',
+  'Hubungan antarabangsa: keamanan, perjanjian ditepati, larangan menzalimi.',
+  'Perang hanya untuk mempertahankan diri; etika perang (tidak membunuh wanita, kanak-kanak, warga emas, merosakkan tanaman).',
+  'Malaysia: peranan dalam OIC, bantuan kemanusiaan.',
+  '💡 Perjanjian Hudaibiyah menunjukkan keutamaan perdamaian dalam Islam.'
+], [
+  ['Pengurusan negara berasaskan maslahat dalam batas syarak dipanggil', ['siyasah syar\'iyyah', 'fiqh ibadah', 'tasawuf', 'faraid'], ''],
+  ['Etika perang dalam Islam melarang', ['membunuh wanita dan kanak-kanak', 'mempertahankan diri', 'berunding damai', 'menepati perjanjian'], ''],
+  ['Pertubuhan negara-negara Islam yang dianggotai Malaysia ialah', ['OIC', 'NATO', 'EU', 'NAFTA'], ''],
+  ['Contoh awal perjanjian damai dalam sejarah Islam ialah', ['Perjanjian Hudaibiyah', 'Perjanjian Pangkor', 'Perjanjian Paris', 'Perjanjian Bangkok'], ''],
+  ['Kerajaan menetapkan had laju di jalan raya demi keselamatan nyawa. Asas siyasah syar\'iyyah yang digunakan ialah', ['maslahah (kepentingan umum)', 'riba', 'ihtikar', 'qazaf'], '', 1],
+  ['Bantuan kemanusiaan Malaysia kepada mangsa perang tanpa mengira agama menggambarkan prinsip Islam', ['rahmat kepada sekalian alam', 'pengasingan', 'permusuhan', 'kepentingan diri'], '', 1]
+]]
+]);

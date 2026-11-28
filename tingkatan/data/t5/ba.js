@@ -1,0 +1,61 @@
+GT.add(5, 'ba', [
+['الْعَدَدُ وَالْمَعْدُوْدُ (Bilangan dan Bendanya)', [
+  'Bilangan 3–10 **berlawanan jantina** dengan ma\'dud (benda yang dibilang) dan ma\'dud jamak majrur: ثَلَاثَةُ كُتُبٍ (3 buku), ثَلَاثُ طَالِبَاتٍ.',
+  'Bilangan 1 & 2 sebagai sifat, **sama jantina**: كِتَابٌ وَاحِدٌ، طَالِبَتَانِ اثْنَتَانِ.',
+  'Bilangan 11–99: ma\'dud **mufrad mansub**: عِشْرُوْنَ طَالِبًا.',
+  'Bilangan 100, 1000: ma\'dud mufrad majrur: مِائَةُ رِيَالٍ.',
+  'Bilangan tertib: الْأَوَّلُ، الثَّانِيْ، الثَّالِثُ (pertama, kedua, ketiga).',
+  '💡 Kaedah ringkas: 3–10 berlawanan jantina dengan mufrad benda.'
+], [
+  ['Ungkapan yang betul bagi "tiga buku" ialah', ['ثَلَاثَةُ كُتُبٍ', 'ثَلَاثُ كُتُبٍ', 'ثَلَاثَةُ كِتَابٌ', 'ثَلَاثَةٌ كُتُبًا'], 'Kitab mudhakkar → bilangan muannath.'],
+  ['"عِشْرُوْنَ طَالِبًا" bermaksud', ['20 pelajar', '12 pelajar', '200 pelajar', '2 pelajar'], ''],
+  ['Selepas bilangan 11–99, ma\'dud berbentuk', ['mufrad mansub', 'jamak majrur', 'mufrad marfu\'', 'jamak mansub'], ''],
+  ['"الثَّالِثُ" bermaksud', ['ketiga', 'tiga', 'tiga puluh', 'sepertiga'], ''],
+  ['Pilih ungkapan yang betul bagi "lima pelajar perempuan".', ['خَمْسُ طَالِبَاتٍ', 'خَمْسَةُ طَالِبَاتٍ', 'خَمْسُ طَالِبَةً', 'خَمْسَةٌ طَالِبَاتٌ'], '', 1],
+  ['Terjemahan "Di dalam kelas ada lima belas meja" yang betul ialah', ['فِي الْفَصْلِ خَمْسَةَ عَشَرَ مَكْتَبًا', 'فِي الْفَصْلِ خَمْسَةُ مَكَاتِبَ', 'فِي الْفَصْلِ خَمْسُوْنَ مَكْتَبٌ', 'فِي الْفَصْلِ خَمْسَ عَشْرَةَ مَكْتَبٍ'], '', 1]
+]],
+['الْمَصَادِرُ وَالْأَفْعَالُ الْمَزِيْدَةُ (Kata Terbitan)', [
+  'Fi\'il **mujarrad** (3 huruf asal — كَتَبَ) dan **mazid** (ditambah huruf — أَكْرَمَ، عَلَّمَ، تَعَلَّمَ، اِسْتَخْدَمَ).',
+  '**Masdar** (kata nama terbitan): كِتَابَةٌ (penulisan), تَعْلِيْمٌ (pendidikan), اِسْتِخْدَامٌ (penggunaan).',
+  '**Isim fa\'il** (pelaku): كَاتِبٌ (penulis), مُعَلِّمٌ (guru). **Isim maf\'ul** (yang dikenai): مَكْتُوْبٌ (yang ditulis).',
+  '**Isim makan** (tempat): مَكْتَبٌ (pejabat), مَدْرَسَةٌ (sekolah), مَلْعَبٌ (padang).',
+  'Kenal pasti kata dasar (جَذْرٌ) untuk mencari makna dalam kamus.',
+  '💡 Wazan مَفْعَلٌ/مَفْعَلَةٌ menunjukkan tempat.'
+], [
+  ['"مَلْعَبٌ" bermaksud', ['padang/tempat bermain', 'pemain', 'permainan', 'bermain'], ''],
+  ['Isim fa\'il bagi كَتَبَ ialah', ['كَاتِبٌ', 'مَكْتُوْبٌ', 'كِتَابَةٌ', 'مَكْتَبٌ'], ''],
+  ['Masdar bagi عَلَّمَ ialah', ['تَعْلِيْمٌ', 'عِلْمٌ', 'مُعَلِّمٌ', 'تَعَلُّمٌ'], ''],
+  ['"مَكْتُوْبٌ" ialah', ['isim maf\'ul (yang ditulis)', 'isim fa\'il', 'isim makan', 'fi\'il'], ''],
+  ['Perkataan yang bermaksud "penggunaan" dalam ayat "___ الْحَاسُوْبِ مُفِيْدٌ" ialah', ['اِسْتِخْدَامُ', 'مُسْتَخْدِمُ', 'يَسْتَخْدِمُ', 'خَادِمٌ'], '', 1],
+  ['Kata dasar bagi "مُسْتَشْفَى" (hospital) ialah', ['ش ف ي', 'س ت ش', 'م س ت', 'ف ي س'], 'Berkait dengan شِفَاءٌ (penyembuhan).', 1]
+]],
+['الْقِرَاءَةُ الْمُتَقَدِّمَةُ (Bacaan Lanjutan)', [
+  'Teks: sejarah Islam, tokoh ilmuwan, teknologi, pelancongan Malaysia, kesihatan.',
+  'Kenal pasti idea utama (الْفِكْرَةُ الرَّئِيْسَةُ) setiap perenggan.',
+  'Fahami rujukan dhamir dan kata hubung: وَ، ثُمَّ، لٰكِنَّ (tetapi)، لِأَنَّ (kerana)، لِذٰلِكَ (oleh itu).',
+  'Menjawab soalan: benar/salah, isi tempat kosong, maksud perkataan, soalan bebas.',
+  'Menterjemah ayat dengan mengekalkan maksud, bukan perkataan demi perkataan.',
+  '💡 لٰكِنَّ menunjukkan pertentangan — maklumat selepasnya biasanya penting.'
+], [
+  ['"لٰكِنَّ" bermaksud', ['tetapi', 'kerana', 'oleh itu', 'kemudian'], ''],
+  ['"الْفِكْرَةُ الرَّئِيْسَةُ" bermaksud', ['idea utama', 'tajuk kecil', 'contoh', 'kesimpulan'], ''],
+  ['"لِذٰلِكَ" bermaksud', ['oleh itu', 'tetapi', 'walaupun', 'sebelum'], ''],
+  ['Menterjemah yang baik mengekalkan', ['maksud asal', 'susunan perkataan sahaja', 'bilangan huruf', 'tanda baca sahaja'], ''],
+  ['"كَانَ ابْنُ سِيْنَا طَبِيْبًا مَشْهُوْرًا، لِذٰلِكَ دَرَسَ الطُّلَّابُ كُتُبَهُ." Mengapa pelajar mengkaji bukunya?', ['kerana beliau doktor terkenal', 'kerana bukunya murah', 'kerana beliau guru sekolah', 'tiada sebab'], '', 1],
+  ['"يُحِبُّ أَحْمَدُ الرِّيَاضَةَ لٰكِنَّهُ لَا يَلْعَبُ كُرَةَ الْقَدَمِ." Maklumat yang betul ialah', ['Ahmad suka sukan tetapi tidak bermain bola sepak', 'Ahmad tidak suka sukan', 'Ahmad pemain bola sepak', 'Ahmad suka bola sepak sahaja'], '', 1]
+]],
+['الْكِتَابَةُ (Penulisan dan Terjemahan)', [
+  'Karangan bertajuk (موضوع): pendahuluan (مُقَدِّمَةٌ), isi (عَرْضٌ), penutup (خَاتِمَةٌ).',
+  'Surat rasmi: tarikh, penerima, salam, tajuk (الْمَوْضُوْعُ), isi, penutup وَالسَّلَامُ عَلَيْكُمْ, nama.',
+  'Ungkapan berguna: مِنَ الْمَعْرُوْفِ أَنَّ (umum mengetahui bahawa), بِالْإِضَافَةِ إِلَى ذٰلِكَ (selain itu), فِي الْخِتَامِ (akhirnya/kesimpulannya).',
+  'Semak i\'rab, jantina, bilangan sebelum menyerahkan.',
+  '💡 Ayat pendek yang betul lebih baik daripada ayat panjang yang salah tatabahasa.'
+], [
+  ['"فِي الْخِتَامِ" bermaksud', ['kesimpulannya', 'pertama', 'selain itu', 'contohnya'], ''],
+  ['Bahagian pendahuluan karangan dipanggil', ['مُقَدِّمَةٌ', 'خَاتِمَةٌ', 'عَرْضٌ', 'عُنْوَانٌ'], ''],
+  ['"بِالْإِضَافَةِ إِلَى ذٰلِكَ" bermaksud', ['selain itu', 'oleh itu', 'tetapi', 'akhirnya'], ''],
+  ['Bahagian isi karangan dipanggil', ['عَرْضٌ', 'مُقَدِّمَةٌ', 'خَاتِمَةٌ', 'تَوْقِيْعٌ'], ''],
+  ['Ayat pembuka yang paling sesuai bagi karangan tentang kepentingan ilmu ialah', ['مِنَ الْمَعْرُوْفِ أَنَّ الْعِلْمَ نُوْرٌ', 'أَيْنَ الْعِلْمُ؟', 'أَكَلْتُ الْأَرُزَّ', 'هٰذَا قَلَمٌ'], '', 1],
+  ['Pelajar menulis "الطَّالِبَاتُ مُجْتَهِدُوْنَ". Pembetulan yang tepat ialah', ['الطَّالِبَاتُ مُجْتَهِدَاتٌ', 'الطَّالِبَاتُ مُجْتَهِدٌ', 'الطَّالِبَاتِ مُجْتَهِدُوْنَ', 'الطَّالِبُ مُجْتَهِدَاتٌ'], '', 1]
+]]
+]);

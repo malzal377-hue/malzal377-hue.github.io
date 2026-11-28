@@ -1,0 +1,78 @@
+GT.add(5, 'pn', [
+['Rancangan Perniagaan', [
+  'Rancangan perniagaan: dokumen bertulis yang memperincikan matlamat, strategi dan unjuran kewangan.',
+  'Kandungan: **ringkasan eksekutif**, latar belakang perniagaan, **rancangan pemasaran** (sasaran, 4P, pesaing), **rancangan operasi** (lokasi, proses, bahan), **rancangan organisasi** (struktur, pekerja), **rancangan kewangan** (modal, unjuran aliran tunai, penyata pendapatan, titik pulang modal), lampiran.',
+  'Kegunaan: panduan pengurusan, alat kawalan, memohon pembiayaan, menarik pelabur.',
+  '**Analisis SWOT** dan **titik pulang modal** = kos tetap ÷ (harga − kos berubah seunit).',
+  '💡 Ringkasan eksekutif ditulis paling akhir walaupun diletakkan di hadapan.'
+], [
+  ['Huruf "O" dalam SWOT bermaksud', ['Opportunities (peluang)', 'Objectives', 'Operations', 'Owners'], ''],
+  ['Bahagian yang meringkaskan keseluruhan rancangan ialah', ['ringkasan eksekutif', 'lampiran', 'rancangan operasi', 'carta organisasi'], ''],
+  ['Rancangan perniagaan diperlukan bank untuk', ['menilai permohonan pembiayaan', 'menentukan cuti pekerja', 'mencetak iklan', 'membayar cukai'], ''],
+  ['Ancaman dalam SWOT ialah faktor', ['luaran', 'dalaman', 'kewangan sahaja', 'pemilik'], ''],
+  ['Kos tetap RM6 000, harga seunit RM20, kos berubah seunit RM8. Titik pulang modal ialah', ['500 unit', '300 unit', '750 unit', '200 unit'], '6 000 ÷ 12.', 1],
+  ['Kafe baharu mendapati pesaing besar akan dibuka berdekatan. Dalam SWOT, ini dikategorikan sebagai', ['ancaman', 'kekuatan', 'kelemahan', 'peluang'], '', 1]
+]],
+['Pengurusan Sumber Manusia', [
+  'Fungsi: perancangan tenaga kerja, **pengambilan** (dalaman — kenaikan pangkat; luaran — iklan, agensi, MYFutureJobs), **pemilihan** (temu duga, ujian), **orientasi**, **latihan & pembangunan**, **ganjaran** (gaji, insentif), **penilaian prestasi**.',
+  'Faedah sampingan wajib: **KWSP** (persaraan), **PERKESO** (keselamatan sosial), cuti; tambahan: insurans, bonus.',
+  'Undang-undang: **Akta Kerja 1955**, **Akta Gaji Minimum**, Akta Keselamatan dan Kesihatan Pekerjaan 1994.',
+  'Motivasi pekerja: Hierarki Maslow, pengiktirafan, persekitaran kerja.',
+  '💡 Pengambilan dalaman memotivasi pekerja sedia ada; pengambilan luaran membawa idea baharu.'
+], [
+  ['Kenaikan pangkat pekerja sedia ada ialah pengambilan', ['dalaman', 'luaran', 'kontrak', 'sementara'], ''],
+  ['Caruman simpanan persaraan pekerja dibuat kepada', ['KWSP', 'LHDN', 'SPRM', 'MARA'], ''],
+  ['Perlindungan keselamatan sosial pekerja (kemalangan kerja) diuruskan oleh', ['PERKESO', 'KWSP', 'LHDN', 'SSM'], ''],
+  ['Akta utama yang mengawal syarat pekerjaan ialah', ['Akta Kerja 1955', 'Akta Pendidikan 1996', 'Akta Hak Cipta', 'Akta Jalan'], ''],
+  ['Syarikat ingin memperkenalkan sistem komputer baharu. Langkah HR paling penting ialah', ['memberi latihan kepada pekerja', 'memecat semua pekerja', 'mengabaikan pekerja', 'menurunkan gaji'], '', 1],
+  ['Kadar pekerja berhenti kerja tinggi kerana tiada pengiktirafan. Cadangan terbaik ialah', ['memperkenalkan sistem penghargaan dan peluang kenaikan pangkat', 'menambah waktu kerja', 'mengurangkan gaji', 'mengambil pekerja asing sahaja'], '', 1]
+]],
+['Pengurusan Operasi', [
+  'Operasi: menukar **input** (bahan, buruh, modal) kepada **output** (barang/perkhidmatan).',
+  'Kaedah pengeluaran: **tempahan** (job — kek perkahwinan), **kelompok** (batch — roti), **aliran/besar-besaran** (flow — kereta).',
+  'Pemilihan lokasi: pasaran, bahan mentah, buruh, infrastruktur, insentif kerajaan.',
+  '**Kawalan kualiti**: pemeriksaan, **pengurusan kualiti menyeluruh (TQM)**, persijilan ISO, **Kaizen** (penambahbaikan berterusan).',
+  '**Kawalan inventori**: **Just-In-Time (JIT)** — bahan diterima apabila diperlukan; tahap penimbal minimum.',
+  'Teknologi: automasi, robotik, CAD/CAM, IoT.',
+  '💡 JIT mengurangkan kos penyimpanan tetapi berisiko jika bekalan terganggu.'
+], [
+  ['Sistem inventori yang menerima bahan hanya apabila diperlukan ialah', ['Just-In-Time', 'FIFO', 'LIFO', 'Kaizen'], ''],
+  ['Kaedah pengeluaran kereta di kilang besar ialah', ['aliran/besar-besaran', 'tempahan', 'kelompok', 'kraf'], ''],
+  ['Falsafah penambahbaikan berterusan dari Jepun ialah', ['Kaizen', 'JIT', 'SWOT', 'POLC'], ''],
+  ['Pensijilan kualiti antarabangsa ialah', ['ISO', 'SSM', 'KWSP', 'LHDN'], ''],
+  ['Kedai kek membuat kek mengikut reka bentuk pelanggan. Kaedah pengeluarannya ialah', ['tempahan', 'aliran', 'kelompok besar', 'automasi penuh'], '', 1],
+  ['Kilang yang mengamalkan JIT terhenti operasi apabila pelabuhan ditutup. Ini menunjukkan', ['risiko JIT apabila rantaian bekalan terganggu', 'JIT tiada kelemahan', 'kilang menyimpan stok terlalu banyak', 'pelabuhan tidak penting'], '', 1]
+]],
+['Etika, Undang-undang dan Perlindungan Pengguna', [
+  'Etika: kejujuran dalam iklan, harga berpatutan, produk selamat, timbangan tepat, persaingan sihat.',
+  '**Akta Perlindungan Pengguna 1999**: melindungi daripada iklan mengelirukan, barang tidak selamat; **Tribunal Tuntutan Pengguna** (tuntutan ≤ RM50 000, murah & cepat).',
+  '**Akta Kawalan Harga dan Antipencatutan 2011**, **Akta Perihal Dagangan 2011**, **Akta Persaingan 2010**.',
+  'Agensi: **KPDN** (Kementerian Perdagangan Dalam Negeri dan Kos Sara Hidup), FOMCA.',
+  '**Tanggungjawab sosial korporat (CSR)**.',
+  'Hak pengguna: keselamatan, maklumat, memilih, didengar, ganti rugi, pendidikan, persekitaran sihat.',
+  '💡 Pengguna boleh membuat aduan melalui aplikasi atau talian KPDN.'
+], [
+  ['Akta yang melindungi hak pengguna ialah', ['Akta Perlindungan Pengguna 1999', 'Akta Pendidikan 1996', 'Akta Kualiti Alam Sekeliling 1974', 'Akta Jenayah Komputer 1997'], ''],
+  ['Pihak yang menyelesaikan tuntutan pengguna dengan mudah dan murah ialah', ['Tribunal Tuntutan Pengguna', 'Mahkamah Persekutuan', 'Dewan Rakyat', 'SPR'], ''],
+  ['Tanggungjawab syarikat terhadap masyarakat dan alam dikenali sebagai', ['CSR', 'SWOT', 'POLC', 'KDNK'], ''],
+  ['Contoh amalan perniagaan beretika ialah', ['iklan yang jujur', 'menipu timbangan', 'menaikkan harga sesuka hati', 'menjual barang tiruan'], ''],
+  ['Pembeli mendapati mesin basuh baharu rosak dan penjual enggan menggantikannya. Tindakan terbaik ialah', ['memfailkan tuntutan di Tribunal Tuntutan Pengguna', 'membuang mesin', 'merosakkan kedai', 'berdiam diri'], '', 1],
+  ['Peniaga menaikkan harga keterlaluan semasa musim perayaan. Akta yang berkaitan ialah', ['Akta Kawalan Harga dan Antipencatutan 2011', 'Akta Hak Cipta 1987', 'Akta Kerja 1955', 'Akta Pendidikan'], '', 1]
+]],
+['Perniagaan Digital dan Global', [
+  '**E-dagang**: B2B (antara perniagaan), **B2C** (perniagaan–pengguna), **C2C** (pengguna–pengguna), B2G.',
+  'Platform: laman web sendiri, pasaran dalam talian, media sosial.',
+  'Pemasaran digital: SEO, pemasaran media sosial, influencer, e-mel, iklan berbayar.',
+  'Pembayaran: e-dompet, FPX, kad, QR DuitNow.',
+  'Risiko: penipuan, keselamatan siber, perlindungan data (**Akta PDPA 2010**).',
+  'Perniagaan antarabangsa: eksport, francais global, syarikat multinasional; agensi **MATRADE**.',
+  '💡 Perniagaan kecil boleh menembusi pasaran global melalui platform e-dagang.'
+], [
+  ['Jual beli antara perniagaan dan pengguna dalam talian dipanggil', ['B2C', 'B2B', 'C2C', 'G2G'], ''],
+  ['Pengguna menjual barang terpakai kepada pengguna lain ialah', ['C2C', 'B2B', 'B2C', 'B2G'], ''],
+  ['SEO bertujuan', ['meningkatkan kedudukan laman web dalam enjin carian', 'mengira cukai', 'mengambil pekerja', 'menyediakan imbangan duga'], ''],
+  ['Agensi yang membantu eksport Malaysia ialah', ['MATRADE', 'LHDN', 'JPJ', 'SPR'], ''],
+  ['Usahawan kerepek di kampung ingin menjual ke luar negara. Langkah paling berkesan ialah', ['menggunakan platform e-dagang dan bantuan MATRADE', 'menunggu pembeli datang', 'menjual di kedai kampung sahaja', 'menutup perniagaan'], '', 1],
+  ['Kedai dalam talian dikompromi dan data pelanggan bocor. Kesan utama ialah', ['kehilangan kepercayaan pelanggan dan tindakan undang-undang PDPA', 'jualan bertambah', 'tiada kesan', 'kos berkurang'], '', 1]
+]]
+]);

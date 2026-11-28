@@ -1,0 +1,79 @@
+GT.add(5, 'bi', [
+['Formal Writing', [
+  '**Formal letter/email**: sender\'s details, date, recipient\'s details, salutation (Dear Sir/Madam or Dear Mr Tan), subject line, purpose in first paragraph, body, polite closing.',
+  'Closings: **Yours faithfully** (Dear Sir/Madam), **Yours sincerely** (named recipient).',
+  '**Report**: title, introduction (purpose), findings with headings, recommendations, conclusion.',
+  '**Proposal**: introduction, current situation, suggestions, benefits, conclusion.',
+  '**Speech**: greet audience, introduce topic, main points, call to action, thank audience.',
+  'Avoid contractions (don\'t → do not), slang and emoticons.',
+  '💡 Use modal verbs for polite suggestions: "It would be beneficial if…".'
+], [
+  ['A formal letter beginning "Dear Sir/Madam" should end with', ['Yours faithfully,', 'Yours sincerely,', 'Love,', 'Cheers,'], ''],
+  ['A report usually includes', ['findings and recommendations', 'a greeting and a riddle', 'dialogue', 'rhymes'], ''],
+  ['Which is NOT suitable in formal writing?', ['gonna', 'therefore', 'furthermore', 'however'], ''],
+  ['A letter to "Dear Mr Lim" should end with', ['Yours sincerely,', 'Yours faithfully,', 'Bye,', 'XOXO'], ''],
+  ['Which sentence is most suitable for a proposal to the principal?', ['It would be beneficial if the school provided recycling bins in every block.', 'You must put bins now.', 'Bins are cool, right?', 'Give us bins!'], '', 1],
+  ['Which opening is best for a speech at a school assembly?', ['Good morning, Principal, teachers and fellow students.', 'Hey guys!', 'Listen up!', 'Yo, everyone.'], '', 1]
+]],
+['Advanced Grammar', [
+  '**Modals of deduction**: must (certain), might/may/could (possible), can\'t (impossible). Past: must have done, can\'t have done.',
+  '**Wish/If only**: present regret — I wish I had…; past regret — I wish I had studied…; complaint — I wish you would stop…',
+  '**Third conditional**: If + past perfect, would have + pp — If I had known, I would have helped.',
+  '**Mixed conditional**: If I had studied medicine, I would be a doctor now.',
+  '**Inversion** for emphasis: Never have I seen…; Not only did he win, but he also…; Had I known…',
+  '**Causative**: have/get something done — I had my hair cut.',
+  '💡 After "It\'s time", use past simple: It\'s time we left.'
+], [
+  ['He has been working for 12 hours. He ___ be exhausted.', ['must', 'can\'t', 'mustn\'t', 'shouldn\'t'], ''],
+  ['I wish I ___ harder for the test last week.', ['had studied', 'studied', 'study', 'would study'], ''],
+  ['If she had left earlier, she ___ the bus.', ['would have caught', 'would catch', 'will catch', 'caught'], ''],
+  ['Never ___ such a beautiful sunset.', ['have I seen', 'I have seen', 'I saw', 'did I saw'], ''],
+  ['The keys are missing. Someone ___ them by mistake.', ['might have taken', 'must take', 'can\'t take', 'should take'], 'Past possibility.', 1],
+  ['"I didn\'t take the job, so I\'m not living in Penang now." Choose the mixed conditional.', ['If I had taken the job, I would be living in Penang now.', 'If I took the job, I would have lived in Penang.', 'If I take the job, I live in Penang.', 'If I had taken the job, I will live in Penang.'], '', 1]
+]],
+['Vocabulary: Phrasal Verbs, Collocations and Word Formation', [
+  'Phrasal verbs: give up, look after, put off, carry out, come across, bring up (raise a topic/child), turn down, run out of, cut down on, look up to, put up with.',
+  'Collocations: make a decision/effort/mistake; do homework/research; take a risk/break; pay attention; raise awareness; draw a conclusion.',
+  'Word formation: decide → decision → decisive → decisively; environment → environmental → environmentally.',
+  'Prefixes: un-, dis-, mis-, over-, under-, inter-; suffixes: -tion, -ment, -ness, -ity, -ous, -ive, -ful, -less.',
+  'Formal vs informal vocabulary: obtain (get), require (need), assist (help), commence (start).',
+  '💡 Varied, precise vocabulary raises your writing band.'
+], [
+  ['The meeting was ___ until next week. (postponed)', ['put off', 'put on', 'put up', 'put out'], ''],
+  ['The scientists ___ an experiment.', ['carried out', 'carried away', 'carried on with', 'carried off'], ''],
+  ['Which collocation is correct?', ['raise awareness', 'rise awareness', 'make awareness', 'do awareness'], ''],
+  ['The adjective form of "environment" is', ['environmental', 'environmentally', 'environmentalist', 'environ'], ''],
+  ['"I can\'t ___ the noise from the construction site any longer." Choose the best phrasal verb.', ['put up with', 'look up to', 'run out of', 'bring up'], '', 1],
+  ['Which word best replaces "get" in a formal report: "Students can get information from the library"?', ['obtain', 'grab', 'snag', 'catch'], '', 1]
+]],
+['Literature Component', [
+  'Literary elements: **theme**, **plot**, **character**, **setting**, **point of view**, **conflict**, **tone & mood**.',
+  'Poetic devices: imagery, metaphor, simile, personification, alliteration, onomatopoeia, repetition, rhyme, symbolism.',
+  'Character development: how and why a character changes.',
+  'Moral values and lessons: relate to real life and current issues.',
+  'Use the **PEE** structure: Point, Evidence (quote/event), Explanation.',
+  '💡 Symbolism: an object representing a bigger idea (a dove for peace).'
+], [
+  ['"Buzz", "bang" and "splash" are examples of', ['onomatopoeia', 'metaphor', 'simile', 'irony'], ''],
+  ['A dove representing peace is an example of', ['symbolism', 'alliteration', 'rhyme', 'hyperbole'], ''],
+  ['The central idea of a literary text is its', ['theme', 'setting', 'title', 'rhyme'], ''],
+  ['"Peter Piper picked a peck" is an example of', ['alliteration', 'onomatopoeia', 'personification', 'simile'], ''],
+  ['A selfish character learns to share after losing everything. This shows', ['character development', 'static character', 'setting change', 'rhyme scheme'], '', 1],
+  ['Which answer follows PEE best?', ['The father is caring. He works two jobs to pay for his son\'s school fees, showing his sacrifice for his family.', 'The father is caring.', 'The story is about a father.', 'I like the father.'], '', 1]
+]],
+['SPM Exam Tips', [
+  '**Reading**: underline key words, find evidence lines, watch for paraphrase.',
+  '**Writing**: plan for 5 minutes, address all points, paragraph clearly, use linkers, proofread.',
+  '**Listening**: read questions before audio; predict answers; listen for signal words (however, but, actually).',
+  '**Speaking**: give extended answers (reason + example), interact with partner, stay calm.',
+  'Time management: don\'t spend too long on one question.',
+  '💡 In listening, speakers often change their minds — wait for the final answer.'
+], [
+  ['During the listening test, you should', ['read the questions before the audio starts', 'ignore the questions', 'write an essay', 'close your eyes'], ''],
+  ['A good speaking answer includes', ['a reason and an example', 'one word', 'silence', 'memorised script only'], ''],
+  ['How long should you plan an essay?', ['about 5 minutes', 'no planning', 'the whole exam', 'one minute after finishing'], ''],
+  ['In reading, the answer often uses', ['paraphrased words from the text', 'exactly the same words', 'random words', 'no words from the text'], ''],
+  ['In the listening, a speaker says "Let\'s meet at 3. Actually, make it 4." The meeting time is', ['4', '3', '3.30', 'not mentioned'], '', 1],
+  ['You have 10 minutes left and haven\'t finished your essay. The best strategy is', ['write a brief conclusion so the essay is complete', 'start a new essay', 'leave it unfinished', 'rewrite the introduction'], '', 1]
+]]
+]);

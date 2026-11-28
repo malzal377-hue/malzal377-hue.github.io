@@ -1,0 +1,62 @@
+GT.add(5, 'rc', [
+['Pemikiran Reka Bentuk dan Kreativiti Lanjutan', [
+  '**Pemikiran reka bentuk (design thinking)**: **empati → takrif → idea → prototaip → uji** (berulang).',
+  'Empati: temu bual pengguna, pemerhatian, peta empati (apa pengguna kata, fikir, buat, rasa).',
+  'Pernyataan masalah berpusat pengguna: "Bagaimana kita boleh membantu [pengguna] untuk [keperluan] kerana [wawasan]?"',
+  'Teknik idea: SCAMPER, analogi, biomimikri (reka bentuk meniru alam — Velcro daripada biji rumput, kereta api laju meniru paruh burung raja udang).',
+  'Kegagalan pantas (fail fast): uji awal, belajar, tambah baik.',
+  '💡 Biomimikri menghasilkan reka cipta yang cekap kerana alam telah "menguji" reka bentuk berjuta tahun.'
+], [
+  ['Langkah pertama pemikiran reka bentuk ialah', ['empati', 'prototaip', 'uji', 'pemasaran'], ''],
+  ['Reka bentuk yang meniru alam dipanggil', ['biomimikri', 'SCAMPER', 'ergonomik', 'antropometri'], ''],
+  ['Velcro diilhamkan daripada', ['biji rumput yang melekat pada bulu', 'sayap burung', 'sarang lebah', 'kulit ikan'], ''],
+  ['Alat untuk memahami perasaan dan pemikiran pengguna dipanggil', ['peta empati', 'carta Gantt', 'jadual kebenaran', 'pelan lantai'], ''],
+  ['Pereka menghasilkan prototaip kertas dahulu dan mengujinya dengan pengguna dalam sehari. Pendekatan ini ialah', ['fail fast — belajar awal daripada kegagalan', 'membazir masa', 'pengkomersialan', 'paten'], '', 1],
+  ['Pernyataan masalah terbaik bagi reka cipta tongkat warga emas ialah', ['Bagaimana kita boleh membantu warga emas berjalan dengan selamat di lantai licin?', 'Buat tongkat mahal', 'Tongkat warna merah', 'Jual tongkat online'], '', 1]
+]],
+['Reka Cipta Teknologi Pintar (IoT dan Automasi)', [
+  '**IoT**: peranti disambung ke Internet untuk mengumpul & menghantar data (rumah pintar, pertanian pintar).',
+  'Komponen: penderia (input), mikropengawal (ESP32, Arduino, micro:bit), penggerak (output), sambungan (Wi-Fi, Bluetooth), aplikasi/papan pemuka.',
+  'Pengaturcaraan blok (MakeCode) atau teks (C++, Python).',
+  'Contoh: sistem siram automatik, penggera banjir, kunci pintu pintar, pemantau kualiti udara.',
+  'Isu: keselamatan siber, privasi, bekalan kuasa.',
+  '💡 Sistem amaran banjir boleh menggunakan penderia ultrasonik untuk mengukur paras air dan menghantar notifikasi.'
+], [
+  ['IoT bermaksud', ['Internet of Things', 'Input Output Technology', 'Internal Operating Tool', 'Integrated Office Team'], ''],
+  ['Mikropengawal dengan Wi-Fi terbina ialah', ['ESP32', 'LED', 'LDR', 'perintang'], ''],
+  ['Penderia yang mengukur paras air tanpa sentuhan ialah', ['ultrasonik', 'termistor', 'LDR', 'mikrofon'], ''],
+  ['Isu utama peranti IoT ialah', ['keselamatan siber dan privasi', 'terlalu murah', 'terlalu berat', 'tiada kegunaan'], ''],
+  ['Sistem pemantau banjir perlu memaklumkan penduduk melalui telefon. Gabungan terbaik ialah', ['penderia ultrasonik + ESP32 + notifikasi aplikasi', 'LDR + mentol', 'buzzer sahaja', 'termistor + kipas'], '', 1],
+  ['Kunci pintu pintar digodam kerana kata laluan lalai tidak ditukar. Langkah pencegahan ialah', ['menukar kata laluan dan mengemas kini perisian tegar', 'membuang kunci', 'menggunakan kata laluan 1234', 'mematikan Wi-Fi selamanya'], '', 1]
+]],
+['Pembangunan Produk dan Ujian', [
+  'Prototaip: **low-fidelity** (kertas, kadbod) → **high-fidelity** (pencetakan 3D, bahan sebenar).',
+  'Ujian: fungsi, ketahanan, keselamatan, kebolehgunaan (uji dengan pengguna sebenar).',
+  'Rekod data ujian: jadual, graf; bandingkan dengan spesifikasi.',
+  'Penambahbaikan berdasarkan maklum balas (iterasi).',
+  'Kos pengeluaran: bahan, buruh, overhed; harga jualan = kos + margin.',
+  '💡 Ujian kebolehgunaan sering mendedahkan masalah yang tidak dijangka pereka.'
+], [
+  ['Prototaip daripada kadbod dan kertas dipanggil prototaip', ['low-fidelity', 'high-fidelity', 'akhir', 'komersial'], ''],
+  ['Ujian yang melibatkan pengguna sebenar menggunakan produk ialah ujian', ['kebolehgunaan', 'kimia', 'tekanan sahaja', 'cuaca'], ''],
+  ['Proses mengulang reka bentuk berdasarkan maklum balas dipanggil', ['iterasi', 'paten', 'francais', 'monopoli'], ''],
+  ['Harga jualan dikira sebagai', ['kos + margin keuntungan', 'kos − margin', 'margin sahaja', 'cukai sahaja'], ''],
+  ['Kos bahan RM30, buruh RM15, overhed RM5 seunit, margin 20%. Harga jualan ialah', ['RM60', 'RM50', 'RM55', 'RM70'], '50 × 1.2.', 1],
+  ['Ujian mendapati pengguna kidal sukar menggunakan pemegang produk. Penambahbaikan terbaik ialah', ['reka bentuk simetri yang sesuai untuk kedua-dua tangan', 'mengabaikan pengguna kidal', 'menaikkan harga', 'menukar warna sahaja'], '', 1]
+]],
+['Pengkomersialan dan Keusahawanan Reka Cipta', [
+  'Laluan: jual paten, lesen (royalti), pengeluaran sendiri (syarikat pemula/startup), usaha sama.',
+  'Pembiayaan: geran (MOSTI, Cradle Fund, MaGIC), modal teroka, pembiayaan ramai (crowdfunding).',
+  'Pemasaran: pembentangan (pitching), demo produk, media sosial, pameran (ITEX, MTE).',
+  'Pelan perniagaan & model perniagaan (Business Model Canvas).',
+  'Perlindungan HI sebelum pendedahan; perjanjian kerahsiaan (NDA).',
+  '💡 Pitch yang baik: masalah → penyelesaian → pasaran → model perniagaan → pasukan → permintaan dana.'
+], [
+  ['Bayaran berterusan kepada pencipta atas penggunaan lesen dipanggil', ['royalti', 'dividen', 'premium', 'cukai'], ''],
+  ['Pembiayaan daripada ramai individu secara dalam talian dipanggil', ['crowdfunding', 'overdraf', 'pajakan', 'pemfaktoran'], ''],
+  ['Perjanjian untuk menjaga kerahsiaan maklumat ciptaan ialah', ['NDA', 'SWOT', 'ISO', 'ROI'], ''],
+  ['Pameran reka cipta antarabangsa di Malaysia ialah', ['ITEX', 'FIFA', 'SEA Games', 'Bursa'], ''],
+  ['Pencipta pelajar ingin dana awal dan pendedahan produk. Langkah terbaik ialah', ['menyertai pertandingan inovasi dan memohon geran pemula', 'menunggu pelabur datang sendiri', 'menjual idea tanpa perlindungan', 'merahsiakan selamanya'], '', 1],
+  ['Struktur pitch yang paling berkesan bermula dengan', ['masalah yang diselesaikan', 'harga produk', 'nama syarikat sahaja', 'senarai kelemahan'], '', 1]
+]]
+]);

@@ -1,0 +1,83 @@
+GT.add(5, 'bm', [
+['Strategi Kertas 1: Penulisan', [
+  'Bahagian A: karangan berdasarkan bahan rangsangan (graf, gambar, petikan) — gunakan maklumat rangsangan sebagai isi, huraikan dengan contoh.',
+  'Bahagian B: karangan respons terbuka — pilih soalan yang paling dikuasai isinya.',
+  'Rancang 5 isi utama; pastikan setiap isi menjawab kata kunci soalan.',
+  'Gunakan kosa kata tinggi (natijahnya, tuntasnya, mutakhir ini), peribahasa yang tepat dan ayat majmuk yang gramatis.',
+  'Elakkan isi bertindih, bahasa basahan dan singkatan (tak, nak, yg).',
+  '💡 Penutup yang baik mengandungi rumusan + saranan + harapan, bukan isi baharu.'
+], [
+  ['Bahagian A Kertas 1 menguji karangan berdasarkan', ['bahan rangsangan', 'novel', 'tatabahasa', 'rumusan'], ''],
+  ['Contoh bahasa basahan yang perlu dielakkan ialah', ['tak nak', 'tidak mahu', 'natijahnya', 'justeru'], ''],
+  ['Penutup karangan sebaiknya mengandungi', ['rumusan, saranan dan harapan', 'isi baharu', 'dialog', 'jadual'], ''],
+  ['Langkah terbaik sebelum menulis ialah', ['merancang isi', 'terus menulis', 'menulis penutup dahulu', 'menyalin soalan berulang kali'], ''],
+  ['Bahan rangsangan menunjukkan graf peningkatan pengguna e-dagang. Isi terbaik untuk soalan "kebaikan e-dagang" ialah', ['menjimatkan masa kerana pengguna boleh membeli dari rumah', 'graf meningkat setiap tahun', 'syarikat penghantaran baharu', 'harga telefon naik'], '', 1],
+  ['Calon menulis peribahasa "seperti kacang lupakan kulit" dalam karangan tentang kepentingan sukan. Kelemahannya ialah', ['peribahasa tidak sesuai dengan konteks', 'peribahasa terlalu pendek', 'tiada kelemahan', 'peribahasa wajib di pendahuluan'], '', 1]
+]],
+['Kata Pemeri dan Kata yang Kerap Disalah Guna', [
+  '**ialah** — di hadapan **frasa nama** (persamaan): Ali ialah pengawas.',
+  '**adalah** — di hadapan **frasa adjektif** dan **frasa sendi nama**: Keputusan itu adalah tepat; Hadiah itu adalah untuk kamu.',
+  'Kata pemeri **tidak** digunakan di hadapan frasa kerja ("Dia adalah belajar" ❌).',
+  '**merupakan** digunakan tanpa kata pemeri lain: Beliau merupakan doktor.',
+  '"antara" (di kalangan/lingkungan) vs "di antara" (di tengah-tengah tempat); "tentang" vs "mengenai" (sama makna — jangan "mengenai tentang").',
+  '"sama ada… atau" ✅ (bukan "samada"); "walaupun… namun" ✅; elak "walaupun… tetapi".',
+  '💡 Elak penggunaan "di mana" dan "yang mana" sebagai kata hubung relatif.'
+], [
+  ['Pilih ayat yang menggunakan kata pemeri dengan betul.', ['Ibunya ialah seorang jururawat.', 'Ibunya adalah seorang jururawat.', 'Jawapan itu ialah tepat.', 'Hadiah itu ialah untuk kamu.'], ''],
+  ['"Keputusan itu ___ sangat memuaskan."', ['adalah', 'ialah', 'merupakan', 'iaitu'], ''],
+  ['Kata pemeri tidak boleh digunakan di hadapan', ['frasa kerja', 'frasa nama', 'frasa adjektif', 'frasa sendi nama'], ''],
+  ['Ejaan yang betul ialah', ['sama ada', 'samada', 'sama-ada', 'samaada'], ''],
+  ['Ayat yang betul ialah', ['Walaupun hujan lebat, namun mereka tetap datang.', 'Walaupun hujan lebat, tetapi mereka datang.', 'Walaupun hujan lebat, tetapi namun mereka datang.', 'Hujan lebat walaupun tetapi mereka datang.'], '', 1],
+  ['Baiki ayat: "Beliau adalah merupakan tokoh terkenal."', ['Beliau merupakan tokoh terkenal.', 'Beliau adalah tokoh terkenal merupakan.', 'Beliau ialah merupakan tokoh terkenal.', 'Beliau adalah merupakan seorang tokoh terkenal.'], '', 1]
+]],
+['Peribahasa dan Ungkapan Lanjutan', [
+  '*Seperti kacang lupakan kulit* — lupa asal usul/jasa.',
+  '*Melentur buluh biarlah dari rebungnya* — mendidik sejak kecil.',
+  '*Hendak seribu daya, tak hendak seribu dalih* — jika berminat pasti ada jalan.',
+  '*Air dicincang tidak akan putus* — pertalian keluarga tidak putus.',
+  '*Bulat air kerana pembetung, bulat manusia kerana muafakat* — perpaduan melalui muafakat.',
+  '*Ukur baju di badan sendiri* — berbelanja mengikut kemampuan.',
+  '*Harapkan pagar, pagar makan padi* — orang yang dipercayai mengkhianati.',
+  '*Genggam bara api biar sampai jadi arang* — buat kerja sukar hingga berjaya.',
+  '💡 Simpan bank peribahasa mengikut tema: pendidikan, perpaduan, kewangan, keluarga.'
+], [
+  ['"Seperti kacang lupakan kulit" bermaksud', ['orang yang lupa asal usul', 'orang yang rajin', 'orang yang dermawan', 'orang yang sabar'], ''],
+  ['Peribahasa tentang perpaduan melalui muafakat ialah', ['Bulat air kerana pembetung, bulat manusia kerana muafakat', 'Ukur baju di badan sendiri', 'Harapkan pagar, pagar makan padi', 'Air dicincang tidak akan putus'], ''],
+  ['"Ukur baju di badan sendiri" bermaksud', ['berbelanja mengikut kemampuan', 'menjahit baju sendiri', 'menjaga kesihatan', 'mengukur badan'], ''],
+  ['"Air dicincang tidak akan putus" merujuk kepada', ['pertalian keluarga', 'persahabatan sementara', 'pergaduhan', 'kejayaan'], ''],
+  ['Pegawai yang diamanahkan menjaga dana sekolah telah menyeleweng wang itu. Peribahasa paling tepat ialah', ['Harapkan pagar, pagar makan padi', 'Melentur buluh biarlah dari rebungnya', 'Ukur baju di badan sendiri', 'Bagai aur dengan tebing'], '', 1],
+  ['Peribahasa sesuai untuk karangan tentang ketabahan pelajar menghadapi SPM ialah', ['Genggam bara api biar sampai jadi arang', 'Seperti katak di bawah tempurung', 'Harapkan pagar, pagar makan padi', 'Seperti kacang lupakan kulit'], '', 1]
+]],
+['Novel KOMSAS: Analisis Mendalam', [
+  'Tema dan persoalan: buktikan dengan peristiwa dalam novel.',
+  'Watak & perwatakan: fizikal, sikap, peranan; watak bulat (berkembang) vs pipih (statik).',
+  'Plot: eksposisi, konflik (dalaman/luaran), klimaks, peleraian; teknik — imbas kembali, imbas muka, dialog, monolog dalaman, saspens, kejutan.',
+  'Latar: tempat, masa, masyarakat (cara hidup, kepercayaan, status sosial).',
+  'Gaya bahasa: simile, metafora, personifikasi, hiperbola, peribahasa, bahasa dialek/asing.',
+  'Soalan KBAT: kaitkan nilai/pengajaran dengan isu semasa remaja.',
+  '💡 Format jawapan: nyatakan + huraikan + bukti peristiwa (watak, situasi).'
+], [
+  ['Watak yang berubah dan berkembang sepanjang cerita dipanggil watak', ['bulat', 'pipih', 'sampingan', 'statik'], ''],
+  ['Konflik yang berlaku dalam diri watak dipanggil konflik', ['dalaman', 'luaran', 'sosial', 'alam'], ''],
+  ['Latar masyarakat merujuk kepada', ['cara hidup dan pegangan masyarakat dalam cerita', 'nama tempat', 'tarikh', 'tajuk'], ''],
+  ['Teknik yang menimbulkan rasa ingin tahu pembaca ialah', ['saspens', 'eksposisi', 'peleraian', 'sinopsis'], ''],
+  ['Watak utama bangkit selepas kegagalan perniagaan dengan bantuan keluarga. Pengajaran yang paling relevan dengan remaja ialah', ['kegagalan boleh diatasi dengan ketabahan dan sokongan keluarga', 'perniagaan tidak berguna', 'keluarga tidak penting', 'jangan mencuba'], '', 1],
+  ['Soalan: "Pada pendapat anda, wajarkah watak X bertindak sedemikian?" Jawapan terbaik mestilah', ['menyatakan pendirian dan alasan disokong bukti cerita', 'menyalin sinopsis', 'menulis satu perkataan', 'mengulang soalan'], '', 1]
+]],
+['Ulang Kaji Tatabahasa SPM', [
+  'Kesalahan lazim: "para guru-guru" → "para guru"; "di mana" → "yang/tempat"; "sangat cantik sekali" → "sangat cantik".',
+  '**Penjodoh bilangan**: sebuah (kereta, buku), seekor, sepucuk (surat, pistol), sebatang (pen, jalan), sebiji (bola), sehelai (kain), sekaki (payung), sebentuk (cincin), sekuntum (bunga), sebutir (bintang).',
+  'Imbuhan tepat: mempertingkatkan, memperkemaskan, memperbaiki, diperhatikan.',
+  'Ejaan rasmi: kualiti, aktiviti, teknologi, analisis, praktikal, sistem, komuniti, kreativiti.',
+  'Kata ganda dan kata majmuk: kapal-kapal terbang, bertanggungjawab, kerjasama.',
+  'Huruf besar: nama khas, gelaran sebelum nama (Datuk Seri), nama hari & bulan.',
+  '💡 Semak karangan untuk kesalahan lazim ini dalam 5 minit akhir.'
+], [
+  ['Penjodoh bilangan yang betul untuk surat ialah', ['sepucuk', 'sebuah', 'sehelai', 'sebatang'], ''],
+  ['Penjodoh bilangan untuk cincin ialah', ['sebentuk', 'sebiji', 'sehelai', 'sekuntum'], ''],
+  ['Frasa yang betul ialah', ['para guru', 'para guru-guru', 'semua guru-guru', 'banyak guru-guru'], ''],
+  ['Ejaan rasmi yang betul ialah', ['kualiti', 'kwaliti', 'kualitas', 'qualiti'], ''],
+  ['Ayat yang betul ialah', ['Kampung tempat saya dilahirkan sangat indah.', 'Kampung di mana saya dilahirkan sangat indah.', 'Kampung di mana tempat saya dilahirkan indah.', 'Kampung yang mana saya lahir indah.'], '', 1],
+  ['Kesalahan dalam "Semua murid-murid diminta hadir pada hari isnin" ialah', ['"murid-murid" dan "isnin"', '"diminta" sahaja', '"hadir" sahaja', 'tiada kesalahan'], 'Kata ganda selepas "semua" dan huruf kecil pada nama hari.', 1]
+]]
+]);

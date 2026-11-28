@@ -1,0 +1,62 @@
+GT.add(5, 'gkt', [
+['Lukisan Kerja dan Pemasangan', [
+  '**Lukisan butiran** (detail): satu komponen dengan semua dimensi, bahan, toleransi.',
+  '**Lukisan pemasangan** (assembly): menunjukkan bagaimana komponen dipasang; **senarai bahagian** (parts list) & nombor rujukan (balon).',
+  '**Blok tajuk**: nama lukisan, skala, unjuran, pelukis, tarikh, nombor lukisan.',
+  'Komponen piawai: bolt, nat, skru, sesendal, rivet — dilukis secara ringkas.',
+  'Toleransi: had ukuran yang dibenarkan (contoh 20 ± 0.1 mm).',
+  '💡 Lukisan pemasangan tidak perlu dimensi penuh setiap komponen.'
+], [
+  ['Lukisan yang menunjukkan cara komponen dipasang ialah', ['lukisan pemasangan', 'lukisan butiran', 'lakaran bebas', 'perspektif'], ''],
+  ['Maklumat skala dan unjuran diletakkan dalam', ['blok tajuk', 'senarai bahagian', 'garisan dimensi', 'keratan'], ''],
+  ['Had ukuran yang dibenarkan dipanggil', ['toleransi', 'skala', 'unjuran', 'lorekan'], ''],
+  ['Senarai komponen dalam lukisan pemasangan dipanggil', ['senarai bahagian', 'blok tajuk', 'legenda peta', 'bil bahan api'], ''],
+  ['Ukuran aci ditulis 25 ± 0.05 mm. Ukuran yang diterima ialah', ['24.95 hingga 25.05 mm', '25 mm sahaja', '20 hingga 30 mm', '24 hingga 26 mm'], '', 1],
+  ['Juruteknik perlu mengetahui ukuran tepat satu gear untuk mesin. Lukisan paling sesuai ialah', ['lukisan butiran gear', 'lukisan pemasangan keseluruhan', 'lakaran perspektif', 'logo syarikat'], '', 1]
+]],
+['Bentangan dan Persilangan', [
+  '**Bentangan**: permukaan objek 3D dibuka menjadi 2D — untuk membuat kotak, saluran, corong.',
+  'Kaedah: garis selari (prisma, silinder), garis jejari (piramid, kon), penyegitigaan (peralihan).',
+  'Bentangan silinder = segi empat tepat (lilitan × tinggi); kon = sektor bulatan.',
+  '**Persilangan**: garis pertemuan dua bentuk (silinder bertemu silinder — paip T).',
+  'Aplikasi: pembungkusan, pembuatan kepingan logam, saluran udara.',
+  '💡 Sudut sektor bentangan kon = (jejari tapak ÷ panjang sendeng) × 360°.'
+], [
+  ['Bentangan permukaan sisi silinder ialah', ['segi empat tepat', 'bulatan', 'segi tiga', 'sektor'], ''],
+  ['Bentangan permukaan sisi kon ialah', ['sektor bulatan', 'segi empat tepat', 'heksagon', 'elips'], ''],
+  ['Kaedah bentangan untuk piramid dan kon ialah', ['garis jejari', 'garis selari', 'penyegitigaan sahaja', 'tiada'], ''],
+  ['Garis pertemuan dua bentuk 3D dipanggil', ['persilangan', 'bentangan', 'unjuran', 'keratan'], ''],
+  ['Kon dengan jejari tapak 5 cm dan sendeng 15 cm. Sudut sektor bentangannya ialah', ['120°', '60°', '180°', '90°'], '(5/15) × 360°.', 1],
+  ['Tukang paip perlu memotong kepingan logam untuk sambungan paip bentuk T. Lukisan yang diperlukan ialah', ['bentangan dan garis persilangan', 'pelan rumah', 'logo', 'perspektif dua titik'], '', 1]
+]],
+['Lukisan Bangunan dan Simbol', [
+  'Lukisan seni bina: **pelan lantai**, **dongakan** (depan, sisi, belakang), **keratan**, **pelan tapak**, **pelan lokasi**.',
+  'Skala biasa: 1 : 100 (pelan lantai), 1 : 1000 (pelan tapak).',
+  'Simbol: pintu (lengkok ayunan), tingkap, tangga, perabot, lekapan sanitari, titik lampu, soket.',
+  'Lukisan elektrik & paip menggunakan simbol piawai.',
+  'Kelulusan pelan oleh pihak berkuasa tempatan (PBT).',
+  '💡 Lengkok pada simbol pintu menunjukkan arah bukaan.'
+], [
+  ['Pelan yang menunjukkan susun atur bilik dipanggil', ['pelan lantai', 'pelan lokasi', 'dongakan', 'keratan'], ''],
+  ['Skala biasa pelan lantai rumah ialah', ['1 : 100', '1 : 1', '1 : 100 000', '10 : 1'], ''],
+  ['Lengkok pada simbol pintu menunjukkan', ['arah bukaan pintu', 'saiz bilik', 'warna pintu', 'bahan pintu'], ''],
+  ['Pelan yang menunjukkan kedudukan bangunan di atas tanah ialah', ['pelan tapak', 'pelan lantai', 'dongakan', 'lukisan butiran'], ''],
+  ['Pada pelan 1 : 100, bilik berukuran 4 cm × 3 cm. Luas sebenar ialah', ['12 m²', '1.2 m²', '120 m²', '12 cm²'], '', 1],
+  ['Pemilik rumah ingin menambah bilik. Langkah pertama yang sah ialah', ['menghantar pelan untuk kelulusan PBT', 'terus membina', 'memberitahu jiran sahaja', 'membeli bahan dahulu'], '', 1]
+]],
+['Lukisan Berbantu Komputer (CAD)', [
+  '**CAD**: perisian melukis 2D/3D dengan tepat — AutoCAD, SolidWorks, SketchUp, Fusion 360.',
+  'Kelebihan: tepat, mudah diubah, salin & tampal, lapisan (layer), cetak berskala, simulasi.',
+  'Arahan asas: LINE, CIRCLE, OFFSET, TRIM, EXTEND, MIRROR, HATCH, DIMENSION.',
+  '**CAD/CAM**: reka bentuk digital terus ke mesin CNC atau pencetak 3D.',
+  'Pemodelan 3D: ekstrud, revolve, sweep.',
+  '💡 Penggunaan lapisan (layer) memudahkan pengurusan elemen lukisan seperti dimensi dan garisan tengah.'
+], [
+  ['CAD bermaksud', ['Computer-Aided Design', 'Computer And Drawing', 'Central Area Data', 'Creative Art Design'], ''],
+  ['Arahan CAD untuk membuat lorekan keratan ialah', ['HATCH', 'LINE', 'CIRCLE', 'TRIM'], ''],
+  ['Arahan untuk membuat salinan cermin objek ialah', ['MIRROR', 'OFFSET', 'EXTEND', 'ZOOM'], ''],
+  ['Gabungan reka bentuk digital dengan pembuatan mesin dipanggil', ['CAD/CAM', 'GPS', 'IoT', 'GIS'], ''],
+  ['Kelebihan utama CAD berbanding lukisan tangan apabila klien meminta pengubahsuaian ialah', ['lukisan mudah dan cepat diubah tanpa melukis semula', 'lebih murah kertas', 'tidak perlu komputer', 'lebih artistik'], '', 1],
+  ['Untuk menghasilkan model 3D bekas berbentuk silinder daripada profil 2D, arahan paling sesuai ialah', ['revolve', 'trim', 'hatch', 'dimension'], '', 1]
+]]
+]);

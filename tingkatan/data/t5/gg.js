@@ -1,0 +1,78 @@
+GT.add(5, 'gg', [
+['Kemahiran Geografi Lanjutan', [
+  'Mentafsir **foto udara** dan **imej satelit**; skala, penandaan ciri.',
+  '**Sistem Maklumat Geografi (GIS)**: mengumpul, menyimpan, menganalisis dan memaparkan data ruangan — lapisan data.',
+  '**Penderiaan jauh (remote sensing)**: data dari satelit/dron.',
+  'Teknik graf: bar bertindan, bar berganda, garis berganda, carta pai, piramid penduduk.',
+  'Kerja lapangan: tajuk, objektif, kaedah (pemerhatian, temu bual, soal selidik, pengukuran), dapatan, kesimpulan.',
+  '💡 GIS digunakan untuk merancang laluan bantuan semasa bencana.'
+], [
+  ['GIS bermaksud', ['Sistem Maklumat Geografi', 'Sistem Imbasan Global', 'Grid Indeks Satelit', 'Geografi Industri Sains'], ''],
+  ['Kaedah pengumpulan data menggunakan borang soalan ialah', ['soal selidik', 'pemerhatian', 'foto udara', 'GIS'], ''],
+  ['Graf yang menunjukkan struktur umur dan jantina penduduk ialah', ['piramid penduduk', 'carta pai', 'graf iklim', 'histogram cuaca'], ''],
+  ['Data yang diperoleh dari satelit tanpa sentuhan fizikal dipanggil', ['penderiaan jauh', 'temu bual', 'soal selidik', 'kerja lapangan'], ''],
+  ['Majlis bandaran ingin mengenal pasti kawasan berisiko banjir. Alat paling berkesan ialah', ['GIS dengan lapisan data ketinggian, sungai dan hujan', 'kompas sahaja', 'peta lakar tangan', 'termometer'], '', 1],
+  ['Piramid penduduk bertapak sempit dan berpuncak lebar menunjukkan', ['penduduk menua dengan kadar kelahiran rendah', 'kadar kelahiran tinggi', 'penduduk muda', 'migrasi tinggi'], '', 1]
+]],
+['Pertanian dan Perindustrian', [
+  'Jenis pertanian: sara diri, komersial, ladang (sawit, getah), pekebun kecil, pertanian moden (fertigasi, hidroponik, agroteknologi).',
+  'Dasar: **Dasar Agromakanan Negara 2021–2030** — keselamatan makanan.',
+  'Perindustrian: berat (keluli), ringan (makanan), berteknologi tinggi (E&E, semikonduktor — Pulau Pinang, Kulim).',
+  'Kawasan Perindustrian Bebas (**FIZ**) & koridor ekonomi (Iskandar Malaysia, NCER, ECER, SCORE, SDC).',
+  'Kesan perindustrian: pekerjaan, pendapatan, infrastruktur; pencemaran, penghijrahan desa-bandar.',
+  '💡 Pulau Pinang dikenali sebagai "Silicon Valley of the East".'
+], [
+  ['Pertanian yang hasilnya untuk keluarga sendiri ialah pertanian', ['sara diri', 'komersial', 'ladang', 'moden'], ''],
+  ['Kawasan yang menggalakkan industri eksport dengan pengecualian duti ialah', ['Zon Perindustrian Bebas', 'Hutan Simpan', 'Taman Negara', 'Kawasan Tadahan'], ''],
+  ['Koridor ekonomi di Sarawak ialah', ['SCORE', 'Iskandar Malaysia', 'NCER', 'ECER'], ''],
+  ['Contoh pertanian moden ialah', ['fertigasi', 'pertanian pindah', 'pertanian sara diri', 'memungut hasil hutan'], ''],
+  ['Pulau Pinang menjadi hab industri E&E terutamanya kerana', ['tenaga mahir, pelabuhan, lapangan terbang dan insentif kerajaan', 'banyak bijih timah', 'tanah pertanian luas', 'tiada pesaing'], '', 1],
+  ['Kesan negatif penghijrahan pemuda luar bandar ke kawasan perindustrian ialah', ['kekurangan tenaga kerja pertanian di kampung', 'kampung lebih maju', 'bandar kurang sesak', 'tiada kesan'], '', 1]
+]],
+['Pengangkutan dan Komunikasi', [
+  'Kepentingan: menghubungkan wilayah, memacu ekonomi, mobiliti sosial.',
+  'Rangkaian: Lebuhraya Utara-Selatan, **Lebuh Raya Pan Borneo**, **ECRL**, ETS, MRT, LRT, KLIA, Pelabuhan Klang & Tanjung Pelepas.',
+  'Faktor perkembangan: bentuk muka bumi, ekonomi, teknologi, dasar kerajaan.',
+  'Komunikasi digital: jalur lebar, gentian optik, **5G**, satelit; **JENDELA** (pelan jalur lebar negara).',
+  'Kesan: kesesakan, pencemaran, kemalangan; penyelesaian — pengangkutan awam, kenderaan elektrik.',
+  '💡 Jurang digital antara bandar dan luar bandar masih menjadi cabaran.'
+], [
+  ['Lebuh Raya Pan Borneo menghubungkan', ['Sabah dan Sarawak', 'Johor dan Singapura', 'Kedah dan Thailand', 'Pahang dan Terengganu'], ''],
+  ['ECRL ialah projek', ['landasan kereta api', 'lebuh raya', 'lapangan terbang', 'pelabuhan'], ''],
+  ['Teknologi komunikasi mudah alih generasi kelima ialah', ['5G', '3G', 'GPS', 'GIS'], ''],
+  ['Pelan jalur lebar negara dikenali sebagai', ['JENDELA', 'PERKESO', 'MARA', 'FELDA'], ''],
+  ['Penduduk pedalaman Sarawak paling mendapat manfaat daripada Lebuh Raya Pan Borneo melalui', ['akses lebih mudah ke pasaran, hospital dan sekolah', 'kurang pelancong', 'harga barang naik', 'tiada manfaat'], '', 1],
+  ['Cara paling berkesan mengurangkan kesesakan di Kuala Lumpur ialah', ['menambah baik pengangkutan awam bersepadu', 'menambah lebih banyak kereta', 'menutup MRT', 'menghapuskan lorong bas'], '', 1]
+]],
+['Isu Alam Sekitar Global dan Bencana', [
+  '**Perubahan iklim**: kenaikan suhu global, kenaikan paras laut, cuaca ekstrem, pencairan glasier.',
+  'Bencana alam: banjir (Monsun Timur Laut), tanah runtuh, kemarau, jerebu, ribut, gempa bumi (Sabah).',
+  '**Pengurusan bencana**: sebelum (amaran awal, pelan pemindahan, latihan), semasa (menyelamat, pusat pemindahan), selepas (pemulihan).',
+  'Agensi: **NADMA**, APM (Angkatan Pertahanan Awam), JPS, MetMalaysia.',
+  'Kerjasama global: **Perjanjian Paris 2015** (had pemanasan 1.5–2 °C), **SDG**, COP.',
+  'Malaysia: komitmen neutral karbon menjelang 2050.',
+  '💡 Sistem amaran awal banjir menggunakan penderia paras air sungai.'
+], [
+  ['Agensi pengurusan bencana negara ialah', ['NADMA', 'NASA', 'NATO', 'NAFTA'], ''],
+  ['Kesan perubahan iklim ialah', ['kenaikan paras laut', 'penurunan suhu global', 'penambahan glasier', 'ozon menebal'], ''],
+  ['SDG ialah singkatan bagi', ['Matlamat Pembangunan Mampan', 'Sistem Data Geografi', 'Strategi Domestik Global', 'Sektor Dagangan Global'], ''],
+  ['Bencana yang sering berlaku semasa Monsun Timur Laut di pantai timur ialah', ['banjir', 'gempa bumi', 'tsunami', 'kemarau'], ''],
+  ['Langkah pengurusan bencana yang paling berkesan mengurangkan korban banjir ialah', ['sistem amaran awal dan pelan pemindahan yang dilatih', 'membina rumah di tebing sungai', 'menunggu air surut', 'tidak membuat persediaan'], '', 1],
+  ['Kenaikan paras laut paling mengancam Malaysia di', ['kawasan pinggir pantai rendah dan delta', 'Tanah Tinggi Cameron', 'Gunung Kinabalu', 'Banjaran Titiwangsa'], '', 1]
+]],
+['Pembangunan Lestari dan Pelancongan', [
+  '**Pembangunan lestari**: mengimbangi ekonomi, sosial dan alam sekitar untuk generasi kini & akan datang.',
+  'Bandar pintar & hijau: Putrajaya, Iskandar Puteri — tenaga cekap, pengangkutan awam, ruang hijau.',
+  '**Eko-pelancongan**: Taman Negara, Pulau Sipadan, Lembah Danum, Kinabatangan — impak minimum, manfaat komuniti.',
+  '**Pelancongan lestari**: had pelawat (carrying capacity), pendidikan pelancong, penglibatan komuniti tempatan (homestay).',
+  'Tapak Warisan Dunia UNESCO: Kinabalu, Mulu, Melaka & George Town, Lenggong, Gua Niah.',
+  '💡 Pulau Sipadan menghadkan bilangan penyelam harian untuk melindungi terumbu karang.'
+], [
+  ['Pembangunan lestari mengimbangi aspek', ['ekonomi, sosial dan alam sekitar', 'ekonomi sahaja', 'politik sahaja', 'teknologi sahaja'], ''],
+  ['Pulau Sipadan terkenal dengan', ['tempat menyelam', 'gunung berapi', 'padang pasir', 'ladang teh'], ''],
+  ['Bandar yang menggunakan teknologi digital untuk mengurus perkhidmatan dikenali sebagai', ['bandar pintar', 'bandar satelit', 'bandar baru', 'bandar pelabuhan'], ''],
+  ['Program pelancong tinggal bersama keluarga kampung dipanggil', ['homestay', 'hotel', 'resort', 'motel'], ''],
+  ['Pulau Sipadan menghadkan bilangan penyelam setiap hari. Tujuannya ialah', ['melindungi terumbu karang mengikut daya tampung', 'menaikkan harga', 'mengurangkan pendapatan', 'menutup pulau'], '', 1],
+  ['Cara eko-pelancongan memberi manfaat kepada masyarakat tempatan ialah', ['mewujudkan pekerjaan sebagai pemandu pelancong dan pengusaha homestay', 'memindahkan penduduk', 'menebang hutan', 'menutup kampung'], '', 1]
+]]
+]);

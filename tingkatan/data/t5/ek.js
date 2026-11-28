@@ -1,0 +1,82 @@
+GT.add(5, 'ek', [
+['Pendapatan Negara', [
+  '**KDNK** (Keluaran Dalam Negeri Kasar): nilai barang & perkhidmatan akhir yang dikeluarkan dalam sempadan negara dalam satu tempoh.',
+  '**KNK** = KDNK + pendapatan faktor bersih dari luar negeri.',
+  'Kaedah pengiraan: **pengeluaran** (nilai ditambah), **pendapatan** (upah + sewa + bunga + untung), **perbelanjaan** (C + I + G + (X − M)).',
+  'Elak **pengiraan berganda** — hanya barang akhir dikira.',
+  '**KDNK benar** (harga malar) mengambil kira inflasi; **pendapatan per kapita** = pendapatan negara ÷ penduduk.',
+  'Had KDNK sebagai ukuran kebajikan: aktiviti tidak dipasarkan, ekonomi bayangan, agihan pendapatan, kualiti hidup.',
+  '💡 Pertumbuhan ekonomi diukur dengan perubahan peratus KDNK benar.'
+], [
+  ['Nilai barang akhir yang dikeluarkan dalam sempadan negara dipanggil', ['KDNK', 'KNK', 'IHP', 'OPR'], ''],
+  ['KNK = KDNK +', ['pendapatan faktor bersih dari luar negeri', 'cukai tidak langsung', 'subsidi', 'susut nilai'], ''],
+  ['Dalam kaedah perbelanjaan, G mewakili', ['perbelanjaan kerajaan', 'pelaburan', 'penggunaan', 'eksport'], ''],
+  ['Pendapatan per kapita dikira dengan', ['pendapatan negara ÷ jumlah penduduk', 'KDNK × penduduk', 'eksport − import', 'cukai ÷ penduduk'], ''],
+  ['KDNK nominal meningkat 6% tetapi inflasi 4%. Pertumbuhan KDNK benar kira-kira', ['2%', '10%', '6%', '4%'], '', 1],
+  ['KDNK per kapita negara tinggi tetapi ramai rakyat miskin. Penjelasan paling sesuai ialah', ['agihan pendapatan tidak seimbang', 'KDNK salah dikira', 'penduduk terlalu sedikit', 'inflasi sifar'], '', 1]
+]],
+['Wang dan Institusi Kewangan', [
+  'Fungsi wang: **alat perantaraan pertukaran** (mengatasi masalah barter), **sukatan nilai**, **alat penyimpan nilai**, **ukuran bayaran tertunda**.',
+  'Ciri wang: diterima umum, tahan lama, mudah dibawa, boleh dibahagi, terhad penawaran.',
+  '**Bank Negara Malaysia** (bank pusat, 1959): mengeluarkan mata wang, bank kepada kerajaan & bank perdagangan, mengawal dasar monetari, penyelia institusi kewangan.',
+  'Alat dasar monetari: **Kadar Dasar Semalaman (OPR)**, keperluan rizab berkanun, operasi pasaran terbuka.',
+  'Bank perdagangan: terima deposit (simpanan, semasa, tetap), beri pinjaman, perkhidmatan pembayaran.',
+  'Institusi lain: bank Islam, KWSP, Tabung Haji, syarikat insurans, Bursa Malaysia.',
+  '💡 OPR dinaikkan untuk mengawal inflasi (pinjaman lebih mahal, perbelanjaan berkurang).'
+], [
+  ['Fungsi wang sebagai alat perantaraan pertukaran mengatasi masalah', ['sistem barter', 'inflasi', 'pengangguran', 'cukai'], ''],
+  ['Bank pusat Malaysia ialah', ['Bank Negara Malaysia', 'Maybank', 'Bank Rakyat', 'Bank Simpanan Nasional'], ''],
+  ['OPR ialah alat dasar', ['monetari', 'fiskal', 'perdagangan', 'buruh'], ''],
+  ['Fungsi wang menyimpan kekayaan untuk kegunaan masa depan ialah', ['alat penyimpan nilai', 'sukatan nilai', 'perantaraan pertukaran', 'bayaran tertunda'], ''],
+  ['Bank Negara menaikkan OPR. Kesan yang dijangka ialah', ['kadar pinjaman naik dan perbelanjaan pengguna berkurang', 'pinjaman lebih murah', 'inflasi meningkat', 'eksport berhenti'], '', 1],
+  ['Wang kertas tidak lagi bernilai semasa hiperinflasi kerana gagal berfungsi sebagai', ['alat penyimpan nilai', 'alat perantaraan', 'mudah dibawa', 'tahan lama'], '', 1]
+]],
+['Inflasi dan Pengangguran', [
+  '**Inflasi**: kenaikan paras harga umum secara berterusan; diukur dengan **Indeks Harga Pengguna (IHP)**. Kadar inflasi = (IHPₜ − IHPₜ₋₁)/IHPₜ₋₁ × 100%.',
+  'Jenis: **tarikan permintaan** (permintaan agregat melebihi penawaran) dan **tolakan kos** (kos pengeluaran naik — harga minyak, upah).',
+  'Kesan: kuasa beli menurun, penyimpan & penerima pendapatan tetap rugi, penghutang untung.',
+  '**Pengangguran**: tenaga buruh yang ingin bekerja tetapi tiada kerja. Kadar = penganggur ÷ tenaga buruh × 100.',
+  'Jenis: **geseran** (antara kerja), **struktur** (perubahan teknologi/struktur ekonomi), **kitaran** (kemelesetan), **bermusim**.',
+  'Langkah: latihan semula (TVET), insentif pelaburan, dasar fiskal & monetari.',
+  '💡 Deflasi (harga turun berterusan) juga berbahaya — pengguna menangguh perbelanjaan.'
+], [
+  ['Kenaikan paras harga umum berterusan dipanggil', ['inflasi', 'deflasi', 'kemelesetan', 'devaluasi'], ''],
+  ['Inflasi diukur menggunakan', ['Indeks Harga Pengguna', 'KDNK', 'Indeks Bursa', 'OPR'], ''],
+  ['Pengangguran akibat perubahan teknologi dipanggil pengangguran', ['struktur', 'geseran', 'bermusim', 'kitaran'], ''],
+  ['Tenaga buruh 10 juta, penganggur 0.4 juta. Kadar pengangguran ialah', ['4%', '40%', '0.4%', '2.5%'], ''],
+  ['Kenaikan harga minyak dunia menyebabkan kos pengangkutan dan harga barang naik. Ini contoh inflasi', ['tolakan kos', 'tarikan permintaan', 'deflasi', 'struktur'], '', 1],
+  ['Pesara yang hidup dengan pencen tetap paling terjejas oleh inflasi kerana', ['kuasa beli pendapatan tetap mereka berkurang', 'pencen bertambah automatik', 'harga turun', 'mereka tidak berbelanja'], '', 1]
+]],
+['Kewangan Awam', [
+  'Hasil kerajaan: **cukai langsung** (cukai pendapatan individu & syarikat — beban tidak boleh dipindah), **cukai tidak langsung** (SST, duti eksport/import, duti eksais), hasil bukan cukai (lesen, dividen PETRONAS).',
+  'Prinsip cukai: keadilan, kepastian, mudah, ekonomi.',
+  'Perbelanjaan kerajaan: **mengurus** (gaji, emolumen, subsidi) & **pembangunan** (infrastruktur, sekolah, hospital).',
+  '**Belanjawan**: lebihan (hasil > belanja), defisit (belanja > hasil), seimbang. Malaysia kebanyakannya defisit.',
+  '**Dasar fiskal**: **mengembang** (tambah belanja, kurangkan cukai — semasa kemelesetan) & **mengecut** (sebaliknya — kawal inflasi).',
+  'Hutang kerajaan: dalam negeri & luar negeri.',
+  '💡 Belanjawan negara dibentangkan oleh Menteri Kewangan di Dewan Rakyat setiap tahun.'
+], [
+  ['Cukai pendapatan ialah cukai', ['langsung', 'tidak langsung', 'jualan', 'import'], ''],
+  ['Belanjawan defisit berlaku apabila', ['perbelanjaan melebihi hasil', 'hasil melebihi perbelanjaan', 'hasil sama dengan belanja', 'tiada cukai'], ''],
+  ['Dasar yang menggunakan cukai dan perbelanjaan kerajaan ialah dasar', ['fiskal', 'monetari', 'perdagangan', 'pertanian'], ''],
+  ['Pembinaan hospital ialah perbelanjaan', ['pembangunan', 'mengurus', 'subsidi', 'pindahan'], ''],
+  ['Semasa kemelesetan, kerajaan mengurangkan cukai dan menambah belanja infrastruktur. Ini dasar fiskal', ['mengembang', 'mengecut', 'neutral', 'monetari'], '', 1],
+  ['Cukai jualan dikategorikan sebagai cukai tidak langsung kerana', ['beban cukai boleh dipindahkan kepada pengguna', 'dikenakan atas pendapatan', 'dibayar terus oleh pekerja', 'tiada siapa yang membayar'], '', 1]
+]],
+['Perdagangan Antarabangsa', [
+  'Asas perdagangan: perbezaan sumber, iklim, teknologi; **kelebihan mutlak** & **kelebihan berbanding** (kos lepas lebih rendah).',
+  'Faedah: pilihan barang lebih banyak, pengkhususan, pasaran lebih luas, pemindahan teknologi.',
+  '**Imbangan pembayaran**: **akaun semasa** (barangan, perkhidmatan, pendapatan primer & sekunder), **akaun modal**, **akaun kewangan** (pelaburan langsung & portfolio).',
+  'Imbangan dagangan: eksport barang − import barang.',
+  '**Kadar pertukaran asing**: ringgit **menyusut** (eksport lebih murah kepada asing, import lebih mahal) atau **meningkat**.',
+  'Sekatan: tarif, kuota, embargo, subsidi eksport. Integrasi: AFTA, RCEP, CPTPP, WTO.',
+  '💡 Malaysia mengeksport produk E&E, minyak sawit, LNG, getah.'
+], [
+  ['Cukai ke atas barang import dipanggil', ['tarif', 'kuota', 'subsidi', 'zakat'], ''],
+  ['Apabila ringgit menyusut nilai, eksport Malaysia menjadi', ['lebih murah kepada pembeli asing', 'lebih mahal kepada pembeli asing', 'diharamkan', 'tidak berubah'], ''],
+  ['Akaun dalam imbangan pembayaran yang merekod eksport dan import barang ialah', ['akaun semasa', 'akaun modal', 'akaun kewangan', 'akaun rizab'], ''],
+  ['Had kuantiti barang yang boleh diimport dipanggil', ['kuota', 'tarif', 'embargo', 'dumping'], ''],
+  ['Negara A boleh mengeluarkan beras dan kain dengan lebih cekap daripada B, tetapi kos lepas beras lebih rendah bagi B. Menurut kelebihan berbanding', ['B patut mengkhusus dalam beras', 'A patut mengeluarkan semua barang', 'tiada perdagangan', 'B patut mengeluarkan kain'], '', 1],
+  ['Pelancong asing ke Malaysia meningkat apabila ringgit menyusut kerana', ['perbelanjaan di Malaysia menjadi lebih murah bagi mereka', 'tiket kapal terbang percuma', 'cukai dihapuskan', 'cuaca lebih baik'], '', 1]
+]]
+]);
