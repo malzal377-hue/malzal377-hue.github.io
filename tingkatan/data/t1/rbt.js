@@ -81,3 +81,25 @@ GT.add(1, 'rbt', [
   ['Bahan paling sesuai untuk badan bot mainan ringan yang tahan air ialah', ['plastik', 'besi tuang', 'kertas', 'kain kapas'], '', 1]
 ]]
 ]);
+GT.more(1, 'rbt', {
+0: [{d: 'cycle', cap: 'Pemikiran reka bentuk (berulang)', items: ['Empati', 'Takrif', 'Jana idea', 'Prototaip', 'Uji']}],
+1: [{d: 'table', cap: 'Jenis garisan lukisan teknikal', h: ['Garisan', 'Rupa', 'Kegunaan'], r: [['Objek', 'tebal penuh ━━', 'tepi yang kelihatan'], ['Tersembunyi', 'putus-putus ‒ ‒ ‒', 'tepi tidak kelihatan'], ['Tengah', 'rantai ━ ‧ ━', 'paksi simetri, pusat bulatan'], ['Dimensi', 'nipis + anak panah', 'menunjukkan ukuran']]}],
+3: [{d: 'fig', n: 'litar-sesiri', cap: 'Litar sesiri'}, {d: 'fig', n: 'litar-selari', cap: 'Litar selari'}, {d: 'table', cap: 'Warna wayar plag 3 pin', h: ['Wayar', 'Warna', 'Fungsi'], r: [['Hidup', 'Perang', 'membawa arus'], ['Neutral', 'Biru', 'melengkapkan litar'], ['Bumi', 'Hijau-kuning', 'keselamatan — alirkan arus bocor ke bumi']]}],
+add: [
+  ['Pengurusan Projek Reka Bentuk', [
+    'Projek reka bentuk memerlukan perancangan masa, kos dan bahan.',
+    {d: 'table', cap: 'Contoh jadual kerja (carta Gantt ringkas)', h: ['Aktiviti', 'Minggu 1', 'Minggu 2', 'Minggu 3', 'Minggu 4'], r: [['Kajian masalah', '■', '', '', ''], ['Lakaran idea', '■', '■', '', ''], ['Bina prototaip', '', '■', '■', ''], ['Uji & tambah baik', '', '', '■', '■'], ['Pembentangan', '', '', '', '■']]},
+    '**Anggaran kos**: senaraikan bahan, kuantiti, harga seunit; jumlah = Σ(kuantiti × harga).',
+    {d: 'table', cap: 'Contoh anggaran kos rak buku mini', h: ['Bahan', 'Kuantiti', 'Harga seunit', 'Jumlah'], r: [['Papan lapis', '2 keping', 'RM12', 'RM24'], ['Skru', '20 batang', 'RM0.20', 'RM4'], ['Cat', '1 tin', 'RM15', 'RM15'], ['**Jumlah**', '', '', '**RM43**']]},
+    'Kerja berpasukan: bahagikan peranan (ketua, pereka, pembina, penguji, perekod).',
+    '💡 Gunakan portfolio untuk merekod gambar setiap peringkat projek.'
+  ], [
+    ['Carta yang menunjukkan jadual aktiviti mengikut masa ialah', ['carta Gantt', 'carta pai', 'carta organisasi', 'carta alir litar'], ''],
+    ['Anggaran kos dikira dengan', ['kuantiti × harga seunit bagi setiap bahan', 'harga bahan termahal sahaja', 'bilangan ahli kumpulan', 'masa siap'], ''],
+    ['Dokumen yang merekod proses projek ialah', ['portfolio', 'resit sahaja', 'kad laporan', 'jadual waktu kelas'], ''],
+    ['Peranan yang memastikan produk diuji ialah', ['penguji', 'perekod', 'pembeli', 'penonton'], ''],
+    ['Projek memerlukan 3 kepingan kayu RM8 dan 2 tin cat RM14. Jumlah kos ialah', ['RM52', 'RM44', 'RM22', 'RM38'], '24 + 28.', 1],
+    ['Kumpulan terlewat menyiapkan prototaip. Punca paling mungkin ialah', ['tiada perancangan jadual kerja', 'bahan terlalu murah', 'terlalu ramai pengguna', 'lukisan terlalu kemas'], '', 1]
+  ]]
+]
+});

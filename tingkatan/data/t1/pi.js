@@ -102,3 +102,27 @@ GT.add(1, 'pi', [
   ['Ibu meminta Siti membantu di dapur ketika dia sedang menonton TV. Tindakan terbaik ialah', ['segera membantu dengan rela hati', 'berpura-pura tidak dengar', 'membantah', 'menangguhkan sehingga rancangan tamat'], '', 1]
 ]]
 ]);
+GT.more(1, 'pi', {
+0: [{d: 'table', cap: 'Hukum nun sakinah dan tanwin', h: ['Hukum', 'Huruf', 'Cara bacaan'], r: [['Izhar halqi', 'ء ه ع ح غ خ', 'jelas'], ['Idgham maal ghunnah', 'ي ن م و', 'masuk + dengung'], ['Idgham bila ghunnah', 'ل ر', 'masuk tanpa dengung'], ['Iqlab', 'ب', 'tukar kepada mim + dengung'], ['Ikhfa\' haqiqi', '15 huruf lain', 'samar + dengung']]}],
+1: [{d: 'icons', cap: 'Rukun Iman', items: [['☝️', 'Allah'], ['✨', 'Malaikat'], ['📖', 'Kitab'], ['🕋', 'Rasul'], ['🌅', 'Hari Akhirat'], ['⚖️', 'Qada\' & Qadar']]}],
+2: [{d: 'table', cap: 'Jenis najis dan cara menyucikan', h: ['Najis', 'Contoh', 'Cara menyucikan'], r: [['Mukhaffafah (ringan)', 'Air kencing bayi lelaki < 2 tahun (susu sahaja)', 'Renjis air'], ['Mutawassitah (sederhana)', 'Darah, nanah, tahi', 'Basuh hingga hilang warna, bau, rasa'], ['Mughallazah (berat)', 'Anjing, babi', 'Basuh 7 kali, 1 dengan air tanah']]}, {d: 'flow', cap: 'Turutan rukun wuduk', items: ['Niat', 'Basuh muka', 'Tangan hingga siku', 'Sapu kepala', 'Kaki hingga buku lali', 'Tertib']}],
+3: [{d: 'bar', cap: 'Bilangan rakaat solat fardu', unit: 'rakaat', data: [['Subuh', 2], ['Zohor', 4], ['Asar', 4], ['Maghrib', 3], ['Isyak', 4]]}],
+4: [{d: 'timeline', cap: 'Kehidupan awal Rasulullah SAW', items: [['570 M', 'Lahir di Mekah (Tahun Gajah)'], ['6 tahun', 'Ibu (Aminah) wafat'], ['8 tahun', 'Datuk (Abdul Muttalib) wafat'], ['25 tahun', 'Berkahwin dengan Khadijah'], ['40 tahun', 'Wahyu pertama di Gua Hira\''], ['43 tahun', 'Dakwah terang-terangan']]}],
+add: [
+  ['Hadis: Kelebihan Menuntut Ilmu', [
+    'Sabda Rasulullah SAW: "**Menuntut ilmu itu wajib ke atas setiap Muslim**" (riwayat Ibnu Majah).',
+    '"Sesiapa yang menempuh jalan untuk menuntut ilmu, Allah memudahkan baginya jalan ke syurga" (riwayat Muslim).',
+    {d: 'table', cap: 'Jenis ilmu', h: ['Jenis', 'Hukum', 'Contoh'], r: [['Fardu ain', 'Wajib setiap individu', 'Akidah, solat, puasa'], ['Fardu kifayah', 'Wajib kolektif', 'Perubatan, kejuruteraan, pertanian']]},
+    'Ganjaran: diangkat darjat (al-Mujadalah 11), dimudahkan ke syurga, ilmu bermanfaat ialah amal jariah.',
+    {d: 'flow', cap: 'Adab menuntut ilmu', items: ['Niat ikhlas', 'Hormat guru', 'Fokus & tekun', 'Ulang kaji', 'Amalkan & sebarkan']},
+    '💡 Tiga amalan berterusan selepas mati: sedekah jariah, ilmu bermanfaat, anak soleh yang mendoakan.'
+  ], [
+    ['Menuntut ilmu fardu ain hukumnya', ['wajib bagi setiap Muslim', 'sunat', 'harus', 'makruh'], ''],
+    ['Contoh ilmu fardu kifayah ialah', ['perubatan', 'solat', 'puasa', 'akidah'], ''],
+    ['Antara amalan yang berterusan pahalanya selepas mati ialah', ['ilmu yang bermanfaat', 'harta yang disimpan', 'rumah besar', 'kereta mewah'], ''],
+    ['Surah yang menyebut Allah mengangkat darjat orang berilmu ialah', ['al-Mujadalah', 'al-Fil', 'al-Kautsar', 'an-Nas'], ''],
+    ['Pelajar yang mengajar rakan memahami Matematik akan mendapat', ['pahala kerana menyebarkan ilmu bermanfaat', 'dosa', 'tiada apa-apa', 'kerugian masa'], '', 1],
+    ['Jika tiada seorang pun di sebuah kampung menjadi doktor, menurut konsep fardu kifayah', ['masyarakat menanggung kekurangan kewajipan kolektif', 'tiada siapa terlibat', 'hanya ketua kampung berdosa', 'hukumnya harus'], '', 1]
+  ]]
+]
+});

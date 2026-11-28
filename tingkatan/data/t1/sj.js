@@ -135,3 +135,35 @@ GT.add(1, 'sj', [
   ['Peranan Baitul Hikmah dalam perkembangan ilmu ialah', ['menterjemah dan mengembangkan ilmu daripada pelbagai tamadun', 'menyimpan senjata', 'menjadi istana khalifah sahaja', 'pasar rempah'], '', 1]
 ]]
 ]);
+GT.more(1, 'sj', {
+0: [{d: 'table', cap: 'Sumber pertama vs sumber kedua', h: ['Sumber pertama', 'Sumber kedua'], r: [['Dokumen asal, surat, diari', 'Buku teks, buku rujukan'], ['Artifak, fosil, tapak', 'Jurnal, majalah'], ['Rakaman, foto asal', 'Ensiklopedia, artikel'], ['Temu bual saksi', 'Dokumentari']]}],
+1: [{d: 'flow', cap: 'Kesan Zaman Air Batu', items: ['Suhu dunia turun', 'Air membeku jadi ais', 'Paras laut turun', 'Pentas Sunda terbentuk', 'Manusia & haiwan berhijrah']}],
+2: [
+  {d: 'timeline', cap: 'Zaman prasejarah (anggaran)', items: [['Paleolitik', 'alat batu kasar, berpindah-randah (Kota Tampan)'], ['Mesolitik', 'alat batu lebih halus, tembikar awal (Gua Cha)'], ['Neolitik', 'alat batu digilap, bercucuk tanam (Gua Niah, Jenderam Hilir)'], ['Logam', 'gangsa & besi, gendang Dong Son (Klang, Kuala Selinsing)']]},
+  {d: 'table', cap: 'Tapak prasejarah di Malaysia', h: ['Tapak', 'Negeri', 'Penemuan'], r: [['Gua Gunung Runtuh, Lenggong', 'Perak', 'Perak Man (~11 000 tahun)'], ['Kota Tampan', 'Perak', 'Bengkel alat batu Paleolitik'], ['Gua Niah', 'Sarawak', 'Tengkorak manusia ~40 000 tahun'], ['Bukit Tengkorak', 'Sabah', 'Bengkel tembikar'], ['Gua Cha', 'Kelantan', 'Rangka & tembikar']]}
+],
+3: [
+  {d: 'table', cap: 'Perbandingan tamadun awal dunia', h: ['Tamadun', 'Sungai', 'Tulisan', 'Sumbangan'], r: [['Mesopotamia', 'Tigris & Euphrates', 'Cuneiform', 'Kod Hammurabi, roda'], ['Mesir Purba', 'Nil', 'Hieroglif', 'Piramid, kalendar 365 hari'], ['Indus', 'Indus', 'Tulisan Indus', 'Perancangan bandar, saliran'], ['Hwang Ho', 'Hwang Ho', 'Tulang ramalan', 'Gangsa, sutera']]},
+  {d: 'icons', cap: 'Ciri-ciri tamadun', items: [['🏘️', 'Petempatan kekal'], ['👑', 'Sistem pemerintahan'], ['✍️', 'Sistem tulisan'], ['🛐', 'Agama'], ['⚒️', 'Pengkhususan kerja'], ['🏙️', 'Bandar']]}
+],
+6: [{d: 'timeline', cap: 'Perkembangan awal tamadun Islam', items: [['570 M', 'Kelahiran Nabi Muhammad SAW'], ['610 M', 'Wahyu pertama di Gua Hira\''], ['622 M', 'Hijrah ke Madinah, Piagam Madinah'], ['661 M', 'Kerajaan Bani Umaiyah (Damsyik)'], ['750 M', 'Kerajaan Bani Abbasiyah (Baghdad)'], ['~830 M', 'Baitul Hikmah berkembang']]}],
+add: [
+  ['Kerajaan Awal di Asia Tenggara', [
+    'Kerajaan awal muncul di Asia Tenggara antara abad pertama hingga ke-15 Masihi kerana kedudukan strategik di laluan perdagangan India–China.',
+    {d: 'table', cap: 'Kerajaan awal Asia Tenggara', h: ['Kerajaan', 'Lokasi', 'Jenis', 'Keistimewaan'], r: [['Funan', 'Kemboja–Vietnam', 'Maritim', 'Pelabuhan Oc Eo'], ['Champa', 'Vietnam tengah', 'Maritim', 'Hasil hutan, candi'], ['Kedah Tua', 'Kedah', 'Maritim', 'Lembah Bujang, entrepot'], ['Srivijaya', 'Palembang', 'Maritim', 'Kuasai Selat Melaka, pusat Buddha'], ['Angkor', 'Kemboja', 'Agraria', 'Angkor Wat, sistem pengairan'], ['Majapahit', 'Jawa Timur', 'Agraria & maritim', 'Gajah Mada, Sumpah Palapa']]},
+    '**Kerajaan maritim** bergantung pada perdagangan laut, cukai pelabuhan dan hasil hutan.',
+    '**Kerajaan agraria** bergantung pada pertanian padi dan sistem pengairan di lembah sungai.',
+    'Pengaruh luar: **Hindu-Buddha** dari India (candi, bahasa Sanskrit, konsep devaraja) dan perdagangan dengan **China**.',
+    {d: 'flow', cap: 'Faktor kemunculan kerajaan maritim', items: ['Kedudukan strategik', 'Pelabuhan selamat', 'Angin monsun', 'Pedagang singgah', 'Kerajaan kaya']},
+    'Kemerosotan: persaingan kerajaan lain, serangan musuh, perubahan laluan perdagangan.',
+    '💡 Candi Borobudur (Buddha) dan Angkor Wat (Hindu) membuktikan kehebatan seni bina kerajaan awal.'
+  ], [
+    ['Kerajaan yang menguasai Selat Melaka dari Palembang ialah', ['Srivijaya', 'Funan', 'Angkor', 'Champa'], ''],
+    ['Angkor Wat terletak di', ['Kemboja', 'Vietnam', 'Indonesia', 'Thailand'], ''],
+    ['Kerajaan agraria bergantung terutamanya pada', ['pertanian padi', 'perdagangan laut', 'perlombongan', 'perikanan'], ''],
+    ['Pelabuhan Oc Eo milik kerajaan', ['Funan', 'Srivijaya', 'Majapahit', 'Kedah Tua'], ''],
+    ['Kerajaan awal di Asia Tenggara menerima pengaruh Hindu-Buddha terutamanya melalui', ['hubungan perdagangan dengan India', 'penjajahan Eropah', 'peperangan dengan China', 'Zaman Air Batu'], '', 1],
+    ['Mengapakah kerajaan maritim merosot apabila laluan perdagangan berubah?', ['Pendapatan utama daripada cukai pelabuhan berkurang', 'Penduduk berpindah ke gunung', 'Hasil padi meningkat', 'Bahasa berubah'], '', 1]
+  ]]
+]
+});

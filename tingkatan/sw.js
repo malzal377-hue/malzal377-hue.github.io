@@ -1,7 +1,7 @@
 /* Service worker: simpan aplikasi untuk kegunaan luar talian. Senarai fail dijana oleh tools/build-index.js. */
 importScripts('data/files.js');
 var VERSION = 'gt-' + self.GT_VERSION;
-var SHELL = ['./', 'index.html', 'app.css', 'app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'data/index.js'];
+var SHELL = ['./', 'index.html', 'app.css', 'app.js', 'viz.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'data/index.js'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) {
     return c.addAll(SHELL).then(function () { return Promise.all(self.GT_FILES.map(function (u) { return c.add(u).catch(function () {}); })); });

@@ -124,3 +124,28 @@ GT.add(1, 'bi', [
   ['Your friend invited you to a party. Which reply sentence is most suitable?', ['Thanks for inviting me! I\'d love to come.', 'I acknowledge receipt of your letter.', 'Yours faithfully, Ali.', 'Please find attached my CV.'], '', 1]
 ]]
 ]);
+GT.more(1, 'bi', {
+0: [{d: 'table', cap: 'Pronouns', h: ['Subject', 'Object', 'Possessive adj.', 'Possessive pron.'], r: [['I', 'me', 'my', 'mine'], ['you', 'you', 'your', 'yours'], ['he', 'him', 'his', 'his'], ['she', 'her', 'her', 'hers'], ['we', 'us', 'our', 'ours'], ['they', 'them', 'their', 'theirs']]}],
+1: [{d: 'table', cap: 'Simple present vs present continuous', h: ['', 'Simple present', 'Present continuous'], rh: true, r: [['Use', 'habits, facts', 'actions now'], ['Form', 'verb / verb+s', 'am/is/are + verb-ing'], ['Signal words', 'always, every day', 'now, at the moment'], ['Example', 'She reads every night.', 'She is reading now.']]}],
+2: [{d: 'table', cap: 'Common irregular verbs', h: ['Base', 'Past', 'Base', 'Past'], r: [['go', 'went', 'eat', 'ate'], ['see', 'saw', 'buy', 'bought'], ['take', 'took', 'write', 'wrote'], ['come', 'came', 'drink', 'drank'], ['make', 'made', 'sleep', 'slept']]}],
+3: [{d: 'table', cap: 'Comparatives and superlatives', h: ['Adjective', 'Comparative', 'Superlative'], r: [['tall', 'taller', 'tallest'], ['big', 'bigger', 'biggest'], ['happy', 'happier', 'happiest'], ['beautiful', 'more beautiful', 'most beautiful'], ['good', 'better', 'best'], ['bad', 'worse', 'worst']]}],
+4: [{d: 'table', cap: 'Prepositions of time', h: ['at', 'on', 'in'], r: [['times: at 7 p.m.', 'days: on Monday', 'months: in May'], ['at night', 'dates: on 5 June', 'years: in 2025'], ['at the weekend', 'on my birthday', 'in the morning']]}],
+add: [
+  ['Asking Questions', [
+    '**Wh- questions** ask for information: what, where, when, who, why, which, how, how many, how much.',
+    {d: 'table', cap: 'Question words', h: ['Word', 'Asks about', 'Example'], r: [['What', 'thing', 'What is your hobby?'], ['Where', 'place', 'Where do you live?'], ['When', 'time', 'When is your birthday?'], ['Who', 'person', 'Who is your teacher?'], ['Why', 'reason', 'Why are you late?'], ['How many', 'countable number', 'How many brothers do you have?'], ['How much', 'amount/price', 'How much is this bag?']]},
+    '**Yes/No questions** start with an auxiliary: Do you…? Is she…? Can they…? Did he…?',
+    'Word order: question word + auxiliary + subject + main verb — Where **do you** live? (not Where you live?)',
+    'In the simple past: What **did** you **eat**? (base verb after did).',
+    '**Question tags**: You are Malaysian, aren\'t you? She can swim, can\'t she?',
+    '💡 Positive statement → negative tag; negative statement → positive tag.'
+  ], [
+    ['___ is your birthday? — It\'s on 12 May.', ['When', 'Where', 'Who', 'Why'], ''],
+    ['___ brothers do you have?', ['How many', 'How much', 'What', 'Which'], ''],
+    ['Choose the correct question.', ['Where do you live?', 'Where you live?', 'Where does you live?', 'Where living you?'], ''],
+    ['What ___ you eat for breakfast yesterday?', ['did', 'do', 'does', 'are'], ''],
+    ['She can play the piano, ___?', ['can\'t she', 'can she', 'doesn\'t she', 'isn\'t she'], 'Positive statement → negative tag.', 1],
+    ['A tourist wants to know the price of a T-shirt. The best question is', ['How much is this T-shirt?', 'How many is this T-shirt?', 'What T-shirt cost?', 'Why is this T-shirt?'], '', 1]
+  ]]
+]
+});

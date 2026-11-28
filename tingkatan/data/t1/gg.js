@@ -101,3 +101,36 @@ GT.add(1, 'gg', [
   ['Pembalakan berlebihan di kawasan tadahan boleh menyebabkan', ['bekalan air terjejas dan banjir lumpur', 'hujan bertambah', 'suhu menurun', 'tanah lebih subur'], '', 1]
 ]]
 ]);
+GT.more(1, 'gg', {
+0: [{d: 'fig', n: 'kompas', cap: 'Arah mata angin dan bearing sudutan'}, {d: 'table', cap: 'Latitud penting', h: ['Garisan', 'Latitud'], r: [['Khatulistiwa', '0°'], ['Garisan Sartan', '23½°U'], ['Garisan Jadi', '23½°S'], ['Bulatan Artik', '66½°U'], ['Kutub Utara', '90°U']]}],
+1: [{d: 'table', cap: 'Jenis skala dan contoh', h: ['Skala besar', 'Skala kecil'], r: [['1 : 10 000', '1 : 1 000 000'], ['Kawasan kecil, butiran banyak', 'Kawasan luas, butiran sedikit'], ['Pelan bandar, kampung', 'Peta negara, dunia']]}],
+3: [
+  {d: 'bar', cap: 'Gunung tertinggi di Malaysia', unit: 'm', data: [['Kinabalu (Sabah)', 4095], ['Trus Madi (Sabah)', 2642], ['Murud (Sarawak)', 2423], ['Tahan (Pahang)', 2187], ['Korbu (Perak)', 2183]]},
+  {d: 'bar', cap: 'Sungai terpanjang di Malaysia', unit: 'km', data: [['Rajang', 563], ['Kinabatangan', 560], ['Pahang', 459], ['Baram', 400], ['Perak', 400]]}
+],
+4: [
+  {d: 'line', cap: 'Contoh graf iklim Kuala Lumpur — hujan bulanan (mm)', xl: 'bulan', yl: 'hujan (mm)', xticks: [1, 3, 5, 7, 9, 11], series: [{n: 'Hujan', p: [[1, 170], [2, 166], [3, 260], [4, 290], [5, 220], [6, 130], [7, 130], [8, 160], [9, 200], [10, 290], [11, 320], [12, 240]]}]},
+  {d: 'table', cap: 'Alat cuaca', h: ['Unsur', 'Alat', 'Unit'], r: [['Suhu', 'Termometer', '°C'], ['Hujan', 'Tolok hujan', 'mm'], ['Tekanan udara', 'Barometer', 'milibar/hPa'], ['Kelajuan angin', 'Anemometer', 'km/j'], ['Arah angin', 'Ram angin', '—'], ['Kelembapan', 'Higrometer', '%']]},
+  {d: 'table', cap: 'Monsun di Malaysia', h: ['Monsun', 'Bulan', 'Kesan'], r: [['Timur Laut', 'Nov – Mac', 'Hujan lebat & banjir pantai timur'], ['Peralihan', 'April & Okt', 'Hujan perolakan, ribut petir petang'], ['Barat Daya', 'Mei – Sept', 'Cuaca lebih kering']]}
+],
+5: [{d: 'pie', cap: 'Taburan penduduk Malaysia mengikut wilayah (anggaran)', data: [['Semenanjung (termasuk KL & Putrajaya)', 82], ['Sabah', 10], ['Sarawak', 7.5], ['Labuan', 0.3]]}],
+add: [
+  ['Sungai dan Sistem Saliran', [
+    '**Sistem saliran**: sungai utama + anak sungai + lembangan (kawasan tadahan).',
+    {d: 'flow', cap: 'Peringkat sungai', items: [['Hulu', 'cerun curam, lurah V, air terjun'], ['Tengah', 'liku sungai'], ['Hilir', 'dataran banjir, tasik ladam, delta/kuala']]},
+    'Istilah: **punca** (mata air), **lembangan**, **kuala** (sungai bertemu laut), **muara**, **legeh** (garis pemisah air antara lembangan).',
+    'Pola saliran: **dendritik** (seperti dahan pokok), **jejari** (dari puncak bukit), **selari**.',
+    'Kepentingan sungai: bekalan air, pengangkutan (Sarawak), perikanan, pertanian, hidroelektrik, pelancongan.',
+    {d: 'table', cap: 'Lembangan sungai utama', h: ['Sungai', 'Negeri', 'Kegunaan'], r: [['Rajang', 'Sarawak', 'Pengangkutan, hidro (Bakun)'], ['Pahang', 'Pahang', 'Pertanian, bekalan air'], ['Kinabatangan', 'Sabah', 'Eko-pelancongan, hidupan liar'], ['Kelang', 'Selangor/KL', 'Bekalan air, pembandaran']]},
+    'Isu: pencemaran (sisa domestik & industri), mendapan akibat pembalakan, banjir.',
+    '💡 Kuala Lumpur bermaksud "pertemuan lumpur" — kuala Sungai Gombak dan Sungai Kelang.'
+  ], [
+    ['Kawasan yang menyalirkan air ke sebatang sungai dipanggil', ['lembangan', 'kuala', 'punca', 'delta'], ''],
+    ['Tempat sungai bermula dipanggil', ['punca/hulu', 'kuala', 'muara', 'delta'], ''],
+    ['Pola saliran seperti dahan pokok ialah', ['dendritik', 'jejari', 'selari', 'trellis'], ''],
+    ['Tasik ladam biasanya terbentuk di', ['hilir sungai', 'hulu sungai', 'puncak gunung', 'tengah laut'], ''],
+    ['Pembalakan di hulu sungai menyebabkan air sungai keruh di hilir kerana', ['tanah terhakis dan mendapan bertambah', 'hujan berkurang', 'ikan bertambah', 'suhu air menurun'], '', 1],
+    ['Sungai Rajang penting kepada penduduk pedalaman Sarawak terutamanya sebagai', ['laluan pengangkutan utama', 'tempat bermain', 'sumber garam', 'pusat industri berat'], '', 1]
+  ]]
+]
+});

@@ -61,3 +61,25 @@ GT.add(1, 'mz', [
   ['Cara terbaik generasi muda memelihara muzik tradisional ialah', ['mempelajari dan mempersembahkannya dalam acara sekolah', 'mengabaikannya', 'hanya mendengar muzik luar', 'menukar semua alat kepada elektronik'], '', 1]
 ]]
 ]);
+GT.more(1, 'mz', {
+1: [{d: 'table', cap: 'Nilai not dalam meter 4/4', h: ['Not', 'Nama', 'Detik'], r: [['𝅝', 'Semibrif', '4'], ['𝅗𝅥', 'Minim', '2'], ['♩', 'Krocet', '1'], ['♪', 'Kuaver', '½'], ['𝅘𝅥𝅯', 'Semikuaver', '¼']]}, {d: 'bar', cap: 'Perbandingan nilai detik', unit: 'detik', data: [['Semibrif', 4], ['Minim', 2], ['Krocet', 1], ['Kuaver', 0.5], ['Semikuaver', 0.25]]}],
+3: [{d: 'table', cap: 'Ensembel tradisional Malaysia', h: ['Ensembel', 'Asal', 'Alat utama'], r: [['Dikir barat', 'Kelantan', 'rebana, gong, maracas'], ['Kompang', 'Seluruh negara', 'kompang'], ['Gamelan', 'Terengganu/Pahang', 'saron, bonang, gong'], ['Sape', 'Sarawak', 'sape (petik)'], ['Sompoton', 'Sabah', 'aerofon buluh']]}],
+add: [
+  ['Menggubah Irama Mudah', [
+    '**Irama** ialah susunan bunyi panjang dan pendek. Mengubah irama bermula dengan menetapkan meter (contoh 4/4).',
+    {d: 'box', t: 'Contoh corak irama 4/4 (1 bar = 4 detik)', b: ['♩ ♩ ♩ ♩ = 1+1+1+1', '♪♪ ♩ 𝅗𝅥 = ½+½+1+2', '𝅗𝅥 ♩ ♪♪ = 2+1+½+½']},
+    'Setiap bar mesti mempunyai jumlah detik sama dengan meter.',
+    {d: 'flow', cap: 'Langkah menggubah', items: ['Pilih meter', 'Cipta corak irama', 'Gunakan perkusi badan', 'Ulang & variasi', 'Persembahkan']},
+    'Perkusi badan: tepuk tangan, petik jari, hentak kaki, tepuk peha.',
+    '**Ostinato**: corak irama yang diulang-ulang sebagai iringan.',
+    '💡 Sebut "ta" untuk krocet dan "ti-ti" untuk dua kuaver bagi membantu membaca irama.'
+  ], [
+    ['Dalam meter 4/4, satu bar mempunyai', ['4 detik', '3 detik', '2 detik', '6 detik'], ''],
+    ['Corak irama yang diulang-ulang dipanggil', ['ostinato', 'tempo', 'dinamik', 'harmoni'], ''],
+    ['Contoh perkusi badan ialah', ['petik jari', 'meniup seruling', 'memetik gitar', 'memalu gong'], ''],
+    ['Dua kuaver sama nilai dengan', ['satu krocet', 'satu minim', 'satu semibrif', 'satu semikuaver'], ''],
+    ['Bar 4/4 mengandungi minim dan krocet. Not yang perlu ditambah untuk melengkapkan bar ialah', ['satu krocet', 'satu minim', 'satu semibrif', 'tiada'], '2 + 1 = 3, perlu 1 detik lagi.', 1],
+    ['Corak "♩ ♩ 𝅗𝅥 ♩" dalam bar 4/4 adalah', ['salah kerana berjumlah 5 detik', 'betul', 'berjumlah 4 detik', 'berjumlah 3 detik'], '1+1+2+1 = 5.', 1]
+  ]]
+]
+});

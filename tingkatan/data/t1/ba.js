@@ -60,3 +60,26 @@ GT.add(1, 'ba', [
   ['Pilih baris akhir yang betul: "أَنَا فِي الْفَصْلِ___"', ['ـِ (kasrah)', 'ـُ (dhammah)', 'ـَ (fathah)', 'ـْ (sukun)'], 'Majrur selepas فِيْ.', 1]
 ]]
 ]);
+GT.more(1, 'ba', {
+0: [{d: 'table', cap: 'Kata ganti nama diri', h: ['Arab', 'Sebutan', 'Maksud'], r: [['أَنَا', 'ana', 'saya'], ['أَنْتَ', 'anta', 'kamu (lelaki)'], ['أَنْتِ', 'anti', 'kamu (perempuan)'], ['هُوَ', 'huwa', 'dia (lelaki)'], ['هِيَ', 'hiya', 'dia (perempuan)'], ['نَحْنُ', 'nahnu', 'kami/kita']]}],
+1: [{d: 'icons', cap: 'Peralatan sekolah', items: [['📕', 'كِتَابٌ', 'buku'], ['✏️', 'قَلَمٌ', 'pen/pensel'], ['🪑', 'كُرْسِيٌّ', 'kerusi'], ['🚪', 'بَابٌ', 'pintu'], ['🎒', 'حَقِيبَةٌ', 'beg']]}],
+2: [{d: 'table', cap: 'Ahli keluarga', h: ['Arab', 'Maksud'], r: [['أَبٌ', 'bapa'], ['أُمٌّ', 'ibu'], ['أَخٌ', 'abang/adik lelaki'], ['أُخْتٌ', 'kakak/adik perempuan'], ['جَدٌّ', 'datuk'], ['جَدَّةٌ', 'nenek']]}],
+add: [
+  ['الْأَلْوَانُ وَالْمَلَابِسُ (Warna dan Pakaian)', [
+    'Warna dalam bahasa Arab berubah mengikut jantina benda (muzakkar/muannath).',
+    {d: 'table', cap: 'Warna', h: ['Muzakkar', 'Muannath', 'Maksud'], r: [['أَحْمَرُ', 'حَمْرَاءُ', 'merah'], ['أَخْضَرُ', 'خَضْرَاءُ', 'hijau'], ['أَزْرَقُ', 'زَرْقَاءُ', 'biru'], ['أَصْفَرُ', 'صَفْرَاءُ', 'kuning'], ['أَبْيَضُ', 'بَيْضَاءُ', 'putih'], ['أَسْوَدُ', 'سَوْدَاءُ', 'hitam']]},
+    {d: 'icons', cap: 'Pakaian', items: [['👕', 'قَمِيصٌ', 'baju kemeja'], ['👖', 'سِرْوَالٌ', 'seluar'], ['🧕', 'خِمَارٌ', 'tudung'], ['👟', 'حِذَاءٌ', 'kasut'], ['🧢', 'قُبَّعَةٌ', 'topi']]},
+    'Contoh: هَذَا قَمِيصٌ أَبْيَضُ (Ini baju putih). هَذِهِ حَقِيبَةٌ حَمْرَاءُ (Ini beg merah).',
+    'هَذَا untuk muzakkar, هَذِهِ untuk muannath (selalunya berakhir ة).',
+    'Soalan: مَا لَوْنُ ...؟ (Apakah warna ...?)',
+    '💡 Sifat (warna) mengikut jantina kata nama yang diterangkan.'
+  ], [
+    ['أَحْمَرُ bermaksud', ['merah', 'hijau', 'biru', 'putih'], ''],
+    ['قَمِيصٌ bermaksud', ['baju kemeja', 'kasut', 'topi', 'seluar'], ''],
+    ['Kata tunjuk untuk حَقِيبَةٌ ialah', ['هَذِهِ', 'هَذَا', 'هُوَ', 'أَنَا'], 'حَقِيبَةٌ muannath (ة).'],
+    ['مَا لَوْنُ bermaksud', ['apakah warna', 'di mana', 'siapa', 'berapa'], ''],
+    ['Ayat yang betul ialah', ['هَذِهِ حَقِيبَةٌ خَضْرَاءُ', 'هَذِهِ حَقِيبَةٌ أَخْضَرُ', 'هَذَا حَقِيبَةٌ خَضْرَاءُ', 'هَذَا حَقِيبَةٌ أَخْضَرُ'], 'Kata tunjuk dan sifat mesti muannath.', 1],
+    ['"Ini kasut hitam" dalam bahasa Arab ialah', ['هَذَا حِذَاءٌ أَسْوَدُ', 'هَذِهِ حِذَاءٌ سَوْدَاءُ', 'هَذَا حِذَاءٌ سَوْدَاءُ', 'هَذِهِ حِذَاءٌ أَسْوَدُ'], 'حِذَاءٌ muzakkar.', 1]
+  ]]
+]
+});

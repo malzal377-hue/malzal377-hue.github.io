@@ -78,3 +78,25 @@ GT.add(1, 'pjk', [
   ['Seorang kenalan dalam talian meminta gambar peribadi. Tindakan paling selamat ialah', ['menolak, menyekat dan memberitahu ibu bapa', 'menghantar gambar', 'berjumpa secara rahsia', 'merahsiakannya'], '', 1]
 ]]
 ]);
+GT.more(1, 'pjk', {
+0: [{d: 'icons', cap: 'Komponen kecergasan berasaskan kesihatan', items: [['❤️', 'Daya tahan kardiovaskular'], ['💪', 'Kekuatan otot'], ['🔁', 'Daya tahan otot'], ['🤸', 'Kelenturan'], ['⚖️', 'Komposisi badan']]}, {d: 'box', t: 'Prinsip FITT', b: ['F – Frekuensi (3–5 kali seminggu)', 'I – Intensiti (60–80% kadar nadi maksimum)', 'T – Tempoh (20–60 minit)', 'T – Jenis aktiviti']}, {d: 'line', cap: 'Kadar nadi semasa senaman', xl: 'Minit', yl: 'Nadi (dpm)', xr: [0, 30], yr: [60, 180], series: [{n: 'Nadi', p: [[0, 75], [5, 110], [10, 140], [20, 150], [25, 120], [30, 90]]}]}],
+3: [{d: 'pie', cap: 'Pinggan Sihat Malaysia (suku-suku-separuh)', data: [['Sayur & buah', 50], ['Bijirin', 25], ['Protein', 25]]}, {d: 'bar', cap: 'Keperluan air harian remaja', unit: 'gelas', data: [['Remaja', 8], ['Selepas bersukan', 10]]}],
+add: [
+  ['Akuatik dan Keselamatan Air', [
+    'Kemahiran akuatik asas: pengapungan, meluncur, kuak bebas, kuak dada, kuak lentang.',
+    {d: 'flow', cap: 'Langkah keselamatan sebelum berenang', items: ['Panaskan badan', 'Semak kedalaman', 'Berenang bersama rakan', 'Patuhi jurulatih/penyelamat']},
+    {d: 'table', cap: 'Kaedah menyelamat (paling selamat → paling berisiko)', h: ['Kaedah', 'Cara'], r: [['Hulur (reach)', 'hulur kayu/tuala dari tebing'], ['Lontar (throw)', 'lontar pelampung/tali'], ['Dayung (row)', 'gunakan bot'], ['Renang (go)', 'hanya penyelamat terlatih']]},
+    '**Kejang otot** di air: apungkan badan, regangkan otot, minta bantuan.',
+    'Bendera pantai: merah = bahaya, kuning = berhati-hati, hijau = selamat.',
+    'Pakai jaket keselamatan ketika menaiki bot atau aktiviti air terbuka.',
+    '💡 Jangan terjun menyelamat jika anda bukan perenang terlatih — hulur atau lontar.'
+  ], [
+    ['Kaedah menyelamat yang paling selamat bagi penyelamat ialah', ['hulur', 'renang', 'terjun', 'selam'], ''],
+    ['Bendera merah di pantai bermaksud', ['bahaya, jangan mandi', 'selamat', 'kawasan memancing', 'air surut'], ''],
+    ['Sebelum berenang, kita perlu', ['memanaskan badan', 'makan banyak', 'berenang seorang diri', 'terus terjun ke kawasan dalam'], ''],
+    ['Alat wajib semasa menaiki bot ialah', ['jaket keselamatan', 'payung', 'kasut sukan', 'topi'], ''],
+    ['Rakan lemas 3 m dari tebing dan ada tali berpelampung. Tindakan terbaik ialah', ['lontar tali berpelampung', 'terjun menyelamat walaupun tidak pandai berenang', 'lari meninggalkan tempat', 'menunggu sahaja'], '', 1],
+    ['Kadar nadi naik dari 75 ke 140 dpm semasa senaman. Ini menunjukkan', ['jantung mengepam lebih laju untuk membekalkan oksigen', 'jantung berhenti', 'otot tidak bekerja', 'senaman tidak berkesan'], '', 1]
+  ]]
+]
+});

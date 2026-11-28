@@ -84,3 +84,25 @@ GT.add(1, 'psv', [
   ['Logo sebuah kedai roti paling berkesan jika', ['ringkas dengan ikon roti dan nama yang jelas', 'penuh dengan teks kecil', 'menggunakan 15 warna', 'tiada kaitan dengan roti'], '', 1]
 ]]
 ]);
+GT.more(1, 'psv', {
+0: [{d: 'icons', cap: 'Unsur seni', items: [['〰️', 'Garisan'], ['⬛', 'Rupa & bentuk'], ['🧱', 'Jalinan'], ['🌈', 'Warna'], ['⬜', 'Ruang']]}],
+2: [{d: 'cycle', cap: 'Roda warna: primer → sekunder', items: ['Merah', 'Jingga', 'Kuning', 'Hijau', 'Biru', 'Ungu'], c: 'Primer: merah, kuning, biru'}, {d: 'table', cap: 'Campuran warna', h: ['Campuran', 'Hasil'], r: [['Merah + Kuning', 'Jingga'], ['Kuning + Biru', 'Hijau'], ['Biru + Merah', 'Ungu'], ['Warna + Putih', 'Ton cerah (tint)'], ['Warna + Hitam', 'Ton gelap (shade)']]}],
+add: [
+  ['Fotografi Asas', [
+    'Fotografi ialah seni merakam imej menggunakan cahaya melalui kamera atau telefon pintar.',
+    {d: 'box', t: 'Peraturan sepertiga (rule of thirds)', b: ['Bahagi bingkai 3 × 3 garisan', 'Letak subjek di titik persilangan', 'Hasil lebih seimbang dan menarik']},
+    {d: 'table', cap: 'Jenis rakaman', h: ['Jenis', 'Kegunaan'], r: [['Long shot', 'tunjuk latar & suasana'], ['Medium shot', 'separuh badan, aktiviti'], ['Close-up', 'wajah, emosi'], ['Makro', 'objek kecil (serangga, bunga)']]},
+    'Sudut kamera: paras mata (neutral), sudut tinggi (subjek kelihatan kecil), sudut rendah (subjek kelihatan gagah).',
+    'Pencahayaan: cahaya semula jadi waktu pagi/petang (golden hour) lembut; elak cahaya terik tengah hari.',
+    'Etika: minta izin sebelum mengambil gambar orang, hormati hak cipta.',
+    '💡 Gunakan garisan panduan (leading lines) seperti jalan atau pagar untuk membawa mata ke subjek.'
+  ], [
+    ['Teknik meletakkan subjek pada titik persilangan grid 3 × 3 ialah', ['peraturan sepertiga', 'simetri', 'pengulangan', 'kontras'], ''],
+    ['Rakaman untuk menunjukkan emosi wajah ialah', ['close-up', 'long shot', 'sudut tinggi jauh', 'panorama'], ''],
+    ['Golden hour berlaku pada', ['awal pagi dan lewat petang', 'tengah hari', 'tengah malam', 'waktu hujan lebat'], ''],
+    ['Sudut rendah menjadikan subjek kelihatan', ['gagah dan besar', 'kecil dan lemah', 'kabur', 'gelap'], ''],
+    ['Farah mahu menunjukkan betapa besarnya Menara KL. Sudut terbaik ialah', ['sudut rendah dari bawah', 'sudut tinggi dari atas', 'close-up pintu', 'makro'], '', 1],
+    ['Gambar rakan dimuat naik tanpa izin dan memalukannya. Isu utama ialah', ['melanggar etika dan privasi', 'kualiti kamera', 'pencahayaan', 'komposisi'], '', 1]
+  ]]
+]
+});

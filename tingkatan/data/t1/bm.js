@@ -165,3 +165,30 @@ GT.add(1, 'bm', [
   ['Pengajaran yang sesuai daripada cerita Lebai Malang yang gagal kerana tidak dapat membuat keputusan ialah', ['kita perlu tegas membuat keputusan', 'kita mesti tamak', 'kita perlu menunggu orang lain', 'kita harus berbohong'], '', 1]
 ]]
 ]);
+GT.more(1, 'bm', {
+0: [{d: 'table', cap: 'Ringkasan golongan kata', h: ['Golongan', 'Fungsi', 'Contoh'], r: [['Kata nama', 'menamakan', 'buku, Siti, dia'], ['Kata kerja', 'perbuatan', 'menulis, tidur'], ['Kata adjektif', 'sifat/keadaan', 'cantik, merah, jauh'], ['Kata tugas', 'hubung/sendi/seru/tanya', 'dan, di, wah, siapa']]}],
+1: [{d: 'table', cap: 'Kata sendi nama yang kerap keliru', h: ['Kata sendi', 'Digunakan untuk', 'Contoh'], r: [['di / ke', 'tempat', 'di dewan, ke pasar'], ['dari', 'arah, tempat, masa', 'dari Ipoh, dari pagi'], ['daripada', 'orang, asal, bandingan', 'daripada ibu, daripada kayu'], ['kepada', 'penerima', 'kepada guru'], ['pada', 'masa, orang, abstrak', 'pada hari Isnin']]}],
+2: [{d: 'table', cap: 'Bentuk awalan meN-', h: ['Huruf awal kata dasar', 'Bentuk', 'Contoh'], r: [['l, m, n, r, w, y, ng, ny', 'me-', 'melihat, merasa'], ['b, p*, f, v', 'mem-', 'membaca, memukul'], ['c, d, j, t*, sy, z', 'men-', 'mencuci, menulis'], ['vokal, g, h, k*, kh', 'meng-', 'mengambil, mengutip'], ['s*', 'meny-', 'menyapu'], ['satu suku kata', 'menge-', 'mengecat, mengebom']]}, '*Huruf p, t, k, s luluh (gugur) apabila menerima meN-.'],
+4: [{d: 'table', cap: 'Pola ayat dasar', h: ['Pola', 'Subjek', 'Predikat'], r: [['FN + FN', 'Ayahnya', 'seorang doktor'], ['FN + FK', 'Adik', 'sedang tidur'], ['FN + FA', 'Bunga itu', 'sangat harum'], ['FN + FS', 'Buku itu', 'di atas meja']]}, {d: 'icons', cap: 'Jenis ayat', items: [['📢', 'Penyata', 'memberi keterangan'], ['❓', 'Tanya', 'meminta jawapan'], ['👉', 'Perintah', 'suruh/larang/silaan'], ['❗', 'Seruan', 'luahan perasaan']]}],
+5: [{d: 'flow', cap: 'Struktur perenggan isi', items: ['Isi utama', 'Huraian', 'Contoh/bukti', 'Kesimpulan kecil']}],
+7: [{d: 'table', cap: 'Perbandingan puisi tradisional', h: ['Puisi', 'Baris/rangkap', 'Rima', 'Ciri'], r: [['Pantun', '2/4/6/8', 'a-b-a-b', 'pembayang + maksud'], ['Syair', '4', 'a-a-a-a', 'semua baris maksud, bercerita'], ['Gurindam', '2', 'a-a', 'syarat + jawapan'], ['Seloka', 'bebas', 'bebas', 'sindiran & jenaka']]}],
+8: [{d: 'flow', cap: 'Struktur plot cerita', items: ['Permulaan', 'Perkembangan', 'Klimaks', 'Peleraian']}],
+add: [
+  ['Ejaan dan Tanda Baca', [
+    'Ejaan rasmi berpandukan **Daftar Kata Bahasa Melayu** (DBP).',
+    {d: 'table', cap: 'Tanda baca dan fungsinya', h: ['Tanda', 'Nama', 'Fungsi', 'Contoh'], r: [['.', 'Titik', 'akhir ayat penyata', 'Saya pergi ke sekolah.'], [',', 'Koma', 'memisahkan senarai/klausa', 'buku, pen, pembaris'], ['?', 'Tanda soal', 'akhir ayat tanya', 'Siapakah nama awak?'], ['!', 'Tanda seru', 'perasaan/perintah', 'Wah, cantiknya!'], ['" "', 'Tanda petik', 'cakap ajuk', '"Mari makan," kata ibu.'], [':', 'Titik bertindih', 'sebelum senarai/penerangan', 'Bahan: tepung, gula']]},
+    '**Huruf besar** digunakan pada awal ayat, nama khas (Malaysia, Ali), nama hari & bulan (Isnin, Januari), gelaran sebelum nama (Datuk Ali), nama agama & kitab.',
+    'Ejaan yang kerap salah: *nasihat* (bukan nasehat), *kualiti*, *aktiviti*, *risiko*, *sila*, *praktik*, *akhbar*, *fikir*.',
+    '**Cakap ajuk** (kata-kata asal dalam tanda petik) vs **cakap pindah** (dilaporkan tanpa tanda petik): Ibu berkata bahawa dia akan pulang lewat.',
+    'Penulisan angka: nombor satu atau dua perkataan ditulis dengan huruf (dua puluh orang); tarikh dan nombor besar dengan angka (31 Ogos 1957).',
+    '💡 Semak huruf besar dan tanda baca dalam karangan — kesalahan kecil boleh mengurangkan markah bahasa.'
+  ], [
+    ['Tanda baca di akhir ayat tanya ialah', ['tanda soal', 'titik', 'koma', 'tanda seru'], ''],
+    ['Ejaan yang betul ialah', ['aktiviti', 'aktivity', 'aktiviti-aktiviti', 'aktifiti'], ''],
+    ['Huruf besar mesti digunakan untuk', ['nama hari seperti Isnin', 'kata kerja', 'kata adjektif', 'kata sendi'], ''],
+    ['Tanda baca untuk memisahkan senarai benda ialah', ['koma', 'tanda soal', 'tanda seru', 'tanda petik'], ''],
+    ['Tukar kepada cakap pindah: "Saya akan datang esok," kata Ali.', ['Ali berkata bahawa dia akan datang keesokan harinya.', '"Ali akan datang esok," kata saya.', 'Ali berkata, saya akan datang esok.', 'Ali: saya datang esok.'], '', 1],
+    ['Ayat yang menggunakan huruf besar dengan betul ialah', ['Kami melawat Muzium Negara pada hari Sabtu.', 'kami melawat muzium negara pada hari sabtu.', 'Kami Melawat Muzium Negara Pada Hari Sabtu.', 'kami melawat Muzium negara pada Hari sabtu.'], '', 1]
+  ]]
+]
+});

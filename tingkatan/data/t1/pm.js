@@ -74,3 +74,25 @@ GT.add(1, 'pm', [
   ['Berdiri tegak ketika lagu Negaraku dimainkan menunjukkan', ['rasa hormat dan semangat patriotik', 'ketakutan', 'paksaan sahaja', 'tiada makna'], '', 1]
 ]]
 ]);
+GT.more(1, 'pm', {
+0: [{d: 'flow', cap: 'Langkah menyelesaikan dilema moral', items: ['Kenal pasti masalah', 'Senaraikan pilihan', 'Nilai akibat', 'Pilih berprinsip', 'Bertindak & refleksi']}, {d: 'icons', cap: 'Tiga dimensi moral', items: [['🧠', 'Pemikiran moral'], ['❤️', 'Perasaan moral'], ['🙌', 'Tingkah laku moral']]}],
+4: [{d: 'table', cap: 'Prinsip Rukun Negara', h: ['No.', 'Prinsip'], r: [['1', 'Kepercayaan kepada Tuhan'], ['2', 'Kesetiaan kepada Raja dan Negara'], ['3', 'Keluhuran Perlembagaan'], ['4', 'Kedaulatan Undang-undang'], ['5', 'Kesopanan dan Kesusilaan']]}, {d: 'icons', cap: 'Amalan 3R', items: [['📉', 'Reduce', 'kurangkan'], ['🔁', 'Reuse', 'guna semula'], ['♻️', 'Recycle', 'kitar semula']]}],
+add: [
+  ['Kesederhanaan dan Pengurusan Wang', [
+    '**Kesederhanaan**: tidak berlebihan dalam perbelanjaan, makan, emosi dan tindakan.',
+    'Bezakan **keperluan** (makanan, buku, pengangkutan) dan **kehendak** (gajet terbaru, permainan).',
+    {d: 'pie', cap: 'Contoh pembahagian wang saku RM50 seminggu', data: [['Makanan', 25], ['Pengangkutan', 10], ['Simpanan', 10], ['Lain-lain', 5]]},
+    'Tabiat menabung: simpan sebahagian wang saku setiap minggu (contoh 20%) dalam akaun bank atau tabung.',
+    'Elak pembaziran: habiskan makanan, matikan suis, jaga barang sendiri.',
+    'Nilai: kesederhanaan, berjimat cermat, rasional, bertanggungjawab.',
+    '💡 Sebelum membeli, tanya: "Adakah saya benar-benar memerlukannya?"'
+  ], [
+    ['Contoh keperluan ialah', ['buku latihan sekolah', 'telefon model terbaru', 'permainan video', 'kasut berjenama mahal'], ''],
+    ['Amalan berjimat cermat ialah', ['menabung sebahagian wang saku', 'membeli semua yang diiklankan', 'membazir makanan', 'meminjam untuk berbelanja'], ''],
+    ['Kesederhanaan bermaksud', ['tidak berlebihan dalam perbelanjaan dan tindakan', 'kedekut', 'boros', 'malas'], ''],
+    ['Membiarkan lampu menyala di bilik kosong menunjukkan sikap', ['membazir', 'berjimat', 'bertanggungjawab', 'rasional'], ''],
+    ['Wang saku Aiman RM50 seminggu. Jika dia menyimpan 20%, simpanannya selepas 10 minggu ialah', ['RM100', 'RM50', 'RM200', 'RM10'], '10 × RM10.', 1],
+    ['Rakan mendesak Siti membeli kasut mahal supaya kelihatan bergaya. Tindakan paling rasional ialah', ['menilai keperluan dan kemampuan sebelum membeli', 'meminjam wang untuk membeli', 'membeli dengan wang yuran', 'mencuri wang'], '', 1]
+  ]]
+]
+});

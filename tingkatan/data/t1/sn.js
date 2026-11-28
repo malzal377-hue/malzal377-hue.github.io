@@ -183,3 +183,59 @@ GT.add(1, 'sn', [
   ['Granit yang terbentuk jauh di bawah tanah mempunyai hablur besar kerana', ['magma menyejuk dengan perlahan', 'lava menyejuk dengan cepat', 'dimampatkan oleh air', 'dipanaskan semula'], '', 1]
 ]]
 ]);
+GT.more(1, 'sn', {
+0: [
+  {d: 'table', cap: 'Kuantiti asas dan unit S.I.', h: ['Kuantiti', 'Unit S.I.', 'Simbol', 'Alat pengukur'], r: [['Panjang', 'meter', 'm', 'Pembaris, angkup vernier'], ['Jisim', 'kilogram', 'kg', 'Neraca tuas/elektronik'], ['Masa', 'saat', 's', 'Jam randik'], ['Suhu', 'kelvin', 'K', 'Termometer'], ['Arus elektrik', 'ampere', 'A', 'Ammeter']]},
+  {d: 'flow', cap: 'Langkah kaedah saintifik', items: ['Kenal pasti masalah', 'Bina hipotesis', 'Rancang eksperimen', 'Kawal pemboleh ubah', 'Kumpul data', 'Tafsir data', 'Kesimpulan', 'Laporan']},
+  'Contoh penukaran unit: 1 kg = 1000 g; 1 m = 100 cm = 1000 mm; 1 jam = 3600 s; suhu K = °C + 273.'
+],
+1: [
+  {d: 'fig', n: 'sel-tumbuhan', cap: 'Sel tumbuhan — ada dinding sel, kloroplas dan vakuol besar'},
+  {d: 'fig', n: 'sel-haiwan', cap: 'Sel haiwan — bentuk tidak tetap, tiada dinding sel'},
+  {d: 'table', cap: 'Perbandingan sel haiwan dan sel tumbuhan', h: ['Ciri', 'Sel haiwan', 'Sel tumbuhan'], r: [['Dinding sel', 'Tiada', 'Ada'], ['Kloroplas', 'Tiada', 'Ada'], ['Vakuol', 'Kecil/tiada', 'Besar, di tengah'], ['Bentuk', 'Tidak tetap', 'Tetap'], ['Simpanan makanan', 'Glikogen', 'Kanji']]},
+  {d: 'flow', cap: 'Organisasi hidupan', items: [['Sel', 'sel otot'], ['Tisu', 'tisu otot'], ['Organ', 'jantung'], ['Sistem', 'peredaran darah'], ['Organisma', 'manusia']]}
+],
+3: [
+  {d: 'fig', n: 'bunga', cap: 'Struktur bunga'},
+  {d: 'line', cap: 'Kitar haid 28 hari (anggaran ketebalan dinding uterus)', xl: 'hari', yl: 'ketebalan', yr: [0, 5], series: [{n: 'Dinding uterus', p: [[1, 4], [5, 1], [10, 2], [14, 3], [20, 4], [28, 4.2]]}]},
+  {d: 'table', cap: 'Fasa kitar haid', h: ['Hari', 'Fasa', 'Apa berlaku'], r: [['1–5', 'Haid', 'Dinding uterus luruh'], ['6–11', 'Pembaikan', 'Dinding uterus menebal semula'], ['12–17', 'Subur', 'Ovulasi ~hari 14'], ['18–28', 'Pra-haid', 'Dinding tebal; luruh jika tiada persenyawaan']]}
+],
+4: [
+  {d: 'fig', n: 'keadaan-jirim', cap: 'Susunan zarah dalam tiga keadaan jirim'},
+  {d: 'line', cap: 'Lengkung pemanasan ais → stim (bahagian mendatar: suhu malar semasa perubahan keadaan)', xl: 'masa (min)', yl: 'suhu (°C)', yr: [-20, 120], series: [{n: 'Air', p: [[0, -20], [2, 0], [6, 0], [12, 100], [18, 100], [20, 115]]}]},
+  {d: 'table', cap: 'Ketumpatan beberapa bahan', h: ['Bahan', 'Ketumpatan (g/cm³)', 'Dalam air'], r: [['Gabus', '0.24', 'Terapung'], ['Minyak masak', '0.92', 'Terapung'], ['Air', '1.00', '—'], ['Aluminium', '2.70', 'Tenggelam'], ['Besi', '7.87', 'Tenggelam']]}
+],
+6: [
+  {d: 'pie', cap: 'Komposisi udara kering', data: [['Nitrogen', 78], ['Oksigen', 21], ['Argon & gas nadir', 0.93], ['Karbon dioksida', 0.04]]},
+  {d: 'cycle', cap: 'Kitar oksigen dan karbon dioksida', items: ['Fotosintesis (O₂ keluar)', 'Respirasi', 'CO₂ ke udara', 'Pembakaran']}
+],
+7: [
+  {d: 'fig', n: 'prisma', cap: 'Penyebaran cahaya putih oleh prisma'},
+  {d: 'fig', n: 'kanta-cembung', cap: 'Kanta cembung menumpukan sinar cahaya'},
+  {d: 'table', cap: 'Warna objek di bawah cahaya berwarna', h: ['Objek', 'Cahaya putih', 'Cahaya merah', 'Cahaya biru'], r: [['Baju merah', 'Merah', 'Merah', 'Hitam'], ['Baju putih', 'Putih', 'Merah', 'Biru'], ['Daun hijau', 'Hijau', 'Hitam', 'Hitam']]}
+],
+8: [
+  {d: 'fig', n: 'bumi', cap: 'Struktur Bumi'},
+  {d: 'cycle', cap: 'Kitar air', items: ['Sejatan', 'Kondensasi', 'Kerpasan', 'Air larian']},
+  {d: 'cycle', cap: 'Kitar batuan', items: ['Igneus', 'Luluhawa', 'Enapan', 'Metamorfik', 'Peleburan']}
+],
+add: [
+  ['Kemahiran Proses Sains (KPS)', [
+    'KPS ialah kemahiran yang digunakan saintis untuk mengkaji alam: **memerhati, mengelas, mengukur & menggunakan nombor, membuat inferens, meramal, berkomunikasi, menggunakan perhubungan ruang & masa, mentafsir data, mendefinisi secara operasi, mengawal pemboleh ubah, membuat hipotesis, mengeksperimen**.',
+    {d: 'icons', cap: 'Contoh KPS', items: [['👀', 'Memerhati', 'guna pancaindera'], ['🗂️', 'Mengelas', 'kumpul ikut ciri'], ['📏', 'Mengukur', 'guna alat & unit'], ['💭', 'Inferens', 'penjelasan awal'], ['🔮', 'Meramal', 'jangka hasil'], ['📊', 'Mentafsir data', 'baca graf/jadual']]},
+    '**Pemerhatian** ialah fakta yang dikesan pancaindera ("Air kapur menjadi keruh"); **inferens** ialah penjelasan ("Gas karbon dioksida terhasil").',
+    '**Meramal**: menjangka berdasarkan corak data — contoh: jika masa bertambah 2 minit, panjang lilin berkurang 1 cm, maka selepas 10 minit lilin berkurang 5 cm.',
+    '**Definisi secara operasi**: menerangkan konsep melalui apa yang dibuat dan diperhati — "Kekerasan ialah kedalaman lekuk yang dibuat oleh paku."',
+    {d: 'line', cap: 'Contoh data eksperimen: suhu air melawan masa pemanasan', xl: 'masa (min)', yl: 'suhu (°C)', yr: [0, 100], series: [{n: 'Air', p: [[0, 28], [2, 40], [4, 52], [6, 64], [8, 76], [10, 88]]}]},
+    'Daripada graf di atas, suhu naik 6 °C setiap minit; ramalan suhu pada minit ke-11 ≈ 94 °C.',
+    '💡 Dalam laporan, tulis pemerhatian dan inferens secara berasingan — markah sering hilang kerana kedua-duanya dicampur.'
+  ], [
+    ['"Air kapur menjadi keruh" ialah contoh', ['pemerhatian', 'inferens', 'hipotesis', 'ramalan'], ''],
+    ['"Gas karbon dioksida dibebaskan" berdasarkan air kapur keruh ialah', ['inferens', 'pemerhatian', 'pengukuran', 'pengelasan'], ''],
+    ['Mengumpulkan haiwan mengikut bilangan kaki ialah kemahiran', ['mengelas', 'meramal', 'mengukur', 'berkomunikasi'], ''],
+    ['Menyampaikan data dalam bentuk graf ialah kemahiran', ['berkomunikasi', 'meramal', 'membuat inferens', 'mengawal pemboleh ubah'], ''],
+    ['Suhu air naik 6 °C setiap minit bermula 28 °C. Ramalan suhu pada minit ke-7 ialah', ['70 °C', '76 °C', '64 °C', '42 °C'], '28 + 7 × 6.', 1],
+    ['Definisi secara operasi yang paling tepat bagi "keterlarutan gula" ialah', ['jisim gula yang larut dalam 100 ml air sehingga tidak dapat larut lagi', 'gula itu manis', 'gula berwarna putih', 'gula dijual di kedai'], '', 1]
+  ]]
+]
+});

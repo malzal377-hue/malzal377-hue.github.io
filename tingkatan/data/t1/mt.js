@@ -218,3 +218,66 @@ GT.add(1, 'mt', [
   ['Sebuah padang segi empat tepat berukuran 80 m × 60 m. Berapa meter dijimatkan jika berjalan mengikut pepenjuru berbanding mengikut sisi?', ['40 m', '100 m', '140 m', '20 m'], '140 − 100.', 1]
 ]]
 ]);
+GT.more(1, 'mt', {
+0: [
+  {d: 'numline', cap: 'Integer pada garis nombor: nilai bertambah ke kanan', from: -5, to: 5, marks: [{v: -3}, {v: 2}]},
+  {d: 'table', cap: 'Hukum tanda pendaraban & pembahagian', h: ['Operasi', 'Hasil', 'Contoh'], r: [['(+) × (+)', '+', '3 × 4 = 12'], ['(−) × (−)', '+', '(−3) × (−4) = 12'], ['(+) × (−)', '−', '3 × (−4) = −12'], ['(−) ÷ (+)', '−', '(−12) ÷ 4 = −3']]}
+],
+2: [
+  {d: 'table', cap: 'Kuasa dua dan kuasa tiga sempurna', h: ['n', 'n²', 'n³'], r: [['1', '1', '1'], ['2', '4', '8'], ['3', '9', '27'], ['4', '16', '64'], ['5', '25', '125'], ['6', '36', '216'], ['7', '49', '343'], ['8', '64', '512'], ['9', '81', '729'], ['10', '100', '1000']]}
+],
+3: [
+  {d: 'bar', cap: 'Contoh: perbandingan harga sekilogram (kaedah unitari)', unit: 'RM/kg', data: [['Kedai A', 2.8], ['Kedai B', 2.7], ['Kedai C', 3.1]]},
+  {d: 'box', t: 'Langkah membahagi mengikut nisbah', b: ['Jumlah bahagian = a + b', 'Bahagian A = a ÷ (a + b) × jumlah', 'RM60 dalam nisbah 2 : 3 → 2/5 × 60 = RM24 dan 3/5 × 60 = RM36']}
+],
+5: [
+  {d: 'plot', cap: 'Persamaan serentak x + y = 10 dan x − y = 4 bersilang di (7, 3)', f: ['10 - x', 'x - 4'], n: ['x + y = 10', 'x − y = 4'], x: [0, 10], y: [-4, 10], pts: [[7, 3, '(7, 3)']]}
+],
+6: [
+  {d: 'numline', cap: 'x > 1 (bulatan kosong, anak panah ke kanan)', from: -3, to: 6, marks: [{v: 1, open: true, dir: 'r'}]},
+  {d: 'numline', cap: '−2 ≤ x < 3 (bulatan penuh di −2, kosong di 3)', from: -4, to: 5, marks: [{v: -2}, {v: 3, open: true}], seg: [-2, 3]}
+],
+7: [
+  {d: 'table', cap: 'Sudut pada garis selari', h: ['Jenis', 'Bentuk', 'Hubungan'], r: [['Sudut sepadan', 'F', 'sama'], ['Sudut selang-seli', 'Z', 'sama'], ['Sudut pedalaman', 'C/U', 'jumlah 180°'], ['Bertentang bucu', 'X', 'sama']]}
+],
+8: [
+  {d: 'table', cap: 'Sisi empat khas', h: ['Bentuk', 'Sisi', 'Sudut', 'Pepenjuru'], r: [['Segi empat sama', '4 sama', '4 × 90°', 'sama panjang, serenjang'], ['Segi empat tepat', 'bertentangan sama', '4 × 90°', 'sama panjang'], ['Rombus', '4 sama', 'bertentangan sama', 'serenjang'], ['Segi empat selari', 'bertentangan sama & selari', 'bertentangan sama', 'membahagi dua sama'], ['Trapezium', '1 pasang selari', '—', '—'], ['Lelayang', '2 pasang bersebelahan sama', '1 pasang sama', 'serenjang']]}
+],
+9: [
+  {d: 'box', t: 'Rumus luas', b: ['Segi empat tepat = p × l', 'Segi tiga = ½ × tapak × tinggi', 'Segi empat selari = tapak × tinggi', 'Trapezium = ½ × (a + b) × t', 'Lelayang/rombus = ½ × d₁ × d₂']}
+],
+10: [
+  {d: 'venn', cap: 'ξ = {1–10}, A = nombor genap, B = gandaan 3', u: 'ξ', a: 'A (genap)', b: 'B (gandaan 3)', ao: ['2', '4 8', '10'], ab: ['6'], bo: ['3', '9'], out: '1 5 7'}
+],
+11: [
+  {d: 'bar', cap: 'Contoh carta palang: sukan kegemaran 40 murid', unit: 'murid', data: [['Bola sepak', 14], ['Badminton', 10], ['Bola jaring', 8], ['Renang', 5], ['Lain-lain', 3]]},
+  {d: 'pie', cap: 'Data yang sama dalam carta pai', data: [['Bola sepak', 14], ['Badminton', 10], ['Bola jaring', 8], ['Renang', 5], ['Lain-lain', 3]]},
+  'Sudut sektor bola sepak = 14/40 × 360° = **126°**.'
+],
+12: [
+  {d: 'tri', cap: 'Segi tiga bersudut tegak', ang: '', adj: 'a', opp: 'b', hyp: 'c (hipotenus)'},
+  {d: 'box', t: 'Teorem Pythagoras', b: ['c² = a² + b²', 'c = √(a² + b²)', 'a = √(c² − b²)']},
+  {d: 'table', cap: 'Tigaan Pythagoras biasa', h: ['a', 'b', 'c'], r: [['3', '4', '5'], ['5', '12', '13'], ['6', '8', '10'], ['8', '15', '17'], ['7', '24', '25']]}
+],
+add: [
+  ['Pecahan, Perpuluhan dan Peratus', [
+    '## Pecahan',
+    'Pecahan setara: ½ = 2/4 = 3/6. Permudahkan dengan membahagi pengangka dan penyebut dengan FSTB.',
+    'Tambah/tolak: samakan penyebut (gunakan GSTK). ⅓ + ¼ = 4/12 + 3/12 = 7/12.',
+    'Darab: pengangka × pengangka, penyebut × penyebut. Bahagi: darab dengan salingan — ⅔ ÷ ¼ = ⅔ × 4 = 8/3.',
+    '## Perpuluhan dan Peratus',
+    {d: 'table', cap: 'Penukaran pecahan, perpuluhan dan peratus', h: ['Pecahan', 'Perpuluhan', 'Peratus'], r: [['½', '0.5', '50%'], ['¼', '0.25', '25%'], ['¾', '0.75', '75%'], ['⅕', '0.2', '20%'], ['⅛', '0.125', '12.5%'], ['⅓', '0.333…', '33⅓%']]},
+    'Peratus kenaikan/penurunan = (perubahan ÷ nilai asal) × 100%.',
+    'Diskaun: harga jualan = harga asal × (100% − diskaun%). Baju RM80 diskaun 25% → RM60.',
+    {d: 'bar', cap: 'Contoh: markah ujian dalam peratus', unit: '%', data: [['Ali (42/50)', 84], ['Siti (45/60)', 75], ['Raju (27/30)', 90]]},
+    '💡 Untuk membandingkan markah ujian berlainan jumlah, tukar kepada peratus dahulu.'
+  ], [
+    ['⅓ + ¼ =', ['7/12', '2/7', '1/7', '5/12'], ''],
+    ['⅔ ÷ ¼ =', ['8/3', '1/6', '2/12', '3/8'], ''],
+    ['0.75 dalam peratus ialah', ['75%', '7.5%', '0.75%', '750%'], ''],
+    ['⅛ dalam perpuluhan ialah', ['0.125', '0.8', '0.18', '1.8'], ''],
+    ['Kasut RM120 diberi diskaun 15%. Harga jualan ialah', ['RM102', 'RM105', 'RM18', 'RM135'], '120 × 0.85.', 1],
+    ['Harga minyak naik daripada RM2.00 kepada RM2.30 seliter. Peratus kenaikan ialah', ['15%', '30%', '13%', '23%'], '0.30 ÷ 2.00 × 100%.', 1]
+  ]]
+]
+});

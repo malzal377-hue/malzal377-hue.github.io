@@ -52,6 +52,14 @@
   var INDEX = null;       // INDEX[f] = [{id, ch:[titles], q, k, v}]
   window.GT = {
     add: function (f, sid, chapters) { (DATA[f] = DATA[f] || {})[sid] = chapters; },
+    // Tambahan: {indeksBab: [nota tambahan...], add: [bab baharu...]}
+    more: function (f, sid, x) {
+      var chs = DATA[f] && DATA[f][sid]; if (!chs) return;
+      Object.keys(x).forEach(function (k) {
+        if (k === 'add') x.add.forEach(function (c) { chs.push(c); });
+        else if (chs[+k]) chs[+k][1] = chs[+k][1].concat(x[k]);
+      });
+    },
     setIndex: function (ix) { INDEX = ix; }
   };
   function loadScript(src) {
@@ -97,6 +105,7 @@
   function crumb(href, label) { return '<a class="crumb" href="' + href + '">‹ ' + esc(label) + '</a>'; }
   function fail(err) { render('<div class="panel empty">⚠️ ' + esc(err.message || err) + '<br><br><a class="btn ghost" href="#/">Kembali</a></div>'); }
   function noteHtml(n) {
+    if (typeof n === 'object') return '<li class="vz">' + (window.GTViz ? GTViz.render(n) : '') + '</li>';
     if (n.indexOf('## ') === 0) return '<li class="nh">' + fmt(n.slice(3)) + '</li>';
     if (n.indexOf('💡') === 0) return '<li class="tip">' + fmt(n) + '</li>';
     return '<li>' + fmt(n) + '</li>';

@@ -67,3 +67,26 @@ GT.add(1, 'ask', [
   ['Kata laluan yang paling kukuh ialah', ['T!ng@1_Pintar9', '123456', 'password', 'namasaya'], '', 1]
 ]]
 ]);
+GT.more(1, 'ask', {
+0: [{d: 'icons', cap: 'Empat teknik pemikiran komputasional', items: [['🧩', 'Leraian', 'pecahkan masalah'], ['🔍', 'Pengecaman corak', 'cari persamaan'], ['🎯', 'Peniskalaan', 'buang butiran tidak penting'], ['📋', 'Algoritma', 'langkah tersusun']]}, {d: 'flow', v: 1, cap: 'Carta alir: semak nombor genap', items: ['MULA', 'Input nombor n', ['n ÷ 2 baki 0?', 'Ya → "Genap", Tidak → "Ganjil"'], 'Papar keputusan', 'TAMAT']}],
+1: [{d: 'table', cap: 'Penukaran perduaan ↔ perpuluhan (nilai tempat)', h: ['128', '64', '32', '16', '8', '4', '2', '1', '= Perpuluhan'], r: [['0', '0', '0', '0', '1', '0', '1', '1', '11'], ['0', '0', '0', '1', '1', '0', '0', '1', '25'], ['0', '1', '0', '0', '0', '0', '0', '1', '65 (huruf A)'], ['1', '1', '1', '1', '1', '1', '1', '1', '255']]}, {d: 'bar', cap: 'Unit storan data', unit: '', data: [['1 bait = 8 bit', 8], ['1 KB = 1024 bait', 10], ['1 MB = 1024 KB', 20], ['1 GB = 1024 MB', 30]]}],
+3: [{d: 'flow', cap: 'Kitaran pemprosesan komputer', items: ['Input (papan kekunci)', 'Proses (CPU)', 'Storan (RAM/SSD)', 'Output (monitor)']}, {d: 'table', cap: 'Jenis rangkaian', h: ['Jenis', 'Liputan', 'Contoh'], r: [['PAN', 'beberapa meter', 'Bluetooth telefon–fon telinga'], ['LAN', 'bangunan', 'makmal komputer sekolah'], ['MAN', 'bandar', 'rangkaian kampus universiti'], ['WAN', 'negara/dunia', 'Internet']]}],
+add: [
+  ['Pengenalan Internet dan Pelayar Web', [
+    '**Internet**: rangkaian komputer sedunia yang saling berhubung. **Web (WWW)**: koleksi laman yang dicapai melalui Internet.',
+    {d: 'box', t: 'Struktur URL', b: ['https://www.moe.gov.my/murid', 'https = protokol selamat', 'www.moe.gov.my = nama domain', '/murid = laluan halaman']},
+    'Pelayar web (browser): Chrome, Firefox, Safari, Edge. Enjin carian: Google, Bing.',
+    {d: 'table', cap: 'Domain lazim', h: ['Domain', 'Maksud'], r: [['.my', 'Malaysia'], ['.gov', 'kerajaan'], ['.edu', 'pendidikan'], ['.com', 'komersial'], ['.org', 'organisasi']]},
+    'Carian berkesan: guna kata kunci tepat, tanda petik "frasa tepat", tanda tolak -kata untuk mengecualikan.',
+    {d: 'icons', cap: 'Keselamatan siber', items: [['🔒', 'Kata laluan kuat'], ['🚫', 'Jangan kongsi data peribadi'], ['🎣', 'Waspada pancingan data'], ['🧑‍🏫', 'Laporkan buli siber']]},
+    '💡 Laman dengan ikon mangga 🔒 dan "https" menyulitkan data anda.'
+  ], [
+    ['Perisian untuk melayari laman web ialah', ['pelayar web', 'pemproses kata', 'hamparan', 'antivirus'], ''],
+    ['Dalam URL https://www.moe.gov.my, "moe.gov.my" ialah', ['nama domain', 'protokol', 'laluan', 'kata laluan'], ''],
+    ['Domain .edu mewakili', ['pendidikan', 'kerajaan', 'komersial', 'tentera'], ''],
+    ['Contoh kata laluan paling kuat ialah', ['B!ru#Laut92q', '123456', 'nama sendiri', 'password'], ''],
+    ['Ali menerima e-mel "Akaun bank anda disekat, klik pautan ini". Tindakan terbaik ialah', ['tidak klik dan semak terus dengan bank', 'klik dan isi butiran', 'kongsi dengan rakan', 'balas dengan kata laluan'], 'Ini pancingan data (phishing).', 1],
+    ['Untuk mencari maklumat "Hari Kebangsaan" tanpa hasil tentang cuti, kata carian terbaik ialah', ['"Hari Kebangsaan" -cuti', 'hari', 'kebangsaan cuti', 'cuti'], '', 1]
+  ]]
+]
+});
