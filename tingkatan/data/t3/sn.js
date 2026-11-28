@@ -1,0 +1,165 @@
+GT.add(3, 'sn', [
+['Rangsangan dan Gerak Balas', [
+  '**Sistem saraf pusat** (otak, saraf tunjang) dan **periferi** (saraf kranium & spina).',
+  'Otak: **serebrum** (berfikir, ingatan, kawalan terkawal), **serebelum** (imbangan, koordinasi), **medula oblongata** (kawalan luar kawal — degupan jantung, pernafasan).',
+  '**Tindakan terkawal** (melalui otak, sedar) vs **tindakan luar kawal** (automatik).',
+  '**Tindakan refleks**: pantas, tanpa otak — arka refleks: reseptor → neuron deria → neuron perantaraan (saraf tunjang) → neuron motor → efektor (otot).',
+  'Organ deria: mata (retina — rod & kon), telinga (koklea), hidung, lidah, kulit.',
+  'Kecacatan penglihatan: rabun jauh (kanta cekung), rabun dekat (kanta cembung), astigmatisme.',
+  'Tumbuhan: **fototropisme**, **geotropisme** (akar +, pucuk −), **hidrotropisme**, **tigmotropisme** (sulur paut), **nasti** (pokok semalu).',
+  '💡 Auksin menyebabkan pucuk membengkok ke arah cahaya kerana auksin berkumpul di bahagian terlindung.'
+], [
+  ['Menarik tangan dengan pantas apabila tersentuh periuk panas ialah', ['tindakan refleks', 'tindakan terkawal', 'fototropisme', 'homeostasis'], ''],
+  ['Bahagian otak yang mengawal imbangan badan ialah', ['serebelum', 'serebrum', 'medula oblongata', 'hipotalamus'], ''],
+  ['Gerak balas tumbuhan terhadap cahaya dipanggil', ['fototropisme', 'geotropisme', 'hidrotropisme', 'tigmotropisme'], ''],
+  ['Rabun jauh dibetulkan dengan kanta', ['cekung', 'cembung', 'silinder', 'prisma'], ''],
+  ['Seorang pemandu mabuk sukar berjalan lurus. Bahagian otak yang paling terjejas ialah', ['serebelum', 'medula oblongata', 'saraf tunjang', 'hipofisis'], '', 1],
+  ['Pokok di tingkap rumah membengkok ke arah luar. Penjelasan terbaik ialah', ['auksin terkumpul di bahagian terlindung menyebabkan sel di situ memanjang lebih cepat', 'pokok mencari angin', 'graviti menarik pucuk', 'akar mencari air'], '', 1]
+]],
+['Respirasi', [
+  'Sistem respirasi: rongga hidung → farinks → **trakea** (gelang rawan) → **bronkus** → **bronkiol** → **alveolus**.',
+  'Penyesuaian alveolus: dinding setebal satu sel, lembap, banyak kapilari, luas permukaan besar.',
+  'Pertukaran gas melalui **resapan**: O₂ dari alveolus ke darah; CO₂ dari darah ke alveolus.',
+  '**Tarik nafas**: otot interkosta luar mengecut, rusuk naik; diafragma mengecut dan mendatar → isi padu toraks ↑, tekanan ↓ → udara masuk.',
+  '**Hembus nafas**: sebaliknya.',
+  'Udara hembus: lebih CO₂, lebih wap air, kurang O₂, lebih panas.',
+  'Penyakit: asma, bronkitis, emfisema, kanser paru-paru — akibat asap rokok (tar, nikotin, CO), pencemaran.',
+  '💡 Karbon monoksida bergabung dengan hemoglobin lebih kuat daripada oksigen — mengurangkan oksigen dalam darah.'
+], [
+  ['Pertukaran gas dalam peparu berlaku di', ['alveolus', 'trakea', 'bronkus', 'diafragma'], ''],
+  ['Semasa menarik nafas, diafragma', ['mengecut dan mendatar', 'mengendur dan melengkung ke atas', 'tidak bergerak', 'mengembang ke atas'], ''],
+  ['Udara hembus mengandungi lebih banyak', ['karbon dioksida', 'oksigen', 'nitrogen', 'habuk'], ''],
+  ['Bahan dalam asap rokok yang menyebabkan kanser ialah', ['tar', 'oksigen', 'air', 'nitrogen'], ''],
+  ['Perokok tegar mudah semput ketika bersukan kerana', ['karbon monoksida mengurangkan oksigen yang diangkut darah', 'jantungnya terlalu kuat', 'alveolus bertambah', 'paru-paru lebih besar'], '', 1],
+  ['Pesakit emfisema mempunyai dinding alveolus yang rosak. Kesannya ialah', ['luas permukaan pertukaran gas berkurang', 'luas permukaan bertambah', 'lebih banyak oksigen diserap', 'tiada kesan'], '', 1]
+]],
+['Pengangkutan', [
+  'Sistem peredaran darah: **jantung**, **salur darah**, **darah**.',
+  'Jantung empat ruang: atrium kanan/kiri, ventrikel kanan/kiri; ventrikel kiri berdinding paling tebal (pam ke seluruh badan).',
+  '**Peredaran ganda dua**: pulmonari (jantung → peparu → jantung) dan sistemik (jantung → badan → jantung).',
+  '**Arteri**: darah beroksigen dari jantung, dinding tebal, tekanan tinggi (kecuali arteri pulmonari). **Vena**: ke jantung, ada injap. **Kapilari**: dinding satu sel untuk pertukaran bahan.',
+  'Komponen darah: plasma, sel darah merah (hemoglobin), sel darah putih, platlet.',
+  'Kumpulan darah: A, B, AB (penerima universal), O (penderma universal).',
+  'Tumbuhan: **xilem** (air & garam mineral, sehala ke atas), **floem** (makanan, dua hala). **Transpirasi** melalui stoma menghasilkan tarikan transpirasi.',
+  '💡 Faktor meningkatkan transpirasi: cahaya, suhu tinggi, angin, kelembapan rendah.'
+], [
+  ['Komponen darah yang mengangkut oksigen ialah', ['sel darah merah', 'sel darah putih', 'platlet', 'plasma'], ''],
+  ['Tisu yang mengangkut air dalam tumbuhan ialah', ['xilem', 'floem', 'stoma', 'epidermis'], ''],
+  ['Ruang jantung berdinding paling tebal ialah', ['ventrikel kiri', 'atrium kanan', 'atrium kiri', 'ventrikel kanan'], ''],
+  ['Kumpulan darah penderma universal ialah', ['O', 'AB', 'A', 'B'], ''],
+  ['Vena mempunyai injap kerana', ['mencegah aliran balik darah yang bertekanan rendah', 'meningkatkan tekanan darah', 'mengangkut oksigen', 'membekukan darah'], '', 1],
+  ['Daun pokok layu pada tengah hari yang panas dan berangin kerana', ['kadar transpirasi melebihi kadar penyerapan air', 'fotosintesis berhenti', 'floem tersumbat', 'akar menyerap terlalu banyak air'], '', 1]
+]],
+['Kereaktifan Logam', [
+  'Logam: berkilat, konduktor, mulur, boleh ditempa. Mineral: sebatian semula jadi dalam kerak bumi (bijih).',
+  'Contoh bijih: **bauksit** (aluminium oksida), **hematit** (besi oksida), **kasiterit** (timah oksida), **galena** (plumbum sulfida).',
+  '**Siri kereaktifan**: K > Na > Ca > Mg > Al > **C** > Zn > Fe > Sn > Pb > Cu > Ag > Au.',
+  'Logam + oksigen → oksida logam; lebih reaktif → nyalaan lebih terang, tindak balas lebih cergas.',
+  'Logam **kurang reaktif daripada karbon** diekstrak dengan pemanasan bersama karbon (penurunan); logam **lebih reaktif** diekstrak dengan **elektrolisis** (aluminium).',
+  '**Relau bagas**: bijih besi + kok (karbon) + batu kapur → besi lebur; CO menurunkan Fe₂O₃.',
+  'Kesan perlombongan: tanah terhakis, pencemaran sungai, tasik lombong.',
+  '💡 Emas ditemui dalam keadaan unsur bebas kerana sangat tidak reaktif.'
+], [
+  ['Logam paling reaktif antara berikut ialah', ['kalium', 'zink', 'kuprum', 'besi'], ''],
+  ['Bahan untuk menurunkan bijih besi dalam relau bagas ialah', ['karbon (kok)', 'aluminium', 'oksigen', 'air'], ''],
+  ['Bijih aluminium dipanggil', ['bauksit', 'hematit', 'kasiterit', 'galena'], ''],
+  ['Aluminium diekstrak melalui', ['elektrolisis', 'pemanasan dengan karbon', 'penyulingan', 'penapisan'], 'Lebih reaktif daripada karbon.'],
+  ['Oksida logam X tidak diturunkan apabila dipanaskan dengan karbon, tetapi oksida logam Y diturunkan. Kesimpulannya', ['X lebih reaktif daripada karbon, Y kurang reaktif', 'X dan Y kurang reaktif', 'X ialah emas', 'Y ialah kalium'], '', 1],
+  ['Emas ditemui sebagai unsur bebas di alam semula jadi kerana', ['sangat tidak reaktif', 'sangat reaktif', 'ringan', 'cecair'], '', 1]
+]],
+['Termokimia', [
+  '**Eksotermik**: membebaskan haba → suhu persekitaran **naik** (pembakaran, respirasi, peneutralan, natrium hidroksida dilarutkan).',
+  '**Endotermik**: menyerap haba → suhu persekitaran **turun** (fotosintesis, ammonium nitrat dilarutkan, penguraian terma).',
+  'Pemecahan ikatan **menyerap** tenaga; pembentukan ikatan **membebaskan** tenaga.',
+  'Aplikasi: pek panas (eksotermik — penghabluran natrium asetat, pengoksidaan besi) dan pek sejuk (endotermik — ammonium nitrat + air).',
+  '💡 Eksotermik: "keluar" haba; Endotermik: "masuk" haba.'
+], [
+  ['Tindak balas yang menyerap haba dari persekitaran ialah', ['endotermik', 'eksotermik', 'pembakaran', 'peneutralan'], ''],
+  ['Pembakaran kayu ialah tindak balas', ['eksotermik', 'endotermik', 'fotosintesis', 'penguraian'], ''],
+  ['Fotosintesis ialah proses', ['endotermik', 'eksotermik', 'pembakaran', 'peneutralan'], ''],
+  ['Pemecahan ikatan kimia', ['menyerap tenaga', 'membebaskan tenaga', 'tidak melibatkan tenaga', 'menghasilkan cahaya sahaja'], ''],
+  ['Atlet yang terseliuh menggunakan pek sejuk yang mengandungi ammonium nitrat dan air. Pek menjadi sejuk kerana', ['pelarutan ammonium nitrat adalah endotermik', 'air membeku', 'ammonium nitrat terbakar', 'tindak balas eksotermik'], '', 1],
+  ['Apabila asid dan alkali dicampur, termometer menunjukkan kenaikan suhu. Kesimpulan tepat ialah', ['peneutralan ialah tindak balas eksotermik', 'peneutralan ialah endotermik', 'tiada tindak balas', 'termometer rosak'], '', 1]
+]],
+['Elektrik dan Kemagnetan', [
+  '**Aruhan elektromagnet**: arus teraruh apabila magnet digerakkan relatif kepada gegelung (Faraday).',
+  'Arus aruhan bertambah jika: magnet digerakkan lebih laju, magnet lebih kuat, lilitan lebih banyak.',
+  '**Penjana** menukar tenaga kinetik → elektrik. **Motor** menukar elektrik → kinetik.',
+  '**Transformer** (a.u. sahaja): Vs/Vp = Ns/Np. **Injak naik**: Ns > Np; **injak turun**: Ns < Np.',
+  'Penghantaran elektrik: stesen jana kuasa → transformer injak naik (voltan tinggi, arus rendah → kurang kehilangan haba) → grid nasional → transformer injak turun → pengguna (240 V).',
+  'Kos elektrik = kuasa (kW) × masa (j) × kadar per kWj.',
+  'Keselamatan: fius, pemutus litar, wayar bumi, ELCB.',
+  '💡 Voltan tinggi semasa penghantaran mengurangkan kehilangan tenaga dalam kabel.'
+], [
+  ['Transformer injak naik mempunyai', ['lilitan sekunder lebih banyak daripada primer', 'lilitan primer lebih banyak', 'lilitan sama banyak', 'tiada lilitan'], ''],
+  ['Kos pemanas 2 kW selama 3 jam pada 50 sen/kWj ialah', ['RM3.00', 'RM6.00', 'RM1.50', 'RM0.30'], ''],
+  ['Alat yang menukar tenaga kinetik kepada elektrik ialah', ['penjana', 'motor', 'transformer', 'fius'], ''],
+  ['Transformer hanya berfungsi dengan', ['arus ulang-alik', 'arus terus', 'bateri', 'magnet kekal'], ''],
+  ['Transformer: Np = 1000, Vp = 240 V, Vs = 12 V. Bilangan lilitan sekunder ialah', ['50', '20 000', '500', '12'], '12/240 × 1000.', 1],
+  ['Elektrik dihantar pada voltan tinggi melalui grid nasional bertujuan', ['mengurangkan kehilangan tenaga sebagai haba', 'menambah arus', 'menjimatkan wayar bumi', 'menyalakan lampu jalan'], '', 1]
+]],
+['Tenaga dan Kuasa', [
+  '**Kerja** = daya × sesaran (J). Kerja dilakukan hanya jika objek bergerak searah daya.',
+  '**Kuasa** = kerja ÷ masa (W).',
+  '**Tenaga keupayaan graviti** = mgh. **Tenaga kinetik** = ½mv².',
+  '**Tenaga keupayaan kenyal**: tersimpan dalam spring/getah regang.',
+  '**Prinsip keabadian tenaga**: tenaga tidak dicipta atau dimusnahkan, hanya berubah bentuk (bandul: keupayaan ↔ kinetik).',
+  '**Kecekapan** = (output berguna ÷ input) × 100%.',
+  '💡 Menolak dinding sekuat mana pun tidak menghasilkan kerja kerana tiada sesaran.'
+], [
+  ['Unit S.I. bagi kuasa ialah', ['watt', 'joule', 'newton', 'pascal'], ''],
+  ['Kerja untuk menolak kotak dengan daya 50 N sejauh 4 m ialah', ['200 J', '12.5 J', '54 J', '46 J'], ''],
+  ['Tenaga keupayaan graviti objek 2 kg pada ketinggian 5 m (g = 10) ialah', ['100 J', '10 J', '50 J', '25 J'], ''],
+  ['Tenaga kinetik objek 4 kg bergerak 3 m/s ialah', ['18 J', '12 J', '36 J', '6 J'], ''],
+  ['Ali mengangkat beg 10 kg setinggi 2 m dalam 4 s. Kuasanya ialah (g = 10)', ['50 W', '200 W', '80 W', '20 W'], '200 J ÷ 4 s.', 1],
+  ['Bola dijatuhkan dari ketinggian. Sebelum menyentuh tanah, tenaga keupayaan telah', ['bertukar kepada tenaga kinetik', 'hilang', 'bertambah', 'menjadi tenaga kimia'], '', 1]
+]],
+['Keradioaktifan', [
+  'Keradioaktifan: pereputan nukleus tidak stabil secara **rawak** dan **spontan** sambil memancarkan sinaran.',
+  'Ditemui oleh **Henri Becquerel**; dikaji oleh **Marie Curie** (polonium, radium).',
+  'Sinaran: **alfa α** (nukleus helium, mengion paling kuat, dihalang kertas), **beta β** (elektron, dihalang aluminium beberapa mm), **gama γ** (gelombang elektromagnet, paling menembus — dikurang oleh plumbum tebal/konkrit).',
+  'Sinaran mengion: alfa > beta > gama; penembusan: gama > beta > alfa.',
+  '**Separuh hayat**: masa untuk separuh nukleus mereput. 80 g → 40 g → 20 g (2 separuh hayat).',
+  'Kegunaan: perubatan (radioterapi Co-60, pensterilan), pertanian (penanda P-32), industri (mengesan kebocoran paip), arkeologi (C-14).',
+  'Keselamatan: lencana filem, pakaian pelindung, simpan dalam kotak plumbum, pengendalian dengan forsep.',
+  '💡 Sinaran latar belakang wujud secara semula jadi (batuan, sinar kosmik).'
+], [
+  ['Sinaran radioaktif yang paling menembusi ialah', ['gama', 'alfa', 'beta', 'neutron'], ''],
+  ['Separuh hayat 5 hari; 80 g menjadi ___ selepas 10 hari.', ['20 g', '40 g', '10 g', '0 g'], ''],
+  ['Sinaran yang boleh dihalang oleh sehelai kertas ialah', ['alfa', 'beta', 'gama', 'sinar-X'], ''],
+  ['Saintis yang menemui radium ialah', ['Marie Curie', 'Isaac Newton', 'Albert Einstein', 'Michael Faraday'], ''],
+  ['Untuk mengesan kebocoran paip bawah tanah, bahan radioaktif yang sesuai memancarkan sinaran', ['gama dengan separuh hayat pendek', 'alfa dengan separuh hayat panjang', 'alfa sahaja', 'tiada sinaran'], 'Gama boleh menembusi tanah; separuh hayat pendek lebih selamat.', 1],
+  ['Pekerja hospital radiologi memakai lencana filem untuk', ['memantau dos sinaran yang diterima', 'mengenal pasti nama', 'menghalang sinaran sepenuhnya', 'membuka pintu'], '', 1]
+]],
+['Cuaca Angkasa Lepas', [
+  'Struktur Matahari: teras, zon radiasi, zon perolakan, fotosfera, kromosfera, korona.',
+  'Aktiviti Matahari: **tompok matahari** (kawasan lebih sejuk dan gelap), **nyalaan suria** (letupan tenaga), **prominens**, **lentingan jisim korona (CME)**, **angin suria**.',
+  'Kitaran tompok matahari ~11 tahun.',
+  '**Magnetosfera** Bumi melindungi daripada angin suria; zarah bercas menghasilkan **aurora** di kawasan kutub.',
+  'Kesan ribut suria: gangguan komunikasi radio, satelit, GPS, grid elektrik, bahaya kepada angkasawan.',
+  '💡 Agensi Angkasa Malaysia (MYSA) memantau cuaca angkasa.'
+], [
+  ['Fenomena cahaya berwarna di langit kutub akibat angin suria ialah', ['aurora', 'pelangi', 'gerhana', 'meteor'], ''],
+  ['Kawasan gelap dan lebih sejuk di permukaan Matahari ialah', ['tompok matahari', 'korona', 'prominens', 'teras'], ''],
+  ['Kitaran aktiviti tompok matahari ialah kira-kira', ['11 tahun', '1 tahun', '100 tahun', '24 jam'], ''],
+  ['Lapisan pelindung Bumi daripada angin suria ialah', ['magnetosfera', 'troposfera', 'kerak', 'mantel'], ''],
+  ['Ketika ribut suria kuat, sistem GPS kenderaan terganggu kerana', ['zarah bercas mengganggu isyarat satelit', 'jalan raya rosak', 'hujan lebat', 'bateri kenderaan lemah'], '', 1],
+  ['Angkasawan di stesen angkasa perlu berlindung semasa nyalaan suria kerana', ['terdedah kepada sinaran berbahaya', 'suhu terlalu sejuk', 'graviti bertambah', 'oksigen habis'], '', 1]
+]],
+['Penerokaan Angkasa Lepas', [
+  'Perkembangan astronomi: **Ptolemy** (geosentrik), **Copernicus** (heliosentrik), **Galileo** (teleskop), **Kepler** (orbit elips), **Newton** (graviti).',
+  'Sejarah: **Sputnik 1** (1957, satelit pertama), **Yuri Gagarin** (1961, manusia pertama di angkasa), **Neil Armstrong** (1969, Apollo 11, pertama di Bulan).',
+  'Angkasawan pertama Malaysia: **Datuk Dr. Sheikh Muszaphar Shukor** (2007, ISS).',
+  'Satelit Malaysia: **MEASAT** (komunikasi), **TiungSAT-1**, **RazakSAT** (pemetaan).',
+  'Teknologi angkasa: satelit cuaca, GPS, teleskop angkasa (Hubble, James Webb), kapal angkasa boleh guna semula.',
+  'Kesan sampingan: teknologi harian berasal dari penyelidikan angkasa (kamera telefon, penapis air).',
+  '💡 Sampah angkasa ancaman kepada satelit dan stesen angkasa.'
+], [
+  ['Angkasawan pertama Malaysia ialah', ['Datuk Dr. Sheikh Muszaphar Shukor', 'Neil Armstrong', 'Yuri Gagarin', 'Faiz Khaleed'], ''],
+  ['Manusia pertama yang menjejak kaki di Bulan ialah', ['Neil Armstrong', 'Yuri Gagarin', 'Buzz Aldrin', 'Galileo'], ''],
+  ['Model heliosentrik dikemukakan oleh', ['Copernicus', 'Ptolemy', 'Aristotle', 'Newton'], ''],
+  ['Satelit buatan pertama ialah', ['Sputnik 1', 'MEASAT', 'Hubble', 'Apollo 11'], ''],
+  ['Teleskop angkasa memberi imej lebih jelas berbanding teleskop di Bumi kerana', ['tiada gangguan atmosfera', 'lebih dekat dengan bintang', 'lebih besar', 'menggunakan cahaya bulan'], '', 1],
+  ['Kepentingan satelit pemetaan seperti RazakSAT kepada Malaysia ialah', ['memantau tanah, hutan dan bencana', 'menghantar surat', 'menjana elektrik', 'mengukur suhu badan'], '', 1]
+]]
+]);

@@ -1,0 +1,160 @@
+GT.add(3, 'mt', [
+['Indeks', [
+  'Tatatanda indeks: aⁿ — a asas, n indeks.',
+  'Hukum: aᵐ × aⁿ = aᵐ⁺ⁿ; aᵐ ÷ aⁿ = aᵐ⁻ⁿ; (aᵐ)ⁿ = aᵐⁿ; (ab)ⁿ = aⁿbⁿ; (a/b)ⁿ = aⁿ/bⁿ.',
+  'a⁰ = 1 (a ≠ 0); a⁻ⁿ = 1/aⁿ.',
+  'a^(1/n) = ⁿ√a; a^(m/n) = (ⁿ√a)ᵐ = ⁿ√(aᵐ).',
+  'Contoh: 8^(2/3) = (∛8)² = 4; 16^(−½) = 1/4.',
+  'Persamaan indeks: samakan asas — 2ˣ = 32 → 2ˣ = 2⁵ → x = 5.',
+  '💡 Tukar nombor kepada asas perdana yang sama sebelum menggunakan hukum indeks.'
+], [
+  ['Ringkaskan a³ × a⁵.', ['a⁸', 'a¹⁵', 'a²', '2a⁸'], ''],
+  ['Nilai 5⁰ ialah', ['1', '0', '5', 'tidak tertakrif'], ''],
+  ['Nilai 2⁻³ ialah', ['⅛', '−8', '−6', '8'], ''],
+  ['Nilai 27^(2/3) ialah', ['9', '3', '18', '81'], '(∛27)² = 9.'],
+  ['Selesaikan 3ˣ⁺¹ = 81.', ['x = 3', 'x = 4', 'x = 27', 'x = 2'], '3⁴ = 81.', 1],
+  ['Bilangan bakteria berganda setiap jam: N = 100 × 2ᵗ. Selepas berapa jam bilangannya 3200?', ['5 jam', '32 jam', '6 jam', '4 jam'], '2ᵗ = 32.', 1]
+]],
+['Bentuk Piawai', [
+  '**Angka bererti (a.b.)**: digit bukan sifar sentiasa bererti; sifar di antara digit bererti (2.05 → 3 a.b.); sifar di hadapan tidak bererti (0.0048 → 2 a.b.); sifar di belakang perpuluhan bererti (5.60 → 3 a.b.).',
+  'Sifar di belakang nombor bulat bergantung kepada konteks (4500 → 2, 3 atau 4 a.b.).',
+  'Pembundaran kepada a.b.: 3.468 → 3.47 (3 a.b.).',
+  '**Bentuk piawai**: A × 10ⁿ, 1 ≤ A < 10, n integer.',
+  'Nombor besar: 45 000 = 4.5 × 10⁴. Nombor kecil: 0.00032 = 3.2 × 10⁻⁴.',
+  'Operasi: (3 × 10⁴) × (2 × 10³) = 6 × 10⁷; (8 × 10⁵) ÷ (4 × 10²) = 2 × 10³.',
+  '💡 Tambah/tolak: samakan kuasa 10 dahulu: 3 × 10⁴ + 5 × 10³ = 3.5 × 10⁴.'
+], [
+  ['Tulis 45 000 dalam bentuk piawai.', ['4.5 × 10⁴', '45 × 10³', '4.5 × 10³', '0.45 × 10⁵'], ''],
+  ['Bilangan angka bererti dalam 0.00560 ialah', ['3', '2', '5', '6'], ''],
+  ['0.00032 dalam bentuk piawai ialah', ['3.2 × 10⁻⁴', '3.2 × 10⁴', '32 × 10⁻⁵', '0.32 × 10⁻³'], ''],
+  ['Bundarkan 3.468 kepada 2 angka bererti.', ['3.5', '3.4', '3.47', '3'], ''],
+  ['Jarak Bumi–Matahari ≈ 1.5 × 10⁸ km dan cahaya bergerak 3 × 10⁵ km/s. Masa cahaya sampai ke Bumi ialah', ['5 × 10² s', '4.5 × 10¹³ s', '2 × 10⁻³ s', '5 × 10³ s'], '1.5 × 10⁸ ÷ 3 × 10⁵.', 1],
+  ['Saiz sejenis virus ialah 0.000 000 12 m. Dalam bentuk piawai, saiznya ialah', ['1.2 × 10⁻⁷ m', '1.2 × 10⁷ m', '12 × 10⁻⁸ m', '1.2 × 10⁻⁶ m'], '', 1]
+]],
+['Matematik Pengguna: Simpanan dan Pelaburan', [
+  'Akaun simpanan, simpanan tetap dan akaun semasa.',
+  '**Faedah mudah**: I = Prt (P prinsipal, r kadar setahun, t tahun).',
+  '**Faedah kompaun**: MV = P(1 + r/n)ⁿᵗ — n bilangan kali dikompaun setahun.',
+  'Pelaburan: saham (dividen & keuntungan modal), amanah saham, hartanah (sewa & nilai naik).',
+  '**Pulangan pelaburan (ROI)** = (jumlah pulangan ÷ pelaburan awal) × 100%.',
+  'Risiko dan pulangan: pulangan tinggi biasanya berisiko tinggi; kecairan — simpanan lebih mudah ditunai.',
+  '**Purata kos seunit** (dollar cost averaging): melabur jumlah tetap secara berkala.',
+  '💡 Faedah kompaun memberi faedah atas faedah — mula menyimpan awal.'
+], [
+  ['Faedah mudah bagi RM2000 pada 5% setahun selama 3 tahun ialah', ['RM300', 'RM100', 'RM3000', 'RM600'], ''],
+  ['Pendapatan daripada saham yang dibayar syarikat dipanggil', ['dividen', 'premium', 'cukai', 'faedah'], ''],
+  ['Pelaburan yang biasanya paling tinggi kecairannya ialah', ['akaun simpanan', 'hartanah', 'tanah', 'emas fizikal'], ''],
+  ['Nilai matang RM1000 dikompaun tahunan pada 10% selama 2 tahun ialah', ['RM1210', 'RM1200', 'RM1100', 'RM1020'], ''],
+  ['Ali membeli saham RM5000 dan menjual pada RM5600 selepas menerima dividen RM200. ROI ialah', ['16%', '12%', '4%', '8%'], '(600 + 200) ÷ 5000.', 1],
+  ['Pelajar mahu menyimpan wang untuk yuran universiti dalam 5 tahun dengan risiko rendah. Pilihan terbaik ialah', ['simpanan tetap atau akaun simpanan pendidikan', 'saham spekulatif', 'perjudian', 'mata wang kripto'], '', 1]
+]],
+['Matematik Pengguna: Kredit dan Hutang', [
+  '**Kad kredit**: bayar penuh sebelum tarikh akhir untuk elak caj kewangan (~15–18% setahun); bayaran minimum biasanya 5% baki.',
+  'Caj bayaran lewat dikenakan jika lewat bayar.',
+  '**Pinjaman peribadi**: jumlah bayaran balik = P + Prt (kadar rata); ansuran bulanan = jumlah ÷ bilangan bulan.',
+  'Kelebihan kredit: mudah, kecemasan. Kelemahan: hutang bertambah, rekod kredit buruk (CCRIS).',
+  'Pengurusan hutang: bajet, keutamaan, rujuk **AKPK** jika bermasalah.',
+  '💡 Hanya bayar minimum kad kredit menyebabkan hutang lambat selesai dan faedah besar.'
+], [
+  ['Cara mengelak caj kewangan kad kredit ialah', ['membayar penuh sebelum tarikh akhir', 'membayar minimum sahaja', 'tidak membayar', 'menggunakan had penuh'], ''],
+  ['Agensi yang membantu pengurusan hutang di Malaysia ialah', ['AKPK', 'LHDN', 'KWSP', 'SPR'], ''],
+  ['Pinjaman RM10 000 pada 5% setahun (kadar rata) selama 4 tahun. Jumlah bayaran balik ialah', ['RM12 000', 'RM10 500', 'RM14 000', 'RM12 500'], ''],
+  ['Ansuran bulanan bagi jumlah bayaran RM12 000 selama 4 tahun ialah', ['RM250', 'RM300', 'RM200', 'RM3000'], ''],
+  ['Baki kad kredit RM2000 dengan caj 18% setahun. Jika tidak dibayar sebulan, caj kewangan kira-kira', ['RM30', 'RM360', 'RM18', 'RM300'], '2000 × 0.18 ÷ 12.', 1],
+  ['Kakak ingin membeli telefon RM4000 menggunakan kad kredit tetapi gajinya RM2000. Nasihat terbaik ialah', ['menyimpan dahulu atau memilih telefon mengikut kemampuan', 'membeli dan membayar minimum sahaja', 'meminjam daripada beberapa bank', 'menggunakan dua kad kredit'], '', 1]
+]],
+['Lukisan Berskala', [
+  'Skala = ukuran pada lukisan : ukuran sebenar, contoh 1 : 100.',
+  '1 : n dengan n > 1 → lukisan lebih kecil; n < 1 → lukisan lebih besar (contoh 2 : 1 untuk objek kecil).',
+  'Lukisan berskala mengekalkan bentuk dan sudut; hanya panjang berubah.',
+  'Ukuran sebenar = ukuran lukisan × n. Ukuran lukisan = ukuran sebenar ÷ n.',
+  'Luas: jika skala 1 : n, luas sebenar = luas lukisan × n².',
+  '💡 Tukar unit (m → cm) sebelum mengira.'
+], [
+  ['Pada skala 1 : 200, garis 3 cm mewakili jarak sebenar', ['6 m', '600 m', '60 cm', '0.6 m'], ''],
+  ['Lukisan berskala mengekalkan', ['bentuk dan sudut', 'saiz sebenar', 'warna', 'berat'], ''],
+  ['Skala 2 : 1 bermaksud lukisan', ['dua kali besar daripada objek', 'separuh saiz objek', 'sama saiz', 'tiada makna'], ''],
+  ['Bilik 5 m panjang dilukis 10 cm. Skalanya ialah', ['1 : 50', '1 : 500', '1 : 5', '2 : 1'], '500 cm : 10 cm.'],
+  ['Pelan rumah berskala 1 : 100 menunjukkan bilik 4 cm × 3 cm. Luas sebenar bilik ialah', ['12 m²', '1.2 m²', '120 m²', '12 cm²'], '4 m × 3 m.', 1],
+  ['Model kereta berskala 1 : 18 panjangnya 25 cm. Panjang kereta sebenar ialah', ['4.5 m', '45 m', '1.8 m', '2.5 m'], '', 1]
+]],
+['Nisbah Trigonometri', [
+  'Segi tiga bersudut tegak: hipotenus (bertentangan 90°), sisi bertentangan θ, sisi bersebelahan θ.',
+  '**sin θ = bertentangan/hipotenus**, **kos θ = bersebelahan/hipotenus**, **tan θ = bertentangan/bersebelahan** (SOH-CAH-TOA).',
+  'Sudut khas: sin 30° = ½, kos 30° = √3/2, tan 45° = 1, sin 60° = √3/2, kos 60° = ½, tan 60° = √3.',
+  'Cari sudut: θ = sin⁻¹(nilai), menggunakan kalkulator mod darjah.',
+  'Sudut dongakan (melihat ke atas) dan sudut tunduk (melihat ke bawah) diukur dari garis mengufuk.',
+  '💡 Nilai sin dan kos sentiasa antara 0 dan 1 bagi sudut tirus.'
+], [
+  ['Dalam segi tiga bersudut tegak, sin θ =', ['bertentangan / hipotenus', 'bersebelahan / hipotenus', 'bertentangan / bersebelahan', 'hipotenus / bertentangan'], ''],
+  ['Nilai tan 45° ialah', ['1', '0', '½', '√3'], ''],
+  ['Nilai kos 60° ialah', ['½', '√3/2', '1', '0'], ''],
+  ['Jika sisi bertentangan 3 cm dan hipotenus 5 cm, sin θ =', ['0.6', '0.8', '0.75', '1.67'], ''],
+  ['Tangga 10 m bersandar pada dinding dengan sudut 60° dengan tanah. Tinggi hujung tangga di dinding ialah', ['5√3 m ≈ 8.66 m', '5 m', '10 m', '17.3 m'], '10 sin 60°.', 1],
+  ['Dari jarak 20 m, sudut dongakan ke puncak tiang ialah 45°. Tinggi tiang ialah', ['20 m', '10 m', '28.3 m', '40 m'], 'tan 45° = 1.', 1]
+]],
+['Sudut dan Tangen bagi Bulatan', [
+  'Sudut di lilitan yang dicangkum lengkok sama adalah **sama**.',
+  'Sudut di pusat = **2 × sudut di lilitan** yang dicangkum lengkok sama.',
+  'Sudut dalam **semibulatan** = 90°.',
+  '**Sisi empat kitaran**: sudut bertentangan berjumlah 180°; sudut peluaran = sudut pedalaman bertentangan.',
+  '**Tangen** berserenjang dengan jejari pada titik sentuhan.',
+  'Dua tangen dari satu titik luar **sama panjang**.',
+  '**Sudut dalam tembereng selang-seli**: sudut antara tangen dan perentas = sudut di lilitan dalam tembereng selang-seli.',
+  '💡 Lukis jejari ke titik tangen untuk mendapat sudut tegak.'
+], [
+  ['Sudut dalam semibulatan ialah', ['90°', '180°', '45°', '60°'], ''],
+  ['Jika sudut di lilitan 35°, sudut di pusat yang dicangkum lengkok sama ialah', ['70°', '35°', '17.5°', '145°'], ''],
+  ['Dalam sisi empat kitaran, jika satu sudut 110°, sudut bertentangan ialah', ['70°', '110°', '250°', '90°'], ''],
+  ['Tangen dan jejari pada titik sentuhan bersudut', ['90°', '45°', '180°', '60°'], ''],
+  ['Dua tangen dari titik P menyentuh bulatan di A dan B. Jika PA = 8 cm, maka PB =', ['8 cm', '16 cm', '4 cm', 'tidak dapat ditentukan'], '', 1],
+  ['Bulatan berpusat O, jejari 5 cm, tangen dari P sepanjang 12 cm. Jarak OP ialah', ['13 cm', '17 cm', '7 cm', '12 cm'], 'Pythagoras.', 1]
+]],
+['Pelan dan Dongakan', [
+  '**Unjuran ortogon**: imej objek pada satah dengan garis unjuran serenjang.',
+  '**Pelan**: pandangan dari atas. **Dongakan depan**: dari hadapan. **Dongakan sisi**: dari kiri atau kanan.',
+  'Garisan tepi yang tidak kelihatan dilukis **putus-putus**.',
+  'Ukuran dalam pelan dan dongakan mestilah tepat dan konsisten.',
+  'Kegunaan: pelan bangunan, perabot, komponen mesin.',
+  '💡 Panjang dalam pelan = panjang dalam dongakan depan; lebar dalam pelan = lebar dalam dongakan sisi.'
+], [
+  ['Pandangan objek dari atas dipanggil', ['pelan', 'dongakan depan', 'dongakan sisi', 'keratan rentas'], ''],
+  ['Garisan tersembunyi dalam pelan dilukis sebagai', ['garis putus-putus', 'garis tebal', 'garis rantai', 'tidak dilukis'], ''],
+  ['Pelan bagi sebuah silinder tegak ialah', ['bulatan', 'segi empat tepat', 'segi tiga', 'trapezium'], ''],
+  ['Dongakan depan bagi kon tegak ialah', ['segi tiga', 'bulatan', 'segi empat sama', 'pentagon'], ''],
+  ['Arkitek menunjukkan susun atur bilik dalam rumah kepada pelanggan. Lukisan paling sesuai ialah', ['pelan', 'dongakan sisi', 'lakaran perspektif sahaja', 'keratan rentas tiang'], '', 1],
+  ['Kuboid 6 cm × 4 cm × 3 cm (tinggi). Dimensi dongakan depan (panjang × tinggi) ialah', ['6 cm × 3 cm', '6 cm × 4 cm', '4 cm × 3 cm', '3 cm × 3 cm'], '', 1]
+]],
+['Lokus dalam Dua Dimensi', [
+  '**Lokus**: surihan titik yang bergerak mengikut syarat.',
+  'Lokus titik **sama jarak dari satu titik tetap** → bulatan.',
+  'Lokus titik **sama jarak dari dua titik** → pembahagi dua sama serenjang.',
+  'Lokus titik **sama jarak dari satu garis lurus** → dua garis selari.',
+  'Lokus titik **sama jarak dari dua garis bersilang** → pembahagi dua sama sudut.',
+  'Persilangan dua lokus memenuhi kedua-dua syarat.',
+  '💡 Aplikasi: lokasi menara telekomunikasi yang sama jarak dari dua bandar.'
+], [
+  ['Lokus titik yang sentiasa 3 cm dari titik P ialah', ['bulatan berjejari 3 cm', 'garis lurus', 'pembahagi dua sama sudut', 'segi empat sama'], ''],
+  ['Lokus titik sama jarak dari dua titik ialah', ['pembahagi dua sama serenjang', 'bulatan', 'garis selari', 'pembahagi dua sama sudut'], ''],
+  ['Lokus titik sama jarak dari dua garis bersilang ialah', ['pembahagi dua sama sudut', 'bulatan', 'garis selari', 'segi tiga'], ''],
+  ['Lokus titik 2 cm dari garis lurus AB ialah', ['dua garis selari dengan AB', 'satu bulatan', 'pembahagi dua sama serenjang', 'satu titik'], ''],
+  ['Kerajaan mahu membina hospital yang sama jarak dari kampung A dan B. Lokus lokasi hospital ialah', ['pembahagi dua sama serenjang AB', 'bulatan berpusat A', 'garis selari AB', 'titik tengah sahaja'], '', 1],
+  ['Kambing diikat dengan tali 5 m pada tiang. Kawasan rumput yang boleh dimakan dibatasi oleh', ['bulatan berjejari 5 m', 'garis lurus 5 m', 'segi empat sama 5 m', 'dua garis selari'], '', 1]
+]],
+['Garis Lurus', [
+  'Persamaan garis lurus: **y = mx + c** (m kecerunan, c pintasan-y).',
+  'Bentuk am: ax + by = c. Bentuk pintasan: x/a + y/b = 1.',
+  'Pintasan-x: nilai x apabila y = 0. Pintasan-y: nilai y apabila x = 0.',
+  'm = −(pintasan-y)/(pintasan-x).',
+  'Persamaan garis melalui (x₁, y₁) dengan kecerunan m: y − y₁ = m(x − x₁).',
+  'Garis selari: kecerunan sama. Titik persilangan: selesaikan persamaan serentak.',
+  '💡 Garis mengufuk: y = k; garis mencancang: x = k.'
+], [
+  ['Kecerunan garis y = 3x − 5 ialah', ['3', '−5', '5', '−3'], ''],
+  ['Pintasan-y bagi y = 2x + 7 ialah', ['7', '2', '−7', '−3.5'], ''],
+  ['Pintasan-x bagi y = 2x − 6 ialah', ['3', '−6', '6', '−3'], ''],
+  ['Persamaan garis mengufuk melalui (4, −2) ialah', ['y = −2', 'x = 4', 'y = 4', 'x = −2'], ''],
+  ['Persamaan garis melalui (2, 5) dan selari dengan y = 3x + 1 ialah', ['y = 3x − 1', 'y = 3x + 5', 'y = x + 3', 'y = −3x + 11'], '5 = 3(2) + c → c = −1.', 1],
+  ['Garis y = x + 1 dan y = −x + 5 bersilang pada', ['(2, 3)', '(3, 2)', '(1, 2)', '(5, 1)'], '', 1]
+]]
+]);

@@ -1,0 +1,60 @@
+GT.add(3, 'ba', [
+['السَّفَرُ (Perjalanan)', [
+  'Kosa kata: سَيَّارَةٌ (kereta), حَافِلَةٌ (bas), قِطَارٌ (kereta api), طَائِرَةٌ (kapal terbang), سَفِيْنَةٌ (kapal), مَطَارٌ (lapangan terbang), مَحَطَّةٌ (stesen), تَذْكِرَةٌ (tiket).',
+  'Ungkapan: سَافَرْتُ إِلَى … بِالطَّائِرَةِ (Saya bermusafir ke … dengan kapal terbang).',
+  'Huruf **بِ** untuk alat/kenderaan: بِالْقِطَارِ.',
+  'Arah: يَمِيْنٌ (kanan), يَسَارٌ (kiri), مُسْتَقِيْمٌ (lurus).',
+  '**Fi\'il madhi** untuk orang pertama: سَافَرْتُ، رَكِبْتُ، وَصَلْتُ.',
+  '💡 مَتَى = bila; كَمْ = berapa — مَتَى تُسَافِرُ؟'
+], [
+  ['"طَائِرَةٌ" bermaksud', ['kapal terbang', 'kereta api', 'kapal', 'bas'], ''],
+  ['"تَذْكِرَةٌ" bermaksud', ['tiket', 'beg', 'pasport', 'stesen'], ''],
+  ['"يَسَارٌ" bermaksud', ['kiri', 'kanan', 'lurus', 'belakang'], ''],
+  ['Kata tanya "مَتَى" bermaksud', ['bila', 'di mana', 'berapa', 'siapa'], ''],
+  ['Terjemahan "Saya pergi ke Mekah dengan kapal terbang" ialah', ['ذَهَبْتُ إِلَى مَكَّةَ بِالطَّائِرَةِ', 'ذَهَبَ إِلَى مَكَّةَ فِي الطَّائِرَةُ', 'أَذْهَبُ مِنْ مَكَّةَ بِالسَّيَّارَةِ', 'ذَهَبْتُ مَكَّةُ طَائِرَةٌ'], '', 1],
+  ['Pelancong bertanya arah ke stesen. Jawapan yang sesuai ialah', ['اِذْهَبْ مُسْتَقِيْمًا ثُمَّ إِلَى الْيَمِيْنِ', 'اِسْمِيْ أَحْمَدُ', 'أَنَا جَائِعٌ', 'هٰذَا كِتَابٌ'], '', 1]
+]],
+['الصِّحَّةُ (Kesihatan)', [
+  'Anggota badan: رَأْسٌ (kepala), عَيْنٌ (mata), أُذُنٌ (telinga), يَدٌ (tangan), رِجْلٌ (kaki), بَطْنٌ (perut), سِنٌّ (gigi).',
+  'Penyakit: صُدَاعٌ (sakit kepala), حُمَّى (demam), زُكَامٌ (selesema), سُعَالٌ (batuk).',
+  'Ungkapan: أَشْعُرُ بِالصُّدَاعِ (Saya rasa sakit kepala). مَاذَا بِكَ؟ (Kenapa dengan kamu?).',
+  'Tempat & orang: مُسْتَشْفَى، عِيَادَةٌ (klinik), طَبِيْبٌ، دَوَاءٌ (ubat), صَيْدَلِيَّةٌ (farmasi).',
+  '**Fi\'il amr** (perintah): اِشْرَبْ (minumlah), نَمْ (tidurlah), خُذِ الدَّوَاءَ (ambillah ubat).',
+  '💡 Larangan: لَا + mudhari\' majzum — لَا تَأْكُلْ (jangan makan).'
+], [
+  ['"صُدَاعٌ" bermaksud', ['sakit kepala', 'demam', 'batuk', 'selesema'], ''],
+  ['"صَيْدَلِيَّةٌ" bermaksud', ['farmasi', 'hospital', 'klinik', 'sekolah'], ''],
+  ['"اِشْرَبْ" ialah kata kerja', ['perintah', 'lampau', 'kini', 'larangan'], ''],
+  ['"أُذُنٌ" bermaksud', ['telinga', 'mata', 'hidung', 'mulut'], ''],
+  ['Doktor menasihati pesakit supaya jangan minum air sejuk. Ayat yang betul ialah', ['لَا تَشْرَبِ الْمَاءَ الْبَارِدَ', 'اِشْرَبِ الْمَاءَ الْبَارِدَ', 'لَا يَشْرَبُ الْمَاءُ الْبَارِدُ', 'شَرِبْتُ الْمَاءَ الْبَارِدَ'], '', 1],
+  ['Rakan bertanya "مَاذَا بِكَ؟" dan anda demam. Jawapan paling sesuai ialah', ['عِنْدِيْ حُمَّى', 'اِسْمِيْ عَلِيٌّ', 'أَنَا مِنْ مَالِيْزِيَا', 'هٰذَا قَلَمٌ'], '', 1]
+]],
+['الْبِيْئَةُ (Alam Sekitar)', [
+  'Kosa kata: بِيْئَةٌ (alam sekitar), نَظَافَةٌ (kebersihan), تَلَوُّثٌ (pencemaran), شَجَرَةٌ (pokok), نَهْرٌ (sungai), بَحْرٌ (laut), قُمَامَةٌ (sampah), هَوَاءٌ (udara).',
+  'Ungkapan: يَجِبُ عَلَيْنَا أَنْ نُحَافِظَ عَلَى الْبِيْئَةِ (Kita wajib menjaga alam sekitar).',
+  'Kata kerja: نَظَّفَ (membersihkan), زَرَعَ (menanam), رَمَى (membuang).',
+  'Jamak taksir: شَجَرَةٌ → أَشْجَارٌ، نَهْرٌ → أَنْهَارٌ.',
+  '💡 "النَّظَافَةُ مِنَ الْإِيْمَانِ" — kebersihan sebahagian daripada iman.'
+], [
+  ['"تَلَوُّثٌ" bermaksud', ['pencemaran', 'kebersihan', 'pokok', 'sungai'], ''],
+  ['"قُمَامَةٌ" bermaksud', ['sampah', 'udara', 'laut', 'tanah'], ''],
+  ['Jamak bagi "شَجَرَةٌ" ialah', ['أَشْجَارٌ', 'أَشْجِرَةٌ', 'شُجُوْرٌ', 'شَجَرُوْنَ'], ''],
+  ['"النَّظَافَةُ مِنَ الْإِيْمَانِ" bermaksud', ['kebersihan sebahagian daripada iman', 'iman ialah kebersihan sahaja', 'jagalah alam', 'tanamlah pokok'], ''],
+  ['Ayat yang paling sesuai untuk poster kempen ialah', ['لَا تَرْمِ الْقُمَامَةَ فِي النَّهْرِ', 'أَنَا أُحِبُّ الْأَرُزَّ', 'هٰذِهِ مَدْرَسَتِيْ', 'سَافَرْتُ بِالطَّائِرَةِ'], 'Jangan buang sampah ke dalam sungai.', 1],
+  ['Terjemahan "Kami menanam pokok di sekolah" ialah', ['زَرَعْنَا الْأَشْجَارَ فِي الْمَدْرَسَةِ', 'زَرَعْتُ شَجَرَةٌ الْمَدْرَسَةَ', 'نَظَّفْنَا النَّهْرَ', 'رَمَيْنَا الْقُمَامَةَ'], '', 1]
+]],
+['الْأَعْيَادُ وَالْمُنَاسَبَاتُ (Perayaan)', [
+  'Perayaan: عِيْدُ الْفِطْرِ (Aidilfitri), عِيْدُ الْأَضْحَى (Aidiladha), الْمَوْلِدُ النَّبَوِيُّ (Maulidur Rasul), يَوْمُ الْاِسْتِقْلَالِ (Hari Kemerdekaan).',
+  'Ucapan: عِيْدٌ مُبَارَكٌ، كُلُّ عَامٍ وَأَنْتُمْ بِخَيْرٍ.',
+  'Aktiviti: زِيَارَةُ الْأَقَارِبِ (menziarahi saudara), الصَّلَاةُ، الْأُضْحِيَةُ (korban).',
+  'Bulan Hijri: رَمَضَانُ، شَوَّالٌ، ذُو الْحِجَّةِ، مُحَرَّمٌ.',
+  '💡 Aidilfitri pada 1 Syawal; Aidiladha pada 10 Zulhijjah.'
+], [
+  ['"عِيْدُ الْأَضْحَى" ialah', ['Hari Raya Aidiladha', 'Hari Raya Aidilfitri', 'Maulidur Rasul', 'Hari Kemerdekaan'], ''],
+  ['Ucapan hari raya dalam bahasa Arab ialah', ['عِيْدٌ مُبَارَكٌ', 'صَبَاحَ الْخَيْرِ', 'مَعَ السَّلَامَةِ', 'شُكْرًا'], ''],
+  ['Aidilfitri disambut pada bulan', ['Syawal', 'Ramadan', 'Zulhijjah', 'Muharram'], ''],
+  ['"زِيَارَةُ الْأَقَارِبِ" bermaksud', ['menziarahi saudara-mara', 'membeli baju', 'memasak', 'bersolat'], ''],
+  ['Ayat yang menerangkan aktiviti Aidiladha ialah', ['نَذْبَحُ الْأُضْحِيَةَ فِي عِيْدِ الْأَضْحَى', 'نَصُوْمُ فِي عِيْدِ الْأَضْحَى', 'نَدْرُسُ فِي عِيْدِ الْفِطْرِ', 'نَنَامُ طُوْلَ الْيَوْمِ'], '', 1],
+  ['Rakan Arab mengucapkan "كُلُّ عَامٍ وَأَنْتُمْ بِخَيْرٍ". Balasan paling sesuai ialah', ['وَأَنْتُمْ بِخَيْرٍ', 'اِسْمِيْ عَلِيٌّ', 'أَنَا جَائِعٌ', 'لَا شُكْرًا'], '', 1]
+]]
+]);

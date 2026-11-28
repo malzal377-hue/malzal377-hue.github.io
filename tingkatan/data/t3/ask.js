@@ -1,0 +1,65 @@
+GT.add(3, 'ask', [
+['Struktur Data dan Fungsi', [
+  '**Senarai (list)/tatasusunan**: menyimpan banyak nilai dalam satu pemboleh ubah — `markah = [70, 85, 90]`.',
+  'Indeks bermula **0**: `markah[0]` = 70; `len(markah)` = 3.',
+  'Operasi: tambah (`append`), buang (`remove`), ubah nilai (`markah[1] = 88`), ulang dengan `for m in markah:`.',
+  '**Fungsi**: blok kod boleh guna semula; Python: `def kira_purata(senarai):` … `return jumlah / len(senarai)`.',
+  '**Parameter** menerima input; **return** memulangkan output.',
+  'Kebaikan fungsi: elak pengulangan kod, mudah diuji dan diselenggara.',
+  '💡 Fungsi terbina: len(), max(), min(), sum(), sorted().'
+], [
+  ['Dalam senarai [10, 20, 30], nilai pada indeks 1 ialah', ['20', '10', '30', '1'], ''],
+  ['Kata kunci untuk mentakrif fungsi dalam Python ialah', ['def', 'func', 'function', 'define'], ''],
+  ['Kata kunci untuk memulangkan nilai daripada fungsi ialah', ['return', 'print', 'input', 'break'], ''],
+  ['len([4, 7, 1, 9]) menghasilkan', ['4', '21', '9', '1'], ''],
+  ['Output: x = [3, 5, 2]; x.append(8); print(sum(x))', ['18', '10', '8', '4'], '', 1],
+  ['Atur cara mengira purata markah diulang dalam 5 tempat. Penambahbaikan terbaik ialah', ['menulis satu fungsi dan memanggilnya', 'menyalin kod lebih banyak', 'membuang semua pengiraan', 'menulis dalam satu baris panjang'], '', 1]
+]],
+['Algoritma Carian dan Isihan', [
+  '**Carian linear**: semak setiap item dari awal hingga jumpa — sesuai untuk senarai tidak tersusun.',
+  '**Carian binari**: hanya untuk senarai **diisih**; bandingkan dengan item tengah, buang separuh setiap langkah — lebih pantas untuk senarai besar.',
+  '**Isihan buih (bubble sort)**: bandingkan dua item bersebelahan dan tukar jika salah tertib; ulang sehingga tiada pertukaran.',
+  '**Isihan pilihan (selection sort)**: cari item terkecil dan letak di hadapan.',
+  'Kecekapan: carian binari maksimum ~log₂n langkah (1000 item → ~10 langkah).',
+  '💡 Contoh harian carian binari: mencari perkataan dalam kamus.'
+], [
+  ['Carian binari hanya boleh dilakukan pada senarai yang', ['telah diisih', 'tidak tersusun', 'kosong', 'mengandungi nombor negatif'], ''],
+  ['Carian yang menyemak setiap item satu persatu ialah', ['carian linear', 'carian binari', 'isihan buih', 'isihan pilihan'], ''],
+  ['Isihan buih membandingkan', ['dua item bersebelahan', 'item pertama dan terakhir sahaja', 'item secara rawak', 'semua item serentak'], ''],
+  ['Selepas satu pusingan isihan buih (menaik) bagi [5, 3, 8, 1], senarai menjadi', ['[3, 5, 1, 8]', '[1, 3, 5, 8]', '[5, 3, 1, 8]', '[3, 1, 5, 8]'], ''],
+  ['Untuk mencari nama dalam senarai 1 juta nama tersusun, algoritma paling pantas ialah', ['carian binari', 'carian linear', 'isihan buih', 'meneka'], '', 1],
+  ['Dalam carian binari bagi [2, 5, 8, 12, 16, 23, 38] untuk nilai 23, item pertama yang dibandingkan ialah', ['12', '2', '23', '38'], 'Item tengah.', 1]
+]],
+['Pangkalan Data Asas', [
+  'Pangkalan data: koleksi data tersusun — mudah dicari, dikemas kini, dikongsi.',
+  '**Jadual**: data disusun dalam baris dan lajur. **Rekod**: satu baris. **Medan**: satu lajur.',
+  '**Kunci primer**: medan unik bagi setiap rekod (nombor murid, No. KP).',
+  '**Kunci asing**: medan yang merujuk kunci primer jadual lain — menghubungkan jadual.',
+  'Jenis data medan: teks, nombor, tarikh, Boolean.',
+  '**Pertanyaan (query)**: mencari data mengikut kriteria (contoh murid kelas 3A dengan markah > 80).',
+  'Perisian: Microsoft Access, LibreOffice Base, MySQL.',
+  '💡 Nama bukan kunci primer yang baik kerana boleh berulang.'
+], [
+  ['Dalam pangkalan data, satu baris dipanggil', ['rekod', 'medan', 'jadual', 'kunci'], ''],
+  ['Medan yang mengenal pasti setiap rekod secara unik ialah', ['kunci primer', 'kunci asing', 'medan nama', 'pertanyaan'], ''],
+  ['Satu lajur dalam jadual dipanggil', ['medan', 'rekod', 'fail', 'pertanyaan'], ''],
+  ['Arahan untuk mencari data mengikut syarat dipanggil', ['pertanyaan (query)', 'kunci', 'jadual', 'borang kosong'], ''],
+  ['Medan paling sesuai sebagai kunci primer bagi jadual MURID ialah', ['Nombor Daftar Murid', 'Nama Murid', 'Kelas', 'Jantina'], '', 1],
+  ['Jadual PINJAMAN mempunyai medan No_Murid yang merujuk jadual MURID. No_Murid dalam PINJAMAN ialah', ['kunci asing', 'kunci primer', 'medan kosong', 'rekod'], '', 1]
+]],
+['Etika dan Keselamatan Pengkomputeran', [
+  'Ancaman: **virus**, **worm**, **trojan**, **ransomware**, **spyware**, **pancingan data (phishing)**, **penggodaman**.',
+  'Langkah: antivirus dikemas kini, **tembok api (firewall)**, kata laluan kukuh, pengesahan dua faktor (2FA), **sandaran data**.',
+  '**Penyulitan (enkripsi)**: menukar data kepada bentuk tidak boleh dibaca tanpa kunci.',
+  'Hak cipta perisian: elak perisian cetak rompak; gunakan perisian sumber terbuka yang sah.',
+  'Undang-undang: **Akta Jenayah Komputer 1997**, Akta Hak Cipta 1987, Akta Perlindungan Data Peribadi 2010.',
+  '💡 Ransomware mengunci fail dan menuntut wang tebusan — sandaran data ialah pertahanan terbaik.'
+], [
+  ['E-mel palsu yang memperdaya pengguna memberi kata laluan ialah', ['phishing', 'firewall', 'backup', 'antivirus'], ''],
+  ['Penghalang capaian tanpa kebenaran ke rangkaian ialah', ['tembok api', 'pelayar web', 'pemacu', 'enjin carian'], ''],
+  ['Akta berkaitan jenayah komputer di Malaysia ialah', ['Akta Jenayah Komputer 1997', 'Akta Pendidikan 1996', 'Akta Pengangkutan Jalan', 'Akta Kerja 1955'], ''],
+  ['Menyalin data penting ke storan lain dipanggil', ['sandaran (backup)', 'format', 'penggodaman', 'pemampatan'], ''],
+  ['Fail komputer sekolah dikunci dan penggodam meminta bayaran. Ini serangan', ['ransomware', 'phishing', 'spam', 'cookies'], '', 1],
+  ['Langkah paling berkesan mencegah akaun digodam walaupun kata laluan bocor ialah', ['mengaktifkan pengesahan dua faktor (2FA)', 'menggunakan kata laluan pendek', 'berkongsi kata laluan', 'mematikan antivirus'], '', 1]
+]]
+]);
