@@ -183,3 +183,29 @@ GT.add(4, 'bio', [
   ['Apabila biseps mengecut, lengan', ['membengkok kerana triseps mengendur', 'melurus', 'tidak bergerak', 'berputar'], '', 1]
 ]]
 ]);
+GT.more(4, 'bio', {
+0: [{d: 'fig', n: 'sel-haiwan', cap: 'Sel haiwan'}, {d: 'fig', n: 'sel-tumbuhan', cap: 'Sel tumbuhan'}, {d: 'flow', cap: 'Organisasi sel', items: ['Sel', 'Tisu', 'Organ', 'Sistem', 'Organisma']}],
+1: [{d: 'table', cap: 'Pengangkutan merentasi membran', h: ['Proses', 'Kecerunan', 'Tenaga ATP', 'Contoh'], r: [['Resapan ringkas', 'menuruni', 'tidak', 'O₂, CO₂'], ['Resapan berbantu', 'menuruni', 'tidak', 'glukosa (protein pembawa)'], ['Osmosis', 'menuruni (air)', 'tidak', 'air ke sel akar'], ['Pengangkutan aktif', 'menentang', 'ya', 'pam Na⁺/K⁺']]}, {d: 'table', cap: 'Sel dalam larutan', h: ['Larutan', 'Sel haiwan', 'Sel tumbuhan'], r: [['Hipotonik', 'mengembang, hemolisis', 'segah'], ['Isotonik', 'normal', 'flasid'], ['Hipertonik', 'krenasi', 'plasmolisis']]}],
+3: [{d: 'line', cap: 'Kesan suhu ke atas aktiviti enzim', xl: 'Suhu (°C)', yl: 'Kadar tindak balas', xr: [0, 70], yr: [0, 10], series: [{n: 'Amilase', p: [[0, 0.5], [10, 2], [20, 4.5], [30, 7.5], [37, 9.5], [45, 6], [55, 1.5], [65, 0]]}]}, {d: 'line', cap: 'Kesan pH ke atas enzim', xl: 'pH', yl: 'Kadar', xr: [0, 12], yr: [0, 10], series: [{n: 'Pepsin', p: [[0, 2], [2, 9.5], [4, 5], [6, 1], [8, 0]]}, {n: 'Tripsin', p: [[4, 0], [6, 4], [8, 9.5], [10, 5], [12, 1]]}]}],
+4: [{d: 'table', cap: 'Mitosis vs meiosis', h: ['Ciri', 'Mitosis', 'Meiosis'], r: [['Bilangan pembahagian', '1', '2'], ['Sel anak', '2 diploid (2n)', '4 haploid (n)'], ['Genetik', 'serupa induk', 'berbeza (pindah silang)'], ['Tempat', 'sel soma', 'organ pembiakan']]}, {d: 'flow', cap: 'Fasa mitosis', items: ['Profasa', 'Metafasa', 'Anafasa', 'Telofasa', 'Sitokinesis']}],
+5: [{d: 'box', t: 'Respirasi sel', b: ['Aerob: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 2898 kJ', 'Fermentasi yis: glukosa → etanol + CO₂ + 210 kJ', 'Otot: glukosa → asid laktik + 150 kJ']}],
+8: [{d: 'fig', n: 'jantung', cap: 'Jantung manusia'}, {d: 'table', cap: 'Kumpulan darah ABO', h: ['Kumpulan', 'Antigen', 'Antibodi', 'Boleh menerima'], r: [['A', 'A', 'anti-B', 'A, O'], ['B', 'B', 'anti-A', 'B, O'], ['AB', 'A & B', 'tiada', 'semua (penerima universal)'], ['O', 'tiada', 'anti-A & anti-B', 'O (penderma universal)']]}],
+9: [{d: 'flow', cap: 'Homeostasis suhu (suap balik negatif)', items: ['Suhu naik', 'Hipotalamus mengesan', 'Berpeluh, vasodilatasi', 'Suhu turun ke 37°C']}],
+add: [
+  ['Fotosintesis dan Faktor Pengehad', [
+    {d: 'fig', n: 'daun', cap: 'Keratan rentas daun'},
+    {d: 'box', t: 'Persamaan fotosintesis', b: ['6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂', 'Tindak balas cahaya: grana (fotolisis air → O₂)', 'Tindak balas gelap: stroma (kitar Calvin, CO₂ → glukosa)']},
+    {d: 'line', cap: 'Kadar fotosintesis melawan keamatan cahaya', xl: 'Keamatan cahaya', yl: 'Kadar', xr: [0, 10], yr: [0, 10], series: [{n: '0.04% CO₂', p: [[0, 0], [2, 3], [4, 5], [6, 5.5], [10, 5.5]]}, {n: '0.1% CO₂', p: [[0, 0], [2, 3.2], [4, 6], [6, 8], [8, 8.5], [10, 8.5]]}]},
+    'Faktor pengehad: faktor yang paling rendah membataskan kadar (cahaya, CO₂, suhu).',
+    'Aplikasi rumah hijau: tambah CO₂, lampu LED pada waktu malam, kawal suhu.',
+    '💡 Pada dataran graf, cahaya bukan lagi faktor pengehad — CO₂ atau suhu yang mengehadkan.'
+  ], [
+    ['Fotolisis air berlaku di', ['grana', 'stroma', 'mitokondria', 'nukleus'], ''],
+    ['Gas yang dibebaskan dalam fotosintesis ialah', ['oksigen', 'karbon dioksida', 'nitrogen', 'hidrogen'], ''],
+    ['Kitar Calvin berlaku di', ['stroma', 'grana', 'stoma', 'xilem'], ''],
+    ['Tisu daun yang paling banyak kloroplas ialah', ['mesofil palisad', 'epidermis atas', 'xilem', 'mesofil berspan'], ''],
+    ['Berdasarkan graf, pada keamatan cahaya 8 dengan 0.04% CO₂, faktor pengehad ialah', ['kepekatan CO₂', 'keamatan cahaya', 'air', 'oksigen'], '', 1],
+    ['Petani rumah hijau menambah CO₂ dan memasang lampu. Tujuannya ialah', ['mengatasi faktor pengehad untuk meningkatkan hasil', 'mengurangkan fotosintesis', 'membunuh perosak', 'menyejukkan tanaman'], '', 1]
+  ]]
+]
+});

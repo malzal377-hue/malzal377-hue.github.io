@@ -161,3 +161,31 @@ GT.add(4, 'mt', [
   ['Matlamat paling SMART ialah', ['Menyimpan RM2400 dalam 12 bulan dengan RM200 sebulan untuk membeli komputer riba', 'Mahu kaya', 'Simpan duit bila ada lebih', 'Beli kereta suatu hari nanti'], '', 1]
 ]]
 ]);
+GT.more(4, 'mt', {
+0: [{d: 'plot', cap: 'f(x) = x² − 2x − 3: punca x = −1 dan x = 3', f: ['x*x-2*x-3'], x: [-3, 5], y: [-5, 8], n: ['f(x)'], pts: [[-1, 0, '(−1, 0)'], [3, 0, '(3, 0)'], [1, -4, 'min (1, −4)']]}, {d: 'box', t: 'Ciri graf kuadratik', b: ['a > 0 → bentuk ∪ (minimum)', 'a < 0 → bentuk ∩ (maksimum)', 'Paksi simetri x = −b/2a', 'Pintasan-y = c']}],
+1: [{d: 'table', cap: 'Asas nombor: 25₁₀ dalam pelbagai asas', h: ['Asas', 'Nilai'], r: [['2', '11001₂'], ['5', '100₅'], ['8', '31₈'], ['10', '25']]}, {d: 'box', t: 'Tukar 31₈ ke asas 10', b: ['3 × 8¹ + 1 × 8⁰', '= 24 + 1 = 25₁₀']}],
+2: [{d: 'table', cap: 'Jadual kebenaran', h: ['p', 'q', 'p dan q', 'p atau q', 'jika p maka q'], r: [['B', 'B', 'B', 'B', 'B'], ['B', 'P', 'P', 'B', 'P'], ['P', 'B', 'P', 'B', 'B'], ['P', 'P', 'P', 'P', 'B']]}, {d: 'table', cap: 'Bentuk hujah', h: ['Bentuk', 'Premis 1', 'Premis 2', 'Kesimpulan'], r: [['I', 'Jika p, maka q', 'p benar', 'q benar'], ['II', 'Jika p, maka q', 'bukan q', 'bukan p'], ['III', 'Jika p, maka q; jika q, maka r', '—', 'jika p, maka r']]}],
+3: [{d: 'venn', cap: 'Contoh set: A = gandaan 2, B = gandaan 3 (1–12)', a: 'A', b: 'B', ao: '2, 4, 8, 10', ab: '6, 12', bo: '3, 9', out: '1, 5, 7, 11'}, {d: 'box', t: 'Rumus set', b: ['n(A ∪ B) = n(A) + n(B) − n(A ∩ B)', 'A\' = pelengkap A', '(A ∪ B)\' = A\' ∩ B\'']}],
+6: [{d: 'line', cap: 'Graf jarak–masa', xl: 'Masa (min)', yl: 'Jarak (km)', xr: [0, 60], yr: [0, 30], series: [{n: 'Kereta', p: [[0, 0], [20, 15], [30, 15], [60, 30]]}]}, {d: 'line', cap: 'Graf laju–masa', xl: 'Masa (s)', yl: 'Laju (m/s)', xr: [0, 30], yr: [0, 25], series: [{n: 'Laju', p: [[0, 5], [10, 20], [20, 20], [30, 0]]}]}],
+7: [{d: 'box', t: 'Contoh data: 2, 4, 4, 5, 7, 8', b: ['Julat = 8 − 2 = 6', 'Min = 30/6 = 5', 'Varians = Σx²/n − x̄² = 174/6 − 25 = 4', 'Sisihan piawai = √4 = 2']}, {d: 'box', t: 'Plot kotak', b: ['Min ─ Q1 ─[ Median ]─ Q3 ─ Maks', 'Julat antara kuartil = Q3 − Q1']}],
+8: [{d: 'table', cap: 'Kebarangkalian peristiwa bergabung', h: ['Jenis', 'Rumus'], r: [['A atau B (saling eksklusif)', 'P(A ∪ B) = P(A) + P(B)'], ['A atau B (tidak eksklusif)', 'P(A) + P(B) − P(A ∩ B)'], ['A dan B (tak bersandar)', 'P(A ∩ B) = P(A) × P(B)']]}],
+9: [{d: 'pie', cap: 'Belanjawan 50/30/20 bagi gaji RM3000', data: [['Keperluan RM1500', 50], ['Kehendak RM900', 30], ['Simpanan RM600', 20]]}, {d: 'flow', cap: 'Proses pengurusan kewangan', items: ['Tetapkan matlamat (SMART)', 'Nilai kewangan', 'Rancang pelan', 'Laksana', 'Kaji semula']}],
+add: [
+  ['Matematik Pengguna: Insurans dan Percukaian', [
+    '## Insurans',
+    'Insurans memindahkan risiko kerugian kepada syarikat insurans dengan bayaran **premium**.',
+    {d: 'table', cap: 'Istilah insurans', h: ['Istilah', 'Maksud'], r: [['Premium', 'bayaran berkala kepada penanggung'], ['Deduktibel', 'jumlah kerugian yang ditanggung sendiri'], ['Ko-insurans', 'perkongsian kos kerugian (cth. 80/20)'], ['Polisi', 'kontrak insurans']]},
+    {d: 'box', t: 'Contoh ko-insurans 80/20', b: ['Nilai harta RM200 000, diinsuranskan RM150 000', 'Jumlah perlu diinsuranskan = 80% × 200 000 = RM160 000', 'Kurang insurans → pampasan dikurangkan secara nisbah']},
+    '## Percukaian',
+    {d: 'table', cap: 'Jenis cukai di Malaysia', h: ['Cukai', 'Dikenakan atas'], r: [['Cukai pendapatan', 'pendapatan individu/syarikat (LHDN)'], ['SST', 'jualan & perkhidmatan (5–10%, 6–8%)'], ['Cukai jalan', 'kenderaan'], ['Cukai pintu', 'harta (pihak berkuasa tempatan)']]},
+    '💡 Pendapatan bercukai = jumlah pendapatan − pengecualian − pelepasan.'
+  ], [
+    ['Bayaran berkala untuk polisi insurans dipanggil', ['premium', 'deduktibel', 'pampasan', 'dividen'], ''],
+    ['Agensi yang mengutip cukai pendapatan ialah', ['LHDN', 'JPJ', 'KWSP', 'Bank Negara'], ''],
+    ['Cukai pintu dibayar kepada', ['pihak berkuasa tempatan', 'LHDN', 'syarikat insurans', 'bank'], ''],
+    ['Deduktibel bermaksud', ['jumlah kerugian ditanggung sendiri oleh pemegang polisi', 'jumlah premium', 'cukai jualan', 'faedah bank'], ''],
+    ['Kerugian RM5000 dengan deduktibel RM500. Pampasan yang diterima ialah', ['RM4500', 'RM5000', 'RM5500', 'RM500'], '', 1],
+    ['Harga makanan RM40 dengan cukai perkhidmatan 6%. Jumlah bayaran ialah', ['RM42.40', 'RM46.00', 'RM40.60', 'RM24.00'], '40 × 1.06.', 1]
+  ]]
+]
+});

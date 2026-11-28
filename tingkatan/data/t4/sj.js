@@ -133,3 +133,28 @@ GT.add(4, 'sj', [
   ['Faktor keselamatan dalam pembentukan Malaysia merujuk kepada', ['bimbang Singapura dikuasai komunis', 'ancaman Jepun', 'serangan Portugis', 'perang dunia ketiga'], '', 1]
 ]]
 ]);
+GT.more(4, 'sj', {
+0: [{d: 'icons', cap: 'Ciri negara bangsa', items: [['🗺️', 'Wilayah'], ['👥', 'Rakyat'], ['🏛️', 'Kerajaan'], ['📜', 'Perlembagaan'], ['👑', 'Kedaulatan']]}],
+2: [{d: 'timeline', cap: 'Pendudukan Jepun', items: [['8 Dis 1941', 'Jepun mendarat di Kota Bharu'], ['15 Feb 1942', 'Singapura jatuh'], ['1942–1945', 'Pentadbiran tentera Jepun'], ['6 & 9 Ogos 1945', 'Bom atom Hiroshima & Nagasaki'], ['15 Ogos 1945', 'Jepun menyerah kalah']]}],
+3: [{d: 'table', cap: 'Malayan Union 1946', h: ['Ciri', 'Kesan'], r: [['Sultan hilang kuasa', 'kedaulatan Raja Melayu terhakis'], ['Kerakyatan jus soli', 'hak istimewa Melayu terancam'], ['Gabenor British', 'pentadbiran berpusat'], ['Bantahan', 'UMNO ditubuhkan 11 Mei 1946']]}],
+5: [{d: 'timeline', cap: 'Darurat', items: [['16 Jun 1948', 'Darurat diisytiharkan (Sungai Siput)'], ['1950', 'Rancangan Briggs — Kampung Baru'], ['1955', 'Rundingan Baling'], ['31 Julai 1960', 'Darurat tamat']]}],
+6: [{d: 'timeline', cap: 'Ke arah kemerdekaan', items: [['1952', 'Perikatan UMNO-MCA'], ['1955', 'Pilihan raya umum pertama, Perikatan menang 51/52'], ['Jan 1956', 'Rombongan ke London'], ['1956–1957', 'Suruhanjaya Reid'], ['31 Ogos 1957', 'Kemerdekaan Persekutuan Tanah Melayu']]}, {d: 'pie', cap: 'Keputusan Pilihan Raya 1955 (kerusi)', data: [['Perikatan', 51], ['PAS', 1]]}],
+7: [{d: 'timeline', cap: 'Pembentukan Malaysia', items: [['27 Mei 1961', 'Cadangan Tunku di Singapura'], ['1962', 'Suruhanjaya Cobbold'], ['16 Sept 1963', 'Malaysia ditubuhkan'], ['9 Ogos 1965', 'Singapura keluar']]}, {d: 'icons', cap: 'Negeri pembentuk Malaysia 1963', items: [['🇲🇾', 'Persekutuan Tanah Melayu'], ['🏝️', 'Singapura'], ['🌴', 'Sabah'], ['🦅', 'Sarawak']]}],
+add: [
+  ['Perlembagaan Persekutuan dan Kontrak Sosial', [
+    'Perlembagaan Persekutuan ialah **undang-undang tertinggi** negara (Perkara 4).',
+    {d: 'table', cap: 'Perkara penting', h: ['Perkara', 'Isi'], r: [['3', 'Islam agama Persekutuan'], ['32', 'Yang di-Pertuan Agong'], ['152', 'Bahasa Melayu bahasa kebangsaan'], ['153', 'Kedudukan istimewa Melayu & Bumiputera Sabah, Sarawak'], ['14–31', 'Kewarganegaraan'], ['8', 'Kesamarataan di sisi undang-undang']]},
+    {d: 'icons', cap: 'Unsur tradisi', items: [['👑', 'Raja-raja Melayu'], ['🕌', 'Agama Islam'], ['🗣️', 'Bahasa Melayu'], ['🛡️', 'Kedudukan istimewa']]},
+    {d: 'flow', cap: 'Pengasingan kuasa', items: ['Perundangan (Parlimen)', 'Eksekutif (Kabinet)', 'Kehakiman (Mahkamah)']},
+    '**Kontrak sosial**: persefahaman antara kaum — kewarganegaraan bagi bukan Melayu ditukar dengan pengiktirafan unsur tradisi.',
+    '💡 Pindaan perkara sensitif memerlukan persetujuan Majlis Raja-Raja.'
+  ], [
+    ['Undang-undang tertinggi negara ialah', ['Perlembagaan Persekutuan', 'Akta Parlimen', 'Enakmen negeri', 'Hukum adat'], ''],
+    ['Perkara 152 berkaitan dengan', ['bahasa kebangsaan', 'agama Islam', 'kewarganegaraan', 'Yang di-Pertuan Agong'], ''],
+    ['Badan yang menggubal undang-undang ialah', ['Parlimen', 'Mahkamah', 'Polis', 'Kabinet sahaja'], ''],
+    ['Kedudukan istimewa Melayu dan Bumiputera termaktub dalam Perkara', ['153', '3', '8', '32'], ''],
+    ['Tujuan utama kontrak sosial ialah', ['mewujudkan perpaduan dan kestabilan antara kaum', 'menghapuskan Raja-raja', 'menyekat pendidikan', 'menjajah negeri lain'], '', 1],
+    ['Mengapa pengasingan kuasa penting?', ['mengelakkan penyalahgunaan kuasa oleh satu pihak', 'mempercepatkan semua keputusan', 'menghapuskan pilihan raya', 'memberi semua kuasa kepada hakim'], '', 1]
+  ]]
+]
+});

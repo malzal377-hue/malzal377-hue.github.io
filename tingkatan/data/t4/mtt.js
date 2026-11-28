@@ -161,3 +161,29 @@ GT.add(4, 'mtt', [
   ['Indeks 2022 (asas 2020) = 125. Harga 2020 ialah RM40. Harga 2022 ialah', ['RM50', 'RM32', 'RM65', 'RM45'], '', 1]
 ]]
 ]);
+GT.more(4, 'mtt', {
+0: [{d: 'box', t: 'Fungsi gubahan & songsang', b: ['fg(x) = f(g(x))', 'Jika f(x) = 2x + 3, f⁻¹(x) = (x − 3)/2', 'f f⁻¹(x) = x', 'Ujian garis mengufuk: fungsi satu-ke-satu ada songsang']}, {d: 'plot', cap: 'f(x) = 2x + 3 dan songsangnya (pantulan pada y = x)', f: ['2*x+3', '(x-3)/2', 'x'], x: [-4, 6], y: [-4, 8], n: ['f(x)', 'f⁻¹(x)', 'y = x']}],
+1: [{d: 'plot', cap: 'Fungsi kuadratik f(x) = x² − 4x + 3', f: ['x*x-4*x+3'], x: [-1, 5], y: [-2, 8], n: ['f(x)'], pts: [[2, -1, 'titik minimum (2, −1)'], [1, 0, ''], [3, 0, '']]}, {d: 'table', cap: 'Pembezalayan b² − 4ac', h: ['Nilai', 'Punca'], r: [['> 0', 'dua punca nyata berbeza'], ['= 0', 'dua punca nyata sama'], ['< 0', 'tiada punca nyata']]}],
+3: [{d: 'table', cap: 'Hukum logaritma', h: ['Hukum', 'Rumus'], r: [['Hasil darab', 'logₐ xy = logₐ x + logₐ y'], ['Hasil bahagi', 'logₐ (x/y) = logₐ x − logₐ y'], ['Kuasa', 'logₐ xⁿ = n logₐ x'], ['Tukar asas', 'logₐ b = log_c b / log_c a'], ['Khas', 'logₐ a = 1, logₐ 1 = 0']]}, {d: 'plot', cap: 'y = 2ˣ dan y = log₂ x', f: ['Math.pow(2,x)', 'Math.log(x)/Math.log(2)'], x: [-2, 4], y: [-3, 8], n: ['y = 2ˣ', 'y = log₂ x']}],
+4: [{d: 'table', cap: 'Janjang', h: ['', 'Aritmetik (JA)', 'Geometri (JG)'], r: [['Sebutan ke-n', 'Tₙ = a + (n − 1)d', 'Tₙ = arⁿ⁻¹'], ['Hasil tambah', 'Sₙ = n/2 [2a + (n − 1)d]', 'Sₙ = a(rⁿ − 1)/(r − 1)'], ['Ketakterhinggaan', '—', 'S∞ = a/(1 − r), |r| < 1']]}],
+5: [{d: 'box', t: 'Hukum linear', b: ['y = ab^x → log y = (log b)x + log a', 'Y = log y, X = x, m = log b, c = log a', 'y = ax² + bx → y/x = ax + b']}],
+7: [{d: 'box', t: 'Vektor', b: ['|xi + yj| = √(x² + y²)', 'Vektor unit = vektor ÷ magnitud', 'Hukum segi tiga: AB + BC = AC', 'Selari: a = kb']}],
+8: [{d: 'box', t: 'Penyelesaian segi tiga', b: ['Petua sinus: a/sin A = b/sin B = c/sin C', 'Petua kosinus: a² = b² + c² − 2bc kos A', 'Luas = ½ab sin C', 'Kes ambiguiti: diberi 2 sisi + sudut bukan kandung']}],
+9: [{d: 'line', cap: 'Indeks harga (tahun asas 2020 = 100)', xl: 'Tahun', yl: 'Indeks', xr: [2020, 2025], yr: [90, 130], xticks: [2020, 2021, 2022, 2023, 2024, 2025], series: [{n: 'Indeks', p: [[2020, 100], [2021, 103], [2022, 108], [2023, 112], [2024, 115], [2025, 118]]}]}, {d: 'box', t: 'Nombor indeks', b: ['I = (Q₁ / Q₀) × 100', 'Indeks gubahan Ī = ΣIw / Σw']}],
+add: [
+  ['Pilihatur dan Gabungan (Pengenalan)', [
+    '**Petua pendaraban**: jika peristiwa A boleh berlaku dalam m cara dan B dalam n cara, kedua-duanya boleh berlaku dalam m × n cara.',
+    {d: 'table', cap: 'Pilihatur vs gabungan', h: ['', 'Pilihatur ⁿPᵣ', 'Gabungan ⁿCᵣ'], r: [['Tertib', 'penting', 'tidak penting'], ['Rumus', 'n! / (n − r)!', 'n! / [r!(n − r)!]'], ['Contoh', 'susun 3 daripada 5 buku: 60', 'pilih 3 daripada 5 murid: 10']]},
+    {d: 'bar', cap: 'Nilai n! meningkat sangat pantas', unit: '', data: [['3!', 6], ['4!', 24], ['5!', 120], ['6!', 720]]},
+    'Huruf berulang: susunan "AYAH" = 4! / 2! = 12.',
+    '💡 Tanya: "Adakah tertib penting?" Ya → pilihatur, Tidak → gabungan.'
+  ], [
+    ['5! bersamaan', ['120', '25', '60', '20'], ''],
+    ['Bilangan cara memilih 2 daripada 4 murid ialah', ['6', '12', '8', '24'], '⁴C₂.'],
+    ['Bilangan cara menyusun 3 daripada 5 buku dalam satu baris ialah', ['60', '10', '15', '125'], '⁵P₃.'],
+    ['ⁿC₀ bersamaan', ['1', '0', 'n', 'n!'], ''],
+    ['Kata laluan 3 digit berbeza dibentuk daripada 1–9. Bilangan kata laluan ialah', ['504', '729', '84', '27'], '9 × 8 × 7.', 1],
+    ['Bilangan susunan huruf perkataan "MAMA" ialah', ['6', '24', '12', '4'], '4!/(2!2!).', 1]
+  ]]
+]
+});

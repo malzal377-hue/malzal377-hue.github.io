@@ -112,3 +112,26 @@ GT.add(4, 'sn', [
   ['Patung batu kapur di bandar perindustrian cepat terhakis. Punca paling mungkin ialah', ['hujan asid', 'sinaran UV', 'angin kencang', 'gempa bumi'], '', 1]
 ]]
 ]);
+GT.more(4, 'sn', {
+0: [{d: 'table', cap: 'Simbol bahaya bahan kimia', h: ['Simbol', 'Maksud', 'Contoh'], r: [['🔥', 'mudah terbakar', 'etanol'], ['☠️', 'toksik', 'merkuri'], ['🧪', 'mengakis', 'asid sulfurik pekat'], ['⚠️', 'merengsa', 'ammonia cair'], ['☢️', 'radioaktif', 'uranium']]}],
+2: [{d: 'table', cap: 'Petak Punnett: Tt × Tt (T = tinggi, t = rendah)', h: ['', 'T', 't'], rh: 1, r: [['T', 'TT', 'Tt'], ['t', 'Tt', 'tt']]}, {d: 'pie', cap: 'Nisbah fenotip 3 tinggi : 1 rendah', data: [['Tinggi (TT, Tt)', 75], ['Rendah (tt)', 25]]}],
+3: [{d: 'box', t: 'Daya & gerakan', b: ['F = ma', 'W = mg', 'Momentum p = mv', 'Tekanan P = F/A']}],
+5: [{d: 'flow', cap: 'Stesen jana kuasa nuklear', items: ['Pembelahan U-235', 'Haba', 'Stim', 'Turbin berputar', 'Penjana', 'Elektrik']}, {d: 'box', t: 'Tenaga nuklear', b: ['E = mc²', 'Pembelahan: nukleus berat terbelah', 'Pelakuran: nukleus ringan bergabung (Matahari)']}],
+6: [{d: 'bar', cap: 'Masa penguraian bahan di alam', unit: 'tahun', data: [['Kertas', 0.1], ['Tin aluminium', 200], ['Botol plastik', 450], ['Kaca', 1000]]}],
+add: [
+  ['Bioteknologi dan Aplikasinya', [
+    '**Bioteknologi**: penggunaan organisma hidup atau proses biologi untuk menghasilkan produk berguna.',
+    {d: 'table', cap: 'Cabang bioteknologi', h: ['Warna', 'Bidang', 'Contoh'], r: [['Merah', 'perubatan', 'insulin daripada bakteria'], ['Hijau', 'pertanian', 'tanaman GMO tahan perosak'], ['Putih', 'industri', 'enzim dalam serbuk pencuci'], ['Biru', 'marin', 'ubat daripada alga']]},
+    {d: 'flow', cap: 'Kejuruteraan genetik: insulin', items: ['Gen insulin manusia dipotong', 'Dimasukkan ke plasmid bakteria', 'Bakteria membiak', 'Insulin dihasilkan', 'Insulin ditulenkan']},
+    'Aplikasi lain: kultur tisu (anak benih pisang), fermentasi (tempe, yogurt), cap jari DNA (forensik).',
+    '💡 Malaysia mempunyai Dasar Bioteknologi Negara (2005).'
+  ], [
+    ['Insulin untuk pesakit diabetes kini dihasilkan menggunakan', ['bakteria terubah suai genetik', 'tanah liat', 'plastik', 'garam'], ''],
+    ['Bioteknologi hijau berkaitan dengan', ['pertanian', 'perubatan', 'marin', 'forensik'], ''],
+    ['Teknik menghasilkan banyak anak pokok daripada sel kecil ialah', ['kultur tisu', 'penyulingan', 'pengkristalan', 'elektrolisis'], ''],
+    ['Yogurt dihasilkan melalui proses', ['fermentasi', 'pembakaran', 'pengoksidaan', 'penyejatan'], ''],
+    ['Pasangan Tt × Tt menghasilkan 400 anak pokok. Bilangan anak pokok rendah dijangka', ['100', '200', '300', '0'], '¼ × 400.', 1],
+    ['Satu kebimbangan terhadap tanaman GMO ialah', ['kesan jangka panjang terhadap ekosistem dan biodiversiti', 'hasil terlalu sedikit', 'warna tidak cantik', 'tidak boleh dimakan langsung'], '', 1]
+  ]]
+]
+});

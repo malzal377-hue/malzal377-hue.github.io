@@ -92,3 +92,23 @@ GT.add(4, 'bi', [
   ['Your partner keeps talking and you have no chance to speak. The best strategy is', ['politely interject: "Sorry to interrupt, but I\'d like to add…"', 'stay silent', 'shout over them', 'leave the room'], '', 1]
 ]]
 ]);
+GT.more(4, 'bi', {
+0: [{d: 'table', cap: 'SPM English (CEFR-aligned) format', h: ['Paper', 'Skills', 'Duration'], r: [['1', 'Reading', '1 h 30 min'], ['2', 'Writing', '1 h 30 min'], ['3', 'Listening', '≈ 40 min'], ['4', 'Speaking', '≈ 15 min']]}],
+1: [{d: 'table', cap: 'Tenses overview', h: ['Tense', 'Form', 'Example'], r: [['Present continuous', 'am/is/are + -ing', 'She is studying.'], ['Past continuous', 'was/were + -ing', 'I was sleeping when he called.'], ['Past perfect', 'had + V3', 'The bus had left.'], ['Future perfect', 'will have + V3', 'I will have finished by 5.']]}],
+2: [{d: 'table', cap: 'Common phrasal verbs', h: ['Phrasal verb', 'Meaning'], r: [['give up', 'stop trying'], ['look after', 'take care of'], ['put off', 'postpone'], ['carry on', 'continue'], ['run out of', 'have none left'], ['come across', 'find by chance']]}],
+add: [
+  ['Advanced Vocabulary: Collocations and Word Formation', [
+    {d: 'table', cap: 'Common collocations', h: ['Verb', 'Noun'], r: [['make', 'a decision, a mistake, progress'], ['do', 'homework, research, a favour'], ['take', 'a break, responsibility, a photo'], ['pay', 'attention, a visit, a compliment'], ['raise', 'awareness, funds, a question']]},
+    {d: 'table', cap: 'Word formation', h: ['Verb', 'Noun', 'Adjective', 'Adverb'], r: [['succeed', 'success', 'successful', 'successfully'], ['create', 'creation', 'creative', 'creatively'], ['decide', 'decision', 'decisive', 'decisively'], ['protect', 'protection', 'protective', 'protectively']]},
+    {d: 'icons', cap: 'Prefixes for opposites', items: [['un-', 'unhappy'], ['in-', 'incorrect'], ['im-', 'impossible'], ['dis-', 'disagree'], ['ir-', 'irregular']]},
+    '💡 Learn words in chunks ("raise awareness") rather than in isolation.'
+  ], [
+    ['Choose the correct collocation: ___ a mistake', ['make', 'do', 'take', 'pay'], ''],
+    ['The noun form of "decide" is', ['decision', 'decisive', 'decided', 'decisively'], ''],
+    ['The opposite of "possible" is', ['impossible', 'unpossible', 'dispossible', 'inpossible'], ''],
+    ['"Please pay ___ to the instructions."', ['attention', 'awareness', 'progress', 'research'], ''],
+    ['The campaign aims to ___ awareness about plastic pollution.', ['raise', 'rise', 'make', 'do'], '"Raise" is transitive.', 1],
+    ['She completed the project ___ despite many challenges.', ['successfully', 'success', 'successful', 'succeed'], 'Adverb modifies the verb.', 1]
+  ]]
+]
+});

@@ -79,3 +79,24 @@ GT.add(4, 'gg', [
   ['Jerebu rentas sempadan memerlukan penyelesaian', ['kerjasama serantau antara negara ASEAN', 'tindakan satu negara sahaja', 'membiarkannya', 'menutup sempadan'], '', 1]
 ]]
 ]);
+GT.more(4, 'gg', {
+1: [{d: 'table', cap: 'Proses geomorfologi', h: ['Proses', 'Agen', 'Bentuk muka bumi'], r: [['Hakisan sungai', 'air', 'lurah V, air terjun, gaung'], ['Pemendapan sungai', 'air', 'delta, dataran banjir, tetambak'], ['Hakisan ombak', 'ombak', 'tanjung, gua, tunggul'], ['Pemendapan ombak', 'ombak', 'pantai, anak tanjung'], ['Larutan', 'air hujan berasid', 'bentuk muka bumi kapur (gua, stalaktit)']]}, {d: 'flow', cap: 'Peringkat sungai', items: [['Hulu', 'hakisan menegak, lurah V'], ['Tengah', 'hakisan sisi, liku'], ['Hilir', 'pemendapan, delta']]}],
+2: [{d: 'table', cap: 'Lapisan atmosfera', h: ['Lapisan', 'Ketinggian', 'Ciri'], r: [['Troposfera', '0–12 km', 'cuaca, suhu menurun'], ['Stratosfera', '12–50 km', 'lapisan ozon'], ['Mesosfera', '50–80 km', 'paling sejuk, meteor terbakar'], ['Termosfera', '80–700 km', 'aurora, ISS']]}],
+3: [{d: 'flow', cap: 'Siratan makanan hutan hujan (ringkas)', items: ['Pokok', 'Serangga & tupai', 'Burung & ular', 'Harimau / helang']}],
+add: [
+  ['Teknik Pemetaan dan GIS', [
+    '**Sistem Maklumat Geografi (GIS)**: sistem komputer untuk mengumpul, menyimpan, menganalisis dan memaparkan data ruangan.',
+    {d: 'flow', cap: 'Lapisan data GIS', items: ['Topografi', 'Sungai', 'Jalan raya', 'Guna tanah', 'Penduduk', 'Peta gabungan']},
+    {d: 'table', cap: 'Teknologi geospatial', h: ['Teknologi', 'Fungsi', 'Contoh'], r: [['GPS', 'menentukan kedudukan', 'Waze, Google Maps'], ['Penderiaan jauh', 'imej satelit/udara', 'pantau pembalakan'], ['GIS', 'analisis data ruangan', 'peta risiko banjir'], ['Dron', 'imej resolusi tinggi', 'ukur ladang']]},
+    {d: 'box', t: 'Rujukan grid enam angka', b: ['Baca timuran dahulu (ke kanan), kemudian utaraan (ke atas)', 'Cth: 452 318 → timuran 45.2, utaraan 31.8', '"Masuk rumah dulu, baru naik tangga"']},
+    '💡 GIS membantu perancang bandar memilih tapak sekolah atau hospital.'
+  ], [
+    ['GPS digunakan untuk', ['menentukan kedudukan', 'mengukur suhu', 'mengukur hujan', 'mengira penduduk'], ''],
+    ['Dalam rujukan grid, yang dibaca dahulu ialah', ['timuran', 'utaraan', 'ketinggian', 'skala'], ''],
+    ['Imej satelit diperoleh melalui', ['penderiaan jauh', 'tolok hujan', 'termometer', 'kompas'], ''],
+    ['Teknologi yang menindih pelbagai lapisan data peta ialah', ['GIS', 'barometer', 'kalkulator', 'radio'], ''],
+    ['Kerajaan mahu mengenal pasti kawasan berisiko banjir. Kaedah terbaik ialah', ['menindih data topografi, sungai dan hujan dalam GIS', 'meneka berdasarkan nama tempat', 'bertanya pelancong', 'menggunakan kompas sahaja'], '', 1],
+    ['Dron lebih sesuai daripada satelit untuk memantau ladang kecil kerana', ['memberi imej resolusi lebih tinggi pada kos rendah', 'boleh terbang ke angkasa', 'tidak perlu operator', 'tidak memerlukan bateri'], '', 1]
+  ]]
+]
+});

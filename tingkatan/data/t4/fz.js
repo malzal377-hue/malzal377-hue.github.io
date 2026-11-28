@@ -108,3 +108,28 @@ GT.add(4, 'fz', [
   ['Objek 30 cm dari kanta cembung f = 10 cm. Jarak imej ialah', ['15 cm', '20 cm', '30 cm', '7.5 cm'], '1/10 = 1/30 + 1/v.', 1]
 ]]
 ]);
+GT.more(4, 'fz', {
+0: [{d: 'table', cap: 'Kuantiti asas SI', h: ['Kuantiti', 'Unit', 'Simbol'], r: [['Panjang', 'meter', 'm'], ['Jisim', 'kilogram', 'kg'], ['Masa', 'saat', 's'], ['Arus elektrik', 'ampere', 'A'], ['Suhu', 'kelvin', 'K'], ['Kuantiti bahan', 'mol', 'mol'], ['Keamatan berluminositi', 'kandela', 'cd']]}, {d: 'table', cap: 'Imbuhan SI', h: ['Imbuhan', 'Simbol', 'Nilai'], r: [['giga', 'G', '10⁹'], ['mega', 'M', '10⁶'], ['kilo', 'k', '10³'], ['senti', 'c', '10⁻²'], ['mili', 'm', '10⁻³'], ['mikro', 'μ', '10⁻⁶'], ['nano', 'n', '10⁻⁹']]}, {d: 'plot', cap: 'Graf linear melalui asalan: y berkadar terus dengan x', f: ['1.5*x'], x: [0, 6], y: [0, 10], n: ['y = 1.5x'], pts: [[4, 6, 'kecerunan = 6/4']]}],
+1: [{d: 'line', cap: 'Graf halaju–masa (luas bawah graf = sesaran)', xl: 't (s)', yl: 'v (m/s)', xr: [0, 10], yr: [0, 20], series: [{n: 'v', p: [[0, 0], [4, 16], [7, 16], [10, 0]]}]}, {d: 'box', t: 'Persamaan gerakan linear', b: ['v = u + at', 's = ½(u + v)t', 's = ut + ½at²', 'v² = u² + 2as']}, {d: 'box', t: 'Momentum & daya', b: ['p = mv', 'Prinsip keabadian: m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂', 'F = ma', 'Impuls Ft = mv − mu']}],
+2: [{d: 'bar', cap: 'Pecutan graviti di permukaan planet', unit: 'm/s²', data: [['Bulan', 1.6], ['Marikh', 3.7], ['Bumi', 9.8], ['Musytari', 24.8]]}, {d: 'box', t: 'Hukum Kegravitian Semesta Newton', b: ['F = Gm₁m₂ / r²', 'G = 6.67 × 10⁻¹¹ N m² kg⁻²', 'Halaju lepas Bumi ≈ 11.2 km/s', 'Hukum Kepler III: T² ∝ r³']}],
+3: [{d: 'line', cap: 'Lengkung pemanasan air', xl: 'Masa (min)', yl: 'Suhu (°C)', xr: [0, 20], yr: [-20, 120], series: [{n: 'Suhu', p: [[0, -20], [2, 0], [6, 0], [10, 100], [17, 100], [20, 115]]}]}, {d: 'box', t: 'Rumus haba', b: ['Q = mcθ (muatan haba tentu)', 'Q = mL (haba pendam)', 'c air = 4200 J kg⁻¹ °C⁻¹', 'Hukum Boyle PV = k, Charles V/T = k, Gay-Lussac P/T = k']}],
+4: [{d: 'fig', n: 'gelombang', cap: 'Gelombang: amplitud dan panjang gelombang'}, {d: 'fig', n: 'em', cap: 'Spektrum elektromagnet'}, {d: 'table', cap: 'Fenomena gelombang', h: ['Fenomena', 'Berubah', 'Tidak berubah'], r: [['Pantulan', 'arah', 'f, λ, v'], ['Pembiasan', 'v, λ, arah', 'f'], ['Pembelauan', 'arah, amplitud', 'f, λ, v'], ['Interferens', 'amplitud paduan', 'f']]}],
+5: [{d: 'fig', n: 'prisma', cap: 'Penyebaran cahaya oleh prisma'}, {d: 'fig', n: 'kanta-cembung', cap: 'Pembentukan imej kanta cembung'}, {d: 'box', t: 'Rumus optik', b: ['n = sin i / sin r', 'n = 1 / sin c (sudut genting)', '1/f = 1/u + 1/v', 'Pembesaran m = v/u', 'Kuasa kanta P = 1/f (m)']}],
+add: [
+  ['Kekenyalan dan Hukum Hooke', [
+    '**Hukum Hooke**: pemanjangan spring berkadar terus dengan daya yang dikenakan selagi tidak melebihi had kenyal.',
+    {d: 'plot', cap: 'Graf F melawan x (k = 20 N/m)', f: ['20*x'], x: [0, 0.5], y: [0, 10], n: ['F = kx'], pts: [[0.25, 5, '(0.25 m, 5 N)']]},
+    {d: 'box', t: 'Rumus', b: ['F = kx', 'k = pemalar spring (N/m) = kecerunan graf F–x', 'Tenaga keupayaan kenyal Eₚ = ½kx² = ½Fx', 'Luas bawah graf F–x = tenaga tersimpan']},
+    {d: 'table', cap: 'Susunan spring (k setiap spring sama)', h: ['Susunan', 'Pemalar berkesan', 'Pemanjangan'], r: [['Tunggal', 'k', 'x'], ['Sesiri (2)', 'k/2', '2x'], ['Selari (2)', '2k', 'x/2']]},
+    'Faktor k: jenis bahan, diameter dawai, diameter gegelung, panjang spring.',
+    '💡 Spring lebih keras (k besar) → pemanjangan kecil untuk daya sama.'
+  ], [
+    ['Unit pemalar spring ialah', ['N/m', 'N', 'J', 'm/s'], ''],
+    ['Spring k = 50 N/m diregang 0.1 m. Daya yang dikenakan ialah', ['5 N', '500 N', '0.5 N', '50 N'], 'F = 50 × 0.1.'],
+    ['Tenaga keupayaan kenyal = ', ['½kx²', 'kx', 'mgh', '½mv²'], ''],
+    ['Dua spring serupa disambung secara selari. Pemanjangan menjadi', ['separuh', 'dua kali', 'sama', 'empat kali'], ''],
+    ['Spring k = 200 N/m dimampat 0.05 m. Tenaga tersimpan ialah', ['0.25 J', '10 J', '0.5 J', '5 J'], '½ × 200 × 0.05².', 1],
+    ['Untuk tilam yang lebih keras, pereka sepatutnya menggunakan spring', ['dawai lebih tebal dan diameter gegelung lebih kecil', 'dawai lebih nipis', 'gegelung lebih besar', 'lebih panjang dan lembut'], '', 1]
+  ]]
+]
+});

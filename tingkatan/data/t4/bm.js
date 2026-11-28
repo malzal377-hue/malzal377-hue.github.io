@@ -93,3 +93,25 @@ GT.add(4, 'bm', [
   ['Watak dalam cerpen sanggup berkorban demi keluarga. Pengajaran yang relevan untuk remaja ialah', ['kita perlu menghargai dan membantu keluarga', 'keluarga tidak penting', 'pengorbanan sia-sia', 'kita perlu pentingkan diri'], '', 1]
 ]]
 ]);
+GT.more(4, 'bm', {
+0: [{d: 'table', cap: 'Format SPM Bahasa Melayu', h: ['Kertas', 'Bahagian', 'Masa'], r: [['1 (Penulisan)', 'A: Karangan berpandu; B: Karangan respons terbuka', '2 jam 15 min'], ['2', 'Pemahaman, rumusan, tatabahasa, KOMSAS', '2 jam 30 min'], ['Ujian lisan (PBS)', 'Pentaksiran sekolah', '—']]}],
+2: [{d: 'table', cap: 'Imbuhan', h: ['Jenis', 'Contoh'], r: [['Awalan', 'ber-, me-, di-, ter-, pe-'], ['Akhiran', '-kan, -i, -an'], ['Apitan', 'ke-...-an, pe-...-an, ber-...-an'], ['Sisipan', '-el-, -em-, -er- (gelembung, gemuruh)']]}],
+3: [{d: 'flow', cap: 'Analisis ayat', items: ['Kenal pasti subjek', 'Kenal pasti predikat', 'Tentukan pola', 'Jenis ayat (tunggal/majmuk)']}],
+add: [
+  ['Karangan Berpandu Bahan Rangsangan', [
+    'Bahagian A Kertas 1 memberikan bahan rangsangan (grafik, iklan, carta) — calon menulis ≥ 200 patah perkataan.',
+    {d: 'bar', cap: 'Contoh rangsangan: punca murid kurang membaca (% responden)', unit: '%', data: [['Gajet', 45], ['Tiada masa', 25], ['Kurang minat', 20], ['Tiada bahan', 10]]},
+    {d: 'flow', cap: 'Langkah menjawab', items: ['Baca arahan & kenal pasti format', 'Ekstrak isi daripada bahan', 'Huraikan setiap isi', 'Tulis pendahuluan & penutup', 'Semak ejaan']},
+    'Contoh huraian: "Berdasarkan carta, 45% responden menyatakan gajet sebagai punca utama..."',
+    {d: 'box', t: 'Kriteria markah', b: ['Isi — tepat dengan bahan', 'Bahasa — ayat gramatis, kosa kata', 'Format — mengikut kehendak soalan', 'Penggunaan data rangsangan']},
+    '💡 Semua isi utama mesti diambil daripada bahan rangsangan; huraian boleh ditambah sendiri.'
+  ], [
+    ['Bahan rangsangan dalam karangan berpandu bertujuan', ['memberi isi kepada calon', 'mengelirukan calon', 'menggantikan karangan', 'memendekkan masa'], ''],
+    ['Berdasarkan carta, punca utama murid kurang membaca ialah', ['gajet', 'tiada bahan', 'kurang minat', 'tiada masa'], ''],
+    ['Isi utama karangan berpandu mesti', ['diambil daripada bahan rangsangan', 'direka sendiri sepenuhnya', 'disalin daripada buku teks', 'diabaikan'], ''],
+    ['Frasa sesuai untuk merujuk data ialah', ['"Berdasarkan carta di atas,"', '"Pada pendapat saya sahaja,"', '"Dahulu kala,"', '"Wahai pembaca,"'], ''],
+    ['Gabungan peratus "kurang minat" dan "tiada bahan" ialah', ['30%', '20%', '10%', '45%'], '', 1],
+    ['Cadangan paling berkaitan dengan punca utama dalam carta ialah', ['mengehadkan masa skrin dan menggalakkan e-buku', 'membina lebih banyak padang', 'menambah waktu rehat', 'menutup perpustakaan'], '', 1]
+  ]]
+]
+});

@@ -136,3 +136,29 @@ GT.add(4, 'km', [
   ['Jurutera memilih konkrit bertetulang untuk jambatan kerana', ['gabungan kekuatan mampatan konkrit dan kekuatan regangan keluli', 'murah dan ringan sahaja', 'tahan air sepenuhnya', 'mudah dibengkokkan'], '', 1]
 ]]
 ]);
+GT.more(4, 'km', {
+1: [{d: 'fig', n: 'keadaan-jirim', cap: 'Susunan zarah dalam pepejal, cecair dan gas'}, {d: 'atom', cap: 'Atom natrium', n: 'Na', el: 11, shells: [2, 8, 1], note: '11 proton, 12 neutron'}, {d: 'table', cap: 'Zarah subatom', h: ['Zarah', 'Cas relatif', 'Jisim relatif', 'Kedudukan'], r: [['Proton', '+1', '1', 'nukleus'], ['Neutron', '0', '1', 'nukleus'], ['Elektron', '−1', '1/1840', 'petala']]}, {d: 'line', cap: 'Lengkung penyejukan naftalena', xl: 'Masa (min)', yl: 'Suhu (°C)', xr: [0, 12], yr: [60, 100], series: [{n: 'Suhu', p: [[0, 95], [3, 80], [8, 80], [12, 65]]}]}],
+2: [{d: 'flow', cap: 'Penukaran mol', items: ['Jisim (g)', '÷ JMR → Mol', '× 6.02×10²³ → Bilangan zarah', '× 24 dm³ → Isi padu gas (STB 22.4)']}, {d: 'table', cap: 'Jisim atom relatif lazim', h: ['Unsur', 'JAR'], r: [['H', '1'], ['C', '12'], ['O', '16'], ['Na', '23'], ['Cl', '35.5'], ['Ca', '40'], ['Cu', '64']]}],
+3: [{d: 'table', cap: 'Sifat kumpulan', h: ['Kumpulan', 'Nama', 'Trend menuruni kumpulan'], r: [['1', 'Logam alkali', 'kereaktifan bertambah'], ['17', 'Halogen', 'kereaktifan berkurang'], ['18', 'Gas adi', 'lengai, takat didih bertambah']]}, {d: 'bar', cap: 'Jejari atom Kala 3 (pm)', unit: 'pm', data: [['Na', 186], ['Mg', 160], ['Al', 143], ['Si', 118], ['P', 110], ['S', 104], ['Cl', 99]]}],
+4: [{d: 'venn', cap: 'Ikatan ion vs kovalen', a: 'Ion', b: 'Kovalen', ao: 'Pindah elektron, takat lebur tinggi, konduksi (lebur/akueus)', ab: 'Capai susunan oktet', bo: 'Kongsi elektron, takat lebur rendah, tidak konduksi'}],
+5: [{d: 'fig', n: 'ph', cap: 'Skala pH'}, {d: 'table', cap: 'Keterlarutan garam', h: ['Garam', 'Larut', 'Tak larut'], r: [['Na⁺, K⁺, NH₄⁺', 'semua', '—'], ['Nitrat', 'semua', '—'], ['Klorida', 'kebanyakan', 'AgCl, PbCl₂'], ['Sulfat', 'kebanyakan', 'BaSO₄, PbSO₄, CaSO₄'], ['Karbonat', 'Na, K, NH₄ sahaja', 'lain-lain']]}],
+6: [{d: 'line', cap: 'Isi padu gas melawan masa (kesan suhu)', xl: 'Masa (s)', yl: 'Isi padu H₂ (cm³)', xr: [0, 120], yr: [0, 60], series: [{n: '40°C', p: [[0, 0], [20, 28], [40, 44], [60, 50], [80, 50], [120, 50]]}, {n: '25°C', p: [[0, 0], [20, 14], [40, 26], [60, 36], [80, 43], [120, 50]]}]}, {d: 'icons', cap: 'Faktor kadar tindak balas', items: [['🔥', 'Suhu'], ['🧪', 'Kepekatan'], ['🧂', 'Saiz zarah'], ['⚗️', 'Mangkin'], ['💨', 'Tekanan (gas)']]}],
+7: [{d: 'table', cap: 'Aloi', h: ['Aloi', 'Komposisi', 'Kegunaan'], r: [['Keluli', 'Fe + C', 'bangunan, jambatan'], ['Keluli nirkarat', 'Fe + Cr + Ni', 'sudu, sinki'], ['Gangsa', 'Cu + Sn', 'pingat, tugu'], ['Loyang', 'Cu + Zn', 'alat muzik'], ['Duralumin', 'Al + Cu + Mg', 'badan kapal terbang']]}],
+add: [
+  ['Tenaga Kimia dalam Sel Kimia Ringkas', [
+    'Sel kimia menukar **tenaga kimia → tenaga elektrik**.',
+    {d: 'flow', cap: 'Sel ringkas Zn | Cu', items: ['Zn (lebih elektropositif) — terminal negatif', 'Elektron mengalir melalui wayar', 'Cu — terminal positif', 'Ion H⁺ dinyahcas menjadi H₂ di Cu']},
+    {d: 'bar', cap: 'Siri elektrokimia (lebih tinggi = lebih elektropositif)', unit: '', data: [['K', 10], ['Na', 9], ['Mg', 8], ['Al', 7], ['Zn', 6], ['Fe', 5], ['Pb', 4], ['Cu', 2], ['Ag', 1]]},
+    'Semakin jauh jarak dua logam dalam siri elektrokimia, semakin tinggi voltan sel.',
+    {d: 'table', cap: 'Contoh sel', h: ['Sel', 'Ciri'], r: [['Sel kering', 'pakai buang, 1.5 V'], ['Sel alkali', 'tahan lama, 1.5 V'], ['Akumulator asid-plumbum', 'boleh dicas, kereta'], ['Sel litium-ion', 'boleh dicas, telefon']]},
+    '💡 Elektrod negatif ialah logam yang lebih elektropositif — ia mengion dan menipis.'
+  ], [
+    ['Sel kimia menukarkan tenaga', ['kimia kepada elektrik', 'elektrik kepada kimia', 'haba kepada kimia', 'cahaya kepada elektrik'], ''],
+    ['Dalam sel Zn | Cu, terminal negatif ialah', ['zink', 'kuprum', 'elektrolit', 'wayar'], ''],
+    ['Pasangan logam yang menghasilkan voltan tertinggi ialah', ['Mg dan Ag', 'Zn dan Fe', 'Cu dan Ag', 'Fe dan Pb'], 'Paling jauh dalam siri.'],
+    ['Sel yang digunakan dalam telefon pintar ialah', ['litium-ion', 'sel kering', 'asid-plumbum', 'sel Daniell'], ''],
+    ['Dalam sel Mg | Cu, elektrod Mg menipis kerana', ['Mg mengion menjadi Mg²⁺ dan melarut', 'Cu terenap pada Mg', 'Mg menyerap gas', 'Mg tidak bertindak balas'], '', 1],
+    ['Voltan sel Zn | Cu ialah 1.1 V. Jika Zn diganti Mg, voltan dijangka', ['bertambah', 'berkurang', 'kekal', 'menjadi sifar'], 'Mg lebih elektropositif.', 1]
+  ]]
+]
+});
