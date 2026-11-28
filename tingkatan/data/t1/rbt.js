@@ -1,0 +1,83 @@
+GT.add(1, 'rbt', [
+['Proses Reka Bentuk', [
+  'Reka bentuk: proses kreatif merancang penyelesaian kepada masalah atau keperluan manusia.',
+  'Langkah: **mengenal pasti masalah → mengumpul maklumat → menjana idea → memilih idea terbaik → membina prototaip → menguji & menilai → menambah baik → mendokumentasi**.',
+  '**Pemikiran reka bentuk**: empati → takrif masalah → jana idea → prototaip → uji (berpusatkan pengguna).',
+  'Kaedah menjana idea: sumbang saran, peta minda, SCAMPER, lakaran pantas.',
+  'Kriteria penilaian: fungsi, keselamatan, estetika, ergonomik, kos, bahan.',
+  '**Portfolio** merekod keseluruhan proses reka bentuk.',
+  '💡 Penyelesaian terbaik bukan semestinya paling mahal, tetapi paling memenuhi keperluan pengguna.'
+], [
+  ['Langkah pertama dalam proses reka bentuk ialah', ['mengenal pasti masalah', 'membina prototaip', 'menguji produk', 'memasarkan produk'], ''],
+  ['Model awal produk untuk diuji dipanggil', ['prototaip', 'lakaran', 'katalog', 'pelan'], ''],
+  ['Pemikiran reka bentuk bermula dengan', ['empati terhadap pengguna', 'membeli bahan', 'menjual produk', 'menulis laporan'], ''],
+  ['Dokumen yang merekod proses reka bentuk ialah', ['portfolio', 'resit', 'kad laporan', 'sijil'], ''],
+  ['Murid mendapati beg sekolah terlalu berat. Idea reka bentuk paling sesuai berdasarkan keperluan ialah', ['beg beroda dengan tali boleh laras', 'beg berwarna terang sahaja', 'beg lebih besar', 'beg daripada besi'], '', 1],
+  ['Selepas diuji, prototaip pemegang telefon jatuh apabila disentuh. Langkah seterusnya ialah', ['menambah baik reka bentuk tapak supaya stabil', 'terus memasarkan', 'membuang projek', 'menukar warna'], '', 1]
+]],
+['Lakaran dan Lukisan Teknikal', [
+  '**Lakaran** dilukis bebas tangan untuk meluahkan idea dengan cepat; boleh dilorek dan dilabel.',
+  '**Lukisan isometrik**: paksi 30° dari garis mendatar; ukuran sebenar pada paksi.',
+  '**Lukisan oblik**: permukaan hadapan sebenar, kedalaman pada 45°.',
+  '**Lukisan ortografik**: pandangan hadapan, sisi dan pelan (atas) — unjuran sudut pertama/ketiga.',
+  'Jenis garisan: garisan objek (tebal, penuh), tersembunyi (putus-putus), tengah (rantai), dimensi (nipis dengan anak panah).',
+  'Dimensi dalam **mm**. Alatan: pensel 2H/HB, pembaris, sesiku, jangka lukis, pemadam.',
+  '💡 Lukis garisan binaan nipis dahulu, kemudian tebalkan garisan objek.'
+], [
+  ['Lukisan isometrik dilukis pada sudut', ['30°', '45°', '60°', '90°'], ''],
+  ['Lukisan oblik biasanya menggunakan sudut', ['45°', '30°', '60°', '15°'], ''],
+  ['Garisan putus-putus mewakili', ['garisan tersembunyi', 'garisan objek', 'garisan tengah', 'garisan dimensi'], ''],
+  ['Pandangan dari atas dalam lukisan ortografik dipanggil', ['pelan', 'dongakan hadapan', 'dongakan sisi', 'keratan'], ''],
+  ['Pereka mahu menunjukkan bentuk 3D produk secara realistik kepada pelanggan. Lukisan paling sesuai ialah', ['lukisan isometrik', 'pelan sahaja', 'garisan tengah', 'jadual'], '', 1],
+  ['Tukang kayu memerlukan ukuran tepat setiap sisi untuk membina rak. Lukisan paling sesuai ialah', ['lukisan ortografik berdimensi', 'lakaran kasar', 'poster', 'lukisan abstrak'], '', 1]
+]],
+['Teknologi Pertanian', [
+  'Pertanian moden menggunakan teknologi untuk hasil lebih tinggi dan cekap.',
+  '**Hidroponik**: tanaman tanpa tanah menggunakan larutan nutrien (sistem NFT, rakit terapung, fertigasi).',
+  '**Fertigasi**: baja dicampur dalam air siraman, disalurkan terus ke akar.',
+  '**Akuaponik**: gabungan ternakan ikan dan tanaman — sisa ikan menjadi nutrien tumbuhan.',
+  'Keperluan tumbuhan: cahaya, air, udara, nutrien (makro: N, P, K).',
+  'Baja **organik** (kompos, tahi haiwan) dan **bukan organik** (NPK).',
+  'Alatan: cangkul, penyodok, gunting dahan, penyembur, penyiram.',
+  '💡 Kebun bandar (urban farming) membantu keselamatan makanan dan mengurangkan kos hidup.'
+], [
+  ['Hidroponik ialah kaedah menanam', ['tanpa tanah menggunakan larutan nutrien', 'di dalam tanah liat', 'di dalam pasir sahaja', 'menggunakan kompos sahaja'], ''],
+  ['Akuaponik menggabungkan', ['ternakan ikan dan tanaman', 'ternakan ayam dan tanaman', 'padi dan sayur', 'ikan dan lembu'], ''],
+  ['Baja NPK mengandungi', ['nitrogen, fosforus dan kalium', 'natrium, fosforus dan kalsium', 'nitrogen, plumbum dan karbon', 'neon, fosforus dan kalium'], ''],
+  ['Contoh baja organik ialah', ['kompos', 'urea', 'NPK', 'ammonium sulfat'], ''],
+  ['Keluarga di flat tanpa halaman ingin menanam sayur. Kaedah paling sesuai ialah', ['hidroponik di balkoni', 'tanaman ladang', 'sawah padi', 'menanam pokok durian'], '', 1],
+  ['Dalam sistem akuaponik, ikan mati kerana air kotor. Punca mungkin ialah', ['pam air tidak berfungsi sehingga sisa tidak diedarkan ke tanaman', 'terlalu banyak cahaya bulan', 'sayur tumbuh terlalu cepat', 'ikan terlalu sedikit'], '', 1]
+]],
+['Teknologi Elektrik dan Elektronik', [
+  'Litar asas: **sumber** (bateri), **kawalan** (suis), **beban** (mentol, LED, motor), **konduktor** (wayar).',
+  'Litar **sesiri**: satu laluan; jika satu mentol rosak, semua padam.',
+  'Litar **selari**: beberapa laluan; mentol lain masih menyala jika satu rosak; digunakan di rumah.',
+  '**Perintang** menghadkan arus (dikenal pasti melalui kod warna). **LED** perlu kekutuban betul (kaki panjang = positif/anod).',
+  '**Diod** membenarkan arus satu arah. **Kapasitor** menyimpan cas.',
+  'Simbol litar piawai digunakan dalam lukisan skematik.',
+  'Keselamatan: jangan sentuh suis dengan tangan basah; gunakan fius dan pemutus litar; jangan bebankan soket.',
+  '💡 Plag 3 pin: wayar hidup (perang), neutral (biru), bumi (hijau-kuning).'
+], [
+  ['Komponen yang mengawal aliran arus ialah', ['suis', 'mentol', 'bateri', 'wayar'], ''],
+  ['Dalam litar selari, jika satu mentol terbakar', ['mentol lain masih menyala', 'semua mentol padam', 'bateri meletup', 'arus menjadi sifar'], ''],
+  ['Fungsi perintang ialah', ['menghadkan arus', 'menyimpan cas', 'menghasilkan cahaya', 'membekalkan tenaga'], ''],
+  ['Warna wayar bumi dalam plag 3 pin ialah', ['hijau-kuning', 'perang', 'biru', 'merah'], ''],
+  ['LED tidak menyala walaupun litar lengkap. Punca paling mungkin ialah', ['LED disambung terbalik kekutubannya', 'wayar terlalu panjang', 'suis terlalu besar', 'bateri baharu'], '', 1],
+  ['Mengapakah pendawaian rumah menggunakan litar selari?', ['Setiap peralatan boleh dikawal berasingan dan mendapat voltan penuh', 'Lebih murah', 'Menggunakan satu suis untuk semua', 'Arus menjadi sifar'], '', 1]
+]],
+['Bahan dan Keselamatan Bengkel', [
+  'Bahan: **kayu** (kayu keras — cengal, jati; kayu lembut — pain; kayu buatan — papan lapis, MDF), **logam** (ferus — besi, keluli; bukan ferus — aluminium, kuprum), **plastik** (termoplastik, termoset), **fabrik**.',
+  'Pilih bahan berdasarkan fungsi, kekuatan, kos, berat dan rupa.',
+  'Alatan tangan: gergaji tenon (potong lurus), gergaji kerawang (lengkung), tukul, ketam, pahat, kikir, gerudi, pembaris keluli, sesiku L.',
+  'Peralatan keselamatan diri: apron, cermin mata keselamatan, sarung tangan, kasut tertutup.',
+  'Peraturan bengkel: masuk dengan izin guru, tidak bergurau, laporkan kemalangan, simpan alatan di tempat asal.',
+  '💡 Kenal pasti punca kemalangan: kecuaian, alatan rosak, persekitaran tidak selamat.'
+], [
+  ['Alat untuk membuat lubang ialah', ['gerudi', 'tukul', 'kikir', 'gergaji'], ''],
+  ['Gergaji untuk memotong bentuk lengkung ialah', ['gergaji kerawang', 'gergaji tenon', 'gergaji besi', 'gergaji rentas'], ''],
+  ['Logam bukan ferus ialah', ['aluminium', 'besi', 'keluli', 'besi tuang'], ''],
+  ['Cengal ialah contoh', ['kayu keras', 'kayu lembut', 'kayu buatan', 'plastik'], ''],
+  ['Ketika menggerudi logam, serpihan boleh terpelanting. Perlindungan paling penting ialah', ['cermin mata keselamatan', 'topi', 'jam tangan', 'beg sandang'], '', 1],
+  ['Bahan paling sesuai untuk badan bot mainan ringan yang tahan air ialah', ['plastik', 'besi tuang', 'kertas', 'kain kapas'], '', 1]
+]]
+]);

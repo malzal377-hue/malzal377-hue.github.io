@@ -1,0 +1,167 @@
+GT.add(1, 'bm', [
+['Golongan Kata', [
+  '## Kata Nama',
+  '**Kata nama am** merujuk benda/perkara umum: buku, guru, kucing. **Kata nama khas** merujuk nama khusus dan bermula dengan huruf besar: Kuala Lumpur, Siti, Sungai Pahang.',
+  '**Kata ganti nama diri**: orang pertama (saya, aku, kami, kita), orang kedua (awak, kamu, anda), orang ketiga (dia, beliau, mereka). **Kata ganti nama tunjuk**: ini, itu, sini, situ.',
+  '## Kata Kerja',
+  '**Kata kerja transitif** mesti diikuti objek: Ibu *memasak* nasi. **Kata kerja tak transitif** tidak memerlukan objek: Adik *menangis*.',
+  'Kata kerja tak transitif berpelengkap memerlukan pelengkap: Dia *berasa* sedih.',
+  '## Kata Adjektif',
+  'Sembilan jenis: sifat (rajin), warna (merah), ukuran (besar), bentuk (bulat), waktu (lama), jarak (jauh), cara (cepat), perasaan (gembira), pancaindera (manis, harum).',
+  'Darjah perbandingan: biasa (cantik), bandingan (*lebih* cantik, *se*cantik), penghabisan (*paling* cantik, *ter*cantik).',
+  '## Kata Tugas',
+  'Contoh: kata hubung (dan, tetapi, kerana), kata sendi nama (di, ke, dari), kata seru (wah, aduh), kata tanya (apa, siapa), kata bilangan (dua, para, semua), penjodoh bilangan (seorang, sebuah).',
+  '💡 Tip: Tentukan golongan kata berdasarkan fungsi dalam ayat, bukan semata-mata bentuk perkataan.'
+], [
+  ['Perkataan manakah kata kerja transitif?', ['menendang', 'tidur', 'menangis', 'berlari'], 'Menendang memerlukan objek, contohnya menendang bola.'],
+  ['"Kain itu berwarna *merah*." Perkataan bercondong ialah kata adjektif', ['warna', 'sifat', 'bentuk', 'perasaan'], ''],
+  ['Kata ganti nama diri orang ketiga yang sesuai untuk orang yang dihormati ialah', ['beliau', 'dia', 'kamu', 'kita'], ''],
+  ['Pilih kata adjektif darjah penghabisan.', ['tercantik', 'lebih cantik', 'secantik', 'cantik'], ''],
+  ['Ali menulis: "Pengetua sekolah kami, *dia* sangat tegas." Penambahbaikan yang paling tepat ialah', ['menukar "dia" kepada "beliau"', 'membuang "sekolah"', 'menukar "tegas" kepada "ketegasan"', 'menambah "telah"'], 'Kata ganti "beliau" digunakan untuk orang yang dihormati.', 1],
+  ['Antara ayat berikut, yang manakah menggunakan kata kerja tak transitif?', ['Bayi itu tidur dengan nyenyak.', 'Ayah membaiki kereta.', 'Kakak menyapu sampah.', 'Pak Ali menjual ikan.'], 'Tidur tidak memerlukan objek.', 1]
+]],
+['Kata Sendi Nama', [
+  '**di** dan **ke** digunakan di hadapan kata nama tempat dan dieja **terpisah**: di sekolah, ke kantin, di atas meja.',
+  '**dari** untuk arah, tempat dan waktu: dari Pulau Pinang, dari pagi.',
+  '**daripada** untuk sumber manusia, asal kejadian, bandingan dan perubahan: surat daripada ibu, kerusi daripada rotan, lebih tinggi daripada abangnya.',
+  '**kepada** untuk manusia/haiwan/unsur abstrak sebagai penerima: hadiah kepada guru, kembali kepada asal.',
+  '**pada** untuk waktu, manusia, tempat abstrak: pada hari Isnin, ada pada saya.',
+  '**untuk** dan **bagi** menunjukkan kegunaan atau tujuan: hadiah untuk adik.',
+  '**akan** hadir selepas kata kerja/adjektif tertentu: sedar akan, rindu akan.',
+  '💡 Kesalahan lazim: "Saya berasal daripada Kedah" ❌ → "dari Kedah" ✅; "Surat dari ibu" ❌ → "daripada ibu" ✅.'
+], [
+  ['"Hadiah itu diberikan ___ guru kelas." Kata sendi yang sesuai ialah', ['kepada', 'ke', 'di', 'dari'], '"kepada" di hadapan manusia sebagai penerima.'],
+  ['"Kerusi itu diperbuat ___ rotan."', ['daripada', 'dari', 'kepada', 'pada'], 'Asal kejadian → daripada.'],
+  ['"Kami bertolak ___ Ipoh pada pukul 8 pagi."', ['dari', 'daripada', 'kepada', 'pada'], 'Arah/tempat → dari.'],
+  ['Ejaan yang betul ialah', ['di atas meja', 'diatas meja', 'di-atas meja', 'diatas-meja'], ''],
+  ['Ayat yang menggunakan kata sendi nama dengan betul ialah', ['Dia lebih rajin daripada adiknya.', 'Dia lebih rajin dari adiknya.', 'Dia pulang daripada sekolah.', 'Surat itu dari ayah.'], 'Bandingan menggunakan "daripada".', 1],
+  ['"Saya amat rindu ___ kampung halaman." Kata yang paling sesuai ialah', ['akan', 'kepada', 'dengan', 'pada'], 'Rindu akan…', 1]
+]],
+['Imbuhan', [
+  'Empat jenis imbuhan: **awalan** (ber-, meN-, di-, ter-, peN-), **akhiran** (-an, -kan, -i), **apitan** (ber-…-an, ke-…-an, peN-…-an, meN-…-kan) dan **sisipan** (-el-, -em-, -er-).',
+  '## Awalan meN-',
+  'me- (merasa, meminum), mem- (membaca, memukul), men- (menulis, mendengar), meng- (mengambil, menggali), meny- (menyapu, menyiram), menge- (mengecat, mengebom).',
+  'Huruf awal **k, p, t, s** pada kata dasar **luluh** apabila menerima meN-/peN-: kutip → mengutip, pukul → memukul, tulis → menulis, sapu → menyapu.',
+  'Kata pinjaman dengan gugus konsonan tidak luluh: proses → memproses, klasifikasi → mengklasifikasikan.',
+  '## Akhiran -kan dan -i',
+  '-kan bermaksud "menyebabkan" atau "untuk orang lain": membesarkan, membelikan. -i bermaksud "berulang" atau "tempat": memukuli, menduduki.',
+  '## Sisipan',
+  'gilang → **gemilang**, gertak → **gemertak**, tunjuk → **telunjuk**, gigi → **gerigi**.',
+  '💡 Tip: Semak luluh atau tidak dengan menyebut perkataan — "mempercayai" bukan "memercayai" (per- ialah awalan).'
+], [
+  ['Bentuk meN- + sapu yang betul ialah', ['menyapu', 'mensapu', 'mesapu', 'mengsapu'], 's luluh → meny-.'],
+  ['Bentuk meN- + proses yang betul ialah', ['memproses', 'memroses', 'meproses', 'mengproses'], 'Gugus konsonan "pr" tidak luluh.'],
+  ['"Gemilang" terbentuk daripada kata dasar "gilang" dengan sisipan', ['-em-', '-el-', '-er-', '-in-'], ''],
+  ['Imbuhan dalam "kebersihan" ialah', ['apitan', 'awalan sahaja', 'akhiran sahaja', 'sisipan'], 'ke-…-an.'],
+  ['Pilih ayat yang betul.', ['Ayah membelikan adik sebuah basikal.', 'Ayah membelikan sebuah basikal untuk adik.', 'Ayah membelikan sebuah basikal kepada adik.', 'Ayah membeli adik sebuah basikal.'], '"membelikan" sudah membawa maksud "untuk orang lain", jadi tidak perlu "untuk".', 1],
+  ['Kata kerja yang tepat: "Para peserta diminta ___ borang itu dengan lengkap."', ['mengisi', 'mengisikan', 'mengisii', 'berisi'], '', 1]
+]],
+['Kata Ganda dan Kata Majmuk', [
+  '## Kata Ganda',
+  '**Penggandaan penuh**: buku-buku, rumah-rumah (maksud banyak/pelbagai).',
+  '**Penggandaan separa**: lelaki, jejari, tetamu, kekisi — suku kata awal diulang.',
+  '**Penggandaan berentak**: sayur-mayur, gunung-ganang, lauk-pauk, kuih-muih (rima/bunyi berubah).',
+  'Jangan gandakan kata nama selepas kata bilangan jamak: "banyak buku", "para guru", "semua murid".',
+  '## Kata Majmuk',
+  'Gabungan dua kata yang membawa satu makna, dieja **terpisah**: kapal terbang, jalan raya, bandar raya, meja tulis.',
+  'Kata majmuk mantap dieja **bercantum**: antarabangsa, bumiputera, jawatankuasa, kerjasama, olahraga, matahari, setiausaha, tandatangan, tanggungjawab, warganegara.',
+  'Penggandaan kata majmuk: hanya unsur pertama digandakan — kapal-kapal terbang.',
+  '💡 Kata majmuk dengan apitan dieja rapat: ambil alih → pengambilalihan.'
+], [
+  ['"Sayur-mayur" ialah penggandaan', ['berentak', 'penuh', 'separa', 'majmuk'], ''],
+  ['"Lelaki" ialah contoh penggandaan', ['separa', 'penuh', 'berentak', 'semu'], ''],
+  ['Ejaan kata majmuk yang betul ialah', ['tanggungjawab', 'tanggung jawab', 'tanggung-jawab', 'tangungjawab'], ''],
+  ['Bentuk jamak "jalan raya" ialah', ['jalan-jalan raya', 'jalan raya-raya', 'jalan-jalan raya-raya', 'jalanraya-jalanraya'], ''],
+  ['Ayat manakah yang BETUL?', ['Para guru menghadiri mesyuarat.', 'Para guru-guru menghadiri mesyuarat.', 'Semua murid-murid hadir.', 'Banyak buku-buku dijual.'], 'Kata bilangan jamak tidak diikuti kata ganda.', 1],
+  ['Kesalahan dalam ayat "Jawatan kuasa kelab telah bermesyuarat" ialah', ['ejaan "jawatan kuasa"', 'penggunaan "telah"', 'kata kerja "bermesyuarat"', 'penggunaan "kelab"'], '"jawatankuasa" dieja bercantum.', 1]
+]],
+['Ayat', [
+  'Ayat terdiri daripada **subjek** (perkara yang diterangkan) dan **predikat** (keterangan tentang subjek).',
+  '## Pola Ayat Dasar',
+  'FN + FN (Ayahnya doktor), FN + FK (Adik sedang tidur), FN + FA (Bunga itu harum), FN + FS (Buku itu di atas meja).',
+  '## Jenis Ayat',
+  '**Penyata** (memberi keterangan), **tanya** (dengan/tanpa kata tanya), **perintah** — suruhan (Tutup pintu itu), larangan (Jangan…), silaan (Sila…, Jemput…), permintaan (Tolong…, Minta…) — dan **seruan** (Wah, cantiknya!).',
+  '## Ragam dan Susunan',
+  '**Ayat aktif** (subjek melakukan) dan **ayat pasif** (subjek dikenai perbuatan).',
+  '**Susunan biasa**: subjek + predikat. **Susunan songsang**: predikat + subjek untuk penegasan (Cantik sungguh pemandangan itu).',
+  '💡 Ayat tunggal = satu subjek + satu predikat. Ayat majmuk = gabungan dua ayat tunggal atau lebih.'
+], [
+  ['Dalam ayat "Adik saya sedang membaca buku", subjeknya ialah', ['Adik saya', 'sedang', 'membaca buku', 'buku'], ''],
+  ['Pola ayat "Bunga itu sangat harum" ialah', ['FN + FA', 'FN + FN', 'FN + FK', 'FN + FS'], ''],
+  ['"Sila duduk di kerusi yang disediakan." Ayat ini ialah ayat perintah jenis', ['silaan', 'larangan', 'suruhan', 'permintaan'], ''],
+  ['"Cantik sungguh pemandangan di Cameron Highlands." Ayat ini disusun secara', ['songsang', 'biasa', 'pasif', 'majmuk'], ''],
+  ['Guru mahu menegaskan kerajinan Aminah. Ayat yang paling sesuai ialah', ['Rajin sungguh Aminah!', 'Aminah rajin.', 'Adakah Aminah rajin?', 'Aminah tidak rajin.'], 'Susunan songsang dan ayat seruan memberi penegasan.', 1],
+  ['Ayat yang mengandungi dua ayat tunggal ialah', ['Ali membaca buku dan Ahmad menulis surat.', 'Ali membaca buku.', 'Buku itu tebal.', 'Ahmad sedang menulis.'], 'Digabungkan dengan kata hubung "dan".', 1]
+]],
+['Penulisan Karangan', [
+  '## Jenis Karangan',
+  '**Fakta/pendapat** (cara, kebaikan, punca, langkah), **naratif/cerita**, **perbincangan**, **gambaran/deskriptif** dan **berformat** (surat, laporan, catatan harian).',
+  '## Struktur',
+  '**Pendahuluan**: perkenalkan tajuk secara menarik (definisi, peribahasa, isu semasa).',
+  '**Isi**: setiap perenggan = **isi utama → huraian → contoh/bukti → kesimpulan kecil**.',
+  '**Penutup**: rumuskan, berikan harapan atau saranan.',
+  '## Bahasa',
+  'Gunakan penanda wacana: pertama, selain itu, di samping itu, seterusnya, oleh itu, kesimpulannya.',
+  'Selitkan peribahasa yang sesuai, contohnya *melentur buluh biarlah dari rebungnya* untuk tajuk pendidikan.',
+  '💡 Rancang isi dalam peta minda selama 5 minit sebelum menulis; pastikan setiap isi menjawab kata kunci soalan.'
+], [
+  ['Struktur perenggan isi yang baik ialah', ['isi, huraian, contoh', 'contoh sahaja', 'peribahasa sahaja', 'dialog panjang'], ''],
+  ['Penanda wacana yang sesuai untuk memulakan penutup ialah', ['kesimpulannya', 'pertama', 'selain itu', 'contohnya'], ''],
+  ['Karangan bertajuk "Cara-cara Menjaga Kebersihan Sekolah" ialah karangan', ['fakta', 'naratif', 'berformat', 'deskriptif'], ''],
+  ['Bahagian karangan yang memperkenalkan tajuk ialah', ['pendahuluan', 'isi', 'penutup', 'rumusan'], ''],
+  ['Peribahasa yang paling sesuai dimasukkan dalam karangan tentang kepentingan mendidik anak sejak kecil ialah', ['Melentur buluh biarlah dari rebungnya', 'Bagai aur dengan tebing', 'Seperti katak di bawah tempurung', 'Harapkan pagar, pagar makan padi'], '', 1],
+  ['Soalan: "Huraikan langkah-langkah mengatasi masalah ponteng sekolah." Isi manakah yang TIDAK menjawab soalan?', ['Ponteng menyebabkan murid ketinggalan pelajaran.', 'Ibu bapa memantau kehadiran anak.', 'Sekolah mengadakan program motivasi.', 'Guru kaunseling membimbing murid bermasalah.'], 'Itu ialah kesan, bukan langkah.', 1]
+]],
+['Peribahasa', [
+  '**Simpulan bahasa**: dua perkataan bermaksud kiasan — *ringan tulang* (rajin), *kaki bangku* (tidak pandai bermain bola), *buah tangan* (hadiah), *mata keranjang* (gatal), *besar kepala* (sombong/degil), *makan suap* (rasuah).',
+  '**Perumpamaan**: bermula dengan seperti/bagai/bak/umpama — *bagai aur dengan tebing* (saling membantu), *seperti katak di bawah tempurung* (cetek pengetahuan), *bagai melepaskan anjing tersepit* (orang tidak tahu berterima kasih).',
+  '**Pepatah**: ringkas dan berirama — *alah bisa tegal biasa*, *hendak seribu daya, tak hendak seribu dalih*.',
+  '**Bidalan**: mengandungi nasihat — *malu bertanya sesat jalan*, *sedikit-sedikit, lama-lama jadi bukit*.',
+  '**Kata-kata hikmat**: *bahasa jiwa bangsa*.',
+  '💡 Gunakan peribahasa yang tepat konteks; satu peribahasa yang betul lebih baik daripada tiga yang salah.'
+], [
+  ['"Ringan tulang" bermaksud', ['rajin bekerja', 'malas', 'kurus', 'mudah marah'], ''],
+  ['"Kaki bangku" bermaksud', ['tidak pandai bermain bola', 'kaki yang patah', 'suka duduk', 'pelari pantas'], ''],
+  ['"Seperti katak di bawah tempurung" bermaksud', ['cetek pengetahuan', 'sangat bijak', 'suka melompat', 'pendiam'], ''],
+  ['"Malu bertanya sesat jalan" ialah', ['bidalan', 'simpulan bahasa', 'perumpamaan', 'kata-kata hikmat'], ''],
+  ['Amin menabung 50 sen setiap hari sehingga dapat membeli basikal. Peribahasa yang sesuai ialah', ['Sedikit-sedikit, lama-lama jadi bukit', 'Bagai melepaskan anjing tersepit', 'Harapkan pagar, pagar makan padi', 'Seperti kacang lupakan kulit'], '', 1],
+  ['Aiman dibantu rakannya tetapi kemudian memfitnah rakan itu. Peribahasa yang sesuai ialah', ['Bagai melepaskan anjing tersepit', 'Bagai aur dengan tebing', 'Ringan tulang', 'Alah bisa tegal biasa'], '', 1]
+]],
+['KOMSAS: Puisi Tradisional dan Moden', [
+  '## Pantun',
+  'Empat kerat: baris 1–2 **pembayang**, baris 3–4 **maksud**; rima akhir **a-b-a-b**; 4–5 patah kata sebaris.',
+  'Jenis: pantun nasihat, budi, kasih sayang, jenaka, teka-teki.',
+  '## Syair',
+  'Empat baris serangkap, rima **a-a-a-a**, semua baris membawa maksud; untuk bercerita, nasihat, agama.',
+  '## Gurindam dan Seloka',
+  '**Gurindam**: 2 baris serangkap, rima a-a, baris 1 syarat, baris 2 jawapan. **Seloka**: bebas, mengandungi sindiran dan jenaka.',
+  '## Sajak',
+  'Puisi moden berbentuk bebas. Analisis: **tema, persoalan, bentuk, gaya bahasa, nada, nilai, pengajaran**.',
+  'Gaya bahasa: personifikasi, simile, metafora, hiperbola, anafora, epifora, aliterasi, asonansi.',
+  '💡 Jawapan KOMSAS perlu dibuktikan dengan contoh baris daripada puisi.'
+], [
+  ['Skema rima pantun empat kerat ialah', ['a-b-a-b', 'a-a-a-a', 'a-a-b-b', 'a-b-b-a'], ''],
+  ['Dua baris pertama pantun dipanggil', ['pembayang', 'maksud', 'rangkap', 'rima'], ''],
+  ['Puisi yang semua barisnya membawa maksud dan berima a-a-a-a ialah', ['syair', 'pantun', 'gurindam', 'sajak'], ''],
+  ['"Angin berbisik di telingaku" mengandungi gaya bahasa', ['personifikasi', 'simile', 'hiperbola', 'metafora'], ''],
+  ['Seorang penyair menulis: "Kita mesti bersatu / Kita mesti berusaha / Kita mesti berjaya". Gaya bahasa dan kesannya ialah', ['anafora — menegaskan semangat', 'epifora — melambatkan rentak', 'simile — membandingkan', 'hiperbola — melebih-lebihkan'], 'Pengulangan kata di awal baris.', 1],
+  ['Pantun nasihat paling sesuai untuk menyampaikan mesej', ['kepentingan menuntut ilmu', 'teka-teki lucu', 'kisah cinta', 'jenaka semata-mata'], '', 1]
+]],
+['KOMSAS: Prosa (Cerpen dan Prosa Tradisional)', [
+  '**Tema**: persoalan utama (contoh: kasih sayang keluarga). **Persoalan**: isu-isu sampingan.',
+  '**Watak**: utama dan sampingan. **Perwatakan**: sifat watak (rajin, penyayang) yang dibuktikan dengan peristiwa.',
+  '**Plot**: permulaan → perkembangan → klimaks (kemuncak konflik) → peleraian.',
+  'Teknik plot: dialog, monolog, imbas kembali, imbas muka, saspens, kejutan.',
+  '**Latar**: tempat, masa, masyarakat.',
+  '**Sudut pandangan**: orang pertama (aku) atau orang ketiga (dia).',
+  '**Prosa tradisional**: hikayat, cerita jenaka (Pak Pandir, Lebai Malang), cerita binatang (Sang Kancil), cerita lipur lara; menggunakan kata pangkal ayat seperti *Hatta, Sebermula, Syahadan, Arakian*.',
+  '💡 Jawab soalan nilai dengan format: nilai + huraian + bukti daripada cerita.'
+], [
+  ['Bahagian cerita apabila konflik memuncak ialah', ['klimaks', 'peleraian', 'permulaan', 'latar'], ''],
+  ['Teknik plot yang mengimbau kembali peristiwa lalu ialah', ['imbas kembali', 'imbas muka', 'dialog', 'saspens'], ''],
+  ['Cerita Sang Kancil tergolong dalam', ['cerita binatang', 'cerita jenaka', 'hikayat epik', 'cerita lipur lara'], ''],
+  ['Kata pangkal ayat dalam prosa tradisional ialah', ['Hatta', 'Kesimpulannya', 'Oleh itu', 'Selain itu'], ''],
+  ['Watak Pak Pandir yang sering tersalah faham arahan isterinya menggambarkan perwatakan', ['lurus bendul', 'bijak', 'licik', 'pemarah'], '', 1],
+  ['Pengajaran yang sesuai daripada cerita Lebai Malang yang gagal kerana tidak dapat membuat keputusan ialah', ['kita perlu tegas membuat keputusan', 'kita mesti tamak', 'kita perlu menunggu orang lain', 'kita harus berbohong'], '', 1]
+]]
+]);

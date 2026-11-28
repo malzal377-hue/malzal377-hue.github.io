@@ -1,0 +1,137 @@
+GT.add(1, 'sj', [
+['Mengenali Sejarah', [
+  '**Definisi**: Sejarah ialah kajian tentang peristiwa yang telah berlaku pada masa lalu. Arab: *syajaratun* (pohon); Greek: *historia* (penyelidikan).',
+  'Tokoh: **Herodotus** (Bapa Sejarah Dunia), **Ibnu Khaldun** (Muqaddimah), **Tun Seri Lanang** (Sulalatus Salatin).',
+  '## Sumber Sejarah',
+  '**Sumber pertama/primer**: bahan asal — dokumen rasmi, surat, diari, artifak, fosil, rakaman, saksi.',
+  '**Sumber kedua/sekunder**: hasil kajian sumber pertama — buku, jurnal, ensiklopedia, artikel.',
+  'Sumber **lisan** (temu bual, cerita rakyat) dan **bertulis**; **bahan arkeologi** (artifak, tapak).',
+  '## Kaedah Penyelidikan',
+  'Kaedah lisan, bertulis dan arkeologi. Pentarikhan **karbon-14** untuk menentukan usia bahan organik.',
+  'Tempat simpanan: **Arkib Negara Malaysia**, muzium, perpustakaan.',
+  '## Kepentingan Sejarah',
+  'Memupuk semangat patriotik, menghargai warisan, mengambil iktibar, memahami asal-usul dan membina jati diri.',
+  '💡 Pemikiran sejarah: memahami kronologi, meneroka bukti, membuat interpretasi, imaginasi dan rasionalisasi.'
+], [
+  ['Perkataan "historia" berasal daripada bahasa', ['Greek', 'Arab', 'Latin', 'Sanskrit'], ''],
+  ['Antara berikut, yang manakah sumber pertama?', ['Diari asal seorang pejuang', 'Buku teks', 'Jurnal', 'Ensiklopedia'], ''],
+  ['Tokoh yang dikenali sebagai Bapa Sejarah Dunia ialah', ['Herodotus', 'Ibnu Khaldun', 'Tun Seri Lanang', 'Thucydides'], ''],
+  ['Kaedah menentukan usia tulang purba ialah', ['pentarikhan karbon-14', 'temu bual', 'penggalian sahaja', 'pemerhatian'], ''],
+  ['Seorang murid ingin mengkaji pengalaman datuknya semasa pendudukan Jepun. Kaedah paling sesuai ialah', ['kaedah lisan melalui temu bual', 'kaedah arkeologi', 'membaca novel', 'melayari media sosial'], '', 1],
+  ['Mengapakah sumber pertama dianggap lebih sahih?', ['Ia bahan asal yang belum ditafsir oleh pihak lain', 'Ia lebih tebal', 'Ia ditulis baru-baru ini', 'Ia mudah didapati'], '', 1]
+]],
+['Zaman Air Batu', [
+  'Zaman Air Batu ialah zaman apabila sebahagian besar permukaan Bumi dilitupi ais kerana suhu dunia menurun.',
+  'Berlaku beberapa kali; Zaman Air Batu terakhir berakhir kira-kira **10 000 tahun dahulu**.',
+  'Paras laut **menurun** kerana air membeku menjadi ais → wujud **pentas benua**.',
+  '**Pentas Sunda**: menghubungkan Semenanjung Tanah Melayu, Sumatera, Jawa dan Borneo. **Pentas Sahul**: menghubungkan Australia dan New Guinea.',
+  'Manusia dan haiwan berhijrah merentasi pentas benua untuk mencari makanan.',
+  'Apabila ais mencair, paras laut naik → terbentuk Laut China Selatan, Selat Melaka dan Laut Jawa.',
+  '💡 Kesan: taburan manusia dan haiwan yang hampir sama di Asia Tenggara (contoh gajah dan harimau di Semenanjung dan Sumatera).'
+], [
+  ['Pentas Sunda terbentuk ketika', ['Zaman Air Batu', 'Zaman Logam', 'Zaman Neolitik', 'Zaman Kesultanan Melaka'], ''],
+  ['Pentas Sunda menghubungkan Semenanjung dengan', ['Sumatera, Jawa dan Borneo', 'Australia', 'India', 'China'], ''],
+  ['Semasa Zaman Air Batu, paras laut', ['menurun', 'meningkat', 'tidak berubah', 'hilang sepenuhnya'], ''],
+  ['Selat Melaka terbentuk apabila', ['ais mencair dan paras laut naik', 'gunung berapi meletus', 'gempa bumi berlaku', 'manusia menggali terusan'], ''],
+  ['Kewujudan haiwan yang serupa di Semenanjung dan Borneo membuktikan bahawa', ['kedua-dua kawasan pernah bersambung', 'haiwan berenang merentasi laut', 'manusia membawa haiwan dengan kapal', 'iklim kedua-dua tempat sangat sejuk'], '', 1],
+  ['Mengapakah manusia awal berhijrah semasa Zaman Air Batu?', ['Mencari sumber makanan dan tempat tinggal sesuai', 'Berdagang rempah', 'Menyebarkan agama', 'Membina kerajaan'], '', 1]
+]],
+['Zaman Prasejarah', [
+  'Zaman sebelum manusia mengenal **tulisan**. Terbahagi kepada Paleolitik, Mesolitik, Neolitik dan Logam.',
+  '## Paleolitik (Batu Lama)',
+  'Alat batu kasar (batu pebel), hidup berpindah-randah, memburu dan memungut hasil hutan, tinggal di gua. Tapak: **Kota Tampan** (Lenggong, Perak) — bengkel alat batu.',
+  '## Mesolitik (Batu Pertengahan)',
+  'Alat batu lebih halus, mula mengenal tembikar; tapak **Gua Cha** (Kelantan), **Bukit Tengkorak** (Sabah).',
+  '## Neolitik (Batu Baru)',
+  'Alat batu **digilap**, bercucuk tanam, menternak, hidup menetap, tembikar bercorak, beliung. Tapak: **Gua Niah** (Sarawak), Jenderam Hilir (Selangor).',
+  '## Zaman Logam',
+  'Penggunaan gangsa dan besi — **gendang gangsa** Dong Son, loceng gangsa, alat besi. Tapak: Klang, Kuala Selinsing.',
+  '**Perak Man** (~11 000 tahun) ditemui di **Gua Gunung Runtuh, Lenggong** — rangka manusia paling lengkap di Asia Tenggara.',
+  'Lembah Lenggong diiktiraf **Tapak Warisan Dunia UNESCO (2012)**.',
+  '💡 Perkembangan alat batu menunjukkan peningkatan kemahiran dan daya fikir manusia.'
+], [
+  ['Perak Man ditemui di', ['Gua Gunung Runtuh, Lenggong', 'Gua Niah', 'Gua Cha', 'Bukit Tengkorak'], ''],
+  ['Ciri utama Zaman Neolitik ialah', ['bercucuk tanam dan hidup menetap', 'hidup berpindah-randah', 'menggunakan besi', 'menggunakan tulisan'], ''],
+  ['Gendang gangsa Dong Son dikaitkan dengan Zaman', ['Logam', 'Paleolitik', 'Mesolitik', 'Neolitik'], ''],
+  ['Kota Tampan terkenal sebagai', ['bengkel alat batu Paleolitik', 'pelabuhan Melaka', 'kota Portugis', 'tapak candi'], ''],
+  ['Perubahan daripada memburu kepada bercucuk tanam pada Zaman Neolitik membawa kesan', ['manusia hidup menetap dan membentuk petempatan', 'manusia lebih kerap berpindah', 'alat batu ditinggalkan', 'manusia berhenti menternak'], '', 1],
+  ['Penemuan tembikar bercorak di tapak prasejarah membuktikan masyarakat ketika itu', ['mempunyai kemahiran dan nilai estetika', 'sudah pandai menulis', 'menggunakan mesin', 'berdagang dengan Eropah'], '', 1]
+]],
+['Tamadun Awal Manusia', [
+  '**Tamadun**: pencapaian tinggi manusia dari segi kebendaan dan kerohanian. Istilah: *madaniah* (Arab), *civitas* (Latin).',
+  'Ciri tamadun: **petempatan kekal**, **organisasi sosial**, **sistem pemerintahan**, **agama/kepercayaan**, **sistem tulisan**, **pengkhususan pekerjaan**, **bandar**.',
+  'Tamadun awal muncul di **lembah sungai** kerana tanah subur, sumber air, pengangkutan dan perdagangan.',
+  '## Mesopotamia (Sungai Tigris & Euphrates)',
+  'Tulisan **cuneiform**, **Kod Hammurabi** (undang-undang bertulis), **ziggurat**, roda, sistem nombor 60.',
+  '## Mesir Purba (Sungai Nil)',
+  'Tulisan **hieroglif** di atas papirus, **piramid** (makam firaun), mumia, kalendar 365 hari.',
+  '## Indus (Mohenjo-Daro & Harappa)',
+  'Perancangan bandar sistematik, sistem saliran tertutup, **Great Bath**.',
+  '## Hwang Ho (China)',
+  'Tulisan pada **tulang ramalan**, gangsa, sutera; Dinasti Shang.',
+  '💡 Banjir tahunan sungai membawa lumpur subur — asas pertanian dan lebihan makanan.'
+], [
+  ['Tulisan cuneiform dicipta oleh tamadun', ['Mesopotamia', 'Mesir Purba', 'Indus', 'Hwang Ho'], ''],
+  ['Tamadun Mesir Purba berkembang di lembah Sungai', ['Nil', 'Tigris', 'Indus', 'Hwang Ho'], ''],
+  ['Mohenjo-Daro dan Harappa ialah bandar tamadun', ['Indus', 'Mesopotamia', 'Yunani', 'Rom'], ''],
+  ['Kod Hammurabi ialah', ['undang-undang bertulis', 'kitab agama', 'peta dunia', 'kalendar'], ''],
+  ['Mengapakah tamadun awal muncul di lembah sungai?', ['Tanah subur dan bekalan air untuk pertanian', 'Kawasan bergunung', 'Jauh dari air', 'Iklim sangat sejuk'], '', 1],
+  ['Sistem saliran tertutup di Mohenjo-Daro menunjukkan masyarakat Indus', ['mementingkan kebersihan dan perancangan bandar', 'tiada kerajaan', 'hidup berpindah-randah', 'tidak tahu bertani'], '', 1]
+]],
+['Tamadun Yunani dan Rom', [
+  '## Yunani',
+  'Negara kota (**polis**) seperti **Athens** (demokrasi, ilmu) dan **Sparta** (ketenteraan).',
+  'Tokoh pemikir: **Socrates**, **Plato** (Republic), **Aristotle**; Pythagoras (matematik), Hippocrates (Bapa Perubatan).',
+  'Sukan **Olimpik** bermula 776 S.M. di Olympia. Seni bina: **Parthenon**.',
+  '## Rom',
+  'Bermula sebagai republik (Senat, konsul), kemudian empayar (Augustus).',
+  'Undang-undang **Dua Belas Jadual** — asas undang-undang Barat.',
+  'Kejuruteraan: **jalan raya**, **akuaduk**, **Colosseum**, kubah dan gerbang.',
+  'Bahasa **Latin** mempengaruhi bahasa Eropah.',
+  '💡 Sumbangan kepada dunia moden: demokrasi, falsafah, undang-undang dan seni bina.'
+], [
+  ['Sistem demokrasi bermula di negara kota', ['Athens', 'Sparta', 'Rom', 'Babylon'], ''],
+  ['Sparta terkenal dengan', ['ketenteraan', 'falsafah', 'perdagangan rempah', 'seni lukis'], ''],
+  ['Undang-undang Dua Belas Jadual berasal dari tamadun', ['Rom', 'Yunani', 'Mesir', 'China'], ''],
+  ['Akuaduk dibina oleh orang Rom untuk', ['menyalurkan air', 'berperang', 'menyimpan gandum', 'beribadat'], ''],
+  ['Sumbangan tamadun Yunani yang masih diamalkan di Malaysia ialah', ['sistem demokrasi', 'piramid', 'tulisan hieroglif', 'sistem kasta'], '', 1],
+  ['Jaringan jalan raya Rom membantu empayar itu kerana', ['memudahkan pergerakan tentera dan perdagangan', 'mengurangkan cukai', 'menghalang hujan', 'menambah penduduk'], '', 1]
+]],
+['Tamadun India dan China', [
+  '## India',
+  'Agama **Hindu** dan **Buddha** (diasaskan **Siddharta Gautama**). Kitab **Veda**, epik **Ramayana** dan **Mahabharata**.',
+  'Sistem kasta: Brahmin, Ksatria, Vaisya, Sudra.',
+  'Dinasti **Maurya**: Maharaja **Asoka** menyebarkan Buddha. Dinasti **Gupta**: zaman keemasan, angka sifar, sistem perpuluhan.',
+  'Universiti **Nalanda** sebagai pusat ilmu.',
+  '## China',
+  'Ajaran **Konfusianisme** (hubungan, hormat, kesetiaan), **Taoisme**, **Legalisme**.',
+  'Dinasti **Qin**: Shih Huang Ti menyatukan China, Tembok Besar, penyeragaman tulisan dan sukatan.',
+  'Dinasti **Han**: **Jalan Sutera**, sistem peperiksaan awam, kertas (Cai Lun).',
+  'Ciptaan China: kertas, kompas, serbuk letupan, percetakan.',
+  '💡 Jalan Sutera menghubungkan China dengan Asia Barat dan Eropah — pertukaran barangan dan idea.'
+], [
+  ['Maharaja Asoka terkenal kerana menyebarkan agama', ['Buddha', 'Hindu', 'Islam', 'Kristian'], ''],
+  ['Ajaran yang menekankan hubungan dan tanggungjawab dalam masyarakat China ialah', ['Konfusianisme', 'Hinduisme', 'Zoroaster', 'Animisme'], ''],
+  ['Dinasti yang menyatukan China dan membina Tembok Besar ialah', ['Qin', 'Han', 'Tang', 'Ming'], ''],
+  ['Angka sifar diperkenalkan oleh tamadun', ['India', 'Rom', 'Mesir', 'Yunani'], ''],
+  ['Jalan Sutera memberi kesan kepada dunia kerana', ['menggalakkan perdagangan dan pertukaran budaya', 'menghentikan peperangan', 'menyebabkan Zaman Air Batu', 'menutup China daripada dunia luar'], '', 1],
+  ['Penyeragaman tulisan dan sukatan oleh Dinasti Qin bertujuan', ['memudahkan pentadbiran dan menyatukan rakyat', 'menambah perang', 'menghapuskan pertanian', 'mengurangkan penduduk'], '', 1]
+]],
+['Tamadun Islam dan Sumbangannya', [
+  'Bermula dengan kerasulan **Nabi Muhammad SAW** di Mekah (610 M) dan hijrah ke Madinah (622 M).',
+  '**Piagam Madinah**: perlembagaan bertulis pertama dunia — menyatukan Muhajirin, Ansar dan masyarakat bukan Islam.',
+  'Khulafa\' al-Rasyidin: Abu Bakar, Umar, Uthman, Ali.',
+  'Kerajaan **Bani Umaiyah** (Damsyik) dan **Bani Abbasiyah** (Baghdad).',
+  '**Baitul Hikmah** di Baghdad: pusat penterjemahan dan penyelidikan.',
+  'Tokoh: **Ibnu Sina** (perubatan — *al-Qanun fi al-Tibb*), **al-Khawarizmi** (algebra), **Ibnu Khaldun** (sejarah & sosiologi), **al-Idrisi** (geografi), **Ibnu Battutah** (pengembara).',
+  'Sumbangan: hospital, universiti (al-Azhar), astronomi, seni bina masjid, kaligrafi.',
+  '💡 Tamadun Islam menjadi jambatan ilmu Yunani ke Eropah — asas Zaman Pembaharuan (Renaissance).'
+], [
+  ['Piagam Madinah dianggap', ['perlembagaan bertulis pertama', 'kitab sejarah', 'perjanjian perdagangan', 'peta dunia'], ''],
+  ['Baitul Hikmah terletak di', ['Baghdad', 'Mekah', 'Kaherah', 'Damsyik'], ''],
+  ['Tokoh yang terkenal dalam bidang perubatan ialah', ['Ibnu Sina', 'al-Khawarizmi', 'Ibnu Battutah', 'al-Idrisi'], ''],
+  ['al-Khawarizmi terkenal dalam bidang', ['algebra', 'perubatan', 'geografi', 'sejarah'], ''],
+  ['Piagam Madinah relevan dengan Malaysia hari ini kerana', ['menyatukan masyarakat berbilang kaum dan agama di bawah satu undang-undang', 'menghapuskan semua agama', 'menetapkan sistem kasta', 'menggalakkan perang'], '', 1],
+  ['Peranan Baitul Hikmah dalam perkembangan ilmu ialah', ['menterjemah dan mengembangkan ilmu daripada pelbagai tamadun', 'menyimpan senjata', 'menjadi istana khalifah sahaja', 'pasar rempah'], '', 1]
+]]
+]);

@@ -1,0 +1,126 @@
+GT.add(1, 'bi', [
+['Nouns, Articles and Pronouns', [
+  '## Nouns',
+  '**Common** (school, river) vs **proper** nouns (Malaysia, Ali — capital letters). **Collective** nouns: a team of players, a flock of birds, a herd of cattle.',
+  '**Countable** (book → books) vs **uncountable** (water, rice, advice, information, furniture).',
+  'Irregular plurals: child → children, man → men, mouse → mice, tooth → teeth, person → people, sheep → sheep.',
+  '## Articles',
+  '**a** before consonant sounds (a university), **an** before vowel sounds (an hour, an apple), **the** for specific things (the sun).',
+  '## Pronouns',
+  'Subject: I, you, he, she, it, we, they. Object: me, you, him, her, it, us, them. Possessive: mine, yours, his, hers, ours, theirs.',
+  'Reflexive: myself, yourself, himself, themselves (I hurt myself).',
+  '💡 Use "much/little" with uncountable nouns and "many/few" with countable nouns.'
+], [
+  ['The plural of "child" is', ['children', 'childs', 'childes', 'childrens'], ''],
+  ['Which word is an uncountable noun?', ['water', 'apple', 'chair', 'pencil'], ''],
+  ['She is ___ honest girl.', ['an', 'a', 'the', 'no article'], '"Honest" begins with a vowel sound.'],
+  ['This bag is not yours. It is ___.', ['mine', 'me', 'I', 'my'], ''],
+  ['Choose the correct sentence.', ['How much information do you need?', 'How many information do you need?', 'How much informations do you need?', 'How many informations do you need?'], '"Information" is uncountable.', 1],
+  ['A ___ of fish swam past the boat.', ['school', 'herd', 'flock', 'pack'], 'Collective noun.', 1]
+]],
+['Present Tenses', [
+  '## Simple Present',
+  'Habits, routines and facts: She *walks* to school. Water *boils* at 100 °C.',
+  'Add -s/-es for he/she/it: go → goes, watch → watches, study → studies.',
+  'Negative/question with do/does: He *does not like* durian. *Do* you *play* chess?',
+  '## Present Continuous',
+  'Actions happening now or temporary situations: They *are playing* now. I *am staying* with my aunt this week.',
+  'Form: am/is/are + verb-ing. Spelling: run → running, write → writing.',
+  'Signal words: now, at the moment, Look!, Listen!',
+  'Stative verbs (know, like, believe, want, own) are not usually used in the continuous.',
+  '💡 Adverbs of frequency go before the main verb but after "be": She always walks. She is always late.'
+], [
+  ['She ___ to school every day.', ['walks', 'walk', 'walking', 'is walk'], ''],
+  ['Look! The children ___ in the rain.', ['are playing', 'play', 'plays', 'played'], ''],
+  ['He ___ like spicy food.', ['does not', 'do not', 'is not', 'not'], ''],
+  ['Which sentence is correct?', ['I know the answer.', 'I am knowing the answer.', 'I knowing the answer.', 'I knows the answer.'], '"Know" is a stative verb.'],
+  ['Choose the best sentence for a fact.', ['The sun rises in the east.', 'The sun is rising in the east every day.', 'The sun rose in the east.', 'The sun rising in the east.'], '', 1],
+  ['Which sentence puts the adverb in the correct place?', ['My brother is always late.', 'My brother always is late.', 'Always my brother late is.', 'My brother is late always.'], '', 1]
+]],
+['Past Tenses', [
+  '## Simple Past',
+  'Completed actions in the past: I *visited* Melaka last year.',
+  'Regular verbs: + ed (play → played, stop → stopped, study → studied).',
+  'Irregular: go → went, eat → ate, see → saw, buy → bought, write → wrote, take → took.',
+  'Negative/question: did + base verb — She *did not go*. *Did* you *finish*?',
+  'Time markers: yesterday, last week, ago, in 2020, when I was young.',
+  '## Past Continuous',
+  'Action in progress in the past: I *was reading* at 9 p.m.',
+  'Interrupted action: I *was walking* home when it *started* to rain.',
+  '💡 In stories, use past continuous for background and simple past for main events.'
+], [
+  ['Yesterday, we ___ to the museum.', ['went', 'go', 'goes', 'going'], ''],
+  ['Did you ___ your homework?', ['finish', 'finished', 'finishes', 'finishing'], ''],
+  ['The past tense of "buy" is', ['bought', 'buyed', 'brought', 'buys'], ''],
+  ['I ___ TV when my mother called me.', ['was watching', 'watched', 'am watching', 'watch'], ''],
+  ['Choose the best sentence for the start of a story.', ['The wind was blowing and the rain was falling when I heard a strange noise.', 'The wind blows and I hear a noise.', 'The wind will blow tomorrow.', 'The wind has blown.'], 'Past continuous sets the background.', 1],
+  ['Which sentence is correct?', ['She didn\'t see the sign.', 'She didn\'t saw the sign.', 'She not saw the sign.', 'She doesn\'t saw the sign.'], '', 1]
+]],
+['Adjectives and Adverbs', [
+  '**Adjectives** describe nouns: a *tall* tree, the girl is *clever*.',
+  'Order of adjectives: opinion – size – age – shape – colour – origin – material (a *lovely small old round red Malaysian wooden* box).',
+  'Comparatives/superlatives: tall → taller → tallest; big → bigger → biggest; happy → happier → happiest; beautiful → more beautiful → most beautiful.',
+  'Irregular: good → better → best; bad → worse → worst; far → farther → farthest.',
+  '**Adverbs** describe verbs/adjectives: She sings *beautifully*. It is *very* hot.',
+  'Adverbs of manner (-ly), time (yesterday), place (here), frequency (always, never).',
+  '💡 Good is an adjective; well is the adverb: He is a good player. He plays well.'
+], [
+  ['This is the ___ day of my life!', ['best', 'good', 'better', 'goodest'], ''],
+  ['An elephant is ___ than a dog.', ['bigger', 'big', 'biggest', 'more big'], ''],
+  ['She speaks English very ___.', ['well', 'good', 'goodly', 'best'], ''],
+  ['Choose the correct order.', ['a beautiful old wooden house', 'a wooden old beautiful house', 'an old wooden beautiful house', 'a beautiful wooden old house'], 'Opinion – age – material.'],
+  ['Which sentence is correct?', ['Mount Kinabalu is the highest mountain in Malaysia.', 'Mount Kinabalu is the most high mountain in Malaysia.', 'Mount Kinabalu is higher mountain in Malaysia.', 'Mount Kinabalu is the higher mountain in Malaysia.'], '', 1],
+  ['"The test was ___ than I expected, so I scored low." Choose the best word.', ['harder', 'easier', 'hardest', 'hard'], 'Context: scored low.', 1]
+]],
+['Prepositions and Conjunctions', [
+  '## Prepositions',
+  'Time: **at** 7 p.m./at night, **on** Monday/on 5 May, **in** July/in 2025/in the morning.',
+  'Place: in, on, under, between, beside, behind, opposite, in front of.',
+  'Movement: into, out of, across, through, along, towards.',
+  'Dependent prepositions: good at, interested in, afraid of, proud of, listen to, depend on.',
+  '## Conjunctions',
+  '**and** (addition), **but** (contrast), **or** (choice), **so** (result), **because** (reason), **although** (contrast), **when/while** (time).',
+  '💡 "Because" gives a reason; "so" gives a result: I was tired, so I slept. I slept because I was tired.'
+], [
+  ['The meeting starts ___ 8 o\'clock.', ['at', 'on', 'in', 'by'], ''],
+  ['My birthday is ___ May.', ['in', 'on', 'at', 'to'], ''],
+  ['He is interested ___ science.', ['in', 'on', 'at', 'of'], ''],
+  ['The cat ran ___ the road.', ['across', 'between', 'under', 'among'], ''],
+  ['It was raining heavily, ___ we stayed at home.', ['so', 'because', 'although', 'but'], 'Result.', 1],
+  ['___ she was tired, she finished her homework.', ['Although', 'Because', 'So', 'Or'], 'Contrast.', 1]
+]],
+['Reading Skills', [
+  '**Skimming**: read quickly for the main idea (title, first and last paragraphs, topic sentences).',
+  '**Scanning**: look quickly for specific details (names, dates, numbers).',
+  'Context clues: guess meanings of new words from the surrounding sentences.',
+  'Main idea vs supporting details: the main idea is often the topic sentence.',
+  'Fact vs opinion: facts can be proven; opinions show feelings (I think, best, should).',
+  'Text types: notices, emails, adverts, articles, stories, timetables.',
+  '💡 Underline key words in the question before looking for answers in the text.'
+], [
+  ['Reading quickly to find a specific date is called', ['scanning', 'skimming', 'summarising', 'predicting'], ''],
+  ['Reading quickly to get the general idea is called', ['skimming', 'scanning', 'inferring', 'editing'], ''],
+  ['Which is an opinion?', ['Durian is the best fruit.', 'Durian has a thorny skin.', 'Durian grows in Malaysia.', 'Durian is sold in July.'], ''],
+  ['The main idea of a paragraph is often found in the', ['topic sentence', 'last word', 'title of the book', 'footnote'], ''],
+  ['"The hikers were exhausted after climbing for ten hours." The word "exhausted" probably means', ['very tired', 'very happy', 'lost', 'hungry'], 'Context clue: climbing for ten hours.', 1],
+  ['A notice says "Pool closed for repairs until 15 June." What can you infer?', ['You cannot swim there before 15 June.', 'The pool is new.', 'The pool closes every day.', 'Swimming is free.'], '', 1]
+]],
+['Writing: Emails, Messages and Stories', [
+  '## Informal Email',
+  'Greeting (Hi/Dear Sara), opening line, body paragraphs answering every point, closing (Best wishes/Take care), your name.',
+  '## Short Messages',
+  'Include who, what, when and where. Keep it clear and polite.',
+  '## Stories',
+  'Plan: beginning (setting, characters) → problem → climax → ending.',
+  'Use past tenses, time connectors (first, then, suddenly, finally) and descriptive words.',
+  'Show feelings: "My hands were shaking" instead of "I was scared".',
+  '💡 Check capital letters, full stops, spelling and tense before you finish.'
+], [
+  ['Which is the best closing for an informal email?', ['Best wishes,', 'Yours faithfully,', 'To whom it may concern,', 'Dear Sir,'], ''],
+  ['A short message to a friend about a meeting should include', ['time and place', 'your full address', 'a long story', 'a bibliography'], ''],
+  ['Which connector shows something unexpected in a story?', ['Suddenly,', 'Firstly,', 'In conclusion,', 'Moreover,'], ''],
+  ['The most exciting part of a story is the', ['climax', 'introduction', 'title', 'setting'], ''],
+  ['Which sentence shows feelings more vividly?', ['My heart pounded as I opened the door.', 'I was scared.', 'I opened the door.', 'The door was open.'], '', 1],
+  ['Your friend invited you to a party. Which reply sentence is most suitable?', ['Thanks for inviting me! I\'d love to come.', 'I acknowledge receipt of your letter.', 'Yours faithfully, Ali.', 'Please find attached my CV.'], '', 1]
+]]
+]);

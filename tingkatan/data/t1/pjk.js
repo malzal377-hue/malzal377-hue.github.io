@@ -1,0 +1,80 @@
+GT.add(1, 'pjk', [
+['Kecergasan Fizikal', [
+  'Komponen kecergasan **berasaskan kesihatan**: daya tahan kardiovaskular, kekuatan otot, daya tahan otot, kelenturan, komposisi badan.',
+  'Komponen **berasaskan lakuan motor**: ketangkasan, imbangan, koordinasi, kuasa, masa tindak balas, kepantasan.',
+  'Prinsip latihan **FITT**: Frequency (kekerapan), Intensity (intensiti), Time (masa), Type (jenis).',
+  '**Memanaskan badan** (5–10 minit) meningkatkan suhu otot dan mengelak kecederaan; **menyejukkan badan** membantu pemulihan.',
+  'Kadar nadi maksimum ≈ 220 − umur. Zon latihan aerobik: 60–80% kadar nadi maksimum.',
+  'Ujian SEGAK: naik turun bangku (kardiovaskular), tekan tubi (kekuatan otot), ringkuk tubi separa (daya tahan otot abdomen), jangkauan melunjur (kelenturan), IJT (komposisi badan).',
+  '💡 IJT (Indeks Jisim Tubuh) = berat (kg) ÷ tinggi² (m²). Normal: 18.5–24.9.'
+], [
+  ['Prinsip FITT, "I" bermaksud', ['intensiti', 'inisiatif', 'imbangan', 'interval'], ''],
+  ['Ujian jangkauan melunjur mengukur', ['kelenturan', 'kekuatan otot', 'kepantasan', 'imbangan'], ''],
+  ['Kadar nadi maksimum murid berumur 13 tahun ialah kira-kira', ['207 denyutan/min', '220 denyutan/min', '180 denyutan/min', '233 denyutan/min'], '220 − 13.'],
+  ['Komponen kecergasan berasaskan lakuan motor ialah', ['ketangkasan', 'komposisi badan', 'kelenturan', 'daya tahan kardiovaskular'], ''],
+  ['Murid dengan berat 50 kg dan tinggi 1.6 m mempunyai IJT kira-kira', ['19.5 (normal)', '31.3 (obes)', '15 (kurang berat)', '26 (berlebihan berat)'], '50 ÷ 2.56.', 1],
+  ['Aminah selalu cedera otot ketika bermain bola jaring. Cadangan terbaik ialah', ['melakukan aktiviti memanaskan badan dan regangan sebelum bermain', 'bermain lebih lama', 'tidak minum air', 'terus bermain tanpa rehat'], '', 1]
+]],
+['Kemahiran Permainan', [
+  'Kategori permainan: **serangan** (bola sepak, bola jaring, hoki, bola keranjang), **jaring** (badminton, bola tampar, sepak takraw), **memukul & memadang** (kriket, sofbol).',
+  'Kemahiran asas bola sepak: menghantar (bahagian dalam kaki), menerima, menggelecek, menjaring, menanduk.',
+  'Bola jaring: hantaran dada, lantunan, atas kepala; peraturan langkah (tidak boleh bergerak dengan bola lebih satu langkah), 3 saat memegang bola.',
+  'Badminton: servis tinggi & rendah, pukulan lob, smesy, dadah.',
+  'Strategi menyerang: mencipta ruang, hantaran pantas. Strategi bertahan: mengawal lawan, menutup ruang.',
+  '💡 Semangat kesukanan: menghormati lawan, pengadil dan peraturan.'
+], [
+  ['Badminton tergolong dalam kategori permainan', ['jaring', 'serangan', 'memukul dan memadang', 'olahraga'], ''],
+  ['Dalam bola jaring, pemain hanya boleh memegang bola selama', ['3 saat', '5 saat', '10 saat', '1 saat'], ''],
+  ['Pukulan badminton yang laju dan menjunam ke gelanggang lawan ialah', ['smesy', 'lob', 'dadah', 'servis tinggi'], ''],
+  ['Hantaran jarak dekat yang tepat dalam bola sepak menggunakan', ['bahagian dalam kaki', 'tumit', 'hujung kasut', 'lutut'], ''],
+  ['Pasukan anda ketinggalan 1 gol dengan 5 minit berbaki. Strategi paling sesuai ialah', ['menambah pemain menyerang dan membuat hantaran pantas', 'semua pemain bertahan', 'melengahkan masa', 'berhenti bermain'], '', 1],
+  ['Pengadil memberi keputusan yang anda tidak setuju. Tindakan yang menunjukkan semangat kesukanan ialah', ['menerima keputusan dan terus bermain', 'memarahi pengadil', 'keluar padang', 'menolak pemain lawan'], '', 1]
+]],
+['Olahraga dan Gimnastik', [
+  'Acara balapan: lari pecut (100 m, 200 m), jarak sederhana, lari berganti-ganti (pertukaran baton dalam zon 30 m).',
+  'Permulaan lari pecut: **"Ke garisan" → "Sedia" → tembakan pistol**; menggunakan blok permulaan.',
+  'Acara padang: lompat jauh (lari landas → lonjakan → layangan → mendarat), lompat tinggi (gaya Fosbury Flop), lontar peluru (dari bahu, bukan dibaling).',
+  'Gimnastik: imbangan (dirian satu kaki), putaran (guling depan/belakang), kelentong, hambur.',
+  'Keselamatan: tilam, pengawasan guru, pakaian sesuai.',
+  '💡 Dalam lontar peluru, peluru mesti dekat dengan leher dan ditolak, bukan dibaling.'
+], [
+  ['Zon pertukaran baton dalam lari berganti-ganti ialah sepanjang', ['30 m', '10 m', '50 m', '20 m'], ''],
+  ['Fasa lompat jauh yang betul ialah', ['lari landas, lonjakan, layangan, mendarat', 'mendarat, layangan, lonjakan', 'lonjakan, lari, mendarat', 'layangan, lari, lonjakan'], ''],
+  ['Dalam lontar peluru, peluru mesti', ['ditolak dari bahu', 'dibaling seperti bola', 'digolek', 'dilempar dari bawah'], ''],
+  ['Guling depan ialah kemahiran', ['putaran', 'imbangan', 'hambur', 'kelentong'], ''],
+  ['Pelari pecut lambat bertindak balas pada bunyi tembakan. Komponen kecergasan yang perlu dilatih ialah', ['masa tindak balas', 'kelenturan', 'komposisi badan', 'daya tahan otot'], '', 1],
+  ['Baton sering terjatuh ketika pertukaran. Cara terbaik membaiki ialah', ['berlatih teknik pertukaran dan isyarat dalam zon', 'berlari lebih perlahan sepanjang perlumbaan', 'tidak menggunakan zon', 'membaling baton'], '', 1]
+]],
+['Pendidikan Kesihatan: Diri dan Pemakanan', [
+  'Kesihatan diri: kebersihan diri, tidur 8–10 jam, mengurus emosi.',
+  '**Akil baligh**: perubahan fizikal (tinggi, suara, haid/mimpi basah) dan emosi; urus dengan positif.',
+  'Pemakanan seimbang mengikut **Piramid Makanan Malaysia**/Pinggan Sihat Malaysia: ½ sayur-buah, ¼ karbohidrat, ¼ protein.',
+  'Kurangkan gula, garam dan lemak; minum air kosong 6–8 gelas sehari.',
+  'Masalah pemakanan: obesiti, kekurangan zat (anemia), gangguan makan (anoreksia, bulimia).',
+  'Baca **label makanan**: kalori, gula, tarikh luput, logo halal.',
+  '💡 Sarapan pagi meningkatkan tumpuan di dalam kelas.'
+], [
+  ['Menurut Pinggan Sihat Malaysia, separuh pinggan sepatutnya diisi dengan', ['sayur-sayuran dan buah-buahan', 'nasi', 'daging', 'makanan bergoreng'], ''],
+  ['Kekurangan zat besi boleh menyebabkan', ['anemia', 'riket', 'skurvi', 'obesiti'], ''],
+  ['Jumlah tidur yang sesuai bagi remaja ialah', ['8–10 jam', '4–5 jam', '12–14 jam', '2–3 jam'], ''],
+  ['Maklumat penting pada label makanan ialah', ['tarikh luput', 'nama kilang sahaja', 'warna bungkusan', 'nama penjual'], ''],
+  ['Ahmad selalu minum air bergas dan makan makanan segera. Risiko kesihatan jangka panjang ialah', ['obesiti dan diabetes', 'tinggi lebih cepat', 'gigi lebih kuat', 'kurang berat badan'], '', 1],
+  ['Bekal makanan paling seimbang untuk ke sekolah ialah', ['nasi, ikan bakar, sayur dan buah', 'mi segera dan air bergas', 'kerepek dan gula-gula', 'roti dan air manis sahaja'], '', 1]
+]],
+['Pendidikan Kesihatan: Keselamatan dan Penyalahgunaan Bahan', [
+  'Keselamatan diri: kenal pasti situasi berisiko, katakan **"Tidak"**, laporkan kepada orang dewasa dipercayai.',
+  'Gangguan seksual: sentuhan selamat vs tidak selamat; hubungi **Talian Kasih 15999**.',
+  'Bahaya **merokok dan vape**: nikotin menyebabkan ketagihan, penyakit jantung, kanser paru-paru.',
+  '**Dadah**: merosakkan otak dan organ, membawa kepada jenayah; Akta Dadah Berbahaya 1952.',
+  'Kemahiran menolak: berani berkata tidak, beri alasan, tinggalkan tempat, cadangkan aktiviti lain.',
+  'Pertolongan cemas: **DRSABC** — Danger, Response, Send for help, Airway, Breathing, CPR.',
+  '💡 Nombor kecemasan Malaysia: **999**.'
+], [
+  ['Nombor kecemasan di Malaysia ialah', ['999', '911', '112 sahaja', '15999'], ''],
+  ['Bahan dalam rokok dan vape yang menyebabkan ketagihan ialah', ['nikotin', 'oksigen', 'vitamin C', 'kalsium'], ''],
+  ['Langkah pertama DRSABC ialah memastikan', ['tiada bahaya (Danger)', 'pernafasan', 'CPR', 'saluran pernafasan'], ''],
+  ['Cara terbaik menolak ajakan merokok ialah', ['berkata tidak dengan tegas dan meninggalkan tempat itu', 'mencuba sekali', 'diam sahaja', 'mengikut supaya tidak dipulaukan'], ''],
+  ['Rakan anda pengsan di padang. Selepas memastikan kawasan selamat, tindakan seterusnya ialah', ['memeriksa respons dan memanggil bantuan', 'memberi minum air', 'menggoncang kuat', 'meninggalkannya'], '', 1],
+  ['Seorang kenalan dalam talian meminta gambar peribadi. Tindakan paling selamat ialah', ['menolak, menyekat dan memberitahu ibu bapa', 'menghantar gambar', 'berjumpa secara rahsia', 'merahsiakannya'], '', 1]
+]]
+]);
