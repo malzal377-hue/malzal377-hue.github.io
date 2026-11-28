@@ -132,3 +132,27 @@ GT.add(5, 'bio', [
   ['Kembar seiras dipisahkan sejak lahir; seorang lebih tinggi kerana pemakanan lebih baik. Kesimpulannya ialah', ['faktor persekitaran mempengaruhi fenotip', 'DNA mereka berbeza', 'mutasi berlaku', 'pewarisan terangkai seks'], '', 1]
 ]]
 ]);
+GT.more(5, 'bio', {
+0: [{d: 'table', cap: 'Tisu tumbuhan', h: ['Tisu', 'Fungsi'], r: [['Meristem', 'pembahagian sel, pertumbuhan'], ['Epidermis', 'perlindungan'], ['Parenkima', 'simpanan, fotosintesis'], ['Kolenkima', 'sokongan (tumbuhan muda)'], ['Sklerenkima', 'sokongan (berlignin)'], ['Xilem', 'angkut air'], ['Floem', 'angkut makanan']]}, {d: 'line', cap: 'Lengkung pertumbuhan sigmoid', xl: 'Masa', yl: 'Saiz', xr: [0, 10], yr: [0, 10], series: [{n: 'Pertumbuhan', p: [[0, 0.3], [2, 1], [4, 3.5], [6, 7.5], [8, 9.3], [10, 9.6]]}]}],
+1: [{d: 'fig', n: 'daun', cap: 'Keratan rentas daun'}],
+3: [{d: 'fig', n: 'bunga', cap: 'Struktur bunga'}, {d: 'flow', cap: 'Persenyawaan ganda dua', items: ['Nukleus jantan 1 + ovum → zigot (2n)', 'Nukleus jantan 2 + 2 nukleus kutub → endosperma (3n)']}],
+4: [{d: 'flow', cap: 'Rantai makanan paya bakau', items: ['Pokok bakau', 'Ketam', 'Ikan', 'Burung bangau']}, {d: 'table', cap: 'Interaksi biotik', h: ['Interaksi', 'Contoh'], r: [['Mutualisme', 'lebah & bunga'], ['Komensalisme', 'ikan remora & jerung'], ['Parasitisme', 'kutu & anjing'], ['Pemangsaan', 'helang & tikus'], ['Persaingan', 'pokok bersaing cahaya']]}],
+6: [{d: 'table', cap: 'Petak Punnett kacukan dihibrid RrYy × RrYy', h: ['', 'RY', 'Ry', 'rY', 'ry'], rh: 1, r: [['RY', 'RRYY', 'RRYy', 'RrYY', 'RrYy'], ['Ry', 'RRYy', 'RRyy', 'RrYy', 'Rryy'], ['rY', 'RrYY', 'RrYy', 'rrYY', 'rrYy'], ['ry', 'RrYy', 'Rryy', 'rrYy', 'rryy']]}, {d: 'bar', cap: 'Nisbah fenotip 9 : 3 : 3 : 1', unit: '', data: [['Bulat kuning', 9], ['Bulat hijau', 3], ['Kedut kuning', 3], ['Kedut hijau', 1]]}],
+7: [{d: 'bar', cap: 'Variasi selanjar: taburan tinggi murid', unit: 'murid', data: [['140–149', 3], ['150–159', 10], ['160–169', 18], ['170–179', 9], ['180–189', 2]]}, {d: 'venn', cap: 'Variasi selanjar vs tak selanjar', a: 'Selanjar', b: 'Tak selanjar', ao: 'Tinggi, berat; taburan normal', ab: 'Dipengaruhi gen', bo: 'Kumpulan darah, cap jari; kategori jelas'}],
+add: [
+  ['Kitar Nutrien dan Aliran Tenaga', [
+    {d: 'cycle', cap: 'Kitar nitrogen', items: ['N₂ udara', 'Pengikatan (Rhizobium, kilat)', 'Nitrat dalam tanah', 'Diserap tumbuhan → protein', 'Pereputan → ammonia', 'Pendenitritan → N₂']},
+    {d: 'cycle', cap: 'Kitar karbon', items: ['CO₂ atmosfera', 'Fotosintesis', 'Bahan organik', 'Respirasi & pereputan', 'Pembakaran bahan api fosil']},
+    {d: 'bar', cap: 'Piramid biojisim (g/m²)', unit: 'g/m²', data: [['Pengeluar', 800], ['Pengguna primer', 80], ['Pengguna sekunder', 8], ['Pengguna tertier', 1]]},
+    'Hanya ≈ 10% tenaga dipindahkan ke aras trof seterusnya; selebihnya hilang sebagai haba melalui respirasi.',
+    '💡 Rantai makanan yang lebih pendek lebih cekap tenaga — makan tumbuhan lebih lestari.'
+  ], [
+    ['Bakteria pengikat nitrogen dalam nodul akar kekacang ialah', ['Rhizobium', 'Nitrosomonas', 'yis', 'Plasmodium'], ''],
+    ['Proses yang mengembalikan N₂ ke atmosfera ialah', ['pendenitritan', 'nitrifikasi', 'pengikatan', 'fotosintesis'], ''],
+    ['Peratus tenaga yang dipindahkan ke aras trof seterusnya ialah lebih kurang', ['10%', '50%', '90%', '100%'], ''],
+    ['Kacukan RrYy × RrYy menghasilkan nisbah fenotip', ['9 : 3 : 3 : 1', '3 : 1', '1 : 2 : 1', '1 : 1 : 1 : 1'], ''],
+    ['Pengeluar menerima 10 000 kJ. Tenaga yang sampai ke pengguna sekunder ialah', ['100 kJ', '1000 kJ', '10 kJ', '5000 kJ'], '10 000 × 0.1 × 0.1.', 1],
+    ['Pembakaran hutan besar-besaran menjejaskan kitar karbon kerana', ['CO₂ bertambah dan penyerapan melalui fotosintesis berkurang', 'oksigen bertambah', 'nitrogen hilang sepenuhnya', 'tiada kesan'], '', 1]
+  ]]
+]
+});

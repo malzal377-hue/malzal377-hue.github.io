@@ -118,3 +118,28 @@ GT.add(5, 'fz', [
   ['Cahaya ultraungu membebaskan elektron dari zink tetapi cahaya nampak terang tidak. Penjelasan terbaik ialah', ['frekuensi cahaya nampak di bawah frekuensi ambang zink', 'cahaya nampak terlalu malap', 'zink tiada elektron', 'UV lebih perlahan'], '', 1]
 ]]
 ]);
+GT.more(5, 'fz', {
+0: [{d: 'box', t: 'Daya paduan & leraian', b: ['Fₓ = F kos θ, Fᵧ = F sin θ', 'Satah condong: komponen selari = mg sin θ', 'Keseimbangan: ΣF = 0']}],
+1: [{d: 'table', cap: 'Prinsip tekanan', h: ['Prinsip', 'Pernyataan', 'Aplikasi'], r: [['Tekanan cecair', 'P = hρg', 'empangan lebih tebal di dasar'], ['Pascal', 'tekanan dipindahkan seragam', 'jek hidraulik, brek kereta'], ['Archimedes', 'daya apungan = berat cecair tersesar', 'kapal, kapal selam, belon udara panas'], ['Bernoulli', 'laju tinggi → tekanan rendah', 'sayap kapal terbang, penyembur']]}, {d: 'box', t: 'Sistem hidraulik', b: ['F₁/A₁ = F₂/A₂', 'Cth: F₁ = 50 N, A₁ = 0.01 m², A₂ = 0.5 m²', 'F₂ = 50 × 50 = 2500 N']}],
+2: [{d: 'fig', n: 'litar-sesiri', cap: 'Litar sesiri'}, {d: 'fig', n: 'litar-selari', cap: 'Litar selari'}, {d: 'plot', cap: 'Graf V–I: perintang ohmik', f: ['4*x'], x: [0, 2.5], y: [0, 10], n: ['R = 4 Ω'], pts: [[2, 8, '(2 A, 8 V)']]}, {d: 'box', t: 'D.g.e. & rintangan dalam', b: ['E = V + Ir', 'Graf V–I: pintasan-y = E, kecerunan = −r', 'P = VI = I²R = V²/R']}],
+3: [{d: 'table', cap: 'Peraturan keelektromagnetan', h: ['Peraturan', 'Kegunaan'], r: [['Genggaman tangan kanan', 'arah medan magnet di sekeliling konduktor'], ['Tangan kiri Fleming', 'arah daya pada konduktor (motor)'], ['Tangan kanan Fleming', 'arah arus aruhan (penjana)'], ['Hukum Lenz', 'arus aruhan menentang perubahan'], ['Hukum Faraday', 'd.g.e. ∝ kadar perubahan fluks']]}],
+4: [{d: 'table', cap: 'Get logik', h: ['A', 'B', 'AND', 'OR', 'NAND', 'NOR', 'XOR'], r: [['0', '0', '0', '0', '1', '1', '0'], ['0', '1', '0', '1', '1', '0', '1'], ['1', '0', '0', '1', '1', '0', '1'], ['1', '1', '1', '1', '0', '0', '0']]}, {d: 'box', t: 'Transistor sebagai suis', b: ['Arus kecil di tapak (B) → arus besar pengumpul (C)', 'β = I_C / I_B', 'Dengan LDR/termistor: suis automatik lampu/kipas']}],
+5: [{d: 'line', cap: 'Lengkung reputan (separuh hayat 5 hari)', xl: 'Hari', yl: 'Aktiviti (%)', xr: [0, 20], yr: [0, 100], xticks: [0, 5, 10, 15, 20], series: [{n: 'Aktiviti', p: [[0, 100], [5, 50], [10, 25], [15, 12.5], [20, 6.25]]}]}, {d: 'box', t: 'Persamaan reputan', b: ['Alfa: ²²⁶Ra → ²²²Rn + ⁴He', 'Beta: ¹⁴C → ¹⁴N + ⁰e₋₁', 'E = mc² (cacat jisim)']}],
+6: [{d: 'box', t: 'Fizik kuantum', b: ['Tenaga foton E = hf', 'h = 6.63 × 10⁻³⁴ J s', 'Kesan fotoelektrik: hf = W + ½mv²ₘₐₖₛ', 'Panjang gelombang de Broglie λ = h/p']}],
+add: [
+  ['Gelombang Elektromagnet dan Komunikasi', [
+    {d: 'fig', n: 'em', cap: 'Spektrum elektromagnet'},
+    {d: 'table', cap: 'Aplikasi gelombang EM', h: ['Gelombang', 'Aplikasi'], r: [['Radio', 'siaran radio, TV'], ['Gelombang mikro', 'telefon bimbit, Wi-Fi, ketuhar'], ['Inframerah', 'alat kawalan jauh, kamera terma'], ['Cahaya nampak', 'gentian optik'], ['Ultraungu', 'sterilisasi, pengesan wang palsu'], ['Sinar-X', 'radiografi'], ['Sinar gama', 'rawatan kanser, sterilisasi alatan']]},
+    {d: 'box', t: 'Laju gelombang EM', b: ['c = fλ = 3 × 10⁸ m/s', 'Radio FM 100 MHz → λ = 3 m', 'Semua gelombang EM boleh merambat dalam vakum']},
+    {d: 'flow', cap: 'Komunikasi gentian optik', items: ['Isyarat elektrik', 'Pemancar laser', 'Pantulan dalam penuh dalam gentian', 'Penerima fotodiod', 'Isyarat elektrik']},
+    '💡 Gentian optik menggunakan pantulan dalam penuh — sudut tuju > sudut genting.'
+  ], [
+    ['Gelombang EM yang digunakan dalam Wi-Fi ialah', ['gelombang mikro', 'sinar-X', 'sinar gama', 'ultraungu'], ''],
+    ['Semua gelombang EM bergerak dalam vakum dengan laju', ['3 × 10⁸ m/s', '340 m/s', '1500 m/s', '3 × 10⁶ m/s'], ''],
+    ['Gelombang yang digunakan dalam alat kawalan jauh TV ialah', ['inframerah', 'radio', 'ultraungu', 'sinar gama'], ''],
+    ['Prinsip gentian optik ialah', ['pantulan dalam penuh', 'pembelauan', 'interferens', 'pembiasan sahaja'], ''],
+    ['Stesen radio memancar pada 90 MHz. Panjang gelombangnya ialah', ['3.33 m', '0.30 m', '27 m', '270 m'], 'λ = 3×10⁸ / 9×10⁷.', 1],
+    ['Sinar gama sesuai mensterilkan alatan perubatan kerana', ['tenaga tinggi membunuh mikroorganisma dan menembusi bungkusan', 'panjang gelombang panjang', 'tidak berbahaya', 'boleh dilihat mata'], '', 1]
+  ]]
+]
+});

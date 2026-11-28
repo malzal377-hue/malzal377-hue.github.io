@@ -113,3 +113,25 @@ GT.add(5, 'sj', [
   ['Penubuhan ASEAN penting kepada Malaysia kerana', ['mewujudkan kestabilan serantau dan kerjasama ekonomi', 'menyatukan semua negara Asia', 'menghapuskan sempadan', 'menentang PBB'], '', 1]
 ]]
 ]);
+GT.more(5, 'sj', {
+2: [{d: 'flow', v: 1, cap: 'Struktur Parlimen Malaysia', items: [['Yang di-Pertuan Agong', 'bahagian Parlimen'], ['Dewan Negara', '70 senator (26 dipilih DUN, 44 dilantik)'], ['Dewan Rakyat', '222 ahli dipilih rakyat']]}, {d: 'flow', cap: 'Proses penggubalan undang-undang', items: ['Rang undang-undang', 'Bacaan pertama', 'Bacaan kedua (bahas)', 'Peringkat jawatankuasa', 'Bacaan ketiga', 'Dewan Negara', 'Perkenan YDPA', 'Diwartakan']}],
+3: [{d: 'table', cap: 'Pembahagian kuasa (Jadual Kesembilan)', h: ['Senarai', 'Contoh'], r: [['Persekutuan', 'pertahanan, hal ehwal luar, pendidikan, kewangan'], ['Negeri', 'tanah, agama Islam, hutan, kerajaan tempatan'], ['Bersama', 'kebajikan, biasiswa, perancangan bandar']]}],
+5: [{d: 'timeline', cap: 'Dasar ekonomi negara', items: [['1971–1990', 'Dasar Ekonomi Baru (DEB)'], ['1991–2000', 'Dasar Pembangunan Nasional'], ['1991', 'Wawasan 2020'], ['2001–2010', 'Dasar Wawasan Negara'], ['2021–2030', 'Wawasan Kemakmuran Bersama']]}, {d: 'line', cap: 'Kadar kemiskinan Malaysia (%)', xl: 'Tahun', yl: '%', xr: [1970, 2020], yr: [0, 55], xticks: [1970, 1980, 1990, 2000, 2010, 2020], series: [{n: 'Kemiskinan', p: [[1970, 49.3], [1980, 29], [1990, 16.5], [2000, 5.5], [2010, 3.8], [2020, 8.4]]}]}],
+6: [{d: 'icons', cap: 'Pertubuhan antarabangsa disertai Malaysia', items: [['🌐', 'PBB (1957)'], ['🤝', 'ASEAN (1967)'], ['🕌', 'OIC (1969)'], ['👑', 'Komanwel'], ['🌏', 'APEC']]}],
+add: [
+  ['Simbol dan Identiti Negara', [
+    {d: 'table', cap: 'Simbol negara', h: ['Simbol', 'Maklumat'], r: [['Jalur Gemilang', '14 jalur merah putih, bulan sabit, bintang 14 bucu'], ['Negaraku', 'lagu kebangsaan sejak 1957'], ['Jata Negara', 'harimau, perisai, cogan kata "Bersekutu Bertambah Mutu"'], ['Bunga Raya', 'bunga kebangsaan (1960)'], ['Rukun Negara', 'diisytiharkan 31 Ogos 1970']]},
+    {d: 'icons', cap: 'Makna warna Jalur Gemilang', items: [['🔵', 'Biru', 'perpaduan rakyat'], ['🟡', 'Kuning', 'warna diraja'], ['🔴', 'Merah', 'keberanian'], ['⚪', 'Putih', 'kesucian']]},
+    'Jalur Gemilang dinamakan pada 31 Ogos 1997 oleh Perdana Menteri ketika itu.',
+    'Rukun Negara diwujudkan selepas peristiwa 13 Mei 1969 untuk memupuk perpaduan.',
+    '💡 Bintang 14 bucu melambangkan 13 negeri dan Wilayah Persekutuan.'
+  ], [
+    ['Cogan kata Jata Negara ialah', ['Bersekutu Bertambah Mutu', 'Malaysia Boleh', 'Bersatu Teguh', 'Satu Malaysia'], ''],
+    ['Bunga kebangsaan Malaysia ialah', ['bunga raya', 'bunga melur', 'bunga orkid', 'bunga tanjung'], ''],
+    ['Warna kuning pada Jalur Gemilang melambangkan', ['warna diraja', 'keberanian', 'kesucian', 'perpaduan'], ''],
+    ['Rukun Negara diisytiharkan pada tahun', ['1970', '1957', '1963', '1997'], ''],
+    ['Mengapa Rukun Negara diwujudkan selepas 1969?', ['untuk memupuk perpaduan selepas rusuhan kaum', 'untuk menggantikan Perlembagaan', 'untuk menambah negeri', 'untuk menukar bendera'], '', 1],
+    ['Berdasarkan graf, kadar kemiskinan menurun paling banyak antara', ['1970 dan 1980', '2000 dan 2010', '2010 dan 2020', '1990 dan 2000'], '49.3 → 29 (−20.3).', 1]
+  ]]
+]
+});

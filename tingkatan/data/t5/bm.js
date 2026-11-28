@@ -81,3 +81,22 @@ GT.add(5, 'bm', [
   ['Kesalahan dalam "Semua murid-murid diminta hadir pada hari isnin" ialah', ['"murid-murid" dan "isnin"', '"diminta" sahaja', '"hadir" sahaja', 'tiada kesalahan'], 'Kata ganda selepas "semua" dan huruf kecil pada nama hari.', 1]
 ]]
 ]);
+GT.more(5, 'bm', {
+0: [{d: 'table', cap: 'Pengurusan masa Kertas 1 (2 jam 15 min)', h: ['Bahagian', 'Masa dicadangkan', 'Panjang'], r: [['A: Karangan berpandu', '50 min', '≥ 200 patah perkataan'], ['B: Respons terbuka', '75 min', '≥ 350 patah perkataan'], ['Semakan', '10 min', '—']]}],
+1: [{d: 'table', cap: 'Kata pemeri', h: ['Kata', 'Digunakan sebelum', 'Contoh'], r: [['ialah', 'frasa nama', 'Kuala Lumpur ialah ibu negara.'], ['adalah', 'frasa adjektif / sendi', 'Rancangan itu adalah untuk pelajar.']]}],
+add: [
+  ['Karangan Pelbagai Format', [
+    {d: 'table', cap: 'Format penulisan', h: ['Format', 'Ciri utama'], r: [['Ucapan', 'sapaan hormat, salam, isi, penutup terima kasih'], ['Rencana', 'tajuk, nama penulis, isi berinformasi'], ['Laporan', 'tajuk, pendahuluan, isi, penutup, nama & jawatan pelapor'], ['Surat rasmi', 'alamat, tarikh, tajuk, isi bernombor, tandatangan'], ['Berita', 'tajuk, tempat & tarikh, 5W1H'], ['Wawancara', 'soal jawab, pengenalan tokoh']]},
+    {d: 'box', t: 'Contoh format laporan', b: ['LAPORAN SAMBUTAN BULAN BAHASA', 'Pendahuluan: tarikh, tempat, perasmi', 'Isi: aktiviti utama', 'Penutup: kejayaan & cadangan', 'Disediakan oleh: (nama), Setiausaha']},
+    {d: 'icons', cap: '5W1H dalam berita', items: [['❓', 'Apa'], ['👤', 'Siapa'], ['📍', 'Di mana'], ['📅', 'Bila'], ['🤔', 'Mengapa'], ['⚙️', 'Bagaimana']]},
+    '💡 Kesalahan format boleh menyebabkan markah dipotong walaupun isi baik.'
+  ], [
+    ['Format yang memerlukan "Disediakan oleh" di akhir ialah', ['laporan', 'syarahan', 'cerpen', 'pantun'], ''],
+    ['Berita yang baik menjawab', ['5W1H', 'SWOT', 'POLC', 'SMART'], ''],
+    ['Rencana mesti mempunyai', ['tajuk dan nama penulis', 'alamat penerima', 'salam pembuka ucapan', 'soal jawab'], ''],
+    ['Ucapan dimulakan dengan', ['sapaan hormat mengikut hierarki', 'tajuk berhuruf besar', 'alamat pengirim', 'tarikh'], ''],
+    ['Calon menulis laporan tetapi memulakan dengan "Yang Berusaha Pengetua...". Kesalahannya ialah', ['menggunakan format ucapan dalam laporan', 'isi terlalu panjang', 'tiada peribahasa', 'ejaan salah'], '', 1],
+    ['Ayat paling tepat untuk perenggan pendahuluan berita ialah', ['"KUALA LUMPUR, 5 Mei – Seramai 500 murid menyertai larian amal di Dataran Merdeka semalam."', '"Saya rasa larian itu seronok."', '"Pada zaman dahulu..."', '"Sekian, terima kasih."'], '', 1]
+  ]]
+]
+});

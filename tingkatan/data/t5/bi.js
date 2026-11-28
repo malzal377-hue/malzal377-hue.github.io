@@ -77,3 +77,22 @@ GT.add(5, 'bi', [
   ['You have 10 minutes left and haven\'t finished your essay. The best strategy is', ['write a brief conclusion so the essay is complete', 'start a new essay', 'leave it unfinished', 'rewrite the introduction'], '', 1]
 ]]
 ]);
+GT.more(5, 'bi', {
+0: [{d: 'table', cap: 'Formal writing formats', h: ['Text type', 'Key features'], r: [['Formal letter/email', 'purpose, formal tone, Yours faithfully/sincerely'], ['Report', 'title, introduction, headings, findings, recommendations'], ['Article', 'catchy title, engaging opening, subheadings'], ['Review', 'summary, opinion, rating, recommendation'], ['Essay', 'introduction, body paragraphs, conclusion']]}],
+1: [{d: 'table', cap: 'Inversion for emphasis', h: ['Normal', 'Inverted'], r: [['I have never seen such beauty.', 'Never have I seen such beauty.'], ['He had hardly arrived when it rained.', 'Hardly had he arrived when it rained.'], ['You should not open it under any circumstances.', 'Under no circumstances should you open it.']]}],
+add: [
+  ['Speaking: Presentations and Discussions', [
+    {d: 'flow', cap: 'Presentation structure', items: ['Greeting & hook', 'Outline', 'Main points with examples', 'Summary', 'Q&A']},
+    {d: 'table', cap: 'Useful discussion language', h: ['Function', 'Phrases'], r: [['Giving opinion', 'In my view..., I strongly believe...'], ['Agreeing', 'I couldn\'t agree more., That\'s a valid point.'], ['Disagreeing politely', 'I see your point, but..., I\'m not sure I agree...'], ['Interrupting', 'Sorry to interrupt, but...'], ['Concluding', 'To sum up..., All things considered...']]},
+    {d: 'icons', cap: 'SPM speaking criteria', items: [['🗣️', 'Pronunciation'], ['📖', 'Vocabulary'], ['🧩', 'Grammar'], ['🔄', 'Interaction'], ['🌊', 'Fluency']]},
+    '💡 Expand answers with reasons and examples: "I prefer... because... For example..."'
+  ], [
+    ['Which phrase disagrees politely?', ['I see your point, but...', 'You are wrong!', 'That\'s stupid.', 'No way.'], ''],
+    ['A presentation should begin with', ['a greeting and a hook', 'the conclusion', 'Q&A', 'a list of references'], ''],
+    ['"To sum up" is used to', ['conclude', 'interrupt', 'agree', 'give an example'], ''],
+    ['Which is an example of inversion?', ['Never have I seen such beauty.', 'I have never seen such beauty.', 'I never see beauty.', 'Beauty I see never.'], ''],
+    ['Which answer best develops an idea in a speaking test?', ['I prefer cycling because it keeps me fit. For example, I cycle to school daily.', 'Cycling.', 'Yes.', 'I like it.'], '', 1],
+    ['"Under no circumstances ___ open the door."', ['should you', 'you should', 'you shouldn\'t', 'should not you'], 'Inversion after negative adverbial.', 1]
+  ]]
+]
+});

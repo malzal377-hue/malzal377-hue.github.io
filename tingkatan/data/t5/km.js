@@ -86,3 +86,25 @@ GT.add(5, 'km', [
   ['Minyak sawit dihidrogenkan untuk menghasilkan marjerin. Tindak balas ini menukar', ['ikatan ganda dua C=C kepada ikatan tunggal', 'ester kepada alkohol', 'lemak kepada sabun', 'karbon kepada nitrogen'], '', 1]
 ]]
 ]);
+GT.more(5, 'km', {
+0: [{d: 'box', t: 'Redoks', b: ['Pengoksidaan: hilang elektron, nombor pengoksidaan ↑', 'Penurunan: terima elektron, nombor pengoksidaan ↓', 'OIL RIG: Oxidation Is Loss, Reduction Is Gain', 'Zn + Cu²⁺ → Zn²⁺ + Cu']}, {d: 'flow', cap: 'Pengaratan besi', items: ['Fe → Fe²⁺ + 2e⁻ (anod)', 'O₂ + 2H₂O + 4e⁻ → 4OH⁻', 'Fe(OH)₂', 'Fe₂O₃·xH₂O (karat)']}],
+1: [{d: 'table', cap: 'Siri homolog', h: ['Siri', 'Formula am', 'Kumpulan berfungsi', 'Contoh'], r: [['Alkana', 'CₙH₂ₙ₊₂', 'C–C tunggal', 'metana CH₄'], ['Alkena', 'CₙH₂ₙ', 'C=C', 'etena C₂H₄'], ['Alkohol', 'CₙH₂ₙ₊₁OH', '–OH', 'etanol'], ['Asid karboksilik', 'CₙH₂ₙ₊₁COOH', '–COOH', 'asid etanoik'], ['Ester', 'CₙH₂ₙ₊₁COOCₘH₂ₘ₊₁', '–COO–', 'etil etanoat']]}, {d: 'bar', cap: 'Takat didih alkana', unit: '°C', data: [['Metana', -162], ['Etana', -89], ['Propana', -42], ['Butana', -1], ['Pentana', 36], ['Heksana', 69]]}],
+2: [{d: 'box', t: 'Haba tindak balas', b: ['Q = mcθ', 'ΔH = −Q / mol (eksotermik negatif)', 'Peneutralan asid kuat + alkali kuat: ΔH = −57 kJ/mol', 'Haba pembakaran meningkat dengan bilangan atom C']}],
+3: [{d: 'table', cap: 'Polimer', h: ['Polimer', 'Monomer', 'Kegunaan'], r: [['Polietena', 'etena', 'beg plastik'], ['PVC', 'kloroetena', 'paip'], ['Getah asli', 'isoprena', 'tayar, sarung tangan'], ['Nilon', 'diamina + asid dikarboksilik', 'tali, pakaian']]}, {d: 'flow', cap: 'Pemvulkanan getah', items: ['Getah asli', '+ sulfur, dipanaskan', 'Rangkai silang sulfur', 'Lebih kenyal, kuat, tahan haba']}],
+add: [
+  ['Kimia dan Alam Sekitar', [
+    {d: 'flow', cap: 'Pembentukan hujan asid', items: ['Pembakaran bahan api fosil', 'SO₂ & NOₓ dibebaskan', 'Larut dalam air hujan', 'H₂SO₄ & HNO₃', 'Hujan asid pH < 5.6']},
+    {d: 'table', cap: 'Pencemar dan kesan', h: ['Pencemar', 'Sumber', 'Kesan'], r: [['CO₂', 'pembakaran', 'pemanasan global'], ['SO₂', 'stesen jana kuasa arang batu', 'hujan asid'], ['CFC', 'penyembur lama, peti sejuk lama', 'penipisan ozon'], ['Baja nitrat', 'pertanian', 'eutrofikasi'], ['Logam berat (Hg, Pb)', 'kilang', 'keracunan']]},
+    {d: 'line', cap: 'Kepekatan CO₂ atmosfera (ppm)', xl: 'Tahun', yl: 'ppm', xr: [1960, 2024], yr: [300, 430], xticks: [1960, 1980, 2000, 2024], series: [{n: 'CO₂', p: [[1960, 317], [1980, 339], [2000, 370], [2010, 390], [2020, 414], [2024, 424]]}]},
+    'Kimia hijau: kurangkan sisa, guna mangkin, bahan boleh diperbaharui, tenaga cekap.',
+    '💡 Kapur (CaCO₃) digunakan untuk meneutralkan tasik yang berasid akibat hujan asid.'
+  ], [
+    ['Gas utama penyebab hujan asid ialah', ['sulfur dioksida', 'oksigen', 'nitrogen', 'argon'], ''],
+    ['CFC menyebabkan', ['penipisan lapisan ozon', 'hujan asid', 'eutrofikasi', 'pengaratan'], ''],
+    ['Hujan asid mempunyai pH', ['kurang daripada 5.6', '7', 'lebih daripada 8', '14'], ''],
+    ['Eutrofikasi disebabkan oleh', ['baja nitrat dan fosfat berlebihan', 'CO₂', 'CFC', 'pasir'], ''],
+    ['Berdasarkan graf, purata kenaikan CO₂ dari 2000 ke 2020 ialah lebih kurang', ['2.2 ppm setahun', '22 ppm setahun', '0.2 ppm setahun', '44 ppm setahun'], '(414 − 370) ÷ 20.', 1],
+    ['Kaedah paling berkesan mengurangkan SO₂ dari stesen jana kuasa ialah', ['memasang penggosok gas (scrubber) dengan kapur', 'membina cerobong lebih rendah', 'membakar lebih banyak arang', 'menambah CFC'], '', 1]
+  ]]
+]
+});

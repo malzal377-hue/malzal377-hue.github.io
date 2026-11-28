@@ -128,3 +128,27 @@ GT.add(5, 'mt', [
   ['Model meramal jualan 500 unit tetapi jualan sebenar 300 unit. Langkah seterusnya ialah', ['menyemak andaian dan memperhalusi model', 'membuang data sebenar', 'menerima model tanpa perubahan', 'berhenti'], '', 1]
 ]]
 ]);
+GT.more(5, 'mt', {
+0: [{d: 'plot', cap: 'Jenis ubahan', f: ['2*x', '6/x', 'x*x/2'], x: [0.3, 5], y: [0, 12], n: ['y ∝ x', 'y ∝ 1/x', 'y ∝ x²']}, {d: 'table', cap: 'Ubahan', h: ['Jenis', 'Hubungan', 'Contoh'], r: [['Langsung', 'y = kx', 'jarak ∝ masa (laju tetap)'], ['Songsang', 'y = k/x', 'masa ∝ 1/bilangan pekerja'], ['Bergabung', 'y = kx/z', 'tekanan gas'], ['Tercantum', 'y = kxz', 'luas segi tiga']]}],
+1: [{d: 'box', t: 'Matriks 2 × 2', b: ['A = (a b; c d)', 'det A = ad − bc', 'A⁻¹ = (1/det A)(d −b; −c a)', 'AX = B → X = A⁻¹B']}],
+4: [{d: 'table', cap: 'Pembesaran faktor skala k', h: ['k', 'Kesan imej'], r: [['k > 1', 'lebih besar, sebelah sama'], ['0 < k < 1', 'lebih kecil'], ['k < 0', 'sebelah bertentangan pusat'], ['Luas imej', 'k² × luas objek']]}],
+5: [{d: 'plot', cap: 'y = sin x, y = 2 sin x, y = sin 2x (0°–360°)', f: ['sin(x)', '2*sin(x)', 'sin(2*x)'], x: [0, 6.283], y: [-2.2, 2.2], n: ['sin x', '2 sin x', 'sin 2x']}],
+6: [{d: 'bar', cap: 'Histogram: jisim 40 murid', unit: 'murid', data: [['40–44', 4], ['45–49', 8], ['50–54', 14], ['55–59', 10], ['60–64', 4]]}, {d: 'line', cap: 'Ogif kekerapan longgokan', xl: 'Sempadan atas (kg)', yl: 'Kekerapan longgokan', xr: [39.5, 64.5], yr: [0, 40], xticks: [39.5, 44.5, 49.5, 54.5, 59.5, 64.5], series: [{n: 'Ogif', p: [[39.5, 0], [44.5, 4], [49.5, 12], [54.5, 26], [59.5, 36], [64.5, 40]]}]}],
+7: [{d: 'flow', cap: 'Proses pemodelan matematik', items: ['Kenal pasti masalah', 'Buat andaian & pemboleh ubah', 'Bina model', 'Selesaikan', 'Sahkan & tafsir', 'Perhalusi']}],
+add: [
+  ['Statistik Lanjutan: Ogif dan Kuartil', [
+    {d: 'table', cap: 'Jadual kekerapan jisim 40 murid', h: ['Jisim (kg)', 'Kekerapan', 'Titik tengah', 'Kekerapan longgokan'], r: [['40–44', '4', '42', '4'], ['45–49', '8', '47', '12'], ['50–54', '14', '52', '26'], ['55–59', '10', '57', '36'], ['60–64', '4', '62', '40']]},
+    {d: 'box', t: 'Pengiraan', b: ['Min = Σfx / Σf = 2090 / 40 = 52.25 kg', 'Median = 49.5 + (20 − 12)/14 × 5 ≈ 52.4 kg', 'Q1 (kedudukan 10) ≈ 48.25 kg', 'Q3 (kedudukan 30) ≈ 56.5 kg', 'JAK = Q3 − Q1 ≈ 8.25 kg']},
+    'Ogif dilukis menggunakan **sempadan atas** kelas melawan kekerapan longgokan.',
+    'Poligon kekerapan disambung melalui titik tengah puncak histogram.',
+    '💡 Median dibaca daripada ogif pada kekerapan longgokan n/2.'
+  ], [
+    ['Ogif diplot menggunakan', ['sempadan atas melawan kekerapan longgokan', 'titik tengah melawan kekerapan', 'had bawah sahaja', 'kekerapan melawan min'], ''],
+    ['Median data 40 nilai dibaca pada kekerapan longgokan', ['20', '10', '30', '40'], ''],
+    ['Julat antara kuartil = ', ['Q3 − Q1', 'Q1 + Q3', 'maks − min', 'median − Q1'], ''],
+    ['Titik tengah kelas 45–49 ialah', ['47', '45', '49', '47.5'], ''],
+    ['Berdasarkan jadual, kelas mod ialah', ['50–54', '45–49', '55–59', '60–64'], '', 1],
+    ['Bilangan murid yang berjisim kurang daripada 54.5 kg ialah', ['26', '14', '36', '12'], '', 1]
+  ]]
+]
+});

@@ -117,3 +117,26 @@ GT.add(5, 'mtt', [
   ['Halaju zarah v = 6t − t². Halaju maksimum ialah', ['9 m s⁻¹', '6 m s⁻¹', '3 m s⁻¹', '12 m s⁻¹'], 'a = 0 pada t = 3.', 1]
 ]]
 ]);
+GT.more(5, 'mtt', {
+0: [{d: 'box', t: 'Sukatan membulat', b: ['π rad = 180°', 'Panjang lengkok s = jθ', 'Luas sektor = ½j²θ', 'Luas tembereng = ½j²(θ − sin θ)']}],
+1: [{d: 'table', cap: 'Petua pembezaan', h: ['Fungsi', 'Terbitan'], r: [['axⁿ', 'anxⁿ⁻¹'], ['uv', 'u dv/dx + v du/dx'], ['u/v', '(v du/dx − u dv/dx)/v²'], ['(ax + b)ⁿ', 'an(ax + b)ⁿ⁻¹']]}, {d: 'plot', cap: 'y = x³ − 3x: titik pegun di x = ±1', f: ['x*x*x-3*x', '3*x*x-3'], x: [-2.5, 2.5], y: [-4, 6], n: ['y', 'dy/dx'], pts: [[-1, 2, 'maks (−1, 2)'], [1, -2, 'min (1, −2)']]}],
+2: [{d: 'plot', cap: 'Luas di bawah y = x² dari 0 hingga 2 = 8/3', f: ['x*x'], x: [0, 3], y: [0, 9], n: ['y = x²'], pts: [[2, 4, '(2, 4)']]}, {d: 'box', t: 'Pengamiran', b: ['∫axⁿ dx = axⁿ⁺¹/(n + 1) + c', '∫ₐᵇ f(x) dx = F(b) − F(a)', 'Isi padu kisaran V = π∫y² dx']}],
+4: [{d: 'plot', cap: 'Taburan normal piawai Z', f: ['Math.exp(-x*x/2)/Math.sqrt(2*PI)'], x: [-3.5, 3.5], y: [0, 0.45], n: ['f(z)']}, {d: 'box', t: 'Taburan kebarangkalian', b: ['Binomial: P(X = r) = ⁿCᵣ pʳ qⁿ⁻ʳ', 'Min = np, varians = npq', 'Normal: Z = (X − μ)/σ', '68% dalam ±1σ, 95% dalam ±2σ']}],
+5: [{d: 'plot', cap: 'Graf fungsi trigonometri', f: ['sin(x)', 'cos(x)'], x: [0, 6.283], y: [-1.5, 1.5], n: ['y = sin x', 'y = kos x']}, {d: 'box', t: 'Identiti asas', b: ['sin²x + kos²x = 1', '1 + tan²x = sek²x', 'sin 2x = 2 sin x kos x', 'kos 2x = kos²x − sin²x']}],
+add: [
+  ['Aplikasi Pembezaan: Kadar Perubahan dan Pengoptimuman', [
+    {d: 'box', t: 'Kadar perubahan terhubung', b: ['dy/dt = dy/dx × dx/dt', 'Cth: bulatan j bertambah 2 cm/s; L = πj²', 'dL/dt = 2πj × 2; pada j = 5: 20π cm²/s']},
+    {d: 'box', t: 'Perubahan kecil', b: ['δy ≈ (dy/dx) δx', 'Cth: y = x², x berubah 3 → 3.01', 'δy ≈ 2(3)(0.01) = 0.06']},
+    {d: 'plot', cap: 'Pengoptimuman: luas pagar A = x(20 − x)', f: ['x*(20-x)'], x: [0, 20], y: [0, 110], n: ['A(x)'], pts: [[10, 100, 'maksimum (10, 100)']]},
+    'Langkah pengoptimuman: bina fungsi → dA/dx = 0 → uji d²A/dx² (< 0 maksimum, > 0 minimum).',
+    '💡 Pagar 40 m membentuk segi empat tepat: luas maksimum apabila ia segi empat sama.'
+  ], [
+    ['Titik pegun berlaku apabila', ['dy/dx = 0', 'y = 0', 'x = 0', 'd²y/dx² = 1'], ''],
+    ['Jika d²y/dx² < 0 di titik pegun, titik itu ialah', ['maksimum', 'minimum', 'lengkok balas', 'asalan'], ''],
+    ['Petua rantai bagi kadar terhubung ialah', ['dy/dt = dy/dx × dx/dt', 'dy/dt = dy/dx + dx/dt', 'dy/dt = dx/dy', 'dy/dt = y/t'], ''],
+    ['Bagi A = x(20 − x), dA/dx ialah', ['20 − 2x', '20 − x', '2x − 20', 'x²'], ''],
+    ['Jejari sfera bertambah 0.1 cm/s. Kadar pertambahan isi padu apabila j = 3 cm ialah', ['3.6π cm³/s', '0.4π cm³/s', '36π cm³/s', '1.2π cm³/s'], 'dV/dt = 4πj² × 0.1.', 1],
+    ['Kotak tanpa penutup dibuat daripada kepingan 12 cm × 12 cm dengan memotong segi empat x di setiap sudut. Isi padu V = x(12 − 2x)². Nilai x untuk isi padu maksimum ialah', ['2 cm', '6 cm', '3 cm', '1 cm'], 'dV/dx = (12−2x)(12−6x) = 0.', 1]
+  ]]
+]
+});

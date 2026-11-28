@@ -76,3 +76,24 @@ GT.add(5, 'gg', [
   ['Cara eko-pelancongan memberi manfaat kepada masyarakat tempatan ialah', ['mewujudkan pekerjaan sebagai pemandu pelancong dan pengusaha homestay', 'memindahkan penduduk', 'menebang hutan', 'menutup kampung'], '', 1]
 ]]
 ]);
+GT.more(5, 'gg', {
+1: [{d: 'bar', cap: 'Eksport utama Malaysia (anggaran % nilai)', unit: '%', data: [['E&E', 40], ['Petroleum & LNG', 15], ['Minyak sawit', 7], ['Kimia', 6], ['Getah', 4]]}],
+2: [{d: 'table', cap: 'Jaringan pengangkutan utama', h: ['Jenis', 'Contoh'], r: [['Lebuh raya', 'PLUS (Bukit Kayu Hitam – Johor Bahru), Pan Borneo'], ['Rel', 'ETS, MRT, LRT, ECRL'], ['Pelabuhan', 'Pelabuhan Klang, Tanjung Pelepas'], ['Lapangan terbang', 'KLIA, KKIA']]}],
+3: [{d: 'line', cap: 'Anomali suhu global berbanding purata 1951–1980 (°C)', xl: 'Tahun', yl: '°C', xr: [1960, 2024], yr: [-0.2, 1.4], xticks: [1960, 1980, 2000, 2024], series: [{n: 'Anomali', p: [[1960, 0.0], [1980, 0.26], [1990, 0.45], [2000, 0.4], [2010, 0.72], [2016, 1.0], [2020, 1.02], [2024, 1.28]]}]}, {d: 'flow', cap: 'Kesan rumah hijau', items: ['Sinaran matahari tiba', 'Bumi memanas & pancar inframerah', 'Gas rumah hijau perangkap haba', 'Suhu global meningkat']}],
+add: [
+  ['Penduduk dan Demografi', [
+    {d: 'line', cap: 'Penduduk Malaysia (juta)', xl: 'Tahun', yl: 'Juta', xr: [1970, 2024], yr: [0, 36], xticks: [1970, 1980, 1990, 2000, 2010, 2024], series: [{n: 'Penduduk', p: [[1970, 10.4], [1980, 13.8], [1991, 18.4], [2000, 23.3], [2010, 28.6], [2020, 32.4], [2024, 34]]}]},
+    {d: 'box', t: 'Rumus demografi', b: ['Kadar kelahiran kasar = kelahiran ÷ penduduk × 1000', 'Pertambahan semula jadi = kadar lahir − kadar mati', 'Kepadatan = penduduk ÷ keluasan (orang/km²)']},
+    {d: 'table', cap: 'Kepadatan penduduk (anggaran)', h: ['Kawasan', 'Orang/km²'], r: [['Kuala Lumpur', '≈ 8 000'], ['Pulau Pinang', '≈ 1 700'], ['Malaysia (purata)', '≈ 100'], ['Sarawak', '≈ 20']]},
+    {d: 'icons', cap: 'Faktor taburan penduduk', items: [['🏙️', 'Peluang pekerjaan'], ['🌾', 'Tanah subur'], ['🛣️', 'Kemudahan pengangkutan'], ['⛰️', 'Bentuk muka bumi']]},
+    '💡 Malaysia dijangka menjadi negara tua (≥ 15% penduduk berumur 60+) menjelang 2030.'
+  ], [
+    ['Kawasan paling padat penduduk di Malaysia ialah', ['Kuala Lumpur', 'Sarawak', 'Pahang', 'Sabah'], ''],
+    ['Kepadatan penduduk dikira dengan', ['penduduk ÷ keluasan', 'keluasan ÷ penduduk', 'kelahiran − kematian', 'penduduk × keluasan'], ''],
+    ['Faktor utama penduduk tertumpu di bandar ialah', ['peluang pekerjaan', 'tanah tinggi', 'hutan tebal', 'kurang kemudahan'], ''],
+    ['Kadar lahir 16 per 1000 dan kadar mati 6 per 1000. Pertambahan semula jadi ialah', ['10 per 1000', '22 per 1000', '6 per 1000', '16 per 1000'], ''],
+    ['Kesan negara tua kepada Malaysia ialah', ['kos kesihatan dan pencen meningkat', 'tenaga kerja muda bertambah', 'kadar kelahiran naik mendadak', 'sekolah tidak cukup'], '', 1],
+    ['Berdasarkan graf, penduduk Malaysia meningkat lebih kurang berapa kali ganda dari 1970 ke 2020?', ['3 kali', '10 kali', '1.5 kali', '6 kali'], '10.4 → 32.4.', 1]
+  ]]
+]
+});

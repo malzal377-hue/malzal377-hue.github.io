@@ -77,3 +77,25 @@ GT.add(5, 'sn', [
   ['Imej satelit membantu agensi bencana semasa banjir besar dengan', ['memetakan kawasan banjir untuk merancang bantuan', 'menghentikan hujan', 'mengeringkan air', 'menukar arah sungai'], '', 1]
 ]]
 ]);
+GT.more(5, 'sn', {
+0: [{d: 'table', cap: 'Jenis mikroorganisma', h: ['Jenis', 'Saiz', 'Contoh berguna', 'Contoh berbahaya'], r: [['Bakteria', '1–10 μm', 'Lactobacillus (yogurt)', 'Salmonella'], ['Kulat', 'pelbagai', 'yis (roti), Penicillium', 'kurap'], ['Virus', '20–300 nm', 'vaksin', 'influenza, denggi'], ['Protozoa', '10–200 μm', '—', 'Plasmodium (malaria)'], ['Alga', 'pelbagai', 'Spirulina', 'ledakan alga']]}, {d: 'line', cap: 'Lengkung pertumbuhan bakteria', xl: 'Masa (jam)', yl: 'Bilangan (log)', xr: [0, 24], yr: [0, 10], series: [{n: 'Populasi', p: [[0, 2], [3, 2.2], [8, 7], [14, 8.5], [18, 8.5], [24, 6]]}]}],
+1: [{d: 'table', cap: 'Kaedah pengawetan makanan', h: ['Kaedah', 'Prinsip', 'Contoh'], r: [['Pengeringan', 'buang air', 'ikan masin'], ['Penyejukbekuan', 'perlahankan aktiviti mikrob', 'ayam beku'], ['Pempasteuran', 'panas 72°C, 15 s', 'susu'], ['Pengetinan', 'panas & kedap udara', 'sardin'], ['Penjerukan', 'asid / gula pekat', 'jeruk mangga']]}],
+3: [{d: 'pie', cap: 'Sumber penjanaan elektrik Malaysia (anggaran)', data: [['Gas asli', 40], ['Arang batu', 40], ['Hidro', 14], ['Solar & boleh baharu', 6]]}, {d: 'box', t: 'Kos elektrik', b: ['E (kWj) = P (kW) × t (j)', 'Kos = kWj × tarif', 'Penyaman 1.5 kW × 8 j × 30 hari = 360 kWj']}],
+4: [{d: 'fig', n: 'sistem-suria', cap: 'Sistem Suria'}, {d: 'table', cap: 'Lapisan Bumi', h: ['Lapisan', 'Ketebalan', 'Keadaan'], r: [['Kerak', '5–70 km', 'pepejal'], ['Mantel', '≈ 2900 km', 'separa cecair (astenosfera)'], ['Teras luar', '≈ 2200 km', 'cecair (Fe, Ni)'], ['Teras dalam', '≈ 1220 km jejari', 'pepejal, ≈ 5400°C']]}],
+add: [
+  ['Penyakit Berjangkit dan Vaksin', [
+    {d: 'table', cap: 'Penyakit dan vektor', h: ['Penyakit', 'Patogen', 'Cara jangkitan'], r: [['Denggi', 'virus', 'nyamuk Aedes'], ['Malaria', 'Plasmodium', 'nyamuk Anopheles'], ['Tibi (TB)', 'bakteria', 'titisan udara'], ['Kolera', 'bakteria', 'air tercemar'], ['Leptospirosis', 'bakteria', 'air kencing tikus']]},
+    {d: 'flow', cap: 'Cara vaksin berfungsi', items: ['Antigen lemah/mati disuntik', 'Limfosit menghasilkan antibodi', 'Sel memori terbentuk', 'Jangkitan sebenar → gerak balas pantas']},
+    {d: 'line', cap: 'Gerak balas antibodi', xl: 'Hari', yl: 'Aras antibodi', xr: [0, 60], yr: [0, 10], series: [{n: 'Antibodi', p: [[0, 0], [10, 2], [20, 0.8], [30, 0.5], [35, 8], [45, 9], [60, 6]]}]},
+    {d: 'icons', cap: 'Pencegahan denggi', items: [['🪣', 'Musnahkan tempat pembiakan'], ['🧴', 'Penghalau nyamuk'], ['👕', 'Pakaian lengan panjang'], ['💨', 'Pengasapan']]},
+    '💡 Imuniti kelompok tercapai apabila sebahagian besar populasi divaksin, melindungi yang tidak boleh divaksin.'
+  ], [
+    ['Vektor penyakit denggi ialah', ['nyamuk Aedes', 'lalat rumah', 'tikus', 'lipas'], ''],
+    ['Vaksin merangsang badan menghasilkan', ['antibodi dan sel memori', 'antibiotik', 'hormon', 'enzim pencernaan'], ''],
+    ['Penyakit yang tersebar melalui air kencing tikus ialah', ['leptospirosis', 'denggi', 'tibi', 'malaria'], ''],
+    ['Pempasteuran susu dilakukan pada suhu lebih kurang', ['72°C selama 15 saat', '0°C', '200°C', '37°C'], ''],
+    ['Berdasarkan graf, gerak balas kedua lebih tinggi dan pantas kerana', ['sel memori mengenal antigen dengan cepat', 'antigen lebih lemah', 'tiada limfosit', 'antibodi diambil dari luar'], '', 1],
+    ['Kes denggi meningkat selepas musim hujan kerana', ['air bertakung menjadi tempat pembiakan nyamuk', 'suhu sangat sejuk', 'nyamuk mati', 'virus tidak aktif'], '', 1]
+  ]]
+]
+});
