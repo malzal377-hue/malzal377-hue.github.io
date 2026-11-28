@@ -60,3 +60,24 @@ GT.add(5, 'gkt', [
   ['Untuk menghasilkan model 3D bekas berbentuk silinder daripada profil 2D, arahan paling sesuai ialah', ['revolve', 'trim', 'hatch', 'dimension'], '', 1]
 ]]
 ]);
+GT.more(5, 'gkt', {
+1: [{d: 'table', cap: 'Kaedah bentangan', h: ['Kaedah', 'Objek'], r: [['Garis selari', 'prisma, silinder'], ['Garis jejari', 'kon, piramid'], ['Penyegitigaan', 'peralihan bentuk']]}],
+2: [{d: 'table', cap: 'Simbol lukisan bangunan', h: ['Simbol', 'Maksud'], r: [['Pintu (lengkok suku bulatan)', 'arah bukaan pintu'], ['Tingkap (garis berganda)', 'tingkap di dinding'], ['⊗', 'lampu'], ['Garisan dinding tebal', 'dinding bata'], ['Anak panah U', 'arah utara']]}, {d: 'table', cap: 'Skala lukisan bangunan', h: ['Lukisan', 'Skala lazim'], r: [['Pelan tapak', '1 : 500'], ['Pelan lantai', '1 : 100'], ['Butiran', '1 : 20']]}],
+3: [{d: 'icons', cap: 'Arahan CAD asas', items: [['📏', 'LINE'], ['⭕', 'CIRCLE'], ['✂️', 'TRIM'], ['📐', 'OFFSET'], ['🔁', 'MIRROR'], ['📊', 'DIMENSION']]}],
+add: [
+  ['Pemodelan 3D dan Pencetakan 3D', [
+    {d: 'flow', cap: 'Aliran kerja pencetakan 3D', items: ['Lakaran', 'Model 3D (CAD)', 'Eksport STL', 'Slicer (lapisan)', 'Cetak', 'Kemasan']},
+    {d: 'table', cap: 'Jenis pemodelan 3D', h: ['Jenis', 'Ciri', 'Kegunaan'], r: [['Pepejal (solid)', 'isi padu sebenar', 'komponen mesin'], ['Permukaan', 'kulit luar', 'badan kereta'], ['Jaringan (mesh)', 'segi tiga', 'animasi, permainan']]},
+    {d: 'table', cap: 'Bahan cetakan 3D', h: ['Bahan', 'Ciri'], r: [['PLA', 'mudah dicetak, terbiodegradasi'], ['ABS', 'kuat, tahan haba'], ['PETG', 'kuat, kalis air'], ['Resin', 'perincian tinggi']]},
+    {d: 'box', t: 'Anggaran masa cetak', b: ['Tinggi objek 30 mm, lapisan 0.2 mm', 'Bilangan lapisan = 30 ÷ 0.2 = 150']},
+    '💡 Lapisan lebih nipis → permukaan lebih licin tetapi masa cetak lebih lama.'
+  ], [
+    ['Format fail lazim untuk pencetakan 3D ialah', ['STL', 'MP3', 'DOCX', 'GIF'], ''],
+    ['Perisian yang membahagi model kepada lapisan ialah', ['slicer', 'pemproses kata', 'pelayar web', 'antivirus'], ''],
+    ['Bahan cetakan 3D yang terbiodegradasi ialah', ['PLA', 'ABS', 'keluli', 'kaca'], ''],
+    ['Arahan CAD untuk menghasilkan imej cermin ialah', ['MIRROR', 'TRIM', 'OFFSET', 'LINE'], ''],
+    ['Objek setinggi 40 mm dicetak dengan lapisan 0.1 mm. Bilangan lapisan ialah', ['400', '40', '4000', '4'], '', 1],
+    ['Prototaip bekas air panas melengkung apabila diisi air panas. Bahan yang lebih sesuai ialah', ['ABS atau PETG yang tahan haba', 'PLA nipis', 'kertas', 'lilin'], '', 1]
+  ]]
+]
+});

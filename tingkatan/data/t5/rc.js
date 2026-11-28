@@ -60,3 +60,24 @@ GT.add(5, 'rc', [
   ['Struktur pitch yang paling berkesan bermula dengan', ['masalah yang diselesaikan', 'harga produk', 'nama syarikat sahaja', 'senarai kelemahan'], '', 1]
 ]]
 ]);
+GT.more(5, 'rc', {
+1: [{d: 'flow', cap: 'Contoh reka cipta pintar: penyiram automatik', items: ['Sensor kelembapan tanah', 'Mikropengawal (Arduino)', 'Relay', 'Pam air', 'Notifikasi telefon']}],
+2: [{d: 'table', cap: 'Jenis ujian produk', h: ['Ujian', 'Tujuan'], r: [['Fungsi', 'adakah produk berfungsi?'], ['Ketahanan', 'berapa lama bertahan'], ['Keselamatan', 'risiko kepada pengguna'], ['Ergonomik', 'keselesaan pengguna'], ['Pengguna', 'maklum balas pengguna sebenar']]}],
+3: [{d: 'flow', cap: 'Laluan pengkomersialan', items: ['Prototaip', 'Paten (MyIPO)', 'Pelan perniagaan', 'Pembiayaan (MaGIC, MTDC)', 'Pengeluaran', 'Pasaran']}],
+add: [
+  ['Reka Bentuk Lestari dan Ekonomi Kitaran', [
+    {d: 'cycle', cap: 'Ekonomi kitaran', items: ['Reka bentuk', 'Pengeluaran', 'Penggunaan', 'Pembaikan & guna semula', 'Kitar semula']},
+    {d: 'table', cap: 'Ekonomi linear vs kitaran', h: ['Ciri', 'Linear', 'Kitaran'], r: [['Aliran', 'ambil → buat → buang', 'kitaran tertutup'], ['Sisa', 'banyak', 'minimum'], ['Reka bentuk', 'pakai buang', 'mudah dibaiki & dikitar']]},
+    {d: 'icons', cap: 'Prinsip reka bentuk lestari', items: [['🪶', 'Kurangkan bahan'], ['🔧', 'Mudah dibaiki'], ['🧩', 'Modular'], ['♻️', 'Bahan boleh kitar'], ['⚡', 'Cekap tenaga']]},
+    {d: 'box', t: 'Penilaian kitar hayat (LCA)', b: ['Bahan mentah → Pengeluaran → Pengangkutan → Penggunaan → Pelupusan', 'Mengukur kesan alam sekitar setiap peringkat']},
+    '💡 Telefon modular membolehkan pengguna menukar bateri atau kamera sahaja.'
+  ], [
+    ['Ekonomi linear mengikut corak', ['ambil → buat → buang', 'kitar → guna → kitar', 'baiki → guna semula', 'tiada pengeluaran'], ''],
+    ['Pejabat yang mendaftarkan paten di Malaysia ialah', ['MyIPO', 'SSM', 'JPJ', 'LHDN'], ''],
+    ['LCA bermaksud', ['penilaian kitar hayat', 'analisis kos buruh', 'lesen cap dagangan', 'lukisan CAD'], ''],
+    ['Reka bentuk modular memudahkan', ['pembaikan dan penggantian komponen', 'pembuangan produk', 'penambahan sisa', 'kos tinggi'], ''],
+    ['Syarikat mahu mengurangkan sisa elektronik produknya. Strategi terbaik ialah', ['reka bentuk modular dengan program pemulangan untuk kitar semula', 'gam semua komponen', 'kurangkan jaminan', 'guna plastik campuran yang sukar dikitar'], '', 1],
+    ['Ujian yang menentukan keselesaan pemegang alat ialah ujian', ['ergonomik', 'ketahanan', 'fungsi', 'kos'], '', 1]
+  ]]
+]
+});

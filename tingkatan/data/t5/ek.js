@@ -80,3 +80,26 @@ GT.add(5, 'ek', [
   ['Pelancong asing ke Malaysia meningkat apabila ringgit menyusut kerana', ['perbelanjaan di Malaysia menjadi lebih murah bagi mereka', 'tiket kapal terbang percuma', 'cukai dihapuskan', 'cuaca lebih baik'], '', 1]
 ]]
 ]);
+GT.more(5, 'ek', {
+0: [{d: 'box', t: 'Kaedah mengira pendapatan negara', b: ['Kaedah perbelanjaan: KDNK = C + I + G + (X − M)', 'Kaedah pendapatan: upah + sewa + faedah + untung', 'Kaedah output: jumlah nilai ditambah', 'KNK = KDNK + pendapatan faktor bersih dari luar negeri']}, {d: 'pie', cap: 'Komponen perbelanjaan KDNK Malaysia (anggaran)', data: [['Penggunaan swasta (C)', 60], ['Pelaburan (I)', 20], ['Kerajaan (G)', 12], ['Eksport bersih (X − M)', 8]]}],
+1: [{d: 'icons', cap: 'Fungsi wang', items: [['🔄', 'Alat pertukaran'], ['📏', 'Unit akaun'], ['🏦', 'Penyimpan nilai'], ['📅', 'Bayaran tertunda']]}],
+2: [{d: 'line', cap: 'Kadar inflasi Malaysia (%)', xl: 'Tahun', yl: '%', xr: [2015, 2024], yr: [-2, 5], xticks: [2015, 2017, 2019, 2021, 2024], series: [{n: 'Inflasi', p: [[2015, 2.1], [2016, 2.1], [2017, 3.8], [2018, 1.0], [2019, 0.7], [2020, -1.2], [2021, 2.5], [2022, 3.3], [2023, 2.5], [2024, 1.8]]}]}, {d: 'table', cap: 'Jenis pengangguran', h: ['Jenis', 'Punca'], r: [['Geseran', 'sedang bertukar kerja'], ['Struktur', 'kemahiran tidak sepadan'], ['Kitaran', 'kemelesetan ekonomi'], ['Bermusim', 'kerja ikut musim']]}],
+3: [{d: 'table', cap: 'Dasar fiskal', h: ['Jenis', 'Tindakan', 'Bila'], r: [['Mengembang', 'tambah perbelanjaan, kurangkan cukai', 'kemelesetan'], ['Mengecut', 'kurangkan perbelanjaan, naikkan cukai', 'inflasi tinggi']]}],
+4: [{d: 'table', cap: 'Kelebihan bandingan (contoh)', h: ['Negara', 'Kain (unit/hari)', 'Beras (unit/hari)'], r: [['A', '10', '5'], ['B', '6', '4']]}, {d: 'box', t: 'Kos lepas', b: ['A: 1 kain = 0.5 beras', 'B: 1 kain = 0.67 beras', 'A pengkhususan kain, B pengkhususan beras']}],
+add: [
+  ['Dasar Kewangan dan Bank Negara Malaysia', [
+    'Bank Negara Malaysia (BNM), ditubuhkan 1959, ialah bank pusat negara.',
+    {d: 'icons', cap: 'Fungsi BNM', items: [['💵', 'Mengeluarkan mata wang'], ['🏛️', 'Bank kepada kerajaan'], ['🏦', 'Bank kepada bank'], ['📉', 'Kawal inflasi'], ['🛡️', 'Kestabilan kewangan']]},
+    {d: 'table', cap: 'Alat dasar kewangan', h: ['Alat', 'Untuk mengawal inflasi'], r: [['OPR (Kadar Dasar Semalaman)', 'naikkan OPR'], ['Keperluan rizab berkanun', 'naikkan nisbah rizab'], ['Operasi pasaran terbuka', 'jual sekuriti kerajaan'], ['Pujukan moral', 'nasihat bank kurangkan pinjaman']]},
+    {d: 'flow', cap: 'Kesan OPR naik', items: ['OPR ↑', 'Kadar pinjaman bank ↑', 'Pinjaman & perbelanjaan ↓', 'Permintaan agregat ↓', 'Inflasi ↓']},
+    '💡 Dasar kewangan dikendalikan BNM; dasar fiskal dikendalikan kerajaan (Kementerian Kewangan).'
+  ], [
+    ['Bank pusat Malaysia ialah', ['Bank Negara Malaysia', 'Maybank', 'Bank Simpanan Nasional', 'Bank Islam'], ''],
+    ['Untuk mengurangkan inflasi, BNM akan', ['menaikkan OPR', 'menurunkan OPR', 'mencetak lebih banyak wang', 'mengurangkan cukai'], ''],
+    ['Dasar fiskal dikendalikan oleh', ['kerajaan melalui Kementerian Kewangan', 'BNM', 'bank perdagangan', 'syarikat swasta'], ''],
+    ['KDNK = C + I + G + (X − M). "G" ialah', ['perbelanjaan kerajaan', 'pelaburan', 'import', 'eksport'], ''],
+    ['Semasa kemelesetan, gabungan dasar paling sesuai ialah', ['turunkan OPR dan tambah perbelanjaan kerajaan', 'naikkan OPR dan cukai', 'kurangkan perbelanjaan kerajaan', 'naikkan rizab berkanun'], '', 1],
+    ['Berdasarkan graf, inflasi negatif (deflasi) berlaku pada tahun', ['2020', '2017', '2022', '2015'], '', 1]
+  ]]
+]
+});

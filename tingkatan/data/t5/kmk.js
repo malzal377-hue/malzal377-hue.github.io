@@ -57,3 +57,23 @@ GT.add(5, 'kmk', [
   ['Cara terbaik menulis cerpen yang berkesan untuk pertandingan ialah', ['pembukaan menarik, konflik jelas dan peleraian bermakna', 'cerita panjang tanpa konflik', 'senarai fakta', 'menyalin cerpen terkenal'], '', 1]
 ]]
 ]);
+GT.more(5, 'kmk', {
+0: [{d: 'table', cap: 'Aspek analisis sajak', h: ['Aspek', 'Huraian'], r: [['Tema', 'persoalan utama'], ['Persoalan', 'isu-isu sampingan'], ['Bentuk', 'rangkap, baris, kata, rima'], ['Gaya bahasa', 'metafora, personifikasi, hiperbola, aliterasi, asonansi'], ['Nada', 'romantis, sinis, patriotik, melankolik'], ['Nilai & pengajaran', 'mesej kepada pembaca']]}],
+2: [{d: 'table', cap: 'Genre prosa tradisional', h: ['Genre', 'Contoh'], r: [['Hikayat', 'Hikayat Hang Tuah'], ['Sejarah (historiografi)', 'Sulalatus Salatin'], ['Cerita jenaka', 'Pak Pandir, Lebai Malang'], ['Cerita binatang', 'Sang Kancil'], ['Epik', 'Hikayat Hang Tuah']]}],
+add: [
+  ['Pendekatan Kritikan Sastera', [
+    {d: 'table', cap: 'Pendekatan kritikan', h: ['Pendekatan', 'Fokus'], r: [['Moral', 'nilai & pengajaran'], ['Sosiologi', 'hubungan karya dengan masyarakat'], ['Psikologi', 'jiwa & motif watak'], ['Formalistik', 'struktur & bahasa karya'], ['Feminisme', 'kedudukan & peranan wanita'], ['Pengkaedahan Melayu', 'alamiah, kemasyarakatan, keagamaan']]},
+    {d: 'flow', cap: 'Menulis esei kritikan', items: ['Tesis (pendirian)', 'Bukti petikan', 'Analisis', 'Kaitan konteks', 'Kesimpulan']},
+    'Pengkaedahan Melayu diperkenalkan oleh Hashim Awang, berpaksikan budaya dan agama.',
+    {d: 'icons', cap: 'Sasterawan Negara (contoh)', items: [['📖', 'Keris Mas (1981)'], ['✒️', 'Shahnon Ahmad'], ['🖋️', 'Usman Awang'], ['📚', 'A. Samad Said']]},
+    '💡 Sokong setiap hujah dengan petikan teks untuk markah tinggi.'
+  ], [
+    ['Pendekatan yang mengkaji jiwa watak ialah', ['psikologi', 'sosiologi', 'formalistik', 'moral'], ''],
+    ['Pengkaedahan Melayu diperkenalkan oleh', ['Hashim Awang', 'Usman Awang', 'Keris Mas', 'Za\'ba'], ''],
+    ['Sasterawan Negara pertama ialah', ['Keris Mas', 'Shahnon Ahmad', 'A. Samad Said', 'Usman Awang'], ''],
+    ['Pendekatan formalistik menumpukan', ['struktur dan bahasa karya', 'biografi penulis', 'ekonomi negara', 'agama sahaja'], ''],
+    ['Pengkritik mengkaji bagaimana novel menggambarkan kemiskinan petani. Pendekatan yang digunakan ialah', ['sosiologi', 'psikologi', 'formalistik', 'feminisme'], '', 1],
+    ['Unsur yang menguatkan hujah dalam esei kritikan ialah', ['petikan teks sebagai bukti', 'pendapat tanpa bukti', 'ringkasan cerita penuh', 'biodata panjang penulis'], '', 1]
+  ]]
+]
+});

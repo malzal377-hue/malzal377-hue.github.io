@@ -61,3 +61,24 @@ GT.add(5, 'ss', [
   ['Penggunaan VAR dalam bola sepak bertujuan', ['meningkatkan ketepatan keputusan pengadil', 'menggantikan semua pengadil', 'melambatkan permainan sahaja', 'menambah gol'], '', 1]
 ]]
 ]);
+GT.more(5, 'ss', {
+1: [{d: 'pie', cap: 'Pengagihan makronutrien atlet ketahanan', data: [['Karbohidrat', 60], ['Protein', 15], ['Lemak', 25]]}, {d: 'box', t: 'Keperluan cecair', b: ['2 jam sebelum: 400–600 ml', 'Semasa: 150–250 ml setiap 15–20 min', 'Selepas: 1.5 L bagi setiap 1 kg berat hilang']}],
+2: [{d: 'cycle', cap: 'Kitaran kejurulatihan', items: ['Analisis prestasi', 'Rancang latihan', 'Laksana', 'Pantau', 'Penilaian']}],
+3: [{d: 'icons', cap: 'Teknologi sukan', items: [['📹', 'VAR / Hawk-Eye'], ['⌚', 'Penjejak GPS'], ['👟', 'Peralatan inovatif'], ['📊', 'Analitik data']]}, {d: 'table', cap: 'Isu etika sukan', h: ['Isu', 'Contoh'], r: [['Doping', 'steroid anabolik, EPO'], ['Pengaturan perlawanan', 'rasuah keputusan'], ['Keganasan', 'pergaduhan penyokong'], ['Diskriminasi', 'perkauman, jantina']]}],
+add: [
+  ['Periodisasi Latihan', [
+    '**Periodisasi**: pembahagian tahun latihan kepada fasa supaya atlet mencapai prestasi puncak pada pertandingan utama.',
+    {d: 'flow', cap: 'Fasa periodisasi', items: [['Persediaan umum', 'asas kecergasan'], ['Persediaan khusus', 'kemahiran sukan'], ['Pra-pertandingan', 'taktik, intensiti tinggi'], ['Pertandingan', 'tapering & puncak'], ['Peralihan', 'rehat aktif']]},
+    {d: 'line', cap: 'Volume vs intensiti latihan sepanjang musim', xl: 'Bulan', yl: 'Tahap', xr: [1, 12], yr: [0, 10], series: [{n: 'Volume', p: [[1, 8], [3, 9], [5, 7], [7, 5], [9, 3], [11, 2], [12, 3]]}, {n: 'Intensiti', p: [[1, 3], [3, 4], [5, 6], [7, 8], [9, 9], [11, 6], [12, 2]]}]},
+    {d: 'table', cap: 'Kitaran latihan', h: ['Kitaran', 'Tempoh'], r: [['Makro', '6–12 bulan'], ['Meso', '3–6 minggu'], ['Mikro', '1 minggu']]},
+    '💡 Tapering (mengurangkan volume) sebelum pertandingan membolehkan badan pulih sepenuhnya.'
+  ], [
+    ['Kitaran mikro berlangsung selama', ['1 minggu', '1 tahun', '6 bulan', '1 hari'], ''],
+    ['Fasa yang memberi rehat aktif selepas musim ialah', ['peralihan', 'pertandingan', 'persediaan umum', 'pra-pertandingan'], ''],
+    ['Doping ialah', ['penggunaan bahan terlarang untuk meningkatkan prestasi', 'latihan berlebihan', 'pemakanan seimbang', 'teknik regangan'], ''],
+    ['Tapering bermaksud', ['mengurangkan volume latihan sebelum pertandingan', 'menambah volume maksimum', 'berhenti sepenuhnya selama sebulan', 'menukar sukan'], ''],
+    ['Berdasarkan graf, semasa menghampiri pertandingan', ['volume menurun manakala intensiti meningkat', 'kedua-duanya meningkat', 'volume meningkat, intensiti menurun', 'kedua-duanya sifar'], '', 1],
+    ['Atlet kehilangan 2 kg semasa latihan. Cecair yang perlu diminum selepas latihan ialah lebih kurang', ['3 liter', '0.5 liter', '1 liter', '6 liter'], '1.5 L × 2.', 1]
+  ]]
+]
+});

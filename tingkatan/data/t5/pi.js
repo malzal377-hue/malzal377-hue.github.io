@@ -77,3 +77,24 @@ GT.add(5, 'pi', [
   ['Pekerja menyiapkan laporan dengan teliti walaupun majikan tidak memeriksa. Sikap ini mencerminkan', ['itqan dan amanah', 'riak', 'malas', 'takbur'], '', 1]
 ]]
 ]);
+GT.more(5, 'pi', {
+0: [{d: 'table', cap: 'Tanda waqaf', h: ['Tanda', 'Maksud'], r: [['م', 'waqaf lazim — wajib berhenti'], ['لا', 'jangan berhenti'], ['ج', 'harus berhenti atau terus'], ['صلى', 'terus lebih baik'], ['قلى', 'berhenti lebih baik'], ['∴ ∴', 'waqaf mu\'anaqah — berhenti di salah satu']]}],
+2: [{d: 'icons', cap: 'Rukun nikah', items: [['🤵', 'Suami'], ['👰', 'Isteri'], ['👨', 'Wali'], ['👥', 'Dua saksi'], ['🤝', 'Ijab & qabul']]}, {d: 'table', cap: 'Contoh pembahagian faraid', h: ['Waris', 'Bahagian', 'RM (harta RM240 000)'], r: [['Isteri', '1/8', '30 000'], ['Ibu', '1/6', '40 000'], ['Bapa', '1/6', '40 000'], ['Anak (asabah)', 'baki', '130 000']]}],
+3: [{d: 'table', cap: 'Tokoh Islam', h: ['Tokoh', 'Sumbangan'], r: [['Imam al-Ghazali', 'Ihya\' Ulumiddin, tasawuf'], ['Imam asy-Syafie', 'usul fiqh, mazhab Syafie'], ['Salahuddin al-Ayyubi', 'membebaskan Baitulmaqdis (1187)'], ['Muhammad al-Fatih', 'membuka Konstantinopel (1453)'], ['Ibnu Battutah', 'pengembara, Rihlah']]}],
+add: [
+  ['Pengurusan Masa dan Kecemerlangan Muslim', [
+    'Surah al-\'Asr: manusia dalam kerugian kecuali yang beriman, beramal soleh, berpesan dengan kebenaran dan kesabaran.',
+    {d: 'pie', cap: 'Contoh pengurusan 24 jam pelajar SPM', data: [['Tidur', 8], ['Sekolah', 7], ['Ulang kaji', 3], ['Ibadah', 1.5], ['Riadah', 1.5], ['Makan & rehat', 2], ['Keluarga', 1]]},
+    {d: 'table', cap: 'Matriks keutamaan', h: ['', 'Penting', 'Tidak penting'], rh: 1, r: [['Segera', 'Buat sekarang (peperiksaan esok)', 'Wakilkan / hadkan (notifikasi)'], ['Tidak segera', 'Rancang (ulang kaji harian)', 'Elak (tatal media sosial)']]},
+    {d: 'icons', cap: 'Lima perkara sebelum lima (hadis)', items: [['🧑', 'Muda sebelum tua'], ['💪', 'Sihat sebelum sakit'], ['💰', 'Kaya sebelum miskin'], ['⏳', 'Lapang sebelum sibuk'], ['❤️', 'Hidup sebelum mati']]},
+    '💡 Mulakan hari selepas Subuh — waktu yang diberkati untuk belajar.'
+  ], [
+    ['Surah yang menekankan nilai masa ialah', ['al-\'Asr', 'al-Fil', 'al-Lahab', 'an-Nas'], ''],
+    ['Antara "lima perkara sebelum lima" ialah', ['sihat sebelum sakit', 'kaya sebelum sihat', 'tidur sebelum makan', 'bermain sebelum belajar'], ''],
+    ['Tokoh yang membuka Konstantinopel ialah', ['Muhammad al-Fatih', 'Salahuddin al-Ayyubi', 'Imam al-Ghazali', 'Ibnu Battutah'], ''],
+    ['Tanda waqaf م bermaksud', ['wajib berhenti', 'jangan berhenti', 'harus', 'terus lebih baik'], ''],
+    ['Mengulang kaji setiap hari tanpa tekanan tarikh akhir termasuk kuadran', ['penting tetapi tidak segera', 'segera tetapi tidak penting', 'tidak penting dan tidak segera', 'segera dan tidak penting'], '', 1],
+    ['Harta RM240 000: bahagian ibu (1/6) ialah', ['RM40 000', 'RM30 000', 'RM60 000', 'RM24 000'], '', 1]
+  ]]
+]
+});

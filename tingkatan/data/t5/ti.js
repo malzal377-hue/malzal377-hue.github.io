@@ -60,3 +60,24 @@ GT.add(5, 'ti', [
   ['Isu baharu seperti pemindahan organ perlu dirujuk kepada', ['fatwa ulama berautoriti', 'pendapat media sosial', 'keputusan individu', 'tiada rujukan'], '', 1]
 ]]
 ]);
+GT.more(5, 'ti', {
+0: [{d: 'icons', cap: 'Prinsip sistem politik Islam', items: [['🤝', 'Syura'], ['⚖️', 'Keadilan'], ['🕊️', 'Kebebasan'], ['🧑‍⚖️', 'Persamaan di sisi undang-undang']]}],
+2: [{d: 'flow', cap: 'Institusi keluarga Islam', items: ['Taaruf', 'Khitbah (peminangan)', 'Akad nikah', 'Walimah', 'Hak & tanggungjawab suami isteri']}],
+3: [{d: 'table', cap: 'Cabaran semasa umat Islam', h: ['Cabaran', 'Pendekatan'], r: [['Islamofobia', 'dialog & dakwah berhikmah'], ['Ekstremisme', 'wasatiyyah (kesederhanaan)'], ['Liberalisme melampau', 'kefahaman akidah yang kukuh'], ['Ledakan maklumat', 'literasi media & semak sumber']]}],
+add: [
+  ['Wasatiyyah dan Hubungan Antara Agama', [
+    '**Wasatiyyah**: kesederhanaan dan keseimbangan dalam beragama (al-Baqarah 143: "umat pertengahan").',
+    {d: 'table', cap: 'Ciri wasatiyyah', h: ['Ciri', 'Maksud'], r: [['Tawazun', 'seimbang dunia & akhirat'], ['I\'tidal', 'lurus dan adil'], ['Tasamuh', 'toleransi'], ['Syura', 'musyawarah'], ['Islah', 'pembaikan']]},
+    {d: 'icons', cap: 'Asas hubungan antara agama', items: [['🙏', 'Tiada paksaan dalam agama (al-Baqarah 256)'], ['🤝', 'Berbuat baik kepada bukan Muslim yang tidak memerangi (al-Mumtahanah 8)'], ['📜', 'Piagam Madinah']]},
+    'Di Malaysia, Perkara 3 Perlembagaan menjamin agama lain boleh diamalkan dengan aman dan damai.',
+    '💡 Tasamuh bukan bermaksud mencampuradukkan akidah, tetapi hidup harmoni dengan saling menghormati.'
+  ], [
+    ['Wasatiyyah bermaksud', ['kesederhanaan dan keseimbangan', 'pelampau', 'pengasingan diri', 'liberal'], ''],
+    ['Ayat "tiada paksaan dalam agama" terdapat dalam', ['al-Baqarah 256', 'al-Fatihah 1', 'al-Ikhlas 1', 'an-Nas 6'], ''],
+    ['Tasamuh bermaksud', ['toleransi', 'paksaan', 'permusuhan', 'pengabaian'], ''],
+    ['Dokumen yang mengatur hubungan Muslim dan bukan Muslim di Madinah ialah', ['Piagam Madinah', 'Perjanjian Pangkor', 'Magna Carta', 'Hukum Kanun Melaka'], ''],
+    ['Jiran bukan Muslim menyambut perayaan. Sikap wasatiyyah ialah', ['menghormati dan mengucapkan selamat tanpa mengamalkan ritual agama lain', 'memulaukan jiran', 'mengejek perayaan', 'turut menyembah'], '', 1],
+    ['Kesan amalan wasatiyyah dalam masyarakat majmuk ialah', ['keharmonian dan perpaduan', 'konflik agama', 'ekstremisme', 'pengasingan kaum'], '', 1]
+  ]]
+]
+});

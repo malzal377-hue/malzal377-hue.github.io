@@ -62,3 +62,24 @@ GT.add(5, 'srt', [
   ['Keluarga mendapat tawaran pinjaman segera tanpa dokumen dengan faedah tinggi. Nasihat terbaik ialah', ['elak kerana berisiko tinggi — mungkin ah long', 'terima segera', 'pinjam lebih', 'kongsi dengan jiran'], '', 1]
 ]]
 ]);
+GT.more(5, 'srt', {
+0: [{d: 'bar', cap: 'Keperluan tenaga harian (anggaran kcal)', unit: 'kcal', data: [['Kanak-kanak 7–9', 1800], ['Remaja lelaki', 2600], ['Remaja perempuan', 2100], ['Dewasa', 2200], ['Warga emas', 1800], ['Ibu mengandung', 2400]]}],
+1: [{d: 'flow', cap: 'Membangunkan produk makanan', items: ['Idea', 'Resipi & uji rasa', 'Kos & harga', 'Label & pembungkusan', 'Sijil halal & MeSTI', 'Pasaran']}],
+2: [{d: 'table', cap: 'Jenis gentian tekstil', h: ['Gentian', 'Sumber', 'Ciri'], r: [['Kapas', 'tumbuhan', 'menyerap peluh, sejuk'], ['Linen', 'pokok flaks', 'kuat, mudah berkedut'], ['Sutera', 'ulat sutera', 'licin, berkilat'], ['Bulu bebiri', 'haiwan', 'panas'], ['Poliester', 'sintetik', 'tahan kedut, cepat kering'], ['Nilon', 'sintetik', 'kuat, kenyal']]}],
+add: [
+  ['Keselamatan dan Pertolongan Cemas di Rumah', [
+    {d: 'table', cap: 'Kemalangan di rumah', h: ['Kemalangan', 'Pencegahan'], r: [['Kebakaran dapur', 'jangan tinggal dapur menyala, sediakan alat pemadam'], ['Renjatan elektrik', 'elak soket berlebihan, pasang ELCB'], ['Tergelincir', 'lantai kering, tikar anti-gelincir'], ['Keracunan', 'simpan bahan kimia di luar capaian kanak-kanak'], ['Melecur', 'pemegang periuk menghala ke dalam']]},
+    {d: 'box', t: 'Rawatan melecur ringan', b: ['Siram air paip mengalir 10–20 minit', 'Tanggalkan barang kemas', 'Tutup dengan kain bersih tidak melekat', 'JANGAN sapu ubat gigi atau mentega']},
+    {d: 'table', cap: 'Jenis alat pemadam api', h: ['Jenis', 'Kelas kebakaran'], r: [['Air', 'A (kertas, kayu)'], ['Busa', 'A, B (cecair mudah terbakar)'], ['Serbuk kimia kering', 'A, B, C, elektrik'], ['CO₂', 'B, elektrik'], ['Selimut api', 'minyak masak kecil']]},
+    {d: 'flow', cap: 'Teknik PASS alat pemadam', items: ['Pull (tarik pin)', 'Aim (halakan ke pangkal api)', 'Squeeze (picit)', 'Sweep (sapu kiri-kanan)']},
+    '💡 Jangan sekali-kali menyiram air pada minyak panas yang terbakar — tutup dengan penutup atau selimut api.'
+  ], [
+    ['Rawatan awal melecur ialah', ['siram air paip mengalir 10–20 minit', 'sapu ubat gigi', 'sapu mentega', 'pecahkan lepuh'], ''],
+    ['Huruf "A" dalam PASS bermaksud', ['Aim — halakan ke pangkal api', 'Alarm', 'Air', 'Away'], ''],
+    ['Gentian yang paling sesuai untuk pakaian iklim panas ialah', ['kapas', 'bulu bebiri', 'nilon', 'poliester tebal'], ''],
+    ['Alat pemadam yang TIDAK sesuai untuk kebakaran elektrik ialah', ['air', 'CO₂', 'serbuk kimia kering', 'tiada'], ''],
+    ['Kuali minyak terbakar di dapur. Tindakan paling selamat ialah', ['tutup dengan penutup kuali atau selimut api dan matikan api', 'siram dengan air', 'bawa kuali keluar', 'tiup api'], '', 1],
+    ['Seorang remaja perempuan memerlukan 2100 kcal tetapi hanya mengambil 1400 kcal sehari. Kesan jangka panjang paling mungkin ialah', ['keletihan dan kekurangan nutrien', 'berat badan naik', 'tenaga berlebihan', 'tiada kesan'], '', 1]
+  ]]
+]
+});

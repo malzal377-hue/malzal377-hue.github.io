@@ -61,3 +61,23 @@ GT.add(5, 'psi', [
   ['Bantuan kemanusiaan Malaysia kepada mangsa perang tanpa mengira agama menggambarkan prinsip Islam', ['rahmat kepada sekalian alam', 'pengasingan', 'permusuhan', 'kepentingan diri'], '', 1]
 ]]
 ]);
+GT.more(5, 'psi', {
+0: [{d: 'table', cap: 'Lima kaedah fiqh utama', h: ['Kaedah', 'Maksud', 'Contoh'], r: [['الأمور بمقاصدها', 'setiap perkara dinilai dengan niat', 'mandi untuk ibadah vs menyejukkan badan'], ['اليقين لا يزال بالشك', 'yakin tidak hilang dengan syak', 'ragu batal wuduk — masih berwuduk'], ['المشقة تجلب التيسير', 'kesukaran membawa kemudahan', 'tayamum, qasar'], ['الضرر يزال', 'kemudaratan mesti dihapuskan', 'larangan merokok'], ['العادة محكمة', 'adat boleh menjadi hukum', 'kadar nafkah ikut uruf']]}],
+1: [{d: 'table', cap: 'Produk kewangan Islam kontemporari', h: ['Produk', 'Kontrak'], r: [['Sukuk', 'ijarah / musyarakah'], ['Kad kredit-i', 'tawarruq / ujrah'], ['Takaful', 'tabarru\''], ['Pembiayaan rumah-i', 'musyarakah mutanaqisah']]}],
+add: [
+  ['Fatwa dan Institusi Agama di Malaysia', [
+    {d: 'flow', cap: 'Proses pengeluaran fatwa negeri', items: ['Isu dikemukakan', 'Kajian Jawatankuasa Fatwa', 'Mesyuarat & keputusan', 'Perkenan Sultan / YDPA', 'Diwartakan']},
+    {d: 'table', cap: 'Institusi agama', h: ['Institusi', 'Peranan'], r: [['JAKIM', 'penyelarasan hal ehwal Islam peringkat persekutuan, pensijilan halal'], ['Majlis Agama Islam Negeri', 'pentadbiran Islam negeri'], ['Mahkamah Syariah', 'kes keluarga, harta, jenayah syariah'], ['Majlis Fatwa Kebangsaan', 'fatwa isu nasional']]},
+    'Hal ehwal agama Islam berada di bawah bidang kuasa negeri; Sultan ketua agama negeri, YDPA bagi Wilayah Persekutuan, Melaka, Pulau Pinang, Sabah dan Sarawak.',
+    {d: 'icons', cap: 'Isu fatwa semasa (contoh)', items: [['💉', 'Vaksin'], ['🪙', 'Mata wang kripto'], ['🧬', 'Bioteknologi'], ['🚬', 'Vape']]},
+    '💡 Fatwa yang diwartakan mengikat umat Islam di negeri berkenaan.'
+  ], [
+    ['Badan yang mengeluarkan sijil halal di peringkat persekutuan ialah', ['JAKIM', 'KKM', 'LHDN', 'JPJ'], ''],
+    ['Kaedah "kesukaran membawa kemudahan" contohnya', ['tayamum ketika tiada air', 'mencuri ketika lapar biasa', 'meninggalkan solat', 'berbuka tanpa sebab'], ''],
+    ['Ketua agama Islam bagi negeri Pulau Pinang ialah', ['Yang di-Pertuan Agong', 'Ketua Menteri', 'Mufti', 'Sultan Kedah'], ''],
+    ['Fatwa menjadi mengikat selepas', ['diwartakan', 'dibincangkan', 'ditulis di media sosial', 'dicetak'], ''],
+    ['Seseorang ragu sama ada wuduknya batal. Berdasarkan kaedah fiqh, hukumnya', ['masih berwuduk kerana yakin tidak hilang dengan syak', 'wajib mandi wajib', 'batal wuduk', 'solat tidak sah'], '', 1],
+    ['Larangan menjual produk merbahaya kepada kesihatan selaras dengan kaedah', ['الضرر يزال', 'العادة محكمة', 'الأمور بمقاصدها', 'اليقين لا يزال بالشك'], '', 1]
+  ]]
+]
+});

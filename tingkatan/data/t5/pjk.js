@@ -60,3 +60,23 @@ GT.add(5, 'pjk', [
   ['Rakan menerima mesej "anda menang hadiah, bayar RM200 untuk tuntut". Nasihat terbaik ialah', ['abaikan dan laporkan kerana ia penipuan', 'bayar segera', 'kongsi dengan semua', 'beri nombor bank'], '', 1]
 ]]
 ]);
+GT.more(5, 'pjk', {
+0: [{d: 'table', cap: 'Contoh program kecergasan 6 minggu', h: ['Minggu', 'Aerobik', 'Kekuatan', 'Kelenturan'], r: [['1–2', 'jogging 20 min × 3', 'tekan tubi 2 × 10', 'regangan 10 min'], ['3–4', 'jogging 25 min × 3', 'tekan tubi 3 × 12', 'regangan 10 min'], ['5–6', 'jogging 30 min × 4', 'tekan tubi 3 × 15', 'yoga 15 min']]}],
+1: [{d: 'flow', cap: 'Sistem pertandingan', items: ['Kalah mati', 'Liga (round robin)', 'Kalah mati berganda', 'Gabungan (kumpulan + kalah mati)']}, {d: 'box', t: 'Bilangan perlawanan', b: ['Kalah mati: n − 1 (8 pasukan → 7)', 'Liga: n(n − 1)/2 (6 pasukan → 15)']}],
+add: [
+  ['Kesihatan Reproduktif dan Perhubungan Sihat', [
+    {d: 'table', cap: 'Perhubungan sihat vs tidak sihat', h: ['Sihat', 'Tidak sihat'], r: [['saling menghormati', 'mengawal & cemburu melampau'], ['komunikasi jujur', 'ugutan & manipulasi'], ['sokong matlamat', 'menghalang pergaulan'], ['batas peribadi dihormati', 'paksaan']]},
+    {d: 'icons', cap: 'Kemahiran asertif', items: [['🗣️', 'Nyatakan perasaan dengan jelas'], ['✋', 'Tetapkan batas'], ['🙅', 'Berani berkata "Tidak"'], ['📞', 'Dapatkan bantuan']]},
+    'Jangkitan seksual (STI) seperti HIV boleh dicegah dengan menjauhi tingkah laku berisiko.',
+    'Talian bantuan: Talian Kasih 15999, kaunselor sekolah, pusat kesihatan remaja (KOSPEN/PROSTAR).',
+    '💡 Gangguan seksual dalam talian juga satu kesalahan — simpan bukti dan laporkan.'
+  ], [
+    ['Ciri perhubungan sihat ialah', ['saling menghormati', 'cemburu melampau', 'ugutan', 'paksaan'], ''],
+    ['Tingkah laku asertif bermaksud', ['menyatakan pendapat dengan jelas dan hormat', 'agresif', 'berdiam diri sentiasa', 'menyerang orang lain'], ''],
+    ['Sistem kalah mati dengan 16 pasukan memerlukan', ['15 perlawanan', '16 perlawanan', '120 perlawanan', '8 perlawanan'], ''],
+    ['Talian Kasih ialah', ['15999', '999', '1300-88', '103'], ''],
+    ['Liga 8 pasukan (sekali bertemu) memerlukan', ['28 perlawanan', '7 perlawanan', '56 perlawanan', '16 perlawanan'], '8 × 7 ÷ 2.', 1],
+    ['Rakan sentiasa memeriksa telefon pasangannya dan melarangnya berjumpa kawan. Ini menunjukkan', ['perhubungan tidak sihat yang mengawal', 'perhubungan sihat', 'tanda kasih sayang normal', 'kerjasama'], '', 1]
+  ]]
+]
+});

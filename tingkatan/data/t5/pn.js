@@ -76,3 +76,23 @@ GT.add(5, 'pn', [
   ['Kedai dalam talian dikompromi dan data pelanggan bocor. Kesan utama ialah', ['kehilangan kepercayaan pelanggan dan tindakan undang-undang PDPA', 'jualan bertambah', 'tiada kesan', 'kos berkurang'], '', 1]
 ]]
 ]);
+GT.more(5, 'pn', {
+1: [{d: 'flow', cap: 'Proses pengambilan pekerja', items: ['Analisis kerja', 'Iklan jawatan', 'Tapisan permohonan', 'Temu duga', 'Pemilihan', 'Orientasi']}, {d: 'table', cap: 'Teori motivasi Maslow', h: ['Tahap', 'Keperluan', 'Contoh di tempat kerja'], r: [['5', 'Penyempurnaan kendiri', 'peluang inovasi'], ['4', 'Penghargaan', 'anugerah pekerja'], ['3', 'Sosial', 'kerja berpasukan'], ['2', 'Keselamatan', 'kontrak tetap, KWSP'], ['1', 'Fisiologi', 'gaji asas']]}],
+2: [{d: 'table', cap: 'Kaedah pengeluaran', h: ['Kaedah', 'Ciri', 'Contoh'], r: [['Job', 'satu unit ikut tempahan', 'baju pengantin'], ['Kelompok', 'kumpulan seragam', 'roti'], ['Aliran', 'berterusan, automasi', 'kereta, minuman tin']]}],
+4: [{d: 'icons', cap: 'Model perniagaan digital', items: [['🛒', 'B2C', 'Shopee'], ['🏢', 'B2B', 'Alibaba'], ['🤝', 'C2C', 'Mudah.my'], ['📱', 'Dropship', 'tanpa stok']]}],
+add: [
+  ['Pengurusan Risiko dan Insurans Perniagaan', [
+    {d: 'table', cap: 'Jenis risiko perniagaan', h: ['Risiko', 'Contoh', 'Pengurusan'], r: [['Kebakaran / bencana', 'kilang terbakar', 'insurans kebakaran'], ['Kecurian', 'stok dicuri', 'CCTV, insurans'], ['Kemalangan pekerja', 'kecederaan di kilang', 'PERKESO, latihan keselamatan'], ['Kredit', 'pelanggan tidak bayar', 'semakan kredit'], ['Siber', 'data digodam', 'keselamatan IT']]},
+    {d: 'flow', cap: 'Proses pengurusan risiko', items: ['Kenal pasti risiko', 'Nilai kebarangkalian & kesan', 'Kawal (elak, kurang, pindah, terima)', 'Pantau']},
+    {d: 'box', t: 'Prinsip insurans', b: ['Kepentingan boleh insurans', 'Niat baik tertinggi (uberrimae fidei)', 'Indemniti — dipulihkan ke kedudukan asal', 'Sebab hampiran (proximate cause)']},
+    '💡 Insurans memindahkan risiko kewangan; ia tidak menghalang risiko daripada berlaku.'
+  ], [
+    ['Prinsip insurans yang mewajibkan pendedahan maklumat jujur ialah', ['niat baik tertinggi', 'indemniti', 'sebab hampiran', 'subrogasi'], ''],
+    ['Membeli insurans ialah kaedah', ['memindahkan risiko', 'mengelak risiko', 'menerima risiko', 'menambah risiko'], ''],
+    ['Agensi keselamatan sosial pekerja ialah', ['PERKESO', 'LHDN', 'SSM', 'BNM'], ''],
+    ['Prinsip indemniti bermaksud', ['dipulihkan ke kedudukan kewangan asal tanpa untung', 'mendapat untung daripada kerugian', 'tiada pampasan', 'membayar premium dua kali'], ''],
+    ['Kedai dalam talian kerap kehilangan data pelanggan. Langkah pengurusan risiko terbaik ialah', ['menaik taraf keselamatan siber dan sandaran data', 'menutup kedai', 'membeli insurans kebakaran', 'mengurangkan pekerja'], '', 1],
+    ['Kilang bernilai RM1 juta terbakar. Pemilik menuntut RM1.5 juta. Tuntutan ini melanggar prinsip', ['indemniti', 'niat baik', 'kepentingan boleh insurans', 'sumbangan'], '', 1]
+  ]]
+]
+});

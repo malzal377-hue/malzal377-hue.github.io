@@ -60,3 +60,24 @@ GT.add(5, 'pt', [
   ['Kos pengeluaran 1000 kg cili RM3 000; dijual RM5/kg. Keuntungan ialah', ['RM2 000', 'RM5 000', 'RM3 000', 'RM8 000'], '', 1]
 ]]
 ]);
+GT.more(5, 'pt', {
+0: [{d: 'table', cap: 'Jadual pembajaan cili (contoh)', h: ['Peringkat', 'Baja', 'Kadar'], r: [['Sebelum tanam', 'baja organik', '2 kg/pokok'], ['2–4 minggu', 'NPK 15:15:15', '10 g/pokok'], ['Berbunga', 'NPK 12:12:17', '15 g/pokok'], ['Berbuah', 'kalium tinggi', '15 g/pokok']]}],
+1: [{d: 'line', cap: 'Pertambahan berat ayam pedaging', xl: 'Minggu', yl: 'Berat (kg)', xr: [0, 6], yr: [0, 3], series: [{n: 'Berat', p: [[0, 0.04], [1, 0.18], [2, 0.45], [3, 0.95], [4, 1.5], [5, 2.1], [6, 2.6]]}]}, {d: 'box', t: 'Nisbah penukaran makanan (FCR)', b: ['FCR = makanan dimakan (kg) ÷ pertambahan berat (kg)', 'Cth: 4.2 kg makanan, berat 2.6 kg → FCR ≈ 1.6', 'FCR rendah = lebih cekap']}],
+2: [{d: 'icons', cap: 'Agroteknologi', items: [['💧', 'Hidroponik'], ['🐟', 'Akuaponik'], ['🚁', 'Dron penyembur'], ['📡', 'Sensor IoT'], ['🧫', 'Kultur tisu']]}],
+add: [
+  ['Pemasaran dan Analisis Kos Hasil Pertanian', [
+    {d: 'flow', cap: 'Rantaian pemasaran', items: ['Petani', 'Pengumpul', 'Pemborong', 'Peruncit', 'Pengguna']},
+    {d: 'table', cap: 'Contoh analisis kos 1 ekar cili (satu musim)', h: ['Perkara', 'RM'], r: [['Anak benih', '1 200'], ['Baja & racun', '2 500'], ['Upah', '3 000'], ['Lain-lain', '800'], ['**Jumlah kos**', '**7 500**'], ['Hasil 4000 kg × RM4', '16 000'], ['**Untung bersih**', '**8 500**']]},
+    {d: 'box', t: 'Penunjuk', b: ['Nisbah faedah-kos = hasil ÷ kos = 16 000 ÷ 7 500 ≈ 2.13', 'Nisbah > 1 menunjukkan projek menguntungkan']},
+    'Agensi sokongan: FAMA (pemasaran), MARDI (penyelidikan), Jabatan Pertanian, Agrobank (pembiayaan).',
+    '💡 Pemasaran terus (pasar tani, dalam talian) memendekkan rantaian dan menambah untung petani.'
+  ], [
+    ['Agensi yang membantu pemasaran hasil pertanian ialah', ['FAMA', 'MARDI', 'JPJ', 'LHDN'], ''],
+    ['FCR yang rendah menunjukkan', ['ternakan lebih cekap menukar makanan kepada berat', 'ayam sakit', 'kos tinggi', 'ayam kurus'], ''],
+    ['Nisbah faedah-kos > 1 bermaksud', ['projek menguntungkan', 'projek rugi', 'pulang modal', 'tiada hasil'], ''],
+    ['Teknik menanam tanpa tanah menggunakan larutan nutrien ialah', ['hidroponik', 'pertanian pindah', 'tebang bakar', 'tanah gambut'], ''],
+    ['Ayam makan 3.6 kg makanan dan beratnya 2.0 kg. FCR ialah', ['1.8', '0.56', '5.6', '1.6'], '', 1],
+    ['Petani mahu menambah untung tanpa menambah hasil. Strategi terbaik ialah', ['menjual terus kepada pengguna melalui pasar tani atau dalam talian', 'menambah orang tengah', 'menjual sebelum matang', 'membuang hasil gred B'], '', 1]
+  ]]
+]
+});

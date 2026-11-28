@@ -93,3 +93,25 @@ GT.add(5, 'pp', [
   ['Nisbah semasa 4:1 tetapi nisbah cepat 0.5:1. Tafsiran terbaik ialah', ['terlalu banyak modal terikat dalam inventori', 'perniagaan sangat cair', 'tiada inventori', 'hutang terlalu sedikit'], '', 1]
 ]]
 ]);
+GT.more(5, 'pp', {
+0: [{d: 'table', cap: 'Jenis pelarasan', h: ['Pelarasan', 'Kesan pada Penyata Pendapatan', 'Kesan pada Kunci Kira-kira'], r: [['Belanja terakru', '+ belanja', 'liabiliti semasa'], ['Belanja terdahulu', '− belanja', 'aset semasa'], ['Hasil terakru', '+ hasil', 'aset semasa'], ['Hasil terdahulu', '− hasil', 'liabiliti semasa'], ['Susut nilai', '+ belanja', '− aset bukan semasa'], ['Hutang lapuk', '+ belanja', '− penghutang']]}],
+1: [{d: 'box', t: 'Pengagihan untung perkongsian', b: ['Untung bersih', '+ faedah atas ambilan', '− faedah atas modal', '− gaji pekongsi', '= baki dibahagi ikut nisbah']}],
+3: [{d: 'flow', cap: 'Rekod tidak lengkap: cari untung', items: ['Modal akhir', '− Modal awal', '+ Ambilan', '− Modal tambahan', '= Untung bersih']}],
+4: [{d: 'table', cap: 'Penyata penyesuaian bank', h: ['Perkara', 'Kesan pada baki Buku Tunai'], r: [['Cek belum dikemukakan', 'tambah ke baki Penyata Bank'], ['Deposit belum dikreditkan', 'tolak dari baki Penyata Bank'], ['Caj bank', 'kemas kini Buku Tunai (tolak)'], ['Pindahan kredit', 'kemas kini Buku Tunai (tambah)'], ['Cek tak layan', 'kemas kini Buku Tunai (tolak)']]}],
+add: [
+  ['Perakaunan Koperasi dan Syarikat Berhad (Pengenalan)', [
+    {d: 'table', cap: 'Perbandingan entiti', h: ['Ciri', 'Milikan tunggal', 'Perkongsian', 'Syarikat'], r: [['Modal', 'pemilik', 'pekongsi', 'saham'], ['Pengagihan untung', 'pemilik', 'nisbah perjanjian', 'dividen'], ['Liabiliti', 'tidak terhad', 'tidak terhad', 'terhad'], ['Penyata', 'PP & KKK', 'PP, Akaun Pengasingan, KKK', 'PP, Penyata Perubahan Ekuiti, KKK']]},
+    {d: 'box', t: 'Pengiraan dividen', b: ['Modal saham 100 000 unit @ RM1', 'Dividen diisytiharkan 8%', 'Dividen = 100 000 × RM1 × 8% = RM8 000']},
+    'Koperasi mengagihkan untung sebagai **dividen** (ikut saham) dan **bonus naungan** (ikut pembelian ahli).',
+    {d: 'icons', cap: 'Kumpulan wang statutori koperasi', items: [['🛡️', 'Kumpulan wang rizab'], ['🎓', 'Kumpulan wang pendidikan'], ['🤲', 'Kumpulan wang kebajikan']]},
+    '💡 Syarikat mempunyai entiti undang-undang berasingan daripada pemegang saham.'
+  ], [
+    ['Untung syarikat diagihkan kepada pemegang saham sebagai', ['dividen', 'gaji', 'ambilan', 'faedah modal'], ''],
+    ['Liabiliti pemegang saham syarikat berhad ialah', ['terhad', 'tidak terhad', 'dua kali modal', 'tiada'], ''],
+    ['Bonus naungan koperasi diberi berdasarkan', ['pembelian ahli', 'bilangan saham', 'umur ahli', 'jawatan'], ''],
+    ['Cek belum dikemukakan dalam penyesuaian bank akan', ['ditolak dari baki Penyata Bank', 'ditambah ke Buku Tunai', 'diabaikan', 'ditolak dari Buku Tunai'], 'Baki bank belum terjejas; tolak untuk dapatkan baki sebenar.'],
+    ['Modal saham RM200 000, dividen 5%. Jumlah dividen ialah', ['RM10 000', 'RM5 000', 'RM20 000', 'RM1 000'], '', 1],
+    ['Modal awal RM20 000, modal akhir RM28 000, ambilan RM3 000. Untung bersih ialah', ['RM11 000', 'RM8 000', 'RM5 000', 'RM31 000'], '28 000 − 20 000 + 3 000.', 1]
+  ]]
+]
+});

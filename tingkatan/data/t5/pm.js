@@ -56,3 +56,22 @@ GT.add(5, 'pm', [
   ['Sumbangan pelajar kepada SDG "Tindakan Iklim" ialah', ['menjimatkan tenaga dan menggunakan pengangkutan awam', 'membakar sampah', 'membazir air', 'menebang pokok'], '', 1]
 ]]
 ]);
+GT.more(5, 'pm', {
+0: [{d: 'flow', cap: 'Proses pilihan raya', items: ['Pembubaran Parlimen', 'Penamaan calon', 'Kempen', 'Pengundian', 'Pengiraan undi', 'Keputusan']}, {d: 'icons', cap: 'Tanggungjawab warganegara', items: [['🗳️', 'Mengundi (≥ 18 tahun)'], ['⚖️', 'Patuhi undang-undang'], ['💸', 'Bayar cukai'], ['🤝', 'Jaga perpaduan']]}],
+1: [{d: 'icons', cap: 'Etika kerja', items: [['⏰', 'Menepati masa'], ['💯', 'Amanah'], ['🧠', 'Profesional'], ['🤝', 'Kerja berpasukan']]}],
+add: [
+  ['Media Sosial dan Kewarganegaraan Digital', [
+    {d: 'table', cap: 'Sembilan elemen kewarganegaraan digital', h: ['Elemen', 'Contoh'], r: [['Akses digital', 'semua mendapat Internet'], ['Perdagangan digital', 'beli dalam talian dengan selamat'], ['Komunikasi digital', 'mesej sopan'], ['Literasi digital', 'semak fakta'], ['Etika digital', 'tidak membuli'], ['Undang-undang digital', 'hak cipta, Akta Komunikasi & Multimedia 1998'], ['Hak & tanggungjawab', 'privasi'], ['Kesihatan digital', 'hadkan masa skrin'], ['Keselamatan digital', 'kata laluan kuat']]},
+    {d: 'bar', cap: 'Purata masa skrin remaja sehari (jam, anggaran)', unit: 'jam', data: [['Media sosial', 3], ['Video', 2], ['Permainan', 1.5], ['Belajar', 1]]},
+    {d: 'flow', cap: 'Sebelum berkongsi: THINK', items: ['True (benar?)', 'Helpful (membantu?)', 'Inspiring (memberi inspirasi?)', 'Necessary (perlu?)', 'Kind (baik?)']},
+    '💡 Jejak digital kekal — majikan dan universiti mungkin menyemaknya.'
+  ], [
+    ['Akta yang mengawal kandungan komunikasi di Malaysia ialah', ['Akta Komunikasi dan Multimedia 1998', 'Akta Kanak-kanak 2001', 'Akta Pendidikan 1996', 'Akta Jalan Raya 1987'], ''],
+    ['Huruf "T" dalam THINK bermaksud', ['True', 'Talk', 'Trust', 'Time'], ''],
+    ['Jejak digital bermaksud', ['rekod aktiviti dalam talian yang kekal', 'tapak kaki di pasir', 'kata laluan', 'alamat rumah'], ''],
+    ['Umur minimum mengundi di Malaysia ialah', ['18 tahun', '21 tahun', '16 tahun', '25 tahun'], ''],
+    ['Rakan berkongsi berita tular yang belum disahkan tentang bencana. Tindakan bertanggungjawab ialah', ['menyemak sumber rasmi sebelum berkongsi', 'terus kongsi kepada semua', 'menambah cerita', 'memadam aplikasi'], '', 1],
+    ['Berdasarkan carta, cadangan terbaik untuk kesejahteraan digital remaja ialah', ['mengurangkan masa media sosial dan menambah masa belajar', 'menambah masa permainan', 'menonton lebih banyak video', 'tiada perubahan'], '', 1]
+  ]]
+]
+});

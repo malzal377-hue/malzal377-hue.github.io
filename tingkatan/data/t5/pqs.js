@@ -58,3 +58,22 @@ GT.add(5, 'pqs', [
   ['Pelajar menghadapi tekanan peperiksaan. Panduan sunnah yang membantu ialah', ['berusaha, berdoa, bersabar dan bertawakal', 'berputus asa', 'mengabaikan solat', 'menipu'], '', 1]
 ]]
 ]);
+GT.more(5, 'pqs', {
+0: [{d: 'icons', cap: 'Aspek i\'jaz al-Quran', items: [['📝', 'Bahasa (balaghah)'], ['🔬', 'Saintifik'], ['📜', 'Sejarah'], ['🔮', 'Ramalan ghaib'], ['⚖️', 'Perundangan']]}, {d: 'table', cap: 'Contoh i\'jaz saintifik', h: ['Ayat', 'Fakta'], r: [['al-Mu\'minun 12–14', 'peringkat perkembangan embrio'], ['ar-Rahman 19–20', 'pemisah dua lautan'], ['al-Anbiya\' 30', 'langit & bumi asalnya bercantum'], ['an-Naba\' 6–7', 'gunung sebagai pasak']]}],
+add: [
+  ['Asbab an-Nuzul dan Nasikh Mansukh', [
+    '**Asbab an-nuzul**: peristiwa atau soalan yang menjadi sebab turunnya ayat.',
+    {d: 'table', cap: 'Contoh asbab an-nuzul', h: ['Ayat', 'Sebab turun'], r: [['al-Lahab', 'Abu Lahab mencela Nabi SAW'], ['Abasa 1–10', 'Abdullah bin Ummi Maktum yang buta'], ['al-Baqarah 219', 'soalan tentang arak dan judi']]},
+    {d: 'timeline', cap: 'Pengharaman arak secara beransur', items: [['Peringkat 1', 'an-Nahl 67: sebutan rezeki baik & minuman'], ['Peringkat 2', 'al-Baqarah 219: dosanya lebih besar'], ['Peringkat 3', 'an-Nisa\' 43: jangan solat ketika mabuk'], ['Peringkat 4', 'al-Ma\'idah 90: diharamkan sepenuhnya']]},
+    '**Nasikh mansukh**: pembatalan hukum terdahulu oleh hukum yang terkemudian.',
+    '💡 Kaedah: "Pengajaran diambil berdasarkan keumuman lafaz, bukan kekhususan sebab."'
+  ], [
+    ['Asbab an-nuzul bermaksud', ['sebab turunnya ayat', 'tempat turun ayat', 'bilangan ayat', 'cara membaca ayat'], ''],
+    ['Surah yang turun berkaitan Abdullah bin Ummi Maktum ialah', ['Abasa', 'al-Lahab', 'al-Fatihah', 'al-Ikhlas'], ''],
+    ['Ayat yang mengharamkan arak sepenuhnya ialah', ['al-Ma\'idah 90', 'an-Nahl 67', 'al-Baqarah 219', 'an-Nisa\' 43'], ''],
+    ['Nasikh mansukh ialah', ['pembatalan hukum terdahulu oleh hukum terkemudian', 'penambahan ayat baharu', 'terjemahan al-Quran', 'hafazan ayat'], ''],
+    ['Hikmah pengharaman arak secara beransur-ansur ialah', ['memudahkan masyarakat meninggalkan tabiat secara berperingkat', 'arak tidak berbahaya', 'menambah peminum', 'tiada hikmah'], '', 1],
+    ['Kaedah "keumuman lafaz" bermaksud ayat yang turun kerana peristiwa tertentu', ['terpakai kepada semua yang berada dalam situasi sama', 'hanya untuk individu itu', 'tidak boleh diamalkan', 'telah dimansuhkan'], '', 1]
+  ]]
+]
+});

@@ -78,3 +78,25 @@ GT.add(5, 'sk', [
   ['Penggodam memasukkan kod SQL dalam medan input untuk mencuri data. Langkah pencegahan terbaik ialah', ['mengesahkan input dan menggunakan pertanyaan berparameter', 'membesarkan medan input', 'menggunakan CSS', 'membuang pangkalan data'], '', 1]
 ]]
 ]);
+GT.more(5, 'sk', {
+0: [{d: 'flow', cap: 'Kitar mesin (fetch–decode–execute)', items: ['Ambil arahan dari ingatan', 'Nyahkod (unit kawalan)', 'Laksana (ALU)', 'Simpan hasil']}, {d: 'table', cap: 'Hierarki ingatan', h: ['Ingatan', 'Kelajuan', 'Kapasiti'], r: [['Daftar', 'paling laju', 'paling kecil'], ['Cache', 'sangat laju', 'MB'], ['RAM', 'laju', 'GB'], ['SSD', 'sederhana', 'ratus GB – TB'], ['HDD', 'perlahan', 'TB']]}],
+1: [{d: 'table', cap: 'Jadual kebenaran get', h: ['A', 'B', 'AND', 'OR', 'XOR', 'NAND'], r: [['0', '0', '0', '0', '0', '1'], ['0', '1', '0', '1', '1', '1'], ['1', '0', '0', '1', '1', '1'], ['1', '1', '1', '1', '0', '0']]}, {d: 'box', t: 'Ungkapan Boolean', b: ['Q = A·B + C', 'NOT: Ā', 'De Morgan: (A·B)\' = Ā + B̄']}],
+3: [{d: 'box', t: 'SQL lanjutan', b: ['SELECT Kelas, COUNT(*) FROM MURID GROUP BY Kelas;', 'SELECT * FROM MURID ORDER BY Nama ASC;', 'SELECT M.Nama, K.Guru FROM MURID M JOIN KELAS K ON M.KodKelas = K.KodKelas;']}],
+4: [{d: 'venn', cap: 'Skrip klien vs pelayan', a: 'Klien', b: 'Pelayan', ao: 'HTML, CSS, JavaScript dalam pelayar', ab: 'Aplikasi web', bo: 'PHP, Python, pangkalan data'}],
+add: [
+  ['Keselamatan Siber dan Kriptografi', [
+    {d: 'table', cap: 'Ancaman siber', h: ['Ancaman', 'Penerangan'], r: [['Perisian hasad (malware)', 'virus, cecacing, kuda Trojan'], ['Ransomware', 'sulitkan fail, minta wang tebusan'], ['Pancingan data', 'e-mel palsu curi maklumat'], ['DDoS', 'banjiri pelayan dengan trafik'], ['Kejuruteraan sosial', 'manipulasi manusia']]},
+    {d: 'box', t: 'Sifer Caesar (anjakan 3)', b: ['A → D, B → E, C → F', 'HELLO → KHOOR', 'Nyahsulit: anjak 3 ke belakang']},
+    {d: 'venn', cap: 'Kriptografi simetri vs asimetri', a: 'Simetri', b: 'Asimetri', ao: 'Satu kunci, laju (AES)', ab: 'Menyulitkan data', bo: 'Kunci awam + persendirian (RSA)'},
+    {d: 'icons', cap: 'Langkah keselamatan', items: [['🔑', 'Pengesahan 2 faktor'], ['🔄', 'Kemas kini perisian'], ['💾', 'Sandaran berkala'], ['🧱', 'Tembok api']]},
+    '💡 HTTPS menggunakan gabungan kriptografi asimetri (bertukar kunci) dan simetri (data).'
+  ], [
+    ['Perisian hasad yang menyulitkan fail dan meminta wang ialah', ['ransomware', 'adware', 'tembok api', 'antivirus'], ''],
+    ['Dengan sifer Caesar anjakan 3, "CAT" menjadi', ['FDW', 'DBU', 'ZXQ', 'CAT'], ''],
+    ['Kriptografi yang menggunakan kunci awam dan persendirian ialah', ['asimetri', 'simetri', 'Caesar', 'XOR sahaja'], ''],
+    ['Pengesahan 2 faktor menambah keselamatan dengan', ['memerlukan bukti kedua selain kata laluan', 'membuang kata laluan', 'mendedahkan kata laluan', 'menukar alamat e-mel'], ''],
+    ['Nyahsulit "KHOOR" dengan anjakan 3 menghasilkan', ['HELLO', 'NKRRU', 'HALLO', 'KELLO'], '', 1],
+    ['Hospital terkena ransomware tetapi pulih dalam sehari. Langkah yang paling membantu ialah', ['sandaran data berkala di luar talian', 'membayar tebusan', 'menutup komputer selamanya', 'memadam antivirus'], '', 1]
+  ]]
+]
+});

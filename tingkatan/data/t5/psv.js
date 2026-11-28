@@ -58,3 +58,23 @@ GT.add(5, 'psv', [
   ['Penggunaan warna monokrom dalam Guernica berkesan kerana', ['menimbulkan suasana suram dan tragis', 'menjimatkan cat', 'lebih ceria', 'mudah dicetak'], '', 1]
 ]]
 ]);
+GT.more(5, 'psv', {
+0: [{d: 'timeline', cap: 'Seni visual moden Malaysia', items: [['1930-an', 'Nanyang Academy & Persatuan Pelukis Wan Fang'], ['1958', 'Balai Seni Lukis Negara ditubuhkan'], ['1960-an', 'Seni abstrak (Syed Ahmad Jamal)'], ['1970-an', 'Kongres Kebudayaan — identiti nasional'], ['2000-an', 'Seni digital & instalasi']]}],
+2: [{d: 'flow', cap: 'Kandungan folio', items: ['Pernyataan tema', 'Kajian visual', 'Lakaran idea', 'Eksperimen media', 'Karya akhir', 'Refleksi']}],
+3: [{d: 'flow', cap: 'Model kritikan Feldman', items: ['Deskripsi (apa dilihat)', 'Analisis formal (unsur & prinsip)', 'Interpretasi (makna)', 'Penilaian (nilai karya)']}],
+add: [
+  ['Reka Bentuk Pengalaman Pengguna (UX/UI)', [
+    {d: 'venn', cap: 'UX vs UI', a: 'UX', b: 'UI', ao: 'Kajian pengguna, aliran, kebolehgunaan', ab: 'Produk digital mesra', bo: 'Warna, tipografi, butang, ikon'},
+    {d: 'flow', cap: 'Proses reka bentuk UX', items: ['Kajian pengguna', 'Persona', 'Wireframe', 'Prototaip', 'Ujian kebolehgunaan', 'Iterasi']},
+    {d: 'table', cap: 'Hukum reka bentuk antara muka', h: ['Hukum', 'Maksud'], r: [['Fitts', 'butang besar & dekat lebih mudah ditekan'], ['Hick', 'lebih banyak pilihan → keputusan lebih lambat'], ['Jakob', 'pengguna jangka reka bentuk seperti laman lain'], ['Kontras 4.5 : 1', 'teks mudah dibaca (kebolehcapaian)']]},
+    '💡 Uji dengan pengguna sebenar — reka bentuk bukan untuk pereka tetapi untuk pengguna.'
+  ], [
+    ['Lakaran rangka susun atur skrin dipanggil', ['wireframe', 'palet', 'mozek', 'arca'], ''],
+    ['UI menumpukan kepada', ['rupa visual antara muka', 'kajian pasaran', 'kos pengeluaran', 'undang-undang'], ''],
+    ['Hukum Hick menyatakan', ['lebih banyak pilihan melambatkan keputusan', 'butang besar lebih sukar', 'warna tiada kesan', 'teks kecil lebih jelas'], ''],
+    ['Peringkat pertama kritikan Feldman ialah', ['deskripsi', 'penilaian', 'interpretasi', 'analisis'], ''],
+    ['Pengguna warga emas sukar menekan butang aplikasi. Penambahbaikan terbaik ialah', ['membesarkan butang dan teks dengan kontras tinggi', 'mengecilkan butang', 'menambah animasi', 'membuang label'], 'Hukum Fitts & kebolehcapaian.', 1],
+    ['Menu dengan 25 pilihan menyebabkan pengguna keliru. Penyelesaian terbaik ialah', ['mengelompokkan pilihan ke dalam kategori', 'menambah 10 pilihan lagi', 'menukar warna latar', 'membuang menu'], '', 1]
+  ]]
+]
+});
