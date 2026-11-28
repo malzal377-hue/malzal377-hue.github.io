@@ -101,19 +101,20 @@ GT.more(4, 'pp', {
 2: [{d: 'table', cap: 'Peraturan catatan bergu', h: ['Akaun', 'Debit', 'Kredit'], r: [['Aset', 'bertambah', 'berkurang'], ['Belanja', 'bertambah', 'berkurang'], ['Ambilan', 'bertambah', 'berkurang'], ['Liabiliti', 'berkurang', 'bertambah'], ['Modal', 'berkurang', 'bertambah'], ['Hasil', 'berkurang', 'bertambah']]}, {d: 'table', cap: 'Buku catatan pertama', h: ['Buku', 'Dokumen sumber'], r: [['Jurnal belian', 'invois diterima'], ['Jurnal jualan', 'invois dikeluarkan'], ['Jurnal pulangan belian', 'nota debit'], ['Jurnal pulangan jualan', 'nota kredit'], ['Buku tunai', 'resit, baucar bayaran'], ['Jurnal am', 'baucar jurnal']]}],
 4: [{d: 'flow', v: 1, cap: 'Penyata pendapatan ringkas', items: ['Jualan − Pulangan jualan = Jualan bersih', '− Kos jualan', '= Untung kasar', '+ Hasil lain − Belanja operasi', '= Untung bersih']}],
 add: [
-  ['Analisis Penyata Kewangan dan Nisbah', [
-    'Nisbah kewangan membantu menilai prestasi perniagaan.',
-    {d: 'table', cap: 'Nisbah utama', h: ['Nisbah', 'Rumus', 'Maksud'], r: [['Margin untung kasar', 'Untung kasar ÷ Jualan bersih × 100%', 'keuntungan daripada jualan'], ['Margin untung bersih', 'Untung bersih ÷ Jualan bersih × 100%', 'kecekapan kawal belanja'], ['Nisbah semasa', 'Aset semasa ÷ Liabiliti semasa', 'kecairan (ideal ≈ 2:1)'], ['Pulangan atas modal', 'Untung bersih ÷ Modal awal × 100%', 'pulangan pelaburan']]},
-    {d: 'bar', cap: 'Contoh: Jualan RM80 000', unit: 'RM', data: [['Jualan bersih', 80000], ['Kos jualan', 50000], ['Untung kasar', 30000], ['Belanja', 18000], ['Untung bersih', 12000]]},
-    {d: 'box', t: 'Pengiraan contoh', b: ['Margin untung kasar = 30 000 ÷ 80 000 = 37.5%', 'Margin untung bersih = 12 000 ÷ 80 000 = 15%']},
-    '💡 Bandingkan nisbah dengan tahun lalu atau perniagaan sejenis untuk menilai prestasi.'
+  ['Buku Tunai Tiga Lajur dan Diskaun', [
+    'Buku tunai tiga lajur merekod **diskaun**, **tunai** dan **bank** dalam satu buku.',
+    {d: 'table', cap: 'Contoh Buku Tunai (bahagian debit | kredit)', h: ['Tarikh', 'Butir', 'Diskaun', 'Tunai', 'Bank'], r: [['1/3', 'Baki b/b', '', '500', '4 000'], ['5/3', 'Penghutang Ali', '20', '', '780'], ['8/3', 'Jualan', '', '350', ''], ['', '**Kredit**', '', '', ''], ['10/3', 'Pemiutang Ben', '30', '', '570'], ['15/3', 'Belanja am', '', '120', '']]},
+    {d: 'table', cap: 'Jenis diskaun', h: ['Diskaun', 'Bila', 'Direkod?'], r: [['Diskaun diberi', 'penghutang bayar awal', 'ya — Buku Tunai sebelah debit (belanja)'], ['Diskaun diterima', 'kita bayar pemiutang awal', 'ya — Buku Tunai sebelah kredit (hasil)'], ['Diskaun dagangan', 'potongan harga senarai', 'tidak direkod dalam akaun']]},
+    {d: 'box', t: 'Kontra', b: ['Masuk tunai ke bank: Dt Bank, Kt Tunai (tanda "K")', 'Keluar tunai dari bank: Dt Tunai, Kt Bank']},
+    'Jumlah lajur diskaun dipindahkan ke Akaun Diskaun Diberi dan Akaun Diskaun Diterima di lejar am.',
+    '💡 Lajur tunai tidak boleh berbaki kredit; lajur bank boleh berbaki kredit (overdraf).'
   ], [
-    ['Untung kasar RM20 000 dan jualan bersih RM50 000. Margin untung kasar ialah', ['40%', '25%', '250%', '20%'], ''],
-    ['Nisbah semasa mengukur', ['kecairan', 'keuntungan', 'kecekapan jualan', 'modal'], ''],
-    ['Nisbah semasa yang dianggap sesuai ialah lebih kurang', ['2 : 1', '1 : 5', '10 : 1', '0 : 1'], ''],
-    ['Untung bersih = untung kasar + hasil lain −', ['belanja operasi', 'jualan', 'modal', 'aset'], ''],
-    ['Margin untung kasar sama tetapi margin untung bersih turun. Punca paling mungkin ialah', ['belanja operasi meningkat', 'jualan meningkat', 'kos jualan menurun', 'harga jualan naik'], '', 1],
-    ['Aset semasa RM12 000, liabiliti semasa RM4 000. Nisbah semasa ialah', ['3 : 1', '1 : 3', '8 : 1', '2 : 1'], '', 1]
+    ['Diskaun diberi direkod di sebelah', ['debit Buku Tunai', 'kredit Buku Tunai', 'jurnal belian', 'tidak direkod'], ''],
+    ['Diskaun dagangan', ['tidak direkod dalam akaun', 'direkod dalam lajur diskaun', 'ialah hasil', 'ialah liabiliti'], ''],
+    ['Memasukkan tunai ke bank ialah catatan', ['kontra', 'belanja', 'hasil', 'ambilan'], ''],
+    ['Lajur yang boleh berbaki kredit ialah', ['bank', 'tunai', 'diskaun', 'tiada'], 'Overdraf.'],
+    ['Ali berhutang RM800 dan membayar dengan cek selepas diskaun tunai 2.5%. Amaun cek ialah', ['RM780', 'RM800', 'RM820', 'RM760'], '800 − 20.', 1],
+    ['Senarai harga RM1 000, diskaun dagangan 10% dan diskaun tunai 5% kerana bayar awal. Bayaran ialah', ['RM855', 'RM850', 'RM900', 'RM950'], '1000 × 0.9 × 0.95.', 1]
   ]]
 ]
 });

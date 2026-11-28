@@ -163,6 +163,20 @@
     return wrap(o, svg(W, 72, b));
   };
 
+  R.boxplot = function (o) {
+    var a = o.from, z = o.to, W = 320, X = function (v) { return 24 + (v - a) / (z - a) * (W - 48); }, v = o.v, b = '';
+    b += '<line x1="' + X(a) + '" y1="88" x2="' + X(z) + '" y2="88" class="ax"/>';
+    var st = (z - a) / (o.seg || 5);
+    for (var k = a; k <= z + 1e-9; k += st) b += '<line x1="' + X(k) + '" y1="84" x2="' + X(k) + '" y2="92" class="ax"/>' + t(X(k), 106, Math.round(k * 100) / 100, 'middle', 'ts');
+    b += '<line x1="' + X(v[0]) + '" y1="48" x2="' + X(v[1]) + '" y2="48" class="ax" style="stroke-width:2"/><line x1="' + X(v[3]) + '" y1="48" x2="' + X(v[4]) + '" y2="48" class="ax" style="stroke-width:2"/>';
+    b += '<line x1="' + X(v[0]) + '" y1="38" x2="' + X(v[0]) + '" y2="58" class="ax" style="stroke-width:2"/><line x1="' + X(v[4]) + '" y1="38" x2="' + X(v[4]) + '" y2="58" class="ax" style="stroke-width:2"/>';
+    b += '<rect x="' + X(v[1]) + '" y="28" width="' + (X(v[3]) - X(v[1])) + '" height="40" rx="3" fill="' + PAL[0] + '" class="vc"/>';
+    b += '<line x1="' + X(v[2]) + '" y1="28" x2="' + X(v[2]) + '" y2="68" class="ax" style="stroke-width:3"/>';
+    var lb = o.labels || ['Min', 'Q1', 'Median', 'Q3', 'Maks'];
+    v.forEach(function (x, i) { b += t(X(x), i % 2 ? 20 : 16 + (i === 2 ? 0 : 0), lb[i] + ' ' + x, 'middle', 'ts'); });
+    return wrap(o, svg(W, 116, b));
+  };
+
   // ---------- Rajah bernama ----------
   var F = {};
   F['sel-tumbuhan'] = function () {

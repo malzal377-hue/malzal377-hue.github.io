@@ -102,19 +102,21 @@ GT.more(4, 'pn', {
 4: [{d: 'icons', cap: 'Campuran pemasaran 4P', items: [['📦', 'Produk'], ['🏷️', 'Harga'], ['📍', 'Tempat'], ['📣', 'Promosi']]}, {d: 'line', cap: 'Kitaran hayat produk', xl: 'Masa', yl: 'Jualan', xr: [0, 10], yr: [0, 10], series: [{n: 'Jualan', p: [[0, 0.5], [2, 1.5], [4, 5], [6, 8.5], [7.5, 8.5], [10, 3]]}]}],
 5: [{d: 'table', cap: 'Sumber kewangan', h: ['Jangka', 'Sumber'], r: [['Pendek', 'overdraf, kredit perdagangan'], ['Sederhana', 'pinjaman bank 1–5 tahun, sewa beli'], ['Panjang', 'saham, debentur, pinjaman berjangka']]}],
 add: [
-  ['Rancangan Perniagaan', [
-    'Rancangan perniagaan ialah dokumen bertulis yang menerangkan matlamat dan strategi perniagaan.',
-    {d: 'flow', v: 1, cap: 'Kandungan rancangan perniagaan', items: ['Ringkasan eksekutif', 'Latar belakang perniagaan', 'Rancangan pemasaran', 'Rancangan operasi', 'Rancangan organisasi', 'Rancangan kewangan']},
-    {d: 'box', t: 'Analisis SWOT: kedai kopi sekolah', b: ['S (kekuatan): lokasi dekat pelanggan', 'W (kelemahan): modal kecil', 'O (peluang): trend minuman ais', 'T (ancaman): kedai serbaneka berhampiran']},
-    {d: 'box', t: 'Titik pulang modal', b: ['TPM (unit) = Kos tetap ÷ (Harga − Kos berubah seunit)', 'Cth: KT RM600, harga RM5, KB RM2', 'TPM = 600 ÷ 3 = 200 unit']},
-    '💡 Bank memerlukan rancangan perniagaan sebelum meluluskan pinjaman.'
+  ['Pengurusan Kualiti dan Perkhidmatan Pelanggan', [
+    '**Kualiti**: keupayaan produk atau perkhidmatan memenuhi kehendak pelanggan secara konsisten.',
+    {d: 'cycle', cap: 'Kitaran PDCA (Deming)', items: ['Plan (rancang)', 'Do (laksana)', 'Check (semak)', 'Act (tambah baik)']},
+    {d: 'table', cap: 'Alat kualiti', h: ['Alat', 'Kegunaan'], r: [['Carta Pareto', 'kenal pasti 20% punca bagi 80% masalah'], ['Rajah tulang ikan', 'cari punca masalah'], ['Senarai semak', 'kumpul data kecacatan'], ['5S', 'susun, sisih, sapu, seragam, sentiasa amal']]},
+    {d: 'bar', cap: 'Carta Pareto: aduan pelanggan kedai roti', unit: 'aduan', data: [['Lewat hantar', 48], ['Roti hancur', 22], ['Salah pesanan', 15], ['Harga', 9], ['Lain-lain', 6]]},
+    {d: 'icons', cap: 'Perkhidmatan pelanggan cemerlang', items: [['😊', 'Mesra'], ['⚡', 'Pantas'], ['🎯', 'Tepat'], ['👂', 'Mendengar aduan'], ['🔁', 'Susulan']]},
+    'Pensijilan: MS ISO 9001 (pengurusan kualiti), Halal JAKIM, MeSTI (keselamatan makanan PKS).',
+    '💡 Menarik pelanggan baharu boleh menelan kos sehingga 5 kali lebih tinggi daripada mengekalkan pelanggan sedia ada.'
   ], [
-    ['Huruf "O" dalam SWOT bermaksud', ['peluang', 'operasi', 'organisasi', 'output'], ''],
-    ['Bahagian rancangan perniagaan yang meringkaskan keseluruhan dokumen ialah', ['ringkasan eksekutif', 'rancangan operasi', 'lampiran', 'rancangan organisasi'], ''],
-    ['Ancaman dalam SWOT ialah faktor', ['luaran yang negatif', 'dalaman yang positif', 'dalaman yang negatif', 'luaran yang positif'], ''],
-    ['Kos tetap RM900, harga RM10, kos berubah RM7. Titik pulang modal ialah', ['300 unit', '90 unit', '129 unit', '900 unit'], '900 ÷ 3.'],
-    ['Pada peringkat kematangan kitaran hayat produk, strategi paling sesuai ialah', ['membezakan produk dan promosi kesetiaan', 'menghentikan semua iklan', 'menaikkan harga mendadak', 'menutup perniagaan'], '', 1],
-    ['Sebuah syarikat mahu modal besar tanpa membayar faedah. Sumber terbaik ialah', ['menerbitkan saham', 'overdraf bank', 'pinjaman berjangka', 'kad kredit'], '', 1]
+    ['Huruf "C" dalam PDCA bermaksud', ['Check', 'Change', 'Customer', 'Cost'], ''],
+    ['Alat untuk mencari punca masalah ialah', ['rajah tulang ikan', 'carta pai', 'kunci kira-kira', 'iklan'], ''],
+    ['Piawaian pengurusan kualiti antarabangsa ialah', ['ISO 9001', 'ISO 14001', 'GST', 'SSM'], ''],
+    ['Amalan 5S bertujuan', ['tempat kerja kemas dan cekap', 'menambah pekerja', 'menaikkan harga', 'mengurangkan pelanggan'], ''],
+    ['Berdasarkan carta Pareto, peratus aduan "lewat hantar" ialah', ['48%', '22%', '15%', '70%'], 'Jumlah 100 aduan.', 1],
+    ['Langkah paling berkesan untuk mengurangkan aduan kedai roti ialah', ['memperbaiki sistem penghantaran dahulu', 'menurunkan harga', 'menukar logo', 'menambah menu baharu'], 'Prinsip Pareto — tangani punca terbesar.', 1]
   ]]
 ]
 });

@@ -171,21 +171,22 @@ GT.more(4, 'mt', {
 8: [{d: 'table', cap: 'Kebarangkalian peristiwa bergabung', h: ['Jenis', 'Rumus'], r: [['A atau B (saling eksklusif)', 'P(A ∪ B) = P(A) + P(B)'], ['A atau B (tidak eksklusif)', 'P(A) + P(B) − P(A ∩ B)'], ['A dan B (tak bersandar)', 'P(A ∩ B) = P(A) × P(B)']]}],
 9: [{d: 'pie', cap: 'Belanjawan 50/30/20 bagi gaji RM3000', data: [['Keperluan RM1500', 50], ['Kehendak RM900', 30], ['Simpanan RM600', 20]]}, {d: 'flow', cap: 'Proses pengurusan kewangan', items: ['Tetapkan matlamat (SMART)', 'Nilai kewangan', 'Rancang pelan', 'Laksana', 'Kaji semula']}],
 add: [
-  ['Matematik Pengguna: Insurans dan Percukaian', [
-    '## Insurans',
-    'Insurans memindahkan risiko kerugian kepada syarikat insurans dengan bayaran **premium**.',
-    {d: 'table', cap: 'Istilah insurans', h: ['Istilah', 'Maksud'], r: [['Premium', 'bayaran berkala kepada penanggung'], ['Deduktibel', 'jumlah kerugian yang ditanggung sendiri'], ['Ko-insurans', 'perkongsian kos kerugian (cth. 80/20)'], ['Polisi', 'kontrak insurans']]},
-    {d: 'box', t: 'Contoh ko-insurans 80/20', b: ['Nilai harta RM200 000, diinsuranskan RM150 000', 'Jumlah perlu diinsuranskan = 80% × 200 000 = RM160 000', 'Kurang insurans → pampasan dikurangkan secara nisbah']},
-    '## Percukaian',
-    {d: 'table', cap: 'Jenis cukai di Malaysia', h: ['Cukai', 'Dikenakan atas'], r: [['Cukai pendapatan', 'pendapatan individu/syarikat (LHDN)'], ['SST', 'jualan & perkhidmatan (5–10%, 6–8%)'], ['Cukai jalan', 'kenderaan'], ['Cukai pintu', 'harta (pihak berkuasa tempatan)']]},
-    '💡 Pendapatan bercukai = jumlah pendapatan − pengecualian − pelepasan.'
+  ['Statistik: Plot Batang-dan-Daun dan Plot Kotak', [
+    'Plot batang-dan-daun memaparkan data tak terkumpul sambil mengekalkan nilai asal.',
+    {d: 'table', cap: 'Plot batang-dan-daun: markah 15 murid', h: ['Batang', 'Daun'], r: [['4', '2 5 8'], ['5', '0 3 3 7'], ['6', '1 4 6 9'], ['7', '2 5'], ['8', '0 6']]},
+    'Kunci: 5 | 3 bermaksud 53 markah.',
+    {d: 'box', t: 'Daripada plot', b: ['Minimum = 42, Maksimum = 86, Julat = 44', 'Median (nilai ke-8) = 61', 'Q1 (nilai ke-4) = 50, Q3 (nilai ke-12) = 72', 'JAK = 72 − 50 = 22']},
+    {d: 'boxplot', cap: 'Plot kotak (ringkasan lima nombor)', from: 40, to: 90, seg: 5, v: [42, 50, 61, 72, 86]},
+    'Plot kotak: misai dari minimum ke Q1, kotak dari Q1 ke Q3 dengan garis median, misai dari Q3 ke maksimum.',
+    {d: 'table', cap: 'Membandingkan dua kelas', h: ['Ukuran', 'Kelas A', 'Kelas B'], r: [['Median', '61', '65'], ['JAK', '22', '8'], ['Tafsiran', 'markah lebih tersebar', 'markah lebih konsisten']]},
+    '💡 Pencilan: nilai < Q1 − 1.5 × JAK atau > Q3 + 1.5 × JAK.'
   ], [
-    ['Bayaran berkala untuk polisi insurans dipanggil', ['premium', 'deduktibel', 'pampasan', 'dividen'], ''],
-    ['Agensi yang mengutip cukai pendapatan ialah', ['LHDN', 'JPJ', 'KWSP', 'Bank Negara'], ''],
-    ['Cukai pintu dibayar kepada', ['pihak berkuasa tempatan', 'LHDN', 'syarikat insurans', 'bank'], ''],
-    ['Deduktibel bermaksud', ['jumlah kerugian ditanggung sendiri oleh pemegang polisi', 'jumlah premium', 'cukai jualan', 'faedah bank'], ''],
-    ['Kerugian RM5000 dengan deduktibel RM500. Pampasan yang diterima ialah', ['RM4500', 'RM5000', 'RM5500', 'RM500'], '', 1],
-    ['Harga makanan RM40 dengan cukai perkhidmatan 6%. Jumlah bayaran ialah', ['RM42.40', 'RM46.00', 'RM40.60', 'RM24.00'], '40 × 1.06.', 1]
+    ['Dalam plot batang-dan-daun, 7 | 2 mewakili', ['72', '7.2', '27', '9'], ''],
+    ['Julat antara kuartil dikira dengan', ['Q3 − Q1', 'maks − min', 'Q1 + Q3', 'median − min'], ''],
+    ['Bahagian kotak dalam plot kotak menunjukkan', ['50% data di tengah', 'semua data', 'nilai minimum sahaja', 'pencilan'], ''],
+    ['Bagi data 3, 5, 7, 8, 12, median ialah', ['7', '5', '8', '7.0 dan 8'], ''],
+    ['Q1 = 50 dan Q3 = 72. Nilai yang dianggap pencilan atas ialah nilai melebihi', ['105', '94', '72', '122'], '72 + 1.5 × 22.', 1],
+    ['Kelas B mempunyai JAK lebih kecil daripada Kelas A. Ini bermaksud', ['prestasi murid Kelas B lebih konsisten', 'Kelas B lebih ramai murid', 'Kelas A lebih pandai', 'median Kelas B lebih rendah'], '', 1]
   ]]
 ]
 });

@@ -15,7 +15,7 @@ for (let f = 1; f <= 5; f++) {
   for (const n of names) {
     const src = fs.readFileSync(path.join(dir, n), 'utf8');
     let got = null;
-    const VIZ = ['table','bar','pie','line','plot','flow','cycle','timeline','venn','atom','tri','icons','box','numline','fig'];
+    const VIZ = ['table','bar','pie','line','plot','flow','cycle','timeline','venn','atom','tri','icons','box','numline','boxplot','fig'];
     try { new Function('GT', src)({
       add: (ff, sid, chs) => { got = { ff, sid, chs }; },
       more: (ff, sid, x) => {

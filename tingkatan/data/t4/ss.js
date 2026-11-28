@@ -68,18 +68,20 @@ GT.more(4, 'ss', {
 1: [{d: 'line', cap: 'Kadar nadi semasa dan selepas senaman', xl: 'Minit', yl: 'dpm', xr: [0, 20], yr: [60, 180], series: [{n: 'Atlet', p: [[0, 60], [5, 140], [10, 150], [12, 100], [15, 75], [20, 62]]}, {n: 'Bukan atlet', p: [[0, 80], [5, 165], [10, 175], [12, 150], [15, 120], [20, 95]]}]}],
 2: [{d: 'table', cap: 'Hukum gerakan Newton dalam sukan', h: ['Hukum', 'Contoh'], r: [['I: Inersia', 'bola kekal pegun hingga ditendang'], ['II: F = ma', 'tendangan kuat → pecutan bola besar'], ['III: Tindakan–tindak balas', 'pelari menolak blok permulaan']]}, {d: 'table', cap: 'Kelas tuas dalam badan', h: ['Kelas', 'Susunan', 'Contoh'], r: [['1', 'Daya–Fulkrum–Beban', 'mengangguk kepala'], ['2', 'Fulkrum–Beban–Daya', 'berjengket'], ['3', 'Fulkrum–Daya–Beban', 'bengkok siku (biseps)']]}],
 add: [
-  ['Kecederaan Sukan dan Pemulihan', [
-    {d: 'table', cap: 'Jenis kecederaan', h: ['Jenis', 'Contoh', 'Punca'], r: [['Akut', 'terseliuh buku lali, patah tulang', 'hentaman/kemalangan'], ['Kronik (guna berlebihan)', 'tennis elbow, shin splints', 'gerakan berulang'], ['Tisu lembut', 'koyak otot hamstring', 'tiada memanaskan badan']]},
-    {d: 'box', t: 'PRICE', b: ['P – Protect (lindung)', 'R – Rest (rehat)', 'I – Ice (ais 15–20 min)', 'C – Compression (balut)', 'E – Elevation (tinggikan)']},
-    {d: 'flow', cap: 'Fasa pemulihan', items: ['Akut (0–72 jam): PRICE', 'Pemulihan: julat gerakan', 'Penguatan otot', 'Latihan khusus sukan', 'Kembali bertanding']},
-    '💡 Elakkan HARM dalam 72 jam pertama: Heat, Alcohol, Running, Massage.'
+  ['Sistem Tenaga dan Metabolisme Senaman', [
+    'Otot menggunakan **ATP** sebagai sumber tenaga. ATP dibekalkan melalui tiga sistem tenaga.',
+    {d: 'table', cap: 'Tiga sistem tenaga', h: ['Sistem', 'Bahan api', 'Tempoh dominan', 'Contoh'], r: [['ATP-PC', 'fosfokreatin', '0–10 s', 'pecut 100 m, lompat'], ['Glikolisis anaerobik', 'glukosa (asid laktik)', '10 s – 2 min', 'lari 400 m'], ['Aerobik', 'glukosa, lemak (O₂)', '> 2 min', 'maraton, berbasikal jauh']]},
+    {d: 'line', cap: 'Sumbangan sistem tenaga mengikut masa', xl: 'Masa (s)', yl: 'Sumbangan (%)', xr: [0, 180], yr: [0, 100], series: [{n: 'ATP-PC', p: [[0, 95], [10, 50], [30, 10], [60, 3], [180, 1]]}, {n: 'Anaerobik', p: [[0, 5], [10, 45], [30, 70], [60, 50], [120, 30], [180, 15]]}, {n: 'Aerobik', p: [[0, 0], [10, 5], [30, 20], [60, 47], [120, 65], [180, 84]]}]},
+    {d: 'box', t: 'Hutang oksigen (EPOC)', b: ['Selepas senaman, oksigen tambahan diperlukan untuk:', 'menyingkirkan asid laktik', 'memulihkan simpanan fosfokreatin', 'menstabilkan suhu & kadar nadi']},
+    {d: 'bar', cap: 'Penggunaan tenaga anggaran (kcal/jam, 60 kg)', unit: 'kcal', data: [['Berjalan', 240], ['Berbasikal', 420], ['Berenang', 480], ['Berlari', 600]]},
+    '💡 Atlet aerobik mempunyai lebih banyak mitokondria dan kapilari dalam otot.'
   ], [
-    ['Kecederaan akibat gerakan berulang ialah jenis', ['kronik', 'akut', 'kongenital', 'jangkitan'], ''],
-    ['Huruf "C" dalam PRICE bermaksud', ['compression', 'cold', 'cardio', 'care'], ''],
-    ['Tempoh tuaman ais yang disyorkan ialah', ['15–20 minit', '2 jam', '1 minit', 'semalaman'], ''],
-    ['Tuas kelas 3 dalam badan contohnya', ['bengkok siku', 'berjengket', 'mengangguk', 'menendang'], ''],
-    ['Berdasarkan graf, atlet mempunyai kadar pemulihan nadi lebih cepat kerana', ['sistem kardiovaskular lebih cekap', 'jantung lebih kecil', 'kurang oksigen', 'tidak berpeluh'], '', 1],
-    ['Pemain terseliuh buku lali dan ingin terus bermain. Nasihat terbaik ialah', ['berhenti dan laksanakan PRICE', 'urut kuat dan teruskan', 'tuam panas segera', 'berlari untuk menguji'], '', 1]
+    ['Sistem tenaga utama untuk lompat jauh ialah', ['ATP-PC', 'aerobik', 'asid laktik jangka panjang', 'lemak'], ''],
+    ['Hasil sampingan glikolisis anaerobik ialah', ['asid laktik', 'oksigen', 'kreatin', 'urea'], ''],
+    ['Sistem aerobik dominan bagi aktiviti melebihi', ['2 minit', '5 saat', '10 saat', '30 saat'], ''],
+    ['EPOC berlaku', ['selepas senaman', 'sebelum senaman', 'semasa tidur sahaja', 'tidak pernah'], ''],
+    ['Berdasarkan graf, pada saat ke-30 sistem yang paling banyak menyumbang ialah', ['glikolisis anaerobik', 'aerobik', 'ATP-PC', 'semua sama'], '', 1],
+    ['Pemain bola sepak perlu memecut berulang kali dalam 90 minit. Latihan paling sesuai ialah', ['latihan selang yang menggabungkan pecutan dan pemulihan aerobik', 'lari jarak jauh perlahan sahaja', 'angkat berat maksimum sahaja', 'regangan sahaja'], '', 1]
   ]]
 ]
 });
