@@ -60,3 +60,22 @@ GT.add(4, 'kmk', [
   ['Mengapakah teater tradisional seperti Mak Yong perlu dipulihara?', ['Ia warisan budaya bangsa yang semakin pupus', 'Ia lebih mudah dipersembahkan', 'Ia diwajibkan untuk peperiksaan', 'Ia murah'], '', 1]
 ]]
 ]);
+GT.more(4, 'kmk', {
+1: [{d: 'table', cap: 'Bentuk puisi tradisional', h: ['Bentuk', 'Rangkap', 'Rima', 'Ciri'], r: [['Pantun', '4 baris (2 pembayang + 2 maksud)', 'a-b-a-b', 'kiasan alam'], ['Syair', '4 baris, semua maksud', 'a-a-a-a', 'bercerita/nasihat'], ['Gurindam', '2 baris', 'a-a', 'sebab-akibat'], ['Seloka', 'bebas', 'bebas', 'sindiran, jenaka']]}],
+2: [{d: 'flow', cap: 'Plot cerita', items: ['Permulaan (eksposisi)', 'Perkembangan', 'Konflik', 'Klimaks', 'Peleraian']}],
+add: [
+  ['Teknik Plot dan Sudut Pandangan', [
+    {d: 'table', cap: 'Teknik plot', h: ['Teknik', 'Maksud'], r: [['Imbas kembali', 'mengingat peristiwa lalu'], ['Imbas muka', 'gambaran peristiwa akan datang'], ['Suspens', 'menimbulkan debar'], ['Monolog dalaman', 'watak bercakap dalam hati'], ['Dialog', 'perbualan antara watak'], ['Kejutan', 'peristiwa tidak dijangka']]},
+    {d: 'table', cap: 'Sudut pandangan', h: ['Sudut', 'Ciri', 'Contoh kata ganti'], r: [['Orang pertama', 'pencerita ialah watak', 'aku, saya'], ['Orang ketiga terhad', 'tahu fikiran satu watak', 'dia'], ['Orang ketiga serba tahu', 'tahu fikiran semua watak', 'dia, mereka']]},
+    'Teknik ini membina keterujaan pembaca dan mendalamkan perwatakan.',
+    '💡 Dalam jawapan, nyatakan teknik + contoh petikan + kesan kepada pembaca.'
+  ], [
+    ['Watak mengingati zaman kanak-kanaknya ialah teknik', ['imbas kembali', 'imbas muka', 'dialog', 'kejutan'], ''],
+    ['Cerpen menggunakan kata ganti "aku" sebagai pencerita ialah sudut pandangan', ['orang pertama', 'orang ketiga serba tahu', 'orang ketiga terhad', 'orang kedua'], ''],
+    ['Watak bercakap dalam hati dipanggil', ['monolog dalaman', 'dialog', 'suspens', 'peleraian'], ''],
+    ['Pantun mempunyai rima akhir', ['a-b-a-b', 'a-a-a-a', 'a-a', 'bebas'], ''],
+    ['Pengarang menamatkan bab dengan bunyi ketukan misteri di pintu. Teknik dan kesannya ialah', ['suspens — pembaca ingin tahu kesudahan', 'imbas kembali — mengingat masa lalu', 'dialog — perbualan', 'peleraian — konflik selesai'], '', 1],
+    ['Kelebihan sudut pandangan orang ketiga serba tahu ialah', ['pembaca memahami fikiran dan perasaan semua watak', 'pembaca hanya tahu satu watak', 'cerita lebih pendek', 'tiada konflik'], '', 1]
+  ]]
+]
+});

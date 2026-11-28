@@ -60,3 +60,22 @@ GT.add(4, 'ba', [
   ['Ayat terbaik untuk menyatakan pendapat tentang kepentingan sukan ialah', ['فِيْ رَأْيِيْ، الرِّيَاضَةُ مُفِيْدَةٌ لِلصِّحَّةِ', 'الرِّيَاضَةُ فِي السُّوْقِ', 'أَيْنَ الرِّيَاضَةُ؟', 'لَعِبَ الرِّيَاضَةَ'], '', 1]
 ]]
 ]);
+GT.more(4, 'ba', {
+0: [{d: 'box', t: 'Jumlah ismiyyah = مُبْتَدَأ + خَبَر', b: ['الطَّالِبُ مُجْتَهِدٌ (Pelajar itu rajin)', 'مُبْتَدَأ: الطَّالِبُ (marfu\')', 'خَبَر: مُجْتَهِدٌ (marfu\')']}],
+1: [{d: 'box', t: 'Jumlah fi\'liyyah = فِعْل + فَاعِل + مَفْعُول بِهِ', b: ['كَتَبَ الطَّالِبُ الدَّرْسَ', 'فِعْل: كَتَبَ', 'فَاعِل: الطَّالِبُ (marfu\')', 'مَفْعُول بِهِ: الدَّرْسَ (mansub)']}],
+add: [
+  ['حُرُوفُ الْجَرِّ وَالظُّرُوفُ (Kata Sendi dan Keterangan Tempat)', [
+    {d: 'table', cap: 'Huruf jar', h: ['Huruf', 'Maksud', 'Contoh'], r: [['فِي', 'di dalam', 'فِي الْفَصْلِ'], ['عَلَى', 'di atas', 'عَلَى الْمَكْتَبِ'], ['مِنْ', 'dari', 'مِنَ الْبَيْتِ'], ['إِلَى', 'ke', 'إِلَى الْمَدْرَسَةِ'], ['بِـ', 'dengan', 'بِالْقَلَمِ']]},
+    'Kata nama selepas huruf jar menjadi **majrur** (baris bawah): فِي الْفَصْلِ.',
+    {d: 'table', cap: 'Zarf makan (tempat)', h: ['Zarf', 'Maksud'], r: [['أَمَامَ', 'di hadapan'], ['خَلْفَ', 'di belakang'], ['تَحْتَ', 'di bawah'], ['فَوْقَ', 'di atas'], ['بَيْنَ', 'di antara'], ['بِجَانِبِ', 'di sebelah']]},
+    '💡 Zarf dibaca mansub (baris atas) dan kata nama selepasnya majrur: تَحْتَ الْكُرْسِيِّ.'
+  ], [
+    ['فِي bermaksud', ['di dalam', 'di atas', 'ke', 'dari'], ''],
+    ['"Di bawah meja" ialah', ['تَحْتَ الْمَكْتَبِ', 'فَوْقَ الْمَكْتَبِ', 'خَلْفَ الْمَكْتَبِ', 'أَمَامَ الْمَكْتَبِ'], ''],
+    ['Kata nama selepas huruf jar berbaris', ['bawah (majrur)', 'atas (mansub)', 'depan (marfu\')', 'mati (sukun)'], ''],
+    ['خَلْفَ bermaksud', ['di belakang', 'di hadapan', 'di antara', 'di sebelah'], ''],
+    ['Ayat yang betul ialah', ['ذَهَبْتُ إِلَى الْمَدْرَسَةِ', 'ذَهَبْتُ إِلَى الْمَدْرَسَةُ', 'ذَهَبْتُ إِلَى الْمَدْرَسَةَ', 'ذَهَبْتُ فِي الْمَدْرَسَةُ'], 'إِلَى + majrur.', 1],
+    ['"Kucing di antara kerusi dan meja" ialah', ['الْقِطُّ بَيْنَ الْكُرْسِيِّ وَالْمَكْتَبِ', 'الْقِطُّ فَوْقَ الْكُرْسِيِّ', 'الْقِطُّ تَحْتَ الْمَكْتَبِ', 'الْقِطُّ أَمَامَ الْبَابِ'], '', 1]
+  ]]
+]
+});

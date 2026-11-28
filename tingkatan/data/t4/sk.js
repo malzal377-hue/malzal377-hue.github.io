@@ -93,3 +93,26 @@ GT.add(4, 'sk', [
   ['Pengguna buta warna tidak dapat membezakan mesej ralat merah dan hijau. Penambahbaikan terbaik ialah', ['tambah ikon dan teks selain warna', 'gunakan warna lebih terang', 'buang mesej', 'tambah bunyi sahaja'], '', 1]
 ]]
 ]);
+GT.more(4, 'sk', {
+0: [{d: 'flow', cap: 'Kitaran hayat pembangunan sistem (SDLC)', items: ['Analisis', 'Reka bentuk', 'Pelaksanaan (kod)', 'Pengujian', 'Penyelenggaraan']}],
+1: [{d: 'table', cap: 'Keutamaan operator (tinggi → rendah)', h: ['Tahap', 'Operator'], r: [['1', '( )'], ['2', '**'], ['3', '* / // %'], ['4', '+ −'], ['5', '== != < > <= >='], ['6', 'not'], ['7', 'and'], ['8', 'or']]}],
+2: [{d: 'flow', v: 1, cap: 'Struktur kawalan pilihan bersarang (gred)', items: [['markah ≥ 80?', 'A'], ['markah ≥ 60?', 'B'], ['markah ≥ 40?', 'C'], ['lain', 'D']]}],
+4: [{d: 'table', cap: 'Jadual MURID (kunci primer: ID)', h: ['ID', 'Nama', 'KodKelas (kunci asing)'], r: [['101', 'Aiman', 'K4A'], ['102', 'Bella', 'K4B']]}, {d: 'table', cap: 'Jadual KELAS', h: ['KodKelas (kunci primer)', 'Guru'], r: [['K4A', 'Pn. Siti'], ['K4B', 'En. Raj']]}],
+5: [{d: 'icons', cap: 'Prinsip reka bentuk antara muka', items: [['🔁', 'Konsisten'], ['👁️', 'Kebolehlihatan'], ['💬', 'Maklum balas'], ['↩️', 'Boleh buat asal'], ['♿', 'Kebolehcapaian']]}],
+add: [
+  ['Algoritma Isihan dan Carian dalam Python', [
+    {d: 'box', t: 'Isihan buih (bubble sort)', b: ['for i in range(len(a) - 1):', '    for j in range(len(a) - 1 - i):', '        if a[j] > a[j + 1]:', '            a[j], a[j + 1] = a[j + 1], a[j]']},
+    {d: 'table', cap: 'Surih isihan buih [5, 3, 8, 1]', h: ['Laluan', 'Senarai'], r: [['Mula', '5, 3, 8, 1'], ['1', '3, 5, 1, 8'], ['2', '3, 1, 5, 8'], ['3', '1, 3, 5, 8']]},
+    {d: 'box', t: 'Carian perduaan', b: ['rendah, tinggi = 0, len(a) - 1', 'while rendah <= tinggi:', '    tengah = (rendah + tinggi) // 2', '    if a[tengah] == x: return tengah', '    elif a[tengah] < x: rendah = tengah + 1', '    else: tinggi = tengah - 1']},
+    {d: 'line', cap: 'Pertumbuhan bilangan langkah', xl: 'n (saiz data)', yl: 'Langkah', xr: [0, 64], yr: [0, 70], series: [{n: 'Linear (n)', p: [[0, 0], [16, 16], [32, 32], [64, 64]]}, {n: 'Perduaan (log₂ n)', p: [[1, 0], [16, 4], [32, 5], [64, 6]]}]},
+    '💡 Carian perduaan jauh lebih pantas untuk data besar, tetapi data mesti diisih.'
+  ], [
+    ['Isihan buih membandingkan', ['pasangan unsur bersebelahan', 'unsur pertama dan terakhir sahaja', 'unsur rawak', 'unsur tengah'], ''],
+    ['Selepas laluan pertama isihan buih menaik, unsur terbesar berada di', ['hujung senarai', 'awal senarai', 'tengah', 'tidak berubah'], ''],
+    ['Carian perduaan memerlukan senarai yang', ['diisih', 'pendek sahaja', 'tidak diisih', 'kosong'], ''],
+    ['(0 + 9) // 2 bersamaan', ['4', '4.5', '5', '9'], ''],
+    ['Bilangan maksimum langkah carian perduaan untuk 64 data ialah lebih kurang', ['6 hingga 7', '64', '32', '1'], 'log₂ 64 = 6.', 1],
+    ['Senarai [2, 4, 6, 8, 10]: carian perduaan untuk 8 akan memeriksa unsur', ['6 kemudian 8', '2, 4, 6, 8', '10 kemudian 8', '8 sahaja'], 'tengah = indeks 2 (6), kemudian indeks 3 (8).', 1]
+  ]]
+]
+});

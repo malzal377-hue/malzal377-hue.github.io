@@ -76,3 +76,24 @@ GT.add(4, 'pi', [
   ['Pelajar sering bertangguh menyiapkan tugasan. Cara terbaik mengurus diri ialah', ['menyusun jadual dan menyiapkan tugasan mengikut keutamaan', 'menunggu saat akhir', 'meminta rakan siapkan', 'mengabaikan tugasan'], '', 1]
 ]]
 ]);
+GT.more(4, 'pi', {
+1: [{d: 'table', cap: 'Perkara yang merosakkan akidah', h: ['Perkara', 'Maksud', 'Contoh'], r: [['Syirik', 'menyekutukan Allah', 'menyembah berhala, tangkal'], ['Khurafat', 'kepercayaan karut', 'percaya burung hantu bawa sial'], ['Tahyul', 'cerita tanpa asas', 'kuasa batu ajaib'], ['Murtad', 'keluar dari Islam', 'menghina ajaran Islam']]}],
+3: [{d: 'timeline', cap: 'Khulafa\' al-Rasyidin', items: [['632–634 M', 'Abu Bakar as-Siddiq: perang riddah, pengumpulan al-Quran'], ['634–644 M', 'Umar al-Khattab: kalendar Hijrah, Baitulmal'], ['644–656 M', 'Uthman bin Affan: mushaf Uthmani'], ['656–661 M', 'Ali bin Abi Talib: ilmu & keadilan']]}],
+add: [
+  ['Pengurusan Harta: Wakaf dan Faraid', [
+    '**Wakaf**: menahan harta untuk kegunaan umum kerana Allah; pahala berterusan.',
+    {d: 'icons', cap: 'Contoh wakaf', items: [['🕌', 'Masjid'], ['🏫', 'Sekolah'], ['🏥', 'Hospital'], ['📚', 'Al-Quran'], ['💧', 'Telaga']]},
+    '**Faraid**: pembahagian harta pusaka mengikut hukum syarak (an-Nisa\' 11–12).',
+    {d: 'table', cap: 'Bahagian asas faraid', h: ['Waris', 'Bahagian'], r: [['Isteri (ada anak)', '1/8'], ['Isteri (tiada anak)', '1/4'], ['Suami (ada anak)', '1/4'], ['Suami (tiada anak)', '1/2'], ['Anak lelaki : perempuan', '2 : 1 (asabah)']]},
+    {d: 'flow', cap: 'Urutan urusan harta si mati', items: ['Kos pengebumian', 'Bayar hutang', 'Laksana wasiat (≤ 1/3)', 'Bahagi faraid']},
+    '💡 Wasiat tidak boleh melebihi 1/3 harta dan tidak untuk waris yang menerima faraid.'
+  ], [
+    ['Had maksimum wasiat ialah', ['1/3 harta', '1/2 harta', 'seluruh harta', '1/8 harta'], ''],
+    ['Bahagian isteri jika si mati mempunyai anak ialah', ['1/8', '1/4', '1/2', '1/3'], ''],
+    ['Perkara pertama diselesaikan daripada harta si mati ialah', ['kos pengebumian', 'faraid', 'wasiat', 'sedekah'], ''],
+    ['Nisbah bahagian anak lelaki kepada anak perempuan ialah', ['2 : 1', '1 : 1', '1 : 2', '3 : 1'], ''],
+    ['Harta asabah RM90 000 dibahagi kepada seorang anak lelaki dan seorang anak perempuan. Anak lelaki mendapat', ['RM60 000', 'RM45 000', 'RM30 000', 'RM90 000'], '2 bahagian daripada 3.', 1],
+    ['Mewakafkan tanah untuk sekolah memberi kesan kepada masyarakat kerana', ['manfaat pendidikan berterusan dan pahala jariah', 'tanah menjadi milik peribadi', 'harga tanah naik', 'mengurangkan ilmu'], '', 1]
+  ]]
+]
+});

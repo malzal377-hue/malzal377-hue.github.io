@@ -63,3 +63,23 @@ GT.add(4, 'ss', [
   ['Pelari maraton kehilangan 3 kg peluh semasa latihan. Kesan dan tindakan yang betul ialah', ['prestasi terjejas; perlu minum air dan elektrolit secukupnya', 'prestasi meningkat; tidak perlu minum', 'tiada kesan', 'perlu makan garam sahaja'], '', 1]
 ]]
 ]);
+GT.more(4, 'ss', {
+0: [{d: 'table', cap: 'Jenis otot', h: ['Otot', 'Kawalan', 'Lokasi'], r: [['Rangka', 'sedar', 'melekat pada tulang'], ['Licin', 'luar kawal', 'salur darah, usus'], ['Kardium', 'luar kawal', 'jantung']]}, {d: 'icons', cap: 'Jenis sendi', items: [['🚪', 'Engsel', 'siku, lutut'], ['⚽', 'Lesung', 'bahu, pinggul'], ['🔄', 'Pelsi', 'leher (atlas–paksi)'], ['↔️', 'Gelincir', 'pergelangan']]}],
+1: [{d: 'line', cap: 'Kadar nadi semasa dan selepas senaman', xl: 'Minit', yl: 'dpm', xr: [0, 20], yr: [60, 180], series: [{n: 'Atlet', p: [[0, 60], [5, 140], [10, 150], [12, 100], [15, 75], [20, 62]]}, {n: 'Bukan atlet', p: [[0, 80], [5, 165], [10, 175], [12, 150], [15, 120], [20, 95]]}]}],
+2: [{d: 'table', cap: 'Hukum gerakan Newton dalam sukan', h: ['Hukum', 'Contoh'], r: [['I: Inersia', 'bola kekal pegun hingga ditendang'], ['II: F = ma', 'tendangan kuat → pecutan bola besar'], ['III: Tindakan–tindak balas', 'pelari menolak blok permulaan']]}, {d: 'table', cap: 'Kelas tuas dalam badan', h: ['Kelas', 'Susunan', 'Contoh'], r: [['1', 'Daya–Fulkrum–Beban', 'mengangguk kepala'], ['2', 'Fulkrum–Beban–Daya', 'berjengket'], ['3', 'Fulkrum–Daya–Beban', 'bengkok siku (biseps)']]}],
+add: [
+  ['Kecederaan Sukan dan Pemulihan', [
+    {d: 'table', cap: 'Jenis kecederaan', h: ['Jenis', 'Contoh', 'Punca'], r: [['Akut', 'terseliuh buku lali, patah tulang', 'hentaman/kemalangan'], ['Kronik (guna berlebihan)', 'tennis elbow, shin splints', 'gerakan berulang'], ['Tisu lembut', 'koyak otot hamstring', 'tiada memanaskan badan']]},
+    {d: 'box', t: 'PRICE', b: ['P – Protect (lindung)', 'R – Rest (rehat)', 'I – Ice (ais 15–20 min)', 'C – Compression (balut)', 'E – Elevation (tinggikan)']},
+    {d: 'flow', cap: 'Fasa pemulihan', items: ['Akut (0–72 jam): PRICE', 'Pemulihan: julat gerakan', 'Penguatan otot', 'Latihan khusus sukan', 'Kembali bertanding']},
+    '💡 Elakkan HARM dalam 72 jam pertama: Heat, Alcohol, Running, Massage.'
+  ], [
+    ['Kecederaan akibat gerakan berulang ialah jenis', ['kronik', 'akut', 'kongenital', 'jangkitan'], ''],
+    ['Huruf "C" dalam PRICE bermaksud', ['compression', 'cold', 'cardio', 'care'], ''],
+    ['Tempoh tuaman ais yang disyorkan ialah', ['15–20 minit', '2 jam', '1 minit', 'semalaman'], ''],
+    ['Tuas kelas 3 dalam badan contohnya', ['bengkok siku', 'berjengket', 'mengangguk', 'menendang'], ''],
+    ['Berdasarkan graf, atlet mempunyai kadar pemulihan nadi lebih cepat kerana', ['sistem kardiovaskular lebih cekap', 'jantung lebih kecil', 'kurang oksigen', 'tidak berpeluh'], '', 1],
+    ['Pemain terseliuh buku lali dan ingin terus bermain. Nasihat terbaik ialah', ['berhenti dan laksanakan PRICE', 'urut kuat dan teruskan', 'tuam panas segera', 'berlari untuk menguji'], '', 1]
+  ]]
+]
+});

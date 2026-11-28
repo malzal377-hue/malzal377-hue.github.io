@@ -59,3 +59,22 @@ GT.add(4, 'ti', [
   ['Faktor utama kegemilangan ilmu dalam tamadun Islam ialah', ['galakan menuntut ilmu dalam al-Quran dan sokongan pemerintah', 'kekayaan semata-mata', 'menolak ilmu luar', 'peperangan'], '', 1]
 ]]
 ]);
+GT.more(4, 'ti', {
+0: [{d: 'icons', cap: 'Islam sebagai al-Din (cara hidup)', items: [['☝️', 'Akidah'], ['📜', 'Syariah'], ['🌸', 'Akhlak']]}],
+3: [{d: 'timeline', cap: 'Tamadun Islam', items: [['622 M', 'Negara Madinah'], ['661–750 M', 'Kerajaan Umayyah (Damsyik)'], ['750–1258 M', 'Abbasiyah — Baitul Hikmah, Baghdad'], ['711–1492 M', 'Andalusia (Sepanyol)'], ['1299–1924 M', 'Uthmaniyah (Turki)']]}, {d: 'table', cap: 'Sarjana Islam', h: ['Tokoh', 'Bidang'], r: [['Ibnu Sina', 'perubatan (al-Qanun)'], ['Al-Khawarizmi', 'algebra'], ['Ibnu Khaldun', 'sosiologi (Muqaddimah)'], ['Al-Biruni', 'astronomi'], ['Ibnu al-Haytham', 'optik']]}],
+add: [
+  ['Sistem Ekonomi dan Politik Islam', [
+    {d: 'table', cap: 'Prinsip ekonomi Islam', h: ['Prinsip', 'Penerangan'], r: [['Harta milik Allah', 'manusia sebagai pemegang amanah'], ['Larangan riba', 'tiada faedah atas pinjaman'], ['Zakat', 'agihan semula kekayaan'], ['Larangan gharar & maisir', 'tiada ketidakpastian & perjudian'], ['Keadilan', 'harga adil, tiada penindasan']]},
+    {d: 'icons', cap: 'Prinsip politik Islam', items: [['🤝', 'Syura', 'musyawarah'], ['⚖️', 'Keadilan'], ['🗳️', 'Amanah kepimpinan'], ['🕊️', 'Kebebasan bersyarat']]},
+    {d: 'flow', cap: 'Institusi Islam di Malaysia', items: ['Bank Islam (1983)', 'Lembaga Tabung Haji', 'Takaful', 'Pusat zakat negeri']},
+    '💡 Lembaga Tabung Haji (1963) ialah institusi simpanan haji pertama seumpamanya di dunia.'
+  ], [
+    ['Prinsip musyawarah dalam politik Islam dipanggil', ['syura', 'zakat', 'wakaf', 'jihad'], ''],
+    ['Bank Islam pertama Malaysia ditubuhkan pada tahun', ['1983', '1957', '2000', '1963'], ''],
+    ['Maisir bermaksud', ['perjudian', 'riba', 'zakat', 'sewaan'], ''],
+    ['Sarjana yang memperkenalkan algebra ialah', ['al-Khawarizmi', 'Ibnu Sina', 'Ibnu Khaldun', 'al-Biruni'], ''],
+    ['Zakat membantu mengurangkan jurang ekonomi kerana', ['harta diagihkan daripada golongan berada kepada asnaf', 'semua orang membayar sama', 'zakat disimpan selama-lamanya', 'zakat dibayar kepada orang kaya'], '', 1],
+    ['Takaful berbeza daripada insurans konvensional kerana', ['berasaskan tolong-menolong tanpa riba dan gharar', 'tiada caruman', 'hanya untuk kereta', 'tidak memberi perlindungan'], '', 1]
+  ]]
+]
+});

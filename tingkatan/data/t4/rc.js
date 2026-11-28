@@ -59,3 +59,22 @@ GT.add(4, 'rc', [
   ['Pencipta tidak mempunyai modal untuk mengeluarkan produk secara besar-besaran. Strategi pengkomersialan sesuai ialah', ['melesenkan paten kepada syarikat pengeluar', 'membuang ciptaan', 'memberi percuma kepada pesaing', 'menunggu 20 tahun'], '', 1]
 ]]
 ]);
+GT.more(4, 'rc', {
+1: [{d: 'flow', cap: 'Proses reka cipta', items: ['Kenal pasti masalah', 'Kajian & idea', 'Lakaran & pilih idea', 'Model / prototaip', 'Uji & nilai', 'Pembentangan']}, {d: 'table', cap: 'Matriks penilaian idea (skor 1–5)', h: ['Kriteria', 'Idea A', 'Idea B', 'Idea C'], r: [['Fungsi', '4', '5', '3'], ['Kos', '3', '4', '5'], ['Keselamatan', '5', '4', '3'], ['Estetik', '3', '4', '4'], ['**Jumlah**', '15', '**17**', '15']]}],
+3: [{d: 'table', cap: 'Jenis harta intelek', h: ['Jenis', 'Melindungi', 'Tempoh'], r: [['Paten', 'ciptaan baharu', '20 tahun'], ['Cap dagangan', 'logo, jenama', '10 tahun (boleh diperbaharui)'], ['Hak cipta', 'karya seni, buku, perisian', 'hayat + 50 tahun'], ['Reka bentuk perindustrian', 'rupa produk', 'sehingga 25 tahun']]}],
+add: [
+  ['Kreativiti dan Teknik Penjanaan Idea', [
+    {d: 'box', t: 'Teknik SCAMPER', b: ['S – Substitute (ganti)', 'C – Combine (gabung)', 'A – Adapt (suai)', 'M – Modify (ubah suai)', 'P – Put to other use (guna lain)', 'E – Eliminate (buang)', 'R – Reverse (songsang)']},
+    {d: 'table', cap: 'Contoh SCAMPER', h: ['Teknik', 'Produk asal', 'Idea baharu'], r: [['Combine', 'pen + lampu', 'pen berlampu'], ['Substitute', 'beg plastik', 'beg kanji terurai'], ['Eliminate', 'fon kepala berwayar', 'fon kepala tanpa wayar'], ['Put to other use', 'botol plastik', 'pasu pokok']]},
+    {d: 'icons', cap: 'Teknik lain', items: [['🧠', 'Sumbang saran'], ['🗺️', 'Peta minda'], ['🔗', 'Analogi'], ['🎲', 'Rangsangan rawak']]},
+    '💡 Sumbang saran: kuantiti dahulu, kritikan kemudian.'
+  ], [
+    ['Paten melindungi ciptaan selama', ['20 tahun', '5 tahun', '100 tahun', 'selama-lamanya'], ''],
+    ['Menggabungkan telefon dan kamera ialah teknik SCAMPER', ['Combine', 'Eliminate', 'Reverse', 'Adapt'], ''],
+    ['Peraturan sumbang saran ialah', ['jangan kritik idea semasa sesi', 'kritik setiap idea segera', 'satu idea sahaja', 'hanya ketua bercakap'], ''],
+    ['Logo syarikat dilindungi oleh', ['cap dagangan', 'paten', 'hak cipta', 'rahsia dagangan'], ''],
+    ['Berdasarkan matriks penilaian, idea yang patut dipilih ialah', ['Idea B', 'Idea A', 'Idea C', 'semua sama'], 'Jumlah tertinggi 17.', 1],
+    ['Mengubah botol plastik terpakai menjadi penyiram pokok automatik ialah teknik', ['Put to other use', 'Eliminate', 'Reverse', 'Substitute'], '', 1]
+  ]]
+]
+});

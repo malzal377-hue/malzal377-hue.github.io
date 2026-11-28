@@ -60,3 +60,22 @@ GT.add(4, 'pjk', [
   ['Rakan menunjukkan tanda kemurungan berpanjangan. Tindakan paling membantu ialah', ['mendengar tanpa menghakimi dan menggalakkan mendapatkan bantuan profesional', 'mengabaikannya', 'mengejeknya', 'menyebarkan masalahnya'], '', 1]
 ]]
 ]);
+GT.more(4, 'pjk', {
+0: [{d: 'table', cap: 'Prinsip latihan', h: ['Prinsip', 'Maksud'], r: [['Lebihan beban', 'tambah beban secara progresif'], ['Kekhususan', 'latihan mengikut sukan'], ['Kebolehbalikan', 'kecergasan hilang jika berhenti'], ['Individu', 'ikut keupayaan sendiri'], ['Rehat & pemulihan', 'beri masa otot pulih']]}],
+1: [{d: 'bar', cap: 'Sumber tenaga mengikut tempoh aktiviti', unit: 'saat', data: [['ATP-PC (pecut 100 m)', 10], ['Asid laktik (400 m)', 90], ['Aerobik (maraton)', 600]]}],
+add: [
+  ['Analisis Prestasi dan Penetapan Matlamat Sukan', [
+    {d: 'box', t: 'Matlamat SMART', b: ['S – Spesifik: kurangkan masa larian 2.4 km', 'M – Boleh diukur: dari 14:00 ke 12:30', 'A – Boleh dicapai', 'R – Realistik', 'T – Bertempoh: dalam 8 minggu']},
+    {d: 'line', cap: 'Rekod masa larian 2.4 km', xl: 'Minggu', yl: 'Masa (minit)', xr: [0, 8], yr: [12, 15], series: [{n: 'Masa', p: [[0, 14], [2, 13.6], [4, 13.2], [6, 12.8], [8, 12.5]]}]},
+    {d: 'table', cap: 'Kaedah analisis prestasi', h: ['Kaedah', 'Contoh'], r: [['Rakaman video', 'analisis teknik servis badminton'], ['Statistik permainan', 'peratus jaringan bola jaring'], ['Ujian kecergasan', 'SEGAK, ujian bleep'], ['Jurnal latihan', 'catatan harian']]},
+    '💡 Semak kemajuan setiap 2 minggu dan ubah suai program jika perlu.'
+  ], [
+    ['Huruf "M" dalam SMART bermaksud', ['boleh diukur', 'motivasi', 'maksimum', 'mudah'], ''],
+    ['Matlamat "Saya mahu menjadi lebih cergas" lemah kerana', ['tidak spesifik dan tidak boleh diukur', 'terlalu spesifik', 'ada tempoh', 'realistik'], ''],
+    ['Kaedah terbaik menganalisis teknik pukulan ialah', ['rakaman video', 'menimbang badan', 'mengukur tinggi', 'membaca buku resipi'], ''],
+    ['Sistem tenaga utama untuk pecut 100 m ialah', ['ATP-PC', 'aerobik', 'asid laktik', 'lemak'], ''],
+    ['Berdasarkan graf, purata penambahbaikan seminggu ialah lebih kurang', ['0.19 minit', '1.5 minit', '0.5 minit', '2 minit'], '1.5 ÷ 8.', 1],
+    ['Masa larian tidak bertambah baik selama 4 minggu. Tindakan paling sesuai ialah', ['menilai semula program dan menambah intensiti secara progresif', 'berhenti berlatih', 'berlatih tanpa rehat', 'menukar matlamat kepada mustahil'], '', 1]
+  ]]
+]
+});

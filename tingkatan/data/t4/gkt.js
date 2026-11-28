@@ -62,3 +62,24 @@ GT.add(4, 'gkt', [
   ['Lukisan oblik kavalier sebuah kotak panjang kelihatan terlalu dalam dan herot. Cadangan terbaik ialah', ['menggunakan oblik kabinet (kedalaman ½)', 'menambah warna', 'menggunakan sudut 90°', 'membuang dimensi'], '', 1]
 ]]
 ]);
+GT.more(4, 'gkt', {
+0: [{d: 'table', cap: 'Jenis garisan (MS ISO 128)', h: ['Garisan', 'Rupa', 'Kegunaan'], r: [['Tebal penuh', '━━━', 'garis luar nampak'], ['Nipis penuh', '───', 'dimensi, unjuran, arsir'], ['Putus-putus', '‒ ‒ ‒', 'garis tersembunyi'], ['Rantai nipis', '─ · ─', 'garis tengah'], ['Rantai tebal hujung', '━ · ━', 'satah keratan']]}, {d: 'table', cap: 'Saiz kertas siri A', h: ['Saiz', 'mm'], r: [['A4', '210 × 297'], ['A3', '297 × 420'], ['A2', '420 × 594'], ['A1', '594 × 841'], ['A0', '841 × 1189']]}],
+2: [{d: 'venn', cap: 'Unjuran sudut pertama vs ketiga', a: 'Sudut pertama', b: 'Sudut ketiga', ao: 'Pandangan sisi kiri di kanan; Eropah', ab: 'Pandangan depan, atas, sisi', bo: 'Pandangan atas di atas; Amerika'}],
+3: [{d: 'table', cap: 'Lukisan bergambar', h: ['Jenis', 'Sudut paksi', 'Ciri'], r: [['Isometri', '30° / 30°', 'tiga paksi sama skala'], ['Oblik', '0° / 45°', 'muka depan sebenar'], ['Perspektif', 'titik lenyap', 'paling realistik']]}],
+add: [
+  ['Pendimensian dan Lukisan Kerja', [
+    'Pendimensian memberi maklumat saiz sebenar objek dalam milimeter.',
+    {d: 'table', cap: 'Elemen dimensi', h: ['Elemen', 'Fungsi'], r: [['Garisan dimensi', 'menunjukkan ukuran, berhujung anak panah'], ['Garisan unjuran', 'dari objek, celah 1–2 mm'], ['Angka dimensi', 'di atas garisan dimensi'], ['Simbol Ø', 'diameter'], ['Simbol R', 'jejari']]},
+    {d: 'icons', cap: 'Kaedah pendimensian', items: [['➡️', 'Rantai', 'dimensi bersambung'], ['📍', 'Selari', 'dari satu garisan datum'], ['🔀', 'Gabungan', 'rantai + selari']]},
+    {d: 'box', t: 'Lukisan kerja', b: ['Lukisan pemasangan — tunjuk cara komponen dicantum', 'Lukisan butiran — setiap komponen dengan dimensi', 'Senarai bahagian — no., nama, bahan, kuantiti', 'Petak tajuk — nama, skala, unjuran, tarikh']},
+    '💡 Elakkan dimensi berulang dan jangan dimensikan garis tersembunyi.'
+  ], [
+    ['Simbol Ø menunjukkan', ['diameter', 'jejari', 'sudut', 'panjang'], ''],
+    ['Unit piawai dimensi dalam lukisan teknikal ialah', ['milimeter', 'meter', 'inci', 'sentimeter'], ''],
+    ['Kaedah pendimensian dari satu garisan rujukan ialah', ['selari', 'rantai', 'rawak', 'oblik'], ''],
+    ['Maklumat skala dan jenis unjuran dicatat dalam', ['petak tajuk', 'senarai bahagian', 'garisan unjuran', 'arsir'], ''],
+    ['Pengeluar mendapati komponen tidak muat dicantum walaupun ikut lukisan. Punca paling mungkin ialah', ['ralat terkumpul akibat pendimensian rantai yang panjang', 'warna kertas', 'saiz kertas A3', 'pensel 2B'], '', 1],
+    ['Lukisan yang paling sesuai untuk menunjukkan kepada pekerja cara memasang meja ialah', ['lukisan pemasangan', 'lukisan butiran satu komponen', 'lakaran bebas', 'carta pai'], '', 1]
+  ]]
+]
+});

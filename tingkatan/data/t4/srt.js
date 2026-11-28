@@ -62,3 +62,23 @@ GT.add(4, 'srt', [
   ['Ruang tamu kecil kelihatan sempit. Cadangan reka bentuk dalaman terbaik ialah', ['warna cerah dan cermin untuk ilusi ruang', 'warna gelap dan perabot besar', 'menutup tingkap', 'menambah banyak hiasan'], '', 1]
 ]]
 ]);
+GT.more(4, 'srt', {
+0: [{d: 'pie', cap: 'Pinggan Sihat Malaysia', data: [['Sayur & buah', 50], ['Bijirin', 25], ['Protein', 25]]}, {d: 'table', cap: 'Nilai tenaga makronutrien', h: ['Nutrien', 'kcal per gram'], r: [['Karbohidrat', '4'], ['Protein', '4'], ['Lemak', '9']]}],
+1: [{d: 'line', cap: 'Zon bahaya suhu makanan', xl: 'Suhu (°C)', yl: 'Pertumbuhan bakteria', xr: [0, 80], yr: [0, 10], series: [{n: 'Bakteria', p: [[0, 0], [5, 1], [20, 6], [37, 10], [50, 5], [63, 1], [75, 0]]}]}, {d: 'box', t: 'Zon bahaya: 5°C – 60°C', b: ['Simpan sejuk < 5°C', 'Simpan panas > 60°C', 'Jangan biar makanan > 2 jam pada suhu bilik']}],
+2: [{d: 'table', cap: 'Jenis jahitan', h: ['Jahitan', 'Kegunaan'], r: [['Jelujur', 'sementara'], ['Mesin', 'kekal, kuat'], ['Sembat', 'kelim'], ['Lilit kemas', 'tepi kain']]}],
+add: [
+  ['Pengurusan Kewangan Keluarga', [
+    {d: 'pie', cap: 'Contoh belanjawan keluarga pendapatan RM4000', data: [['Makanan', 25], ['Rumah', 30], ['Pengangkutan', 15], ['Pendidikan', 10], ['Simpanan', 15], ['Lain-lain', 5]]},
+    {d: 'table', cap: 'Contoh perbelanjaan bulanan', h: ['Perkara', 'RM'], r: [['Sewa / ansuran rumah', '1200'], ['Makanan', '1000'], ['Pengangkutan', '600'], ['Pendidikan anak', '400'], ['Simpanan', '600'], ['Lain-lain', '200'], ['**Jumlah**', '**4000**']]},
+    {d: 'icons', cap: 'Tips berjimat', items: [['📝', 'Senarai beli-belah'], ['🍱', 'Masak di rumah'], ['💡', 'Jimat elektrik'], ['🏷️', 'Banding harga']]},
+    '💡 Simpanan kecemasan disyorkan sekurang-kurangnya 3–6 bulan perbelanjaan.'
+  ], [
+    ['Simpanan kecemasan yang disyorkan ialah', ['3–6 bulan perbelanjaan', '1 minggu', '1 hari', 'tiada'], ''],
+    ['Berdasarkan carta, peratus terbesar belanjawan ialah', ['rumah', 'makanan', 'pendidikan', 'lain-lain'], ''],
+    ['Cara berjimat ketika membeli-belah ialah', ['membuat senarai beli-belah', 'membeli ikut perasaan', 'membeli semasa lapar', 'tidak banding harga'], ''],
+    ['Zon bahaya suhu makanan ialah', ['5°C – 60°C', '0°C – 5°C', '60°C – 100°C', '−18°C – 0°C'], ''],
+    ['Jika perbelanjaan bulanan RM3400, simpanan kecemasan 6 bulan ialah', ['RM20 400', 'RM3 400', 'RM6 000', 'RM17 000'], '3400 × 6.', 1],
+    ['Keluarga sering kehabisan wang pada akhir bulan. Langkah pertama terbaik ialah', ['merekod dan menganalisis perbelanjaan', 'mengambil pinjaman', 'menggunakan kad kredit lebih', 'berhenti menabung'], '', 1]
+  ]]
+]
+});

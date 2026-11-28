@@ -61,3 +61,25 @@ GT.add(4, 'pt', [
   ['Sistem siram automatik berasaskan penderia lembapan tanah memberi kelebihan', ['jimat air dan tenaga kerja', 'menambah penggunaan air', 'merosakkan tanaman', 'memerlukan siraman manual'], '', 1]
 ]]
 ]);
+GT.more(4, 'pt', {
+0: [{d: 'pie', cap: 'Komposisi tanah lom (ideal)', data: [['Mineral', 45], ['Udara', 25], ['Air', 25], ['Bahan organik', 5]]}, {d: 'table', cap: 'Jenis tanih', h: ['Tanih', 'Saiz zarah', 'Ciri'], r: [['Pasir', 'besar', 'saliran baik, kurang nutrien'], ['Liat', 'halus', 'tahan air, liat apabila basah'], ['Lom', 'campuran', 'paling sesuai untuk tanaman'], ['Gambut', 'organik', 'berasid, mudah terbakar']]}],
+1: [{d: 'table', cap: 'Unsur nutrien utama', h: ['Unsur', 'Fungsi', 'Tanda kekurangan'], r: [['N (nitrogen)', 'pertumbuhan daun', 'daun kuning'], ['P (fosforus)', 'akar & bunga', 'daun ungu'], ['K (kalium)', 'buah & ketahanan', 'tepi daun perang']]}],
+2: [{d: 'table', cap: 'Ternakan di Malaysia', h: ['Ternakan', 'Produk', 'Baka contoh'], r: [['Ayam pedaging', 'daging', 'Cobb, Ross'], ['Ayam penelur', 'telur', 'Lohmann'], ['Lembu', 'daging, susu', 'Kedah-Kelantan, Friesian'], ['Kambing', 'daging, susu', 'Boer, Saanen'], ['Ikan', 'akuakultur', 'tilapia, keli']]}],
+3: [{d: 'flow', cap: 'Sistem fertigasi', items: ['Tangki baja A & B', 'Pam', 'Paip utama', 'Penitis', 'Akar tanaman']}],
+add: [
+  ['Pertanian Lestari dan Kawalan Perosak Bersepadu', [
+    '**Pertanian lestari**: memenuhi keperluan makanan tanpa menjejaskan alam sekitar dan generasi akan datang.',
+    {d: 'icons', cap: 'Amalan lestari', items: [['🔄', 'Giliran tanaman'], ['🍂', 'Baja organik & kompos'], ['💧', 'Penjimatan air'], ['🐞', 'Kawalan biologi']]},
+    {d: 'table', cap: 'Kawalan Perosak Bersepadu (IPM)', h: ['Kaedah', 'Contoh'], r: [['Kultur', 'giliran tanaman, sanitasi ladang'], ['Biologi', 'burung hantu untuk tikus sawit'], ['Fizikal', 'perangkap, jaring'], ['Kimia (pilihan terakhir)', 'racun perosak bersasar']]},
+    {d: 'box', t: 'Ambang ekonomi', b: ['Racun hanya digunakan apabila populasi perosak melebihi paras kerosakan ekonomi', 'Mengurangkan kos & pencemaran']},
+    '💡 Burung hantu (Tyto alba) di ladang sawit dapat mengurangkan populasi tikus dengan ketara.'
+  ], [
+    ['Contoh kawalan biologi ialah', ['burung hantu untuk mengawal tikus', 'racun kimia', 'membakar ladang', 'menebang pokok'], ''],
+    ['Tanah paling sesuai untuk tanaman ialah', ['lom', 'pasir', 'liat', 'batu kapur'], ''],
+    ['Daun kuning menunjukkan kekurangan', ['nitrogen', 'kalium', 'fosforus', 'kalsium'], ''],
+    ['Dalam IPM, racun kimia digunakan', ['sebagai pilihan terakhir', 'setiap hari', 'sebelum menanam', 'tidak pernah'], ''],
+    ['Petani mendapati serangan ulat masih di bawah ambang ekonomi. Tindakan terbaik ialah', ['terus memantau tanpa racun', 'menyembur racun maksimum', 'membakar tanaman', 'menuai awal'], '', 1],
+    ['Giliran tanaman kekacang selepas jagung memberi manfaat kerana', ['kekacang mengikat nitrogen ke dalam tanah', 'kekacang menghisap semua nutrien', 'jagung tidak perlu air', 'menambah perosak'], '', 1]
+  ]]
+]
+});

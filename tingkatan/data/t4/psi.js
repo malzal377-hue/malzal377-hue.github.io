@@ -60,3 +60,23 @@ GT.add(4, 'psi', [
   ['Tujuan utama undang-undang jinayah Islam ialah', ['menjaga keadilan dan keselamatan masyarakat', 'menakutkan rakyat semata-mata', 'mengutip wang', 'menghukum tanpa bukti'], '', 1]
 ]]
 ]);
+GT.more(4, 'psi', {
+0: [{d: 'table', cap: 'Hukum taklifi', h: ['Hukum', 'Dibuat', 'Ditinggal', 'Contoh'], r: [['Wajib', 'pahala', 'dosa', 'solat fardu'], ['Sunat', 'pahala', 'tiada dosa', 'solat dhuha'], ['Harus', 'tiada', 'tiada', 'makan nasi'], ['Makruh', 'tiada dosa', 'pahala', 'membazir air wuduk'], ['Haram', 'dosa', 'pahala', 'mencuri']]}, {d: 'flow', cap: 'Sumber hukum', items: ['Al-Quran', 'Sunnah', 'Ijmak', 'Qiyas']}],
+2: [{d: 'table', cap: 'Kontrak kewangan Islam', h: ['Kontrak', 'Maksud', 'Contoh'], r: [['Murabahah', 'jual beli + untung dipersetujui', 'pembiayaan kereta'], ['Ijarah', 'sewaan', 'sewa beli'], ['Musyarakah', 'perkongsian modal & untung', 'pembiayaan perniagaan'], ['Mudharabah', 'modal + kepakaran', 'akaun pelaburan'], ['Wadiah', 'simpanan amanah', 'akaun simpanan']]}],
+add: [
+  ['Maqasid Syariah', [
+    '**Maqasid syariah**: objektif syariat untuk menjaga kemaslahatan manusia.',
+    {d: 'icons', cap: 'Lima perkara asas (dharuriyyat)', items: [['🕌', 'Agama'], ['❤️', 'Nyawa'], ['🧠', 'Akal'], ['👪', 'Keturunan'], ['💰', 'Harta']]},
+    {d: 'table', cap: 'Contoh hukum dan maqasid', h: ['Hukum', 'Maqasid dipelihara'], r: [['Larangan arak & dadah', 'akal'], ['Qisas', 'nyawa'], ['Larangan zina, galakan nikah', 'keturunan'], ['Larangan mencuri', 'harta'], ['Kewajipan solat', 'agama']]},
+    {d: 'flow', cap: 'Tahap maslahah', items: ['Dharuriyyat (asas)', 'Hajiyyat (keperluan)', 'Tahsiniyyat (pelengkap)']},
+    '💡 Rukhsah (keringanan) seperti qasar solat termasuk tahap hajiyyat.'
+  ], [
+    ['Larangan meminum arak bertujuan memelihara', ['akal', 'harta', 'keturunan', 'nyawa'], ''],
+    ['Bilangan perkara asas dharuriyyat ialah', ['5', '3', '7', '4'], ''],
+    ['Rukhsah solat qasar termasuk tahap', ['hajiyyat', 'dharuriyyat', 'tahsiniyyat', 'makruh'], ''],
+    ['Akaun simpanan berasaskan amanah menggunakan kontrak', ['wadiah', 'ijarah', 'murabahah', 'musyarakah'], ''],
+    ['Kerajaan mewajibkan topi keledar untuk penunggang motosikal. Maqasid yang dipelihara ialah', ['nyawa', 'harta', 'agama', 'keturunan'], '', 1],
+    ['Undang-undang anti-penipuan dalam talian selaras dengan maqasid', ['memelihara harta', 'memelihara akal sahaja', 'memelihara keturunan', 'tiada kaitan'], '', 1]
+  ]]
+]
+});

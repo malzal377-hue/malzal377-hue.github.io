@@ -58,3 +58,21 @@ GT.add(4, 'psv', [
   ['Penilaian karya yang paling objektif ialah', ['berdasarkan kriteria seperti teknik, gubahan dan mesej', 'berdasarkan harga', 'berdasarkan populariti pelukis', 'berdasarkan warna kegemaran sendiri'], '', 1]
 ]]
 ]);
+GT.more(4, 'psv', {
+0: [{d: 'timeline', cap: 'Aliran seni Barat', items: [['1400–1600', 'Renaissance (da Vinci)'], ['1870-an', 'Impresionisme (Monet)'], ['1907', 'Kubisme (Picasso)'], ['1920-an', 'Surealisme (Dalí)'], ['1950-an', 'Pop Art (Warhol)']]}, {d: 'table', cap: 'Pelukis Malaysia', h: ['Pelukis', 'Karya / sumbangan'], r: [['Abdullah Ariff', 'perintis cat air'], ['Syed Ahmad Jamal', '"Gunung Ledang"'], ['Latiff Mohidin', 'siri "Pago-Pago"'], ['Ibrahim Hussein', 'teknik printage'], ['Datuk Lat', 'kartun "Budak Kampung"']]}],
+add: [
+  ['Reka Bentuk Logo dan Identiti Korporat', [
+    {d: 'icons', cap: 'Jenis logo', items: [['🔤', 'Logotaip', 'nama sahaja'], ['🔣', 'Lambang', 'simbol sahaja'], ['🅰️', 'Monogram', 'huruf awal'], ['🛡️', 'Emblem', 'teks dalam lencana']]},
+    {d: 'table', cap: 'Psikologi warna', h: ['Warna', 'Persepsi'], r: [['Biru', 'amanah, profesional'], ['Merah', 'tenaga, semangat'], ['Hijau', 'alam, kesihatan'], ['Kuning', 'ceria, optimis'], ['Hitam', 'mewah, elegan']]},
+    {d: 'flow', cap: 'Proses mereka logo', items: ['Taklimat pelanggan', 'Kajian pesaing', 'Lakaran kecil', 'Digital (vektor)', 'Uji pelbagai saiz', 'Panduan jenama']},
+    '💡 Logo yang baik mudah, mudah diingat, sesuai dalam hitam-putih dan berskala.'
+  ], [
+    ['Logo yang menggunakan huruf awal nama syarikat ialah', ['monogram', 'logotaip', 'emblem', 'maskot'], ''],
+    ['Warna yang sering dikaitkan dengan amanah ialah', ['biru', 'merah', 'kuning', 'jingga'], ''],
+    ['Format terbaik untuk logo yang perlu diskala ialah', ['vektor', 'JPEG resolusi rendah', 'GIF', 'gambar foto'], ''],
+    ['Ciri logo yang baik ialah', ['ringkas dan mudah diingat', 'sangat terperinci', 'banyak warna', 'teks kecil panjang'], ''],
+    ['Logo klinik kesihatan paling sesuai menggunakan', ['warna hijau/biru dengan simbol ringkas', 'warna hitam dan tengkorak', 'merah terang dan api', 'banyak fon dekoratif'], '', 1],
+    ['Logo kabur apabila dicetak pada papan iklan besar. Punca paling mungkin ialah', ['logo disimpan dalam format raster resolusi rendah', 'warna terlalu sedikit', 'logo terlalu ringkas', 'menggunakan fon sans serif'], '', 1]
+  ]]
+]
+});

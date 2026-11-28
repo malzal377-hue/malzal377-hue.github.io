@@ -94,3 +94,28 @@ GT.add(4, 'ek', [
   ['Restoran makanan segera banyak berbelanja untuk iklan kerana', ['ingin membezakan produk dan menarik pelanggan dalam persaingan bermonopoli', 'mereka monopoli', 'barang homogen', 'kerajaan mewajibkan'], '', 1]
 ]]
 ]);
+GT.more(4, 'ek', {
+0: [{d: 'plot', cap: 'Keluk kemungkinan pengeluaran (KKP)', f: ['Math.sqrt(Math.max(0,100-x*x))'], x: [0, 10], y: [0, 10], n: ['KKP'], pts: [[6, 8, 'A (cekap)'], [4, 5, 'B (tidak cekap)'], [8, 9, 'C (tidak tercapai)']]}, {d: 'icons', cap: 'Masalah asas ekonomi', items: [['❓', 'Apa?', 'barang dikeluarkan'], ['⚙️', 'Bagaimana?', 'kaedah pengeluaran'], ['👥', 'Untuk siapa?', 'agihan']]}],
+1: [{d: 'plot', cap: 'Keluk permintaan: harga ↓ → kuantiti ↑', f: ['10-x', '12-x'], x: [0, 10], y: [0, 12], n: ['D₀', 'D₁ (permintaan meningkat)']}, {d: 'table', cap: 'Faktor permintaan (selain harga)', h: ['Faktor', 'Kesan jika meningkat'], r: [['Pendapatan (barang normal)', 'D beralih ke kanan'], ['Harga barang pengganti', 'D beralih ke kanan'], ['Harga barang penggenap', 'D beralih ke kiri'], ['Cita rasa', 'D beralih ke kanan'], ['Penduduk', 'D beralih ke kanan']]}],
+2: [{d: 'plot', cap: 'Keluk penawaran: harga ↑ → kuantiti ↑', f: ['x', 'x-2'], x: [0, 10], y: [0, 10], n: ['S₀', 'S₁ (penawaran meningkat)']}],
+3: [{d: 'plot', cap: 'Keseimbangan pasaran', f: ['10-x', 'x'], x: [0, 10], y: [0, 10], n: ['Permintaan', 'Penawaran'], pts: [[5, 5, 'E (P = 5, Q = 5)']]}, {d: 'table', cap: 'Kawalan harga', h: ['Jenis', 'Paras', 'Kesan'], r: [['Harga maksimum', 'di bawah keseimbangan', 'lebihan permintaan, pasaran gelap'], ['Harga minimum', 'di atas keseimbangan', 'lebihan penawaran']]}],
+4: [{d: 'table', cap: 'Contoh kos firma', h: ['Output', 'KT', 'KB', 'KJ', 'KS'], r: [['0', '100', '0', '100', '—'], ['1', '100', '50', '150', '50'], ['2', '100', '80', '180', '30'], ['3', '100', '120', '220', '40'], ['4', '100', '180', '280', '60']]}, {d: 'box', t: 'Rumus kos', b: ['KJ = KT + KB', 'KPP = KJ ÷ Q', 'KS = ΔKJ ÷ ΔQ']}],
+5: [{d: 'table', cap: 'Struktur pasaran', h: ['Ciri', 'Persaingan sempurna', 'Monopoli', 'Oligopoli', 'Persaingan bermonopoli'], r: [['Bil. firma', 'sangat ramai', 'satu', 'beberapa', 'ramai'], ['Barang', 'homogen', 'unik', 'homogen/beza', 'dibezakan'], ['Kawalan harga', 'tiada', 'tinggi', 'sederhana', 'sedikit'], ['Contoh', 'pasar sayur', 'TNB (dahulu)', 'telekomunikasi', 'restoran']]}],
+add: [
+  ['Keanjalan Permintaan dan Penawaran', [
+    '**Keanjalan harga permintaan (Ed)** mengukur tindak balas kuantiti diminta terhadap perubahan harga.',
+    {d: 'box', t: 'Rumus', b: ['Ed = % perubahan Qd ÷ % perubahan P', '% perubahan = (baharu − asal) ÷ asal × 100', 'Nilai mutlak digunakan']},
+    {d: 'table', cap: 'Jenis keanjalan', h: ['Nilai Ed', 'Jenis', 'Contoh barang'], r: [['> 1', 'anjal', 'barang mewah, banyak pengganti'], ['< 1', 'tidak anjal', 'beras, garam, ubat'], ['= 1', 'anjal satu', '—'], ['= 0', 'tidak anjal sempurna', 'insulin'], ['∞', 'anjal sempurna', 'pasaran persaingan sempurna']]},
+    {d: 'plot', cap: 'Keluk permintaan anjal vs tidak anjal', f: ['10-0.4*x', '10-2*x'], x: [0, 10], y: [0, 10], n: ['Anjal (landai)', 'Tidak anjal (curam)']},
+    'Faktor: bilangan pengganti, peratus pendapatan, keperluan vs kehendak, tempoh masa.',
+    '💡 Jika permintaan tidak anjal, kenaikan harga menambah jumlah hasil firma.'
+  ], [
+    ['Harga naik 10%, kuantiti diminta turun 20%. Ed ialah', ['2', '0.5', '20', '10'], ''],
+    ['Barang dengan permintaan tidak anjal ialah', ['beras', 'telefon mewah', 'percutian luar negara', 'jam berjenama'], ''],
+    ['Keluk permintaan anjal kelihatan', ['landai', 'curam', 'menegak', 'menaik'], ''],
+    ['Faktor yang menjadikan permintaan lebih anjal ialah', ['banyak barang pengganti', 'barang keperluan', 'harga murah', 'tiada pengganti'], ''],
+    ['Harga ubat naik daripada RM10 ke RM12, kuantiti turun dari 100 ke 95 unit. Ed ialah', ['0.25', '4', '2', '0.05'], '5% ÷ 20%.', 1],
+    ['Kerajaan mahu menambah hasil cukai tanpa banyak mengurangkan penggunaan. Barang paling sesuai dikenakan cukai ialah', ['barang berpermintaan tidak anjal seperti rokok', 'barang anjal seperti cenderamata', 'barang bebas', 'barang yang tiada permintaan'], '', 1]
+  ]]
+]
+});

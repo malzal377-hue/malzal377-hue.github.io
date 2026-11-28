@@ -60,3 +60,23 @@ GT.add(4, 'pqs', [
   ['Seseorang dimarahi rakan tetapi memilih bertenang dan memaafkan. Ini mengamalkan hadis', ['larangan marah', 'kewajipan zakat', 'puasa sunat', 'hijrah'], '', 1]
 ]]
 ]);
+GT.more(4, 'pqs', {
+0: [{d: 'timeline', cap: 'Pengumpulan al-Quran', items: [['610–632 M', 'Diturunkan beransur-ansur 23 tahun'], ['Zaman Nabi', 'Dihafaz & ditulis di pelepah, kulit, batu'], ['Abu Bakar', 'Dikumpul dalam satu mushaf (Zaid bin Thabit)'], ['Uthman', 'Disalin mushaf Uthmani, dihantar ke wilayah']]}, {d: 'bar', cap: 'Surah Makkiyah vs Madaniyah', unit: 'surah', data: [['Makkiyah', 86], ['Madaniyah', 28]]}],
+1: [{d: 'table', cap: 'Darjat hadis', h: ['Darjat', 'Ciri'], r: [['Sahih', 'sanad bersambung, perawi adil & dabit, tiada syaz & illah'], ['Hasan', 'seperti sahih tetapi kedabitan perawi kurang'], ['Daif', 'tidak cukup syarat sahih/hasan'], ['Maudhu\'', 'palsu, direka']]}],
+add: [
+  ['Ilmu Qiraat dan Rasm Uthmani', [
+    '**Qiraat**: cara bacaan al-Quran yang diriwayatkan secara mutawatir daripada Nabi SAW.',
+    {d: 'table', cap: 'Qiraat tujuh (beberapa contoh imam)', h: ['Imam', 'Kota', 'Riwayat terkenal'], r: [['Nafi\'', 'Madinah', 'Warsy, Qalun'], ['Ibnu Kathir', 'Mekah', 'al-Bazzi'], ['Abu Amr', 'Basrah', 'ad-Duri'], ['Asim', 'Kufah', 'Hafs (paling meluas, termasuk Malaysia)']]},
+    '**Rasm Uthmani**: kaedah penulisan mushaf yang ditetapkan pada zaman Saidina Uthman.',
+    {d: 'icons', cap: 'Kelebihan rasm Uthmani', items: [['📜', 'Memelihara keaslian'], ['🗣️', 'Menampung pelbagai qiraat'], ['🤝', 'Menyatukan umat']]},
+    '💡 Mushaf di Malaysia ditulis mengikut riwayat Hafs daripada Asim.'
+  ], [
+    ['Riwayat bacaan yang digunakan di Malaysia ialah', ['Hafs daripada Asim', 'Warsy daripada Nafi\'', 'ad-Duri', 'al-Bazzi'], ''],
+    ['Rasm Uthmani ditetapkan pada zaman', ['Saidina Uthman', 'Saidina Abu Bakar', 'Nabi Adam', 'Umayyah'], ''],
+    ['Qiraat diriwayatkan secara', ['mutawatir', 'daif', 'maudhu\'', 'ahad sahaja'], ''],
+    ['Bilangan surah Makkiyah ialah lebih kurang', ['86', '28', '114', '40'], ''],
+    ['Mengapa Saidina Uthman menyalin dan menyeragamkan mushaf?', ['mengelak perselisihan bacaan antara wilayah', 'menambah ayat baharu', 'menukar bahasa', 'menghapuskan hafazan'], '', 1],
+    ['Kepentingan memahami darjat hadis ialah', ['memastikan hanya hadis sahih/hasan dijadikan hujah hukum', 'menambah bilangan hadis', 'menggantikan al-Quran', 'menolak semua hadis'], '', 1]
+  ]]
+]
+});

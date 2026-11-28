@@ -96,3 +96,24 @@ GT.add(4, 'pp', [
   ['Pekerja yang menerima tunai juga merekod buku tunai. Risiko utama ialah', ['penyelewengan tanpa dikesan kerana tiada pengasingan tugas', 'jualan bertambah', 'aset susut nilai', 'tiada risiko'], '', 1]
 ]]
 ]);
+GT.more(4, 'pp', {
+1: [{d: 'box', t: 'Persamaan perakaunan', b: ['Aset = Liabiliti + Ekuiti pemilik', 'Ekuiti = Modal + Untung − Ambilan', 'Cth: Aset RM50 000, Liabiliti RM20 000 → Ekuiti RM30 000']}, {d: 'table', cap: 'Kesan urus niaga', h: ['Urus niaga', 'Aset', 'Liabiliti', 'Ekuiti'], r: [['Mula dengan tunai RM10 000', '+10 000', '', '+10 000'], ['Beli perabot secara kredit RM2 000', '+2 000', '+2 000', ''], ['Jual barang tunai untung RM500', '+500', '', '+500'], ['Ambilan tunai RM300', '−300', '', '−300']]}],
+2: [{d: 'table', cap: 'Peraturan catatan bergu', h: ['Akaun', 'Debit', 'Kredit'], r: [['Aset', 'bertambah', 'berkurang'], ['Belanja', 'bertambah', 'berkurang'], ['Ambilan', 'bertambah', 'berkurang'], ['Liabiliti', 'berkurang', 'bertambah'], ['Modal', 'berkurang', 'bertambah'], ['Hasil', 'berkurang', 'bertambah']]}, {d: 'table', cap: 'Buku catatan pertama', h: ['Buku', 'Dokumen sumber'], r: [['Jurnal belian', 'invois diterima'], ['Jurnal jualan', 'invois dikeluarkan'], ['Jurnal pulangan belian', 'nota debit'], ['Jurnal pulangan jualan', 'nota kredit'], ['Buku tunai', 'resit, baucar bayaran'], ['Jurnal am', 'baucar jurnal']]}],
+4: [{d: 'flow', v: 1, cap: 'Penyata pendapatan ringkas', items: ['Jualan − Pulangan jualan = Jualan bersih', '− Kos jualan', '= Untung kasar', '+ Hasil lain − Belanja operasi', '= Untung bersih']}],
+add: [
+  ['Analisis Penyata Kewangan dan Nisbah', [
+    'Nisbah kewangan membantu menilai prestasi perniagaan.',
+    {d: 'table', cap: 'Nisbah utama', h: ['Nisbah', 'Rumus', 'Maksud'], r: [['Margin untung kasar', 'Untung kasar ÷ Jualan bersih × 100%', 'keuntungan daripada jualan'], ['Margin untung bersih', 'Untung bersih ÷ Jualan bersih × 100%', 'kecekapan kawal belanja'], ['Nisbah semasa', 'Aset semasa ÷ Liabiliti semasa', 'kecairan (ideal ≈ 2:1)'], ['Pulangan atas modal', 'Untung bersih ÷ Modal awal × 100%', 'pulangan pelaburan']]},
+    {d: 'bar', cap: 'Contoh: Jualan RM80 000', unit: 'RM', data: [['Jualan bersih', 80000], ['Kos jualan', 50000], ['Untung kasar', 30000], ['Belanja', 18000], ['Untung bersih', 12000]]},
+    {d: 'box', t: 'Pengiraan contoh', b: ['Margin untung kasar = 30 000 ÷ 80 000 = 37.5%', 'Margin untung bersih = 12 000 ÷ 80 000 = 15%']},
+    '💡 Bandingkan nisbah dengan tahun lalu atau perniagaan sejenis untuk menilai prestasi.'
+  ], [
+    ['Untung kasar RM20 000 dan jualan bersih RM50 000. Margin untung kasar ialah', ['40%', '25%', '250%', '20%'], ''],
+    ['Nisbah semasa mengukur', ['kecairan', 'keuntungan', 'kecekapan jualan', 'modal'], ''],
+    ['Nisbah semasa yang dianggap sesuai ialah lebih kurang', ['2 : 1', '1 : 5', '10 : 1', '0 : 1'], ''],
+    ['Untung bersih = untung kasar + hasil lain −', ['belanja operasi', 'jualan', 'modal', 'aset'], ''],
+    ['Margin untung kasar sama tetapi margin untung bersih turun. Punca paling mungkin ialah', ['belanja operasi meningkat', 'jualan meningkat', 'kos jualan menurun', 'harga jualan naik'], '', 1],
+    ['Aset semasa RM12 000, liabiliti semasa RM4 000. Nisbah semasa ialah', ['3 : 1', '1 : 3', '8 : 1', '2 : 1'], '', 1]
+  ]]
+]
+});

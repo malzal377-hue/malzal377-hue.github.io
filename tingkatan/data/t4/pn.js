@@ -95,3 +95,26 @@ GT.add(4, 'pn', [
   ['Syarikat ingin membeli mesin RM500 000 untuk digunakan 10 tahun. Sumber kewangan paling sesuai ialah', ['pinjaman bertempoh jangka panjang', 'overdraf', 'kredit perdagangan 30 hari', 'wang runcit'], '', 1]
 ]]
 ]);
+GT.more(4, 'pn', {
+0: [{d: 'icons', cap: 'Sektor perniagaan', items: [['🌾', 'Primer', 'pertanian, perlombongan'], ['🏭', 'Sekunder', 'pembuatan'], ['🛎️', 'Tertier', 'perkhidmatan']]}],
+2: [{d: 'table', cap: 'Bentuk pemilikan perniagaan', h: ['Bentuk', 'Pemilik', 'Liabiliti', 'Contoh'], r: [['Milikan tunggal', '1', 'tidak terhad', 'kedai runcit'], ['Perkongsian', '2–20', 'tidak terhad', 'firma guaman'], ['Sdn. Bhd.', '1–50', 'terhad', 'syarikat keluarga'], ['Berhad', '≥ 2, tiada had', 'terhad', 'syarikat Bursa'], ['Koperasi', '≥ 50 ahli', 'terhad', 'koperasi sekolah']]}],
+3: [{d: 'flow', cap: 'Fungsi pengurusan (POLC)', items: ['Perancangan', 'Pengorganisasian', 'Kepimpinan', 'Pengawalan']}],
+4: [{d: 'icons', cap: 'Campuran pemasaran 4P', items: [['📦', 'Produk'], ['🏷️', 'Harga'], ['📍', 'Tempat'], ['📣', 'Promosi']]}, {d: 'line', cap: 'Kitaran hayat produk', xl: 'Masa', yl: 'Jualan', xr: [0, 10], yr: [0, 10], series: [{n: 'Jualan', p: [[0, 0.5], [2, 1.5], [4, 5], [6, 8.5], [7.5, 8.5], [10, 3]]}]}],
+5: [{d: 'table', cap: 'Sumber kewangan', h: ['Jangka', 'Sumber'], r: [['Pendek', 'overdraf, kredit perdagangan'], ['Sederhana', 'pinjaman bank 1–5 tahun, sewa beli'], ['Panjang', 'saham, debentur, pinjaman berjangka']]}],
+add: [
+  ['Rancangan Perniagaan', [
+    'Rancangan perniagaan ialah dokumen bertulis yang menerangkan matlamat dan strategi perniagaan.',
+    {d: 'flow', v: 1, cap: 'Kandungan rancangan perniagaan', items: ['Ringkasan eksekutif', 'Latar belakang perniagaan', 'Rancangan pemasaran', 'Rancangan operasi', 'Rancangan organisasi', 'Rancangan kewangan']},
+    {d: 'box', t: 'Analisis SWOT: kedai kopi sekolah', b: ['S (kekuatan): lokasi dekat pelanggan', 'W (kelemahan): modal kecil', 'O (peluang): trend minuman ais', 'T (ancaman): kedai serbaneka berhampiran']},
+    {d: 'box', t: 'Titik pulang modal', b: ['TPM (unit) = Kos tetap ÷ (Harga − Kos berubah seunit)', 'Cth: KT RM600, harga RM5, KB RM2', 'TPM = 600 ÷ 3 = 200 unit']},
+    '💡 Bank memerlukan rancangan perniagaan sebelum meluluskan pinjaman.'
+  ], [
+    ['Huruf "O" dalam SWOT bermaksud', ['peluang', 'operasi', 'organisasi', 'output'], ''],
+    ['Bahagian rancangan perniagaan yang meringkaskan keseluruhan dokumen ialah', ['ringkasan eksekutif', 'rancangan operasi', 'lampiran', 'rancangan organisasi'], ''],
+    ['Ancaman dalam SWOT ialah faktor', ['luaran yang negatif', 'dalaman yang positif', 'dalaman yang negatif', 'luaran yang positif'], ''],
+    ['Kos tetap RM900, harga RM10, kos berubah RM7. Titik pulang modal ialah', ['300 unit', '90 unit', '129 unit', '900 unit'], '900 ÷ 3.'],
+    ['Pada peringkat kematangan kitaran hayat produk, strategi paling sesuai ialah', ['membezakan produk dan promosi kesetiaan', 'menghentikan semua iklan', 'menaikkan harga mendadak', 'menutup perniagaan'], '', 1],
+    ['Sebuah syarikat mahu modal besar tanpa membayar faedah. Sumber terbaik ialah', ['menerbitkan saham', 'overdraf bank', 'pinjaman berjangka', 'kad kredit'], '', 1]
+  ]]
+]
+});

@@ -56,3 +56,23 @@ GT.add(4, 'pm', [
   ['Sekolah ingin mengurangkan penggunaan elektrik. Cadangan paling berkesan ialah', ['menggunakan lampu LED dan menutup suis apabila tidak digunakan', 'memasang lebih banyak penyaman udara', 'membiarkan komputer hidup', 'menambah lampu hiasan'], '', 1]
 ]]
 ]);
+GT.more(4, 'pm', {
+0: [{d: 'icons', cap: 'Nilai universal', items: [['🤲', 'Belas kasihan'], ['⚖️', 'Keadilan'], ['🙏', 'Hormat'], ['💯', 'Jujur'], ['🕊️', 'Keamanan']]}],
+3: [{d: 'icons', cap: 'Matlamat Pembangunan Lestari (contoh)', items: [['🍽️', 'SDG 2: Sifar kelaparan'], ['📚', 'SDG 4: Pendidikan berkualiti'], ['🌍', 'SDG 13: Tindakan iklim'], ['🕊️', 'SDG 16: Keamanan & keadilan']]}],
+add: [
+  ['Dilema Moral dan Penaakulan Etika', [
+    '**Dilema moral**: situasi apabila seseorang perlu memilih antara dua nilai yang bertentangan.',
+    {d: 'table', cap: 'Teori etika', h: ['Teori', 'Fokus', 'Soalan utama'], r: [['Teleologi', 'akibat', 'Apakah hasil terbaik untuk ramai?'], ['Deontologi', 'kewajipan & peraturan', 'Apakah tugas saya?'], ['Etika kebaikan', 'sifat peribadi', 'Apakah yang dilakukan orang mulia?']]},
+    {d: 'flow', cap: 'Model penaakulan moral', items: ['Kenal pasti fakta', 'Senarai nilai terlibat', 'Pertimbang pilihan & akibat', 'Uji prinsip (adil, sejagat)', 'Buat keputusan & refleksi']},
+    'Contoh: rakan meniru dalam peperiksaan — kesetiaan kepada rakan vs kejujuran.',
+    '💡 Keputusan moral yang baik boleh dipertahankan secara rasional kepada orang lain.'
+  ], [
+    ['Teori etika yang menilai tindakan berdasarkan akibat ialah', ['teleologi', 'deontologi', 'etika kebaikan', 'relativisme'], ''],
+    ['Deontologi menekankan', ['kewajipan dan peraturan', 'keseronokan', 'keuntungan', 'populariti'], ''],
+    ['Dilema moral melibatkan', ['pertembungan dua nilai', 'tiada pilihan', 'soalan Matematik', 'peraturan sukan'], ''],
+    ['Langkah pertama penaakulan moral ialah', ['mengenal pasti fakta', 'membuat keputusan', 'menghukum', 'meminta ganjaran'], ''],
+    ['Ali melihat rakan baiknya meniru dalam peperiksaan. Tindakan paling bermoral ialah', ['menasihati rakan dan memaklumkan guru jika perlu', 'turut meniru', 'merakam dan menularkan', 'mendiamkan diri selamanya'], '', 1],
+    ['Seorang doktor memberitahu pesakit kebenaran walaupun menyedihkan. Ini menunjukkan prinsip', ['kejujuran (deontologi)', 'kepentingan diri', 'pembohongan putih', 'keuntungan'], '', 1]
+  ]]
+]
+});
