@@ -126,3 +126,24 @@ add: [
   ]]
 ]
 });
+GT.more(1, 'pi', {add: [
+  ['Adab terhadap Ibu Bapa dan Guru', [
+    'Firman Allah: "Dan Tuhanmu memerintahkan supaya kamu tidak menyembah selain Dia dan berbuat baik kepada ibu bapa" (al-Isra\' 23).',
+    {d: 'table', cap: 'Adab terhadap ibu bapa', h: ['Adab', 'Contoh'], r: [['Bercakap lembut', 'tidak berkata "ah"'], ['Taat perintah (bukan maksiat)', 'menolong kerja rumah'], ['Mendoakan', 'رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا'], ['Menjaga ketika tua', 'menziarahi, menjaga kesihatan']]},
+    {d: 'icons', cap: 'Adab terhadap guru', items: [['🙇', 'Memberi salam & hormat'], ['👂', 'Mendengar dengan teliti'], ['✋', 'Bertanya dengan sopan'], ['🤲', 'Mendoakan guru']]},
+    'Redha Allah terletak pada redha ibu bapa (riwayat at-Tirmizi).',
+    {d: 'flow', cap: 'Kesan berbakti kepada ibu bapa', items: ['Ibu bapa gembira', 'Doa mereka', 'Hidup diberkati', 'Pahala & syurga']},
+    '💡 Derhaka kepada ibu bapa termasuk dosa besar.'
+  ], [
+    ['Ayat yang memerintahkan berbuat baik kepada ibu bapa ialah', ['al-Isra\' 23', 'al-Fatihah 1', 'an-Nas 1', 'al-Kautsar 1'], ''],
+    ['Perkataan yang dilarang kepada ibu bapa ialah', ['"ah"', '"terima kasih"', '"maaf"', '"salam"'], ''],
+    ['Doa untuk ibu bapa ialah', ['رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا', 'بِسْمِ اللهِ', 'سُبْحَانَ اللهِ', 'اللهُ أَكْبَرُ'], ''],
+    ['Derhaka kepada ibu bapa termasuk', ['dosa besar', 'perkara harus', 'sunat', 'makruh'], ''],
+    ['Adab ketika guru mengajar ialah', ['mendengar dengan teliti', 'bermain telefon', 'bercakap dengan rakan', 'tidur'], ''],
+    ['Redha Allah terletak pada', ['redha ibu bapa', 'kekayaan', 'kecantikan', 'populariti'], ''],
+    ['Ibu menyuruh Ali menolong di dapur ketika dia bermain permainan video. Tindakan terbaik ialah', ['berhenti bermain dan segera membantu ibu', 'berpura-pura tidak dengar', 'membantah', 'menangguhkan sehingga habis bermain'], '', 1],
+    ['Ibu bapa menyuruh melakukan perkara maksiat. Sikap yang betul ialah', ['menolak dengan cara yang baik tetapi tetap menghormati mereka', 'mematuhi', 'memarahi mereka', 'meninggalkan rumah'], '', 1],
+    ['Cara terbaik menunjukkan penghargaan kepada guru selepas tamat sekolah ialah', ['mendoakan dan mengamalkan ilmu yang diajar', 'melupakan guru', 'mengkritik guru', 'tidak menegur guru'], '', 1],
+    ['Hubungan antara berbakti kepada ibu bapa dan kejayaan hidup ialah', ['doa ibu bapa membawa keberkatan', 'tiada kaitan', 'menyusahkan hidup', 'hanya membuang masa'], '', 1]
+  ]]
+]});

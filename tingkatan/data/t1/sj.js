@@ -167,3 +167,23 @@ add: [
   ]]
 ]
 });
+GT.more(1, 'sj', {add: [
+  ['Sumbangan Tamadun Awal kepada Dunia Moden', [
+    'Tamadun awal meninggalkan warisan yang masih digunakan hari ini.',
+    {d: 'table', cap: 'Warisan tamadun', h: ['Tamadun', 'Sumbangan', 'Kegunaan kini'], r: [['Mesopotamia', 'tulisan paku, roda, kalendar 12 bulan', 'pengangkutan, kalendar'], ['Mesir Purba', 'kertas papirus, piramid, perubatan', 'kertas, kejuruteraan'], ['Indus', 'perancangan bandar, sistem saliran', 'perancangan bandar'], ['Hwang Ho (China)', 'sutera, kertas, kompas', 'pelayaran, percetakan'], ['Yunani', 'demokrasi, Sukan Olimpik', 'pilihan raya, Olimpik'], ['Rom', 'undang-undang, akueduk, jalan raya', 'sistem perundangan'], ['Islam', 'algebra, perubatan, astronomi', 'matematik, hospital']]},
+    {d: 'timeline', cap: 'Garis masa tamadun', items: [['3500 SM', 'Mesopotamia'], ['3100 SM', 'Mesir Purba'], ['2500 SM', 'Indus'], ['1700 SM', 'Hwang Ho'], ['800 SM', 'Yunani'], ['500 SM', 'Rom'], ['622 M', 'Tamadun Islam']]},
+    {d: 'icons', cap: 'Ciri tamadun', items: [['🏛️', 'Petempatan kekal'], ['👑', 'Sistem pemerintahan'], ['✍️', 'Sistem tulisan'], ['🕌', 'Agama & kepercayaan'], ['👥', 'Organisasi sosial']]},
+    '💡 Kebanyakan tamadun awal muncul di lembah sungai kerana tanah subur dan bekalan air.'
+  ], [
+    ['Tulisan paku (cuneiform) berasal dari tamadun', ['Mesopotamia', 'Rom', 'China', 'Yunani'], ''],
+    ['Sukan Olimpik berasal daripada tamadun', ['Yunani', 'Mesir', 'Indus', 'Rom'], ''],
+    ['Kompas dicipta oleh tamadun', ['China', 'Mesir', 'Yunani', 'Indus'], ''],
+    ['Kertas papirus dihasilkan oleh tamadun', ['Mesir Purba', 'Mesopotamia', 'Rom', 'Hwang Ho'], ''],
+    ['Akueduk untuk membekalkan air dibina oleh tamadun', ['Rom', 'Indus', 'China', 'Yunani'], ''],
+    ['Tamadun yang paling awal dalam garis masa ialah', ['Mesopotamia', 'Rom', 'Islam', 'Yunani'], ''],
+    ['Mengapa tamadun awal muncul di lembah sungai?', ['tanah subur dan air mencukupi untuk pertanian', 'sungai tiada banjir', 'jauh dari air', 'tiada penduduk'], '', 1],
+    ['Sistem pilihan raya di Malaysia dipengaruhi oleh konsep', ['demokrasi Yunani', 'piramid Mesir', 'tulisan paku', 'kompas China'], '', 1],
+    ['Sistem saliran tamadun Indus menunjukkan', ['kemahiran perancangan bandar yang tinggi', 'tamadun itu mundur', 'tiada penduduk bandar', 'kebergantungan pada hujan'], '', 1],
+    ['Sumbangan tamadun Islam yang paling berkait dengan Matematik ialah', ['algebra oleh al-Khawarizmi', 'kertas papirus', 'Sukan Olimpik', 'akueduk'], '', 1]
+  ]]
+]});

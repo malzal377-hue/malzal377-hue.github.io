@@ -106,3 +106,24 @@ add: [
   ]]
 ]
 });
+GT.more(1, 'psv', {add: [
+  ['Corak dan Rekaan Tradisional', [
+    '**Corak** ialah susunan motif yang berulang. Terdapat corak terancang (geometri) dan corak tidak terancang (organik).',
+    {d: 'table', cap: 'Teknik menghasilkan corak', h: ['Teknik', 'Bahan', 'Contoh hasil'], r: [['Cetakan', 'blok getah/kentang, dakwat', 'kad ucapan'], ['Capan', 'daun, span', 'kertas balut'], ['Batik canting', 'lilin, kain, pewarna', 'sapu tangan'], ['Ikatan & celupan', 'kain, getah, pewarna', 'baju t-shirt'], ['Resis', 'krayon + cat air', 'poster']]},
+    {d: 'icons', cap: 'Susunan motif', items: [['🔁', 'Ulangan penuh'], ['🧱', 'Separa (bata)'], ['🪞', 'Pantulan cermin'], ['🔄', 'Putaran'], ['💎', 'Jatuhan berlian']]},
+    {d: 'table', cap: 'Motif tradisional Melayu', h: ['Motif', 'Sumber ilham'], r: [['Pucuk rebung', 'tunas buluh'], ['Awan larat', 'awan & sulur'], ['Bunga cengkih', 'bunga cengkih'], ['Itik pulang petang', 'barisan itik']]},
+    {d: 'flow', cap: 'Langkah batik canting', items: ['Lakar motif', 'Canting lilin', 'Warnakan', 'Kunci warna (natrium silikat)', 'Rebus buang lilin', 'Jemur']},
+    '💡 Motif pucuk rebung melambangkan kesuburan dan kemajuan.'
+  ], [
+    ['Corak yang tersusun secara geometri dipanggil', ['corak terancang', 'corak tidak terancang', 'garisan bebas', 'jalinan'], ''],
+    ['Alat untuk melukis lilin pada kain batik ialah', ['canting', 'berus minyak', 'pisau palet', 'pensel'], ''],
+    ['Motif pucuk rebung diilhamkan daripada', ['tunas buluh', 'awan', 'bunga raya', 'ombak'], ''],
+    ['Teknik ikatan dan celupan menggunakan', ['getah dan pewarna', 'lilin dan canting', 'krayon', 'tanah liat'], ''],
+    ['Teknik resis menggunakan', ['krayon dan cat air', 'lilin sahaja', 'pensel warna', 'dakwat cina'], ''],
+    ['Langkah terakhir dalam batik ialah', ['jemur', 'lakar motif', 'canting', 'warnakan'], ''],
+    ['Kain batik masih berlilin selepas siap kerana langkah yang tertinggal ialah', ['merebus untuk membuang lilin', 'melakar', 'mewarna', 'memotong kain'], '', 1],
+    ['Untuk menghasilkan kertas balut hadiah berulang dengan cepat, teknik paling sesuai ialah', ['cetakan blok', 'catan cat minyak', 'arca', 'fotografi'], '', 1],
+    ['Susunan motif pantulan cermin menghasilkan rekaan yang', ['simetri dan seimbang', 'rawak', 'tidak seimbang', 'tanpa ulangan'], '', 1],
+    ['Seorang murid mahu menghasilkan corak bertemakan alam semula jadi Malaysia. Motif paling sesuai ialah', ['daun keladi dan bunga raya', 'bangunan pencakar langit', 'kereta lumba', 'robot'], '', 1]
+  ]]
+]});

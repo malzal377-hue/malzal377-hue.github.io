@@ -83,3 +83,24 @@ add: [
   ]]
 ]
 });
+GT.more(1, 'ba', {add: [
+  ['الطَّقْسُ وَالْفُصُوْلُ (Cuaca dan Musim)', [
+    {d: 'icons', cap: 'Cuaca', items: [['☀️', 'مُشْمِسٌ', 'cerah'], ['🌧️', 'مُمْطِرٌ', 'hujan'], ['☁️', 'غَائِمٌ', 'mendung'], ['🔥', 'حَارٌّ', 'panas'], ['❄️', 'بَارِدٌ', 'sejuk'], ['🌬️', 'رِيَاحٌ', 'angin']]},
+    {d: 'table', cap: 'Empat musim', h: ['Arab', 'Maksud'], r: [['الرَّبِيعُ', 'musim bunga'], ['الصَّيْفُ', 'musim panas'], ['الْخَرِيفُ', 'musim luruh'], ['الشِّتَاءُ', 'musim sejuk']]},
+    'Soalan: كَيْفَ الطَّقْسُ الْيَوْمَ؟ (Bagaimana cuaca hari ini?)',
+    'Jawapan: الطَّقْسُ حَارٌّ الْيَوْمَ (Cuaca panas hari ini).',
+    {d: 'table', cap: 'Ayat contoh', h: ['Arab', 'Maksud'], r: [['يَنْزِلُ الْمَطَرُ', 'Hujan turun'], ['أَحْمِلُ الْمِظَلَّةَ', 'Saya membawa payung'], ['السَّمَاءُ صَافِيَةٌ', 'Langit cerah']]},
+    '💡 Malaysia mempunyai dua musim utama: musim hujan (مَوْسِمُ الْأَمْطَارِ) dan musim kering.'
+  ], [
+    ['مُمْطِرٌ bermaksud', ['hujan', 'cerah', 'sejuk', 'berangin'], ''],
+    ['Musim sejuk dalam bahasa Arab ialah', ['الشِّتَاءُ', 'الصَّيْفُ', 'الرَّبِيعُ', 'الْخَرِيفُ'], ''],
+    ['كَيْفَ الطَّقْسُ الْيَوْمَ؟ bermaksud', ['Bagaimana cuaca hari ini?', 'Di mana payung?', 'Hari apa sekarang?', 'Siapa kamu?'], ''],
+    ['حَارٌّ bermaksud', ['panas', 'sejuk', 'hujan', 'mendung'], ''],
+    ['الصَّيْفُ ialah musim', ['panas', 'sejuk', 'bunga', 'luruh'], ''],
+    ['الْمِظَلَّةُ bermaksud', ['payung', 'baju', 'kasut', 'topi'], ''],
+    ['Jika الطَّقْسُ مُمْطِرٌ, barang yang perlu dibawa ialah', ['الْمِظَلَّةُ', 'نَظَّارَةٌ شَمْسِيَّةٌ (cermin mata hitam)', 'كُرَةٌ', 'قَلَمٌ'], '', 1],
+    ['"Cuaca sejuk di Cameron Highlands" ialah', ['الطَّقْسُ بَارِدٌ فِي كَامِيرُونْ هَايْلَانْدْ', 'الطَّقْسُ حَارٌّ فِي كَامِيرُونْ هَايْلَانْدْ', 'يَنْزِلُ الْمَطَرُ', 'السَّمَاءُ صَافِيَةٌ'], '', 1],
+    ['Musim yang datang selepas الصَّيْفُ ialah', ['الْخَرِيفُ', 'الرَّبِيعُ', 'الشِّتَاءُ', 'الصَّيْفُ'], 'Panas → luruh.', 1],
+    ['Ayat yang sesuai untuk hari mendung ialah', ['الْجَوُّ غَائِمٌ', 'الْجَوُّ مُشْمِسٌ', 'الْجَوُّ حَارٌّ جِدًّا', 'السَّمَاءُ صَافِيَةٌ'], '', 1]
+  ]]
+]});

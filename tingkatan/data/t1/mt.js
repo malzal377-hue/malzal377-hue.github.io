@@ -281,3 +281,24 @@ add: [
   ]]
 ]
 });
+GT.more(1, 'mt', {add: [
+  ['Wang, Masa dan Ukuran dalam Kehidupan', [
+    {d: 'table', cap: 'Penukaran unit', h: ['Kuantiti', 'Penukaran'], r: [['Panjang', '1 km = 1000 m, 1 m = 100 cm, 1 cm = 10 mm'], ['Jisim', '1 kg = 1000 g, 1 tan = 1000 kg'], ['Isi padu cecair', '1 ℓ = 1000 mℓ'], ['Masa', '1 jam = 60 min, 1 hari = 24 jam']]},
+    {d: 'box', t: 'Sistem 24 jam', b: ['7:30 pagi = 0730', '3:45 petang = 1545', '11:00 malam = 2300', 'Tempoh 0815 → 1340 = 5 jam 25 min']},
+    {d: 'bar', cap: 'Perbelanjaan Aina seminggu (RM)', unit: 'RM', data: [['Makanan', 35], ['Tambang', 15], ['Buku', 12], ['Simpanan', 18]]},
+    {d: 'box', t: 'Diskaun & untung', b: ['Diskaun = % diskaun × harga asal', 'Harga jualan = harga asal − diskaun', 'Untung = harga jual − harga kos']},
+    'Kadar: harga seunit = jumlah harga ÷ kuantiti — pilih yang paling murah seunit.',
+    '💡 Semak jawapan dengan anggaran: RM19.90 × 3 ≈ RM60.'
+  ], [
+    ['2.5 km bersamaan', ['2500 m', '250 m', '25 m', '25 000 m'], ''],
+    ['3:45 petang dalam sistem 24 jam ialah', ['1545', '0345', '1345', '1645'], ''],
+    ['1.2 kg bersamaan', ['1200 g', '120 g', '12 g', '12 000 g'], ''],
+    ['Tempoh dari 0815 hingga 1340 ialah', ['5 jam 25 minit', '5 jam 35 minit', '4 jam 25 minit', '6 jam 25 minit'], ''],
+    ['Kasut RM80 diberi diskaun 25%. Harga jualan ialah', ['RM60', 'RM20', 'RM55', 'RM75'], ''],
+    ['Berdasarkan carta, jumlah perbelanjaan Aina (tanpa simpanan) ialah', ['RM62', 'RM80', 'RM50', 'RM45'], '35 + 15 + 12.'],
+    ['Air 1.5 ℓ RM2.40 atau 500 mℓ RM0.90. Yang lebih murah seunit ialah', ['1.5 ℓ (RM0.16/100 mℓ)', '500 mℓ (RM0.18/100 mℓ)', 'sama', 'tidak dapat ditentukan'], '', 1],
+    ['Bas bertolak 2150 dan perjalanan 3 jam 40 minit. Bas tiba pada', ['0130 hari berikutnya', '0050', '2530', '0230'], '', 1],
+    ['Aina menyimpan RM18 seminggu. Minggu yang diperlukan untuk membeli beg RM150 ialah', ['9 minggu', '8 minggu', '7 minggu', '10 minggu'], '150 ÷ 18 = 8.3 → 9.', 1],
+    ['Peniaga membeli 20 biji tembikai RM4 sebiji dan menjual semua RM6 sebiji. Untungnya ialah', ['RM40', 'RM120', 'RM80', 'RM20'], '20 × 2.', 1]
+  ]]
+]});

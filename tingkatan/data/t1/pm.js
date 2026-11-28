@@ -96,3 +96,23 @@ add: [
   ]]
 ]
 });
+GT.more(1, 'pm', {add: [
+  ['Hormat-menghormati dan Toleransi', [
+    'Masyarakat Malaysia berbilang kaum, agama dan budaya. **Hormat-menghormati** ialah menghargai perbezaan orang lain.',
+    {d: 'table', cap: 'Perayaan di Malaysia', h: ['Perayaan', 'Masyarakat', 'Amalan'], r: [['Hari Raya Aidilfitri', 'Islam', 'ziarah, maaf-memaafkan'], ['Tahun Baharu Cina', 'Cina', 'angpau, tarian singa'], ['Deepavali', 'Hindu', 'pelita, kolam'], ['Krismas', 'Kristian', 'hiasan pokok, hadiah'], ['Pesta Kaamatan', 'Kadazandusun', 'pesta menuai'], ['Hari Gawai', 'Iban/Bidayuh', 'syukur selepas menuai']]},
+    {d: 'icons', cap: 'Amalan toleransi', items: [['🏠', 'Rumah terbuka'], ['🍽️', 'Hormat pantang makanan'], ['🗣️', 'Bahasa sopan'], ['🤝', 'Gotong-royong']]},
+    {d: 'flow', cap: 'Kesan toleransi', items: ['Saling memahami', 'Kurang prasangka', 'Perpaduan', 'Negara aman & maju']},
+    '💡 Elak gurauan yang menyentuh agama dan kaum.'
+  ], [
+    ['Perayaan masyarakat Iban selepas menuai ialah', ['Hari Gawai', 'Deepavali', 'Krismas', 'Tahun Baharu Cina'], ''],
+    ['Pesta Kaamatan disambut oleh masyarakat', ['Kadazandusun', 'Iban', 'India', 'Cina'], ''],
+    ['Amalan rumah terbuka memupuk', ['perpaduan', 'perbalahan', 'persaingan', 'pengasingan'], ''],
+    ['Toleransi bermaksud', ['menerima dan menghormati perbezaan', 'memaksa orang mengikut kita', 'tidak peduli', 'membenci'], ''],
+    ['Pelita dan kolam berkaitan perayaan', ['Deepavali', 'Gawai', 'Aidilfitri', 'Krismas'], ''],
+    ['Tindakan yang menghormati pantang makanan rakan ialah', ['menyediakan makanan yang sesuai ketika jamuan', 'memaksa rakan makan', 'mengejek', 'tidak menjemput rakan'], ''],
+    ['Rakan sekelas mengejek amalan agama murid lain. Tindakan bermoral ialah', ['menegur dengan baik dan menjelaskan kepentingan hormat', 'turut mengejek', 'merakam dan menularkan', 'diam sahaja'], '', 1],
+    ['Kelas mahu mengadakan jamuan Hari Malaysia. Cadangan paling sesuai ialah', ['setiap murid membawa makanan tradisi kaum masing-masing', 'hanya satu jenis makanan', 'tiada jamuan', 'hanya murid tertentu dijemput'], '', 1],
+    ['Kesan jangka panjang toleransi kepada negara ialah', ['keamanan dan kemajuan ekonomi', 'rusuhan', 'pelabur lari', 'perpecahan'], '', 1],
+    ['Gurauan tentang agama di media sosial boleh menyebabkan', ['salah faham dan ketegangan kaum', 'perpaduan', 'lebih ramai rakan', 'tiada kesan'], '', 1]
+  ]]
+]});

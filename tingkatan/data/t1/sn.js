@@ -239,3 +239,25 @@ add: [
   ]]
 ]
 });
+GT.more(1, 'sn', {add: [
+  ['Tenaga dan Sumber Tenaga', [
+    '**Tenaga** ialah keupayaan melakukan kerja. Unit SI: **joule (J)**. Tenaga tidak boleh dicipta atau dimusnahkan, hanya berubah bentuk.',
+    {d: 'icons', cap: 'Bentuk tenaga', items: [['☀️', 'Cahaya'], ['🔥', 'Haba'], ['🔊', 'Bunyi'], ['⚡', 'Elektrik'], ['🔋', 'Kimia'], ['🏃', 'Kinetik'], ['⛰️', 'Keupayaan']]},
+    {d: 'flow', cap: 'Perubahan tenaga: lampu suluh', items: ['Kimia (bateri)', 'Elektrik', 'Cahaya + haba']},
+    {d: 'table', cap: 'Sumber tenaga', h: ['Boleh diperbaharui', 'Tidak boleh diperbaharui'], r: [['Suria', 'Petroleum'], ['Angin', 'Arang batu'], ['Hidro', 'Gas asli'], ['Biojisim', 'Nuklear (uranium)']]},
+    {d: 'pie', cap: 'Sumber elektrik Malaysia (anggaran)', data: [['Gas asli', 40], ['Arang batu', 40], ['Hidro', 14], ['Suria & lain', 6]]},
+    'Penjimatan tenaga: matikan suis, guna lampu LED, kitar semula, guna pengangkutan awam.',
+    '💡 Lampu LED menggunakan ≈ 80% kurang tenaga berbanding mentol pijar.'
+  ], [
+    ['Unit SI tenaga ialah', ['joule', 'watt', 'newton', 'meter'], ''],
+    ['Sumber tenaga yang boleh diperbaharui ialah', ['suria', 'petroleum', 'arang batu', 'gas asli'], ''],
+    ['Tenaga dalam bateri ialah tenaga', ['kimia', 'bunyi', 'kinetik', 'cahaya'], ''],
+    ['Perubahan tenaga dalam kipas elektrik ialah', ['elektrik → kinetik', 'kimia → cahaya', 'bunyi → elektrik', 'haba → kimia'], ''],
+    ['Batu di atas bukit mempunyai tenaga', ['keupayaan graviti', 'bunyi', 'elektrik', 'kimia'], ''],
+    ['Sumber elektrik utama di Malaysia ialah', ['gas asli dan arang batu', 'angin', 'nuklear', 'ombak'], ''],
+    ['Perubahan tenaga apabila kita makan dan berlari ialah', ['kimia → kinetik + haba', 'kinetik → kimia', 'cahaya → bunyi', 'elektrik → kimia'], '', 1],
+    ['Mengapa Malaysia sesuai membangunkan tenaga suria?', ['menerima cahaya matahari sepanjang tahun', 'mempunyai salji', 'tiada hujan', 'jauh dari khatulistiwa'], '', 1],
+    ['Langkah paling berkesan menjimatkan tenaga di rumah ialah', ['menggantikan mentol pijar dengan LED', 'membuka peti sejuk lama-lama', 'menghidupkan lampu siang hari', 'mengecas telefon sepanjang malam'], '', 1],
+    ['Sebuah mentol menerima 100 J tenaga elektrik dan menghasilkan 20 J cahaya. Baki tenaga berubah menjadi', ['80 J haba', '120 J cahaya', '0 J', '20 J bunyi'], 'Keabadian tenaga.', 1]
+  ]]
+]});

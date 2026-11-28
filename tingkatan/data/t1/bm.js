@@ -192,3 +192,25 @@ add: [
   ]]
 ]
 });
+GT.more(1, 'bm', {add: [
+  ['Karangan Naratif dan Deskriptif', [
+    '**Karangan naratif** menceritakan peristiwa mengikut urutan masa. **Karangan deskriptif** menggambarkan tempat, orang atau suasana secara terperinci.',
+    {d: 'flow', cap: 'Struktur karangan naratif', items: ['Pengenalan (watak, latar)', 'Peristiwa awal', 'Konflik', 'Klimaks', 'Penyelesaian', 'Pengajaran']},
+    {d: 'table', cap: 'Teknik deskriptif: lima deria', h: ['Deria', 'Contoh ayat'], r: [['Penglihatan', 'Langit senja bertukar jingga keemasan.'], ['Pendengaran', 'Ombak berdesir memukul pantai.'], ['Bau', 'Harum nasi lemak menusuk hidung.'], ['Rasa', 'Kuah asam pedas itu masam dan pedas.'], ['Sentuhan', 'Pasir pantai terasa lembut dan hangat.']]},
+    {d: 'icons', cap: 'Penanda masa dalam naratif', items: [['⏰', 'Pada suatu pagi'], ['➡️', 'Tidak lama kemudian'], ['⚡', 'Tiba-tiba'], ['🌙', 'Akhirnya']]},
+    'Gunakan dialog ringkas, gaya bahasa (simile, personifikasi) dan peribahasa untuk menghidupkan cerita.',
+    {d: 'box', t: 'Contoh pendahuluan menarik', b: ['"Dum! Dentuman guruh mengejutkan Amir dari lena."', 'Mula dengan bunyi, dialog atau soalan untuk menarik minat pembaca.']},
+    '💡 Elakkan "Pada suatu hari" yang terlalu biasa — cuba mulakan dengan aksi.'
+  ], [
+    ['Karangan yang menceritakan peristiwa mengikut urutan ialah', ['naratif', 'deskriptif', 'fakta', 'surat rasmi'], ''],
+    ['Ayat "Harum nasi lemak menusuk hidung" menggunakan deria', ['bau', 'penglihatan', 'pendengaran', 'sentuhan'], ''],
+    ['Bahagian cerita yang paling tegang dipanggil', ['klimaks', 'pengenalan', 'penyelesaian', 'latar'], ''],
+    ['Penanda masa yang menunjukkan kejadian mengejut ialah', ['tiba-tiba', 'akhirnya', 'pada mulanya', 'keesokan harinya'], ''],
+    ['Karangan deskriptif bertujuan', ['menggambarkan sesuatu secara terperinci', 'memberi arahan', 'memujuk pembaca membeli', 'menyenaraikan fakta sahaja'], ''],
+    ['"Ombak berdesir memukul pantai" menggunakan deria', ['pendengaran', 'rasa', 'bau', 'penglihatan sahaja'], ''],
+    ['Pendahuluan paling menarik untuk cerita banjir ialah', ['"Air sudah separas lutut!" jerit ayah sambil menarik tanganku.', 'Pada suatu hari ada banjir.', 'Banjir ialah bencana.', 'Saya mahu bercerita.'], '', 1],
+    ['Ayat deskriptif yang paling berkesan ialah', ['Pasar malam itu riuh dengan laungan peniaga dan bau sate yang menggoda.', 'Pasar malam itu ada orang.', 'Saya pergi ke pasar malam.', 'Pasar malam buka malam.'], 'Menggunakan dua deria.', 1],
+    ['Urutan naratif yang betul ialah', ['pengenalan → konflik → klimaks → penyelesaian', 'klimaks → pengenalan → konflik', 'penyelesaian → klimaks → konflik', 'konflik → penyelesaian → pengenalan'], '', 1],
+    ['Penutup terbaik untuk cerita tentang kejujuran ialah', ['Sejak hari itu, Aiman sedar kejujuran membawa ketenangan hati.', 'Tamat.', 'Itu sahaja cerita saya.', 'Aiman pulang.'], 'Penutup mengandungi pengajaran.', 1]
+  ]]
+]});

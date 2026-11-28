@@ -83,3 +83,24 @@ add: [
   ]]
 ]
 });
+GT.more(1, 'mz', {add: [
+  ['Alat Muzik Barat dan Orkestra', [
+    'Orkestra simfoni mempunyai 60–100 pemuzik yang dipimpin oleh **konduktor**.',
+    {d: 'table', cap: 'Keluarga alat orkestra', h: ['Keluarga', 'Alat', 'Cara bunyi'], r: [['Bertali', 'biola, viola, selo, dabal bes', 'gesek/petik tali'], ['Tiupan kayu', 'flut, klarinet, obo, basun', 'tiupan melalui buluh/lubang'], ['Tiupan logam', 'trumpet, trombon, horn, tuba', 'getaran bibir'], ['Perkusi', 'timpani, dram, simbal, xilofon', 'dipalu']]},
+    {d: 'bar', cap: 'Julat pic (rendah → tinggi) keluarga bertali', unit: '', data: [['Dabal bes', 1], ['Selo', 2], ['Viola', 3], ['Biola', 4]]},
+    {d: 'box', t: 'Susun atur orkestra (dari hadapan)', b: ['Hadapan: bertali', 'Tengah: tiupan kayu', 'Belakang: tiupan logam', 'Paling belakang: perkusi']},
+    '**Konduktor** menetapkan tempo, dinamik dan memberi isyarat kemasukan pemuzik.',
+    '💡 Saiz alat lebih besar biasanya menghasilkan pic lebih rendah.'
+  ], [
+    ['Individu yang memimpin orkestra ialah', ['konduktor', 'penyanyi', 'komposer', 'penonton'], ''],
+    ['Trumpet tergolong dalam keluarga', ['tiupan logam', 'bertali', 'perkusi', 'tiupan kayu'], ''],
+    ['Alat bertali yang paling rendah picnya ialah', ['dabal bes', 'biola', 'viola', 'selo'], ''],
+    ['Timpani tergolong dalam keluarga', ['perkusi', 'bertali', 'tiupan logam', 'tiupan kayu'], ''],
+    ['Flut tergolong dalam keluarga', ['tiupan kayu', 'tiupan logam', 'perkusi', 'bertali'], ''],
+    ['Keluarga di bahagian paling hadapan orkestra ialah', ['bertali', 'perkusi', 'tiupan logam', 'tiupan kayu'], ''],
+    ['Mengapa tiupan logam diletakkan di belakang?', ['bunyinya kuat, supaya imbangan bunyi lebih baik', 'alatnya kecil', 'pemuzik tinggi', 'tiada sebab'], '', 1],
+    ['Selo menghasilkan pic lebih rendah daripada biola kerana', ['tali lebih panjang dan tebal', 'diperbuat daripada logam', 'dipalu', 'ditiup'], '', 1],
+    ['Untuk menggambarkan bunyi guruh dalam persembahan, alat paling sesuai ialah', ['timpani', 'flut', 'biola', 'piccolo'], '', 1],
+    ['Konduktor menggerakkan tangan dengan lebih besar menunjukkan', ['dinamik lebih kuat', 'muzik berhenti', 'tempo lebih perlahan sahaja', 'pemuzik berehat'], '', 1]
+  ]]
+]});

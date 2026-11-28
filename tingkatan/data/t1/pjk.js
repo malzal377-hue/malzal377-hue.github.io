@@ -100,3 +100,24 @@ add: [
   ]]
 ]
 });
+GT.more(1, 'pjk', {add: [
+  ['Kebersihan Diri dan Tidur Berkualiti', [
+    {d: 'table', cap: 'Amalan kebersihan diri', h: ['Bahagian', 'Amalan'], r: [['Tangan', 'basuh 20 saat dengan sabun'], ['Gigi', 'berus 2 kali sehari, 2 minit, ubat gigi berfluorida'], ['Badan', 'mandi 2 kali sehari'], ['Rambut', 'syampu 2–3 kali seminggu'], ['Kuku', 'potong seminggu sekali']]},
+    {d: 'flow', cap: '6 langkah basuh tangan (WHO)', items: ['Tapak tangan', 'Belakang tangan', 'Celah jari', 'Belakang jari', 'Ibu jari', 'Hujung jari & kuku']},
+    {d: 'bar', cap: 'Keperluan tidur mengikut umur (jam)', unit: 'jam', data: [['Kanak-kanak 6–12', 11], ['Remaja 13–18', 9], ['Dewasa', 8]]},
+    {d: 'icons', cap: 'Tabiat tidur sihat', items: [['📵', 'Tiada skrin 1 jam sebelum tidur'], ['⏰', 'Waktu tidur tetap'], ['☕', 'Elak kafein petang'], ['🌙', 'Bilik gelap & sejuk']]},
+    'Kurang tidur menjejaskan tumpuan, ingatan, emosi dan sistem imun.',
+    '💡 Cahaya biru skrin melambatkan penghasilan hormon tidur (melatonin).'
+  ], [
+    ['Tempoh membasuh tangan yang disyorkan ialah', ['20 saat', '2 saat', '5 minit', '1 saat'], ''],
+    ['Remaja memerlukan tidur lebih kurang', ['8–10 jam', '4 jam', '12–14 jam', '5 jam'], ''],
+    ['Ubat gigi yang disyorkan mengandungi', ['fluorida', 'gula', 'garam', 'kafein'], ''],
+    ['Hormon tidur ialah', ['melatonin', 'insulin', 'adrenalina', 'estrogen'], ''],
+    ['Tabiat tidur sihat ialah', ['tidur pada waktu yang tetap', 'minum kopi pada waktu malam', 'bermain telefon di katil', 'tidur lewat setiap hari'], ''],
+    ['Kesan kurang tidur ialah', ['sukar menumpukan perhatian', 'lebih bertenaga', 'ingatan lebih baik', 'imuniti meningkat'], ''],
+    ['Faris sering mengantuk di kelas kerana bermain telefon hingga pukul 1 pagi. Cadangan terbaik ialah', ['tetapkan waktu tidur dan simpan telefon di luar bilik', 'minum lebih banyak kopi', 'tidur di kelas', 'bermain sehingga lebih lewat'], '', 1],
+    ['Mengapa membasuh celah jari penting?', ['kuman banyak terkumpul di kawasan yang sering terlepas', 'supaya tangan wangi', 'tidak penting', 'menjimatkan air'], '', 1],
+    ['Hubungan tidur dan prestasi akademik ialah', ['tidur cukup membantu menyimpan ingatan pelajaran', 'tiada kaitan', 'tidur mengurangkan ingatan', 'belajar semalaman lebih berkesan'], '', 1],
+    ['Penularan penyakit seperti cirit-birit di kantin dapat dikurangkan dengan', ['membasuh tangan dengan sabun sebelum makan', 'makan cepat', 'berkongsi sudu', 'minum air sejuk'], '', 1]
+  ]]
+]});

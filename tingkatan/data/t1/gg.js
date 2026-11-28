@@ -134,3 +134,25 @@ add: [
   ]]
 ]
 });
+GT.more(1, 'gg', {add: [
+  ['Hutan dan Hidupan Liar Malaysia', [
+    'Malaysia ialah salah satu daripada 17 negara **megabiodiversiti** dunia.',
+    {d: 'table', cap: 'Jenis hutan di Malaysia', h: ['Hutan', 'Lokasi', 'Ciri'], r: [['Hujan tropika (dipterokarp)', 'tanah pamah & bukit', 'pokok tinggi 3 lapisan, malar hijau'], ['Paya bakau', 'pantai berlumpur', 'akar jangkang, tahan air masin'], ['Paya gambut', 'tanah rendah berair', 'tanah berasid'], ['Montana', '> 1200 m', 'pokok rendah, berlumut, sejuk']]},
+    {d: 'bar', cap: 'Lapisan hutan hujan tropika (tinggi anggaran)', unit: 'm', data: [['Pokok mencuat', 60], ['Kanopi', 35], ['Bawah kanopi', 15], ['Lantai hutan', 1]]},
+    {d: 'icons', cap: 'Hidupan liar terancam', items: [['🐯', 'Harimau Malaya'], ['🦧', 'Orang utan'], ['🐘', 'Gajah Asia'], ['🐢', 'Penyu belimbing'], ['🦏', 'Badak sumbu (pupus di Malaysia 2019)']]},
+    {d: 'flow', cap: 'Kepentingan hutan', items: ['Habitat hidupan', 'Kawal iklim (serap CO₂)', 'Tadahan air', 'Cegah hakisan', 'Sumber ubat & ekonomi']},
+    'Pemuliharaan: Taman Negara, Taman Kinabalu (Tapak Warisan Dunia UNESCO), Akta Pemuliharaan Hidupan Liar 2010.',
+    '💡 Bakau melindungi pantai daripada ombak besar dan tsunami.'
+  ], [
+    ['Hutan yang mempunyai akar jangkang di pantai ialah', ['paya bakau', 'montana', 'hutan hujan tropika', 'savana'], ''],
+    ['Lapisan hutan yang paling tinggi ialah', ['pokok mencuat', 'kanopi', 'lantai hutan', 'bawah kanopi'], ''],
+    ['Haiwan kebangsaan yang terancam ialah', ['Harimau Malaya', 'kucing', 'ayam', 'lembu'], ''],
+    ['Taman Kinabalu terletak di', ['Sabah', 'Pahang', 'Sarawak', 'Johor'], ''],
+    ['Hutan montana terdapat pada ketinggian', ['melebihi 1200 m', 'paras laut', '10 m', 'di bawah tanah'], ''],
+    ['Akta yang melindungi hidupan liar ialah', ['Akta Pemuliharaan Hidupan Liar 2010', 'Akta Jalan Raya', 'Akta Pendidikan', 'Akta Kanak-kanak'], ''],
+    ['Kesan utama penebangan hutan terhadap sungai ialah', ['hakisan tanah menyebabkan sungai cetek dan keruh', 'air menjadi jernih', 'ikan bertambah', 'tiada kesan'], '', 1],
+    ['Penanaman semula bakau di pantai membantu', ['mengurangkan hakisan pantai dan melindungi daripada ombak', 'meningkatkan pencemaran', 'menghalau burung', 'mengurangkan ikan'], '', 1],
+    ['Orang utan terancam terutamanya kerana', ['kehilangan habitat akibat pembukaan hutan', 'terlalu banyak makanan', 'cuaca sejuk', 'banyak taman negara'], '', 1],
+    ['Hutan disebut "paru-paru dunia" kerana', ['menyerap CO₂ dan membebaskan O₂', 'menghasilkan asap', 'menyerap O₂ sahaja', 'tidak berkaitan udara'], '', 1]
+  ]]
+]});

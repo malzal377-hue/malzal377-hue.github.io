@@ -90,3 +90,24 @@ add: [
   ]]
 ]
 });
+GT.more(1, 'ask', {add: [
+  ['Algoritma dalam Kehidupan Harian', [
+    '**Algoritma** ialah set arahan yang tersusun dan tepat untuk menyelesaikan masalah.',
+    {d: 'flow', v: 1, cap: 'Algoritma membuat teh', items: ['Mula', 'Didihkan air', 'Masukkan uncang teh ke cawan', 'Tuang air panas', 'Tambah gula? (jika mahu)', 'Kacau', 'Tamat']},
+    {d: 'table', cap: 'Tiga struktur kawalan', h: ['Struktur', 'Maksud', 'Contoh'], r: [['Jujukan', 'arahan diikut satu demi satu', 'langkah menggosok gigi'], ['Pilihan', 'keputusan ya/tidak', 'jika hujan, bawa payung'], ['Ulangan', 'arahan diulang', 'ulang 10 kali lompat bintang']]},
+    {d: 'box', t: 'Pseudokod: semak lulus', b: ['MULA', 'Input markah', 'JIKA markah ≥ 40 MAKA papar "Lulus"', 'JIKA TIDAK papar "Gagal"', 'TAMAT']},
+    'Ciri algoritma baik: jelas, tepat, terhingga (ada penghujung), mempunyai input & output.',
+    '💡 Uji algoritma dengan data berbeza — contoh markah 39, 40, 41.'
+  ], [
+    ['Algoritma ialah', ['set arahan tersusun untuk menyelesaikan masalah', 'sejenis perkakasan', 'virus komputer', 'bahasa asing'], ''],
+    ['"Jika hujan, bawa payung" ialah struktur', ['pilihan', 'jujukan', 'ulangan', 'input'], ''],
+    ['Mengulang 10 kali lompat bintang ialah struktur', ['ulangan', 'pilihan', 'jujukan', 'output'], ''],
+    ['Ciri algoritma yang baik ialah', ['mempunyai penghujung', 'tidak pernah tamat', 'arahan kabur', 'tiada output'], ''],
+    ['Dalam pseudokod di atas, markah 40 akan memaparkan', ['Lulus', 'Gagal', 'tiada', 'ralat'], ''],
+    ['Langkah "Didihkan air" dalam algoritma membuat teh mesti berlaku', ['sebelum menuang air panas', 'selepas kacau', 'selepas tamat', 'tidak penting'], ''],
+    ['Data ujian terbaik untuk menguji algoritma "markah ≥ 40" ialah', ['39, 40 dan 41', '100 sahaja', '0 sahaja', '50 dan 60'], 'Uji nilai sempadan.', 1],
+    ['Algoritma lampu isyarat paling sesuai menggunakan', ['ulangan dengan jujukan merah–hijau–kuning', 'pilihan sekali sahaja', 'jujukan tanpa ulangan', 'tiada struktur'], '', 1],
+    ['Algoritma "Ambil buku. Baca." tidak lengkap kerana', ['tidak jelas buku mana dan bila tamat', 'terlalu panjang', 'mempunyai ulangan', 'mempunyai input'], '', 1],
+    ['Susunan yang betul untuk algoritma menyimpan fail ialah', ['Klik Fail → Simpan → taip nama → klik OK', 'Klik OK → taip nama → Simpan', 'Taip nama → tutup komputer', 'Simpan → padam fail'], '', 1]
+  ]]
+]});

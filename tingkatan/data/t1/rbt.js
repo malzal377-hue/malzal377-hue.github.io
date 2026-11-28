@@ -103,3 +103,24 @@ add: [
   ]]
 ]
 });
+GT.more(1, 'rbt', {add: [
+  ['Reka Bentuk Produk Kitar Semula', [
+    'Reka bentuk lestari menggunakan bahan terbuang untuk menghasilkan produk berguna.',
+    {d: 'icons', cap: 'Konsep 5R', items: [['🚫', 'Refuse', 'tolak'], ['📉', 'Reduce', 'kurangkan'], ['🔁', 'Reuse', 'guna semula'], ['🔧', 'Repurpose', 'ubah fungsi'], ['♻️', 'Recycle', 'kitar semula']]},
+    {d: 'table', cap: 'Idea produk daripada bahan terbuang', h: ['Bahan terbuang', 'Produk'], r: [['Botol plastik', 'pasu, penyiram titis'], ['Tin aluminium', 'bekas pensel'], ['Kotak susu', 'penyusun meja'], ['Palet kayu', 'rak kasut'], ['Tayar lama', 'kerusi taman']]},
+    {d: 'flow', cap: 'Langkah menghasilkan produk', items: ['Kenal pasti bahan', 'Bersihkan', 'Lakar reka bentuk', 'Potong & cantum', 'Kemasan', 'Uji & nilai']},
+    {d: 'bar', cap: 'Masa terurai bahan (tahun)', unit: 'tahun', data: [['Kertas', 0.2], ['Tin', 50], ['Botol plastik', 450], ['Kaca', 1000]]},
+    '💡 Pastikan produk selamat: tiada tepi tajam, bersih dan stabil.'
+  ], [
+    ['Menggunakan botol plastik sebagai pasu ialah amalan', ['reuse/repurpose', 'refuse', 'reduce', 'buang'], ''],
+    ['Bahan yang paling lama terurai ialah', ['kaca', 'kertas', 'tin', 'daun'], ''],
+    ['Langkah pertama menghasilkan produk kitar semula ialah', ['kenal pasti bahan', 'kemasan', 'menjual', 'menguji'], ''],
+    ['Produk yang sesuai daripada palet kayu ialah', ['rak kasut', 'bekas air minuman', 'pinggan', 'mainan bayi'], ''],
+    ['"Refuse" bermaksud', ['menolak penggunaan barang sekali guna', 'mengitar semula', 'menggunakan semula', 'membuang'], ''],
+    ['Aspek keselamatan penting bagi bekas pensel tin ialah', ['tiada tepi tajam', 'warna terang', 'saiz besar', 'berat'], ''],
+    ['Kelas menghasilkan banyak botol plastik setiap minggu. Penyelesaian 5R terbaik ialah', ['bawa botol sendiri dan kitar semula botol sedia ada', 'buang ke longkang', 'bakar botol', 'simpan di bawah meja'], '', 1],
+    ['Penyiram titis daripada botol plastik sesuai untuk tanaman kerana', ['menjimatkan air dengan menitis perlahan ke akar', 'membanjirkan tanah', 'menyerap baja', 'menghalau burung'], '', 1],
+    ['Mengapa produk kitar semula perlu diuji?', ['memastikan berfungsi dan selamat digunakan', 'untuk menambah kos', 'tiada sebab', 'supaya lebih berat'], '', 1],
+    ['Produk kerusi daripada tayar lama menyumbang kepada alam sekitar kerana', ['mengurangkan sisa di tapak pelupusan', 'menambah sisa', 'menggunakan lebih banyak getah baharu', 'meningkatkan pencemaran'], '', 1]
+  ]]
+]});

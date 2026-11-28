@@ -46,6 +46,8 @@
     5: { art: '🎓', tint: '#ffe6e0', border: '#f4a99a', theme: 'Tahun SPM' }
   };
   var FULL_LEN = 20, MIX_LEN = 20, KBAT_LEN = 15;
+  var SPM_PAPERS = 5, SPM_LEN = 40, EXAM_LEN = 30, MIN_PER_Q = 1.5;
+  var EXAMS = { pt: { name: 'Peperiksaan Pertengahan Tahun', icon: '📝', desc: 'bab separuh pertama' }, at: { name: 'Peperiksaan Akhir Tahun', icon: '🎓', desc: 'semua bab' } };
 
   // ---------- Data ----------
   var DATA = {};          // DATA[f][sid] = chapters
@@ -97,6 +99,18 @@
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function grade(p) { return p >= 90 ? 'A+' : p >= 80 ? 'A' : p >= 70 ? 'A-' : p >= 65 ? 'B+' : p >= 60 ? 'B' : p >= 55 ? 'C+' : p >= 50 ? 'C' : p >= 45 ? 'D' : p >= 40 ? 'E' : 'G'; }
   function praise(p) { return p >= 90 ? 'Cemerlang! Teruskan usaha 🌟' : p >= 70 ? 'Bagus! Sedikit lagi ke puncak 💪' : p >= 50 ? 'Lulus. Ulang kaji nota dan cuba lagi 📖' : 'Jangan putus asa — baca nota dan cuba sekali lagi 🔁'; }
+  function hashStr(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function seeded(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function seededShuffle(a, seed) { var r = seeded(seed); a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  // Kertas n: susunan tetap (seed) bagi setiap subjek; setiap kertas bermula pada tetingkap berbeza.
+  function paperFrom(pool, key, n, len) {
+    var sh = seededShuffle(pool, hashStr(key)), L = Math.min(len, sh.length), P = SPM_PAPERS;
+    var core = sh.filter(function (x, i) { return i % P === n - 1; });          // soalan unik kertas ini
+    var rest = sh.filter(function (x, i) { return i % P !== n - 1; });
+    var off = Math.floor(rest.length * (n - 1) / P), extra = rest.slice(off).concat(rest.slice(0, off));
+    return seededShuffle(core.concat(extra).slice(0, L), hashStr(key + '#' + n));
+  }
+  function spmSubjects() { var t5 = {}; (INDEX[5] || []).forEach(function (m) { t5[m.id] = m; }); return (INDEX[4] || []).filter(function (m) { return t5[m.id]; }).map(function (m) { return m.id; }); }
   function sum(arr, fn) { var n = 0; arr.forEach(function (x) { n += fn(x); }); return n; }
   function readCount(f, m) { var r = 0; for (var i = 0; i < m.ch.length; i++) if (store.read[f + '/' + m.id + '/' + i]) r++; return r; }
   function formPct(f) { var tot = sum(INDEX[f], function (m) { return m.ch.length; }), r = sum(INDEX[f], function (m) { return readCount(f, m); }); return tot ? Math.round(r * 100 / tot) : 0; }
@@ -132,6 +146,7 @@
           '<div class="bar" title="' + pct + '% nota dibaca"><i style="width:' + pct + '%"></i></div><span class="tiny">' + pct + '% nota dibaca</span></a>';
       });
       h += '</div>';
+      h += '<a class="spm-banner" href="#/spm"><span class="sb-ico">🎯</span><span><b>Peperiksaan SPM</b><br><span class="tiny">' + spmSubjects().length * SPM_PAPERS + ' kertas percubaan bermasa · ' + spmSubjects().length + ' subjek · gred SPM</span></span><span class="chev">›</span></a>';
       h += '<p class="foot">Nota disusun mengikut topik utama DSKP KSSM sebagai ulang kaji. Sentiasa rujuk buku teks dan guru anda.<br>' +
         'Kemajuan disimpan dalam peranti ini sahaja. <button class="theme-btn" id="themeBtn">Tukar tema</button></p>';
       render(h); bindTheme();
@@ -145,6 +160,7 @@
         '<div class="page-head"><div class="ico" style="background:' + FORMS[f].tint + '">' + FORMS[f].art + '</div><div><h1>Tingkatan ' + f + '</h1><p>' + esc(FORMS[f].theme) + ' · ' + list.length + ' subjek · ' + sum(list, function (m) { return m.ch.length; }) + ' bab</p></div></div>';
       h += '<div class="panel mix"><h3>📝 Ujian Campuran Tingkatan ' + f + '</h3><p class="tiny" style="margin:4px 0 12px">' + MIX_LEN + ' soalan rawak daripada semua subjek Tingkatan ' + f + '.</p>' +
         '<a class="btn" href="#/t/' + f + '/campuran">Mula ujian campuran</a></div>';
+      if (f >= 4) h += '<a class="spm-banner" href="#/spm"><span class="sb-ico">🎯</span><span><b>Peperiksaan SPM</b><br><span class="tiny">' + SPM_PAPERS + ' kertas percubaan bermasa bagi setiap subjek SPM</span></span><span class="chev">›</span></a>';
       h += '<input class="search" id="q" type="search" placeholder="🔎 Cari subjek atau bab…" aria-label="Cari subjek atau bab">';
       h += '<div class="grid g3" id="subjGrid">';
       list.forEach(function (m) {
@@ -173,7 +189,7 @@
       var nk = sum(chs, function (c) { return (c[2] || []).filter(function (q) { return q[3]; }).length; });
       var h = crumb('#/t/' + f, 'Tingkatan ' + f) +
         '<div class="page-head"><div class="ico" style="background:' + S.color + '">' + S.icon + '</div><div><h1>' + esc(S.name) + '</h1><p>Tingkatan ' + f + ' · ' + chs.length + ' bab · ' + nq + ' soalan · ' + nk + ' KBAT</p></div></div>' +
-        '<div class="tabs" role="tablist"><button role="tab" data-tab="nota" aria-selected="' + (tab !== 'ujian') + '">📘 Nota</button><button role="tab" data-tab="ujian" aria-selected="' + (tab === 'ujian') + '">✏️ Ujian (' + (chs.length + 2) + ')</button></div>';
+        '<div class="tabs" role="tablist"><button role="tab" data-tab="nota" aria-selected="' + (tab !== 'ujian') + '">📘 Nota</button><button role="tab" data-tab="ujian" aria-selected="' + (tab === 'ujian') + '">✏️ Ujian (' + (chs.length + 4) + ')</button></div>';
       if (tab !== 'ujian') {
         h += '<p class="sec-sub">Ketik bab untuk membaca nota. Tandakan apabila selesai, kemudian uji kefahaman anda.</p>';
         chs.forEach(function (c, i) {
@@ -185,6 +201,11 @@
         });
       } else {
         h += '<div class="test-list">';
+        if (f >= 4) h += '<a class="test spm" href="#/spm/' + sid + '"><span class="t-ico">🎯</span><span class="t-body"><b>Kertas Percubaan SPM</b><span class="tiny">' + SPM_PAPERS + ' kertas · ' + SPM_LEN + ' soalan · Tingkatan 4 + 5 · bermasa</span></span><span class="tiny">›</span></a>';
+        ['pt', 'at'].forEach(function (x) {
+          var E = EXAMS[x], nn = Math.min(EXAM_LEN, x === 'pt' ? sum(chs.slice(0, Math.ceil(chs.length / 2)), function (c) { return (c[2] || []).length; }) : nq);
+          h += '<a class="test ex" href="#/t/' + f + '/' + sid + '/mula/' + x + '"><span class="t-ico">' + E.icon + '</span><span class="t-body"><b>' + E.name + '</b><span class="tiny">' + nn + ' soalan · ' + E.desc + ' · ' + Math.round(nn * MIN_PER_Q) + ' minit</span></span>' + testTag(f, sid, x) + '</a>';
+        });
         h += '<a class="test hl" href="#/t/' + f + '/' + sid + '/mula/penuh"><span class="t-ico">🏁</span><span class="t-body"><b>Ujian Penuh</b><span class="tiny">' + Math.min(FULL_LEN, nq) + ' soalan rawak dari semua bab</span></span>' + testTag(f, sid, 'penuh') + '</a>';
         if (nk) h += '<a class="test kb" href="#/t/' + f + '/' + sid + '/mula/kbat"><span class="t-ico">🧠</span><span class="t-body"><b>Ujian KBAT</b><span class="tiny">' + Math.min(KBAT_LEN, nk) + ' soalan kemahiran berfikir aras tinggi</span></span>' + testTag(f, sid, 'kbat') + '</a>';
         chs.forEach(function (c, i) {
@@ -216,6 +237,8 @@
     var t = k.split('/')[2];
     if (t === 'penuh') return 'Ujian Penuh';
     if (t === 'kbat') return 'Ujian KBAT';
+    if (EXAMS[t]) return EXAMS[t].name;
+    if (/^k\d$/.test(t)) return 'Kertas Percubaan SPM ' + t.slice(1);
     if (t && t[0] === 'b') { var i = +t.slice(1); return 'Ujian Bab ' + (i + 1) + (chs && chs[i] ? ': ' + chs[i][0] : ''); }
     return 'Ujian';
   }
@@ -236,6 +259,12 @@
     loadSubject(f, sid).then(function (chs) {
       var pool = [], title = SUBJECTS[sid].name + ' T' + f, n = FULL_LEN;
       if (test === 'kbat') { chs.forEach(function (c) { (c[2] || []).forEach(function (q) { if (q[3]) pool.push(q); }); }); n = KBAT_LEN; title = 'KBAT · ' + title; }
+      else if (EXAMS[test]) {
+        var part = test === 'pt' ? chs.slice(0, Math.ceil(chs.length / 2)) : chs;
+        part.forEach(function (c) { pool = pool.concat(c[2] || []); });
+        var qs = shuffle(pool).slice(0, EXAM_LEN).map(function (q) { return mkQ(q, sid); });
+        return runQuiz({ f: f, sid: sid, test: test, exam: true, title: EXAMS[test].name + ' · ' + title, qs: qs, picks: [], i: 0, score: 0, answers: [], t0: Date.now(), limit: Math.round(qs.length * MIN_PER_Q * 60), chs: chs });
+      }
       else if (/^b\d+$/.test(test) && chs[+test.slice(1)]) { pool = chs[+test.slice(1)][2] || []; n = pool.length; title = 'Bab ' + (+test.slice(1) + 1) + ' · ' + title; }
       else { test = 'penuh'; chs.forEach(function (c) { pool = pool.concat(c[2] || []); }); }
       if (!pool.length) return fail(new Error('Tiada soalan untuk ujian ini.'));
@@ -243,9 +272,60 @@
     }, fail);
   }
 
-  function backHref(st) { return st.mixed ? '#/t/' + st.f : '#/t/' + st.f + '/' + st.sid + '/ujian'; }
+  function startSpm(sid, n) {
+    Promise.all([loadSubject(4, sid), loadSubject(5, sid)]).then(function (r) {
+      var pool = [];
+      [4, 5].forEach(function (f, j) { r[j].forEach(function (c, ci) { (c[2] || []).forEach(function (q) { pool.push({ q: q, tag: 'T' + f + ' · Bab ' + (ci + 1) }); }); }); });
+      var qs = paperFrom(pool, 'spm/' + sid, n, SPM_LEN).map(function (x) { var m = mkQ(x.q, sid); m.tag = x.tag; return m; });
+      runQuiz({ f: 'spm', sid: sid, test: 'k' + n, exam: true, spm: true, title: 'Kertas Percubaan SPM ' + n + ' · ' + SUBJECTS[sid].name, qs: qs, picks: [], i: 0, score: 0, answers: [], t0: Date.now(), limit: Math.round(qs.length * MIN_PER_Q * 60) });
+    }, fail);
+  }
+  var timerId = null;
+  function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+  function mmss(s) { s = Math.max(0, s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function runExam(st) {
+    var q = st.qs[st.i], n = st.qs.length, done = st.picks.filter(function (x) { return x != null; }).length;
+    var h = '<div class="q-top"><a class="crumb" style="margin:0" href="' + backHref(st) + '">‹ Keluar</a><span class="q-title">' + esc(st.title) + '</span><span class="timer" id="timer">⏱ ' + mmss(st.limit - Math.round((Date.now() - st.t0) / 1000)) + '</span></div>' +
+      '<div class="q-top"><span>Soalan ' + (st.i + 1) + ' / ' + n + '</span><span>Dijawab ' + done + ' / ' + n + '</span></div>' +
+      '<div class="bar" style="margin-bottom:14px"><i style="width:' + Math.round(done * 100 / n) + '%"></i></div>' +
+      '<div class="q-card"><div class="q-label">' + (q.kbat ? '<span class="kbat-tag">🧠 KBAT</span> ' : '') + (q.tag ? esc(q.tag) + ' · ' : '') + 'MOD PEPERIKSAAN</div><h2 class="q-text">' + fmt(q.text) + '</h2>' +
+      q.opts.map(function (o, i) { return '<button class="opt' + (st.picks[st.i] === i ? ' picked' : '') + '" data-i="' + i + '"><span class="k">' + 'ABCD'[i] + '</span><span>' + fmt(o.t) + '</span></button>'; }).join('') +
+      '<div class="exam-nav"><button class="btn ghost" id="prev"' + (st.i ? '' : ' disabled') + '>← Sebelum</button>' + (st.i < n - 1 ? '<button class="btn" id="nextq">Seterusnya →</button>' : '<button class="btn" id="submit">Hantar kertas ✓</button>') + '</div>' +
+      '<div class="qgrid" aria-label="Navigasi soalan">' + st.qs.map(function (x, i) { return '<button class="' + (st.picks[i] != null ? 'ans' : '') + (i === st.i ? ' cur' : '') + '" data-go="' + i + '">' + (i + 1) + '</button>'; }).join('') + '</div>' +
+      '<button class="btn ghost submit-any" id="submit2">Hantar kertas sekarang</button></div>';
+    render(h);
+    stopTimer();
+    timerId = setInterval(function () {
+      var left = st.limit - Math.round((Date.now() - st.t0) / 1000), el = document.getElementById('timer');
+      if (!el) return stopTimer();
+      el.textContent = '⏱ ' + mmss(left); el.classList.toggle('low', left < 300);
+      if (left <= 0) { stopTimer(); alert('Masa tamat! Kertas dihantar secara automatik.'); submitExam(st); }
+    }, 1000);
+    Array.prototype.forEach.call(app.querySelectorAll('.opt'), function (b) {
+      b.addEventListener('click', function () { st.picks[st.i] = +b.getAttribute('data-i'); if (st.i < n - 1) st.i++; runExam(st); });
+    });
+    Array.prototype.forEach.call(app.querySelectorAll('.qgrid button'), function (b) { b.addEventListener('click', function () { st.i = +b.getAttribute('data-go'); runExam(st); }); });
+    var pv = document.getElementById('prev'), nx = document.getElementById('nextq');
+    if (pv) pv.addEventListener('click', function () { st.i--; runExam(st); });
+    if (nx) nx.addEventListener('click', function () { st.i++; runExam(st); });
+    ['submit', 'submit2'].forEach(function (id) {
+      var sb = document.getElementById(id); if (!sb) return;
+      sb.addEventListener('click', function () {
+        var left = n - st.picks.filter(function (x) { return x != null; }).length;
+        if (!left || confirm(left + ' soalan belum dijawab. Hantar juga?')) submitExam(st);
+      });
+    });
+  }
+  function submitExam(st) {
+    stopTimer();
+    st.score = 0;
+    st.answers = st.qs.map(function (q, i) { var p = st.picks[i], ok = p != null && q.opts[p].ok; if (ok) st.score++; return { q: q, pick: p == null ? -1 : p, ok: ok }; });
+    finishQuiz(st);
+  }
+  function backHref(st) { return st.spm ? '#/spm/' + st.sid : st.mixed ? '#/t/' + st.f : '#/t/' + st.f + '/' + st.sid + '/ujian'; }
 
   function runQuiz(st) {
+    if (st.exam) return runExam(st);
     var q = st.qs[st.i], n = st.qs.length, pct = Math.round(st.i * 100 / n);
     var h = '<div class="q-top"><a class="crumb" style="margin:0" href="' + backHref(st) + '">‹ Keluar</a><span class="q-title">' + esc(st.title) + '</span><span>⭐ ' + st.score + '</span></div>' +
       '<div class="q-top"><span>Soalan ' + (st.i + 1) + ' / ' + n + '</span><span>' + pct + '%</span></div>' +
@@ -281,17 +361,48 @@
     var wrong = st.answers.filter(function (a) { return !a.ok; });
     var h = '<div class="panel result"><div class="q-label">KEPUTUSAN</div><h2>' + esc(st.title) + '</h2>' +
       '<div class="ring" style="--p:' + p + '"><div>' + p + '%</div></div>' +
-      '<div class="grade">Gred ' + grade(p) + '</div><p><b>' + st.score + ' / ' + n + '</b> betul · ' + Math.floor(secs / 60) + ' min ' + (secs % 60) + ' saat</p><p>' + praise(p) + '</p>' +
-      '<div class="btn-row"><a class="btn ghost" href="' + backHref(st) + '">' + (st.mixed ? 'Tingkatan ' + st.f : '📋 Senarai ujian') + '</a><button class="btn" id="again">🔁 Cuba lagi</button></div>';
+      '<div class="grade">' + (st.exam ? 'Gred SPM ' : 'Gred ') + grade(p) + '</div><p><b>' + st.score + ' / ' + n + '</b> betul · ' + Math.floor(secs / 60) + ' min ' + (secs % 60) + ' saat</p><p>' + praise(p) + '</p>' +
+      '<div class="btn-row"><a class="btn ghost" href="' + backHref(st) + '">' + (st.spm ? '🎯 Senarai kertas' : st.mixed ? 'Tingkatan ' + st.f : '📋 Senarai ujian') + '</a><button class="btn" id="again">🔁 Cuba lagi</button></div>';
     if (wrong.length) {
       h += '<div class="review"><h3>Semak jawapan salah (' + wrong.length + ')</h3>' + wrong.map(function (a) {
         var right = a.q.opts.filter(function (o) { return o.ok; })[0].t;
-        return '<div class="item"><b>' + fmt(a.q.text) + '</b><br><span class="a-no">' + fmt(a.q.opts[a.pick].t) + '</span> → <span class="a-ok">' + fmt(right) + '</span>' + (a.q.why ? '<br><span class="tiny">' + fmt(a.q.why) + '</span>' : '') + '</div>';
+        return '<div class="item"><b>' + fmt(a.q.text) + '</b><br><span class="a-no">' + (a.pick < 0 ? 'Tiada jawapan' : fmt(a.q.opts[a.pick].t)) + '</span> → <span class="a-ok">' + fmt(right) + '</span>' + (a.q.why ? '<br><span class="tiny">' + fmt(a.q.why) + '</span>' : '') + '</div>';
       }).join('') + '</div>';
     } else h += '<p>🎉 Semua jawapan betul!</p>';
     h += '</div>';
     render(h);
-    document.getElementById('again').addEventListener('click', function () { startQuiz(st.f, st.sid, st.test); });
+    document.getElementById('again').addEventListener('click', function () { if (st.spm) startSpm(st.sid, +st.test.slice(1)); else startQuiz(st.f, st.sid, st.test); });
+  }
+
+  // ---------- SPM ----------
+  function spmBest(sid) { var b = null; for (var i = 1; i <= SPM_PAPERS; i++) { var v = store.best['spm/' + sid + '/k' + i]; if (v != null && (b === null || v > b)) b = v; } return b; }
+  function viewSpm() {
+    loadIndex().then(function () {
+      var ids = spmSubjects();
+      var h = crumb('#/', 'Utama') + '<div class="page-head"><div class="ico" style="background:#ffe6e0">🎯</div><div><h1>Peperiksaan SPM</h1><p>' + ids.length + ' subjek · ' + SPM_PAPERS + ' kertas percubaan setiap subjek · ' + ids.length * SPM_PAPERS + ' kertas</p></div></div>' +
+        '<div class="panel spm-info"><b>Cara ia berfungsi</b><ul><li>Setiap kertas: ' + SPM_LEN + ' soalan objektif daripada sukatan Tingkatan 4 dan 5.</li><li>Masa: ' + Math.round(SPM_LEN * MIN_PER_Q) + ' minit — kertas dihantar automatik apabila masa tamat.</li><li>Jawapan hanya ditunjukkan selepas kertas dihantar, seperti peperiksaan sebenar.</li><li>Gred skala SPM: A+ (90–100) · A (80–89) · A− (70–79) · B+ (65) · B (60) · C+ (55) · C (50) · D (45) · E (40) · G.</li></ul></div>' +
+        '<div class="grid subj-grid">';
+      ids.forEach(function (sid) {
+        var S = SUBJECTS[sid], b = spmBest(sid), dn = 0;
+        for (var i = 1; i <= SPM_PAPERS; i++) if (store.best['spm/' + sid + '/k' + i] != null) dn++;
+        h += '<a class="card subj" href="#/spm/' + sid + '"><div class="ico" style="background:' + S.color + '">' + S.icon + '</div><div class="meta"><h3>' + esc(S.name) + '</h3><p>' + dn + '/' + SPM_PAPERS + ' kertas dijawab' + (b != null ? ' · terbaik ' + b + '% (' + grade(b) + ')' : '') + '</p><div class="bar"><i style="width:' + dn * 100 / SPM_PAPERS + '%"></i></div></div></a>';
+      });
+      render(h + '</div>');
+    }, fail);
+  }
+  function viewSpmSubject(sid) {
+    loadIndex().then(function () { return Promise.all([loadSubject(4, sid), loadSubject(5, sid)]); }).then(function (r) {
+      var S = SUBJECTS[sid], pool = sum(r[0], function (c) { return (c[2] || []).length; }) + sum(r[1], function (c) { return (c[2] || []).length; }), nn = Math.min(SPM_LEN, pool);
+      var h = crumb('#/spm', 'Peperiksaan SPM') + '<div class="page-head"><div class="ico" style="background:' + S.color + '">' + S.icon + '</div><div><h1>' + esc(S.name) + '</h1><p>Kertas Percubaan SPM · bank ' + pool + ' soalan (T4 ' + r[0].length + ' bab + T5 ' + r[1].length + ' bab)</p></div></div><div class="test-list">';
+      for (var i = 1; i <= SPM_PAPERS; i++) {
+        var b = store.best['spm/' + sid + '/k' + i];
+        h += '<a class="test spm" href="#/spm/' + sid + '/k' + i + '"><span class="t-ico">' + i + '</span><span class="t-body"><b>Kertas Percubaan SPM ' + i + '</b><span class="tiny">' + nn + ' soalan · ' + Math.round(nn * MIN_PER_Q) + ' minit · mod peperiksaan</span></span>' + (b != null ? '<span class="score-tag">' + b + '% · ' + grade(b) + '</span>' : '<span class="tiny">Belum</span>') + '</a>';
+      }
+      h += '</div><div class="btn-row"><a class="btn ghost" href="#/t/4/' + sid + '">📘 Nota T4</a><a class="btn ghost" href="#/t/5/' + sid + '">📘 Nota T5</a></div>';
+      var hist = store.hist.filter(function (x) { return x.k.indexOf('spm/' + sid + '/') === 0; }).slice(0, 5);
+      if (hist.length) h += '<div class="panel"><h3>Percubaan terkini</h3><table class="rec">' + hist.map(function (x) { return '<tr><td>' + esc(testName(x.k)) + '<br><span class="tiny">' + new Date(x.t).toLocaleString('ms-MY') + '</span></td><td>' + x.s + '/' + x.n + ' · ' + x.p + '% · ' + grade(x.p) + '</td></tr>'; }).join('') + '</table></div>';
+      render(h);
+    }, fail);
   }
 
   // ---------- Records ----------
@@ -306,11 +417,13 @@
           return '<tr><td><a href="#/t/' + f + (sid === 'campuran' ? '' : '/' + sid + '/ujian') + '">' + esc(nm) + '</a></td><td>' + b + '% · ' + grade(b) + '</td></tr>';
         }).join('') + '</table></div>';
       });
+      var sp = spmSubjects().filter(function (sid) { return spmBest(sid) != null; });
+      if (sp.length) h += '<div class="panel"><h3>🎯 Kertas Percubaan SPM</h3><table class="rec">' + sp.map(function (sid) { var b = spmBest(sid); return '<tr><td><a href="#/spm/' + sid + '">' + SUBJECTS[sid].icon + ' ' + esc(SUBJECTS[sid].name) + '</a></td><td>' + b + '% · ' + grade(b) + '</td></tr>'; }).join('') + '</table></div>';
       if (!store.hist.length) h += '<div class="panel empty">Belum ada ujian diambil. Pilih tingkatan dan subjek untuk bermula! 🚀</div>';
       else {
         h += '<div class="panel"><h3>Sejarah ujian</h3><table class="rec">' + store.hist.slice(0, 30).map(function (r) {
           var parts = r.k.split('/'), nm = parts[1] === 'campuran' ? 'Campuran' : (SUBJECTS[parts[1]] || {}).name;
-          return '<tr><td>T' + parts[0] + ' · ' + esc(nm) + ' · ' + esc(testName(r.k)) + '<br><span class="tiny">' + new Date(r.t).toLocaleString('ms-MY') + '</span></td><td>' + r.s + '/' + r.n + ' (' + r.p + '%)</td></tr>';
+          return '<tr><td>' + (parts[0] === 'spm' ? 'SPM' : 'T' + parts[0]) + ' · ' + esc(nm) + ' · ' + esc(testName(r.k)) + '<br><span class="tiny">' + new Date(r.t).toLocaleString('ms-MY') + '</span></td><td>' + r.s + '/' + r.n + ' (' + r.p + '%)</td></tr>';
         }).join('') + '</table><button class="btn ghost" id="reset" style="margin-top:12px">Padam semua rekod</button></div>';
       }
       render(h);
@@ -338,7 +451,13 @@
   // ---------- Router ----------
   function route() {
     var parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    stopTimer();
     if (parts[0] === 'rekod') return viewRecords();
+    if (parts[0] === 'spm') {
+      if (!parts[1] || !SUBJECTS[parts[1]]) return viewSpm();
+      if (/^k[1-9]$/.test(parts[2] || '') && +parts[2].slice(1) <= SPM_PAPERS) return startSpm(parts[1], +parts[2].slice(1));
+      return viewSpmSubject(parts[1]);
+    }
     if (parts[0] === 't' && FORMS[parts[1]]) {
       var f = +parts[1];
       if (!parts[2]) return viewForm(f);

@@ -149,3 +149,24 @@ add: [
   ]]
 ]
 });
+GT.more(1, 'bi', {add: [
+  ['Vocabulary: Synonyms, Antonyms and Word Families', [
+    '**Synonyms** are words with similar meanings. **Antonyms** are words with opposite meanings.',
+    {d: 'table', cap: 'Synonyms and antonyms', h: ['Word', 'Synonym', 'Antonym'], r: [['big', 'large, huge', 'small, tiny'], ['happy', 'glad, cheerful', 'sad, unhappy'], ['fast', 'quick, rapid', 'slow'], ['brave', 'courageous', 'cowardly'], ['begin', 'start', 'end, finish'], ['difficult', 'hard', 'easy']]},
+    {d: 'table', cap: 'Word families', h: ['Noun', 'Verb', 'Adjective'], r: [['help', 'help', 'helpful'], ['beauty', 'beautify', 'beautiful'], ['care', 'care', 'careful'], ['danger', 'endanger', 'dangerous']]},
+    {d: 'icons', cap: 'Suffixes that make adjectives', items: [['-ful', 'helpful'], ['-less', 'careless'], ['-ous', 'famous'], ['-able', 'comfortable']]},
+    'Use context clues: read the words around an unfamiliar word to guess its meaning.',
+    '💡 Keep a vocabulary notebook: word, meaning, example sentence.'
+  ], [
+    ['A synonym of "quick" is', ['fast', 'slow', 'late', 'heavy'], ''],
+    ['The antonym of "brave" is', ['cowardly', 'courageous', 'strong', 'bold'], ''],
+    ['The adjective form of "danger" is', ['dangerous', 'dangerless', 'endanger', 'dangerful'], ''],
+    ['"Careless" means', ['not careful', 'very careful', 'full of care', 'caring'], ''],
+    ['The antonym of "begin" is', ['finish', 'start', 'open', 'commence'], ''],
+    ['A synonym of "difficult" is', ['hard', 'easy', 'simple', 'light'], ''],
+    ['"The hike was arduous; we were exhausted after climbing for six hours." "Arduous" means', ['very difficult and tiring', 'short and easy', 'fun', 'quick'], 'Context clue: exhausted, six hours.', 1],
+    ['Choose the correct word: The firefighter was very ___ when he saved the child.', ['courageous', 'courage', 'courageously', 'encourage'], 'An adjective is needed.', 1],
+    ['Which sentence uses an antonym pair correctly?', ['The test was easy for Ali but difficult for Ben.', 'The test was easy and simple.', 'The test was hard and difficult.', 'The test was big and large.'], '', 1],
+    ['The best word to complete: "Thank you for your ___ advice."', ['helpful', 'helpless', 'helping', 'helper'], '', 1]
+  ]]
+]});
