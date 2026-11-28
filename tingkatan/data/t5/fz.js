@@ -1,0 +1,120 @@
+GT.add(5, 'fz', [
+['Daya dan Gerakan II', [
+  '**Daya paduan**: hasil tambah vektor daya — hukum segi tiga atau segi empat selari.',
+  '**Leraian daya**: Fₓ = F kos θ (mengufuk), Fᵧ = F sin θ (mencancang).',
+  'Satah condong: komponen berat selari satah = mg sin θ; serenjang = mg kos θ.',
+  '**Keseimbangan daya**: daya paduan sifar → pegun atau halaju seragam. Segi tiga daya tertutup.',
+  '**Kekenyalan**: **Hukum Hooke** F = kx (dalam had kenyal); k = pemalar spring (kekerasan).',
+  'Spring sesiri: pemanjangan bertambah (lebih lembut). Selari: pemanjangan berkurang (lebih keras).',
+  '**Tenaga keupayaan kenyal** = ½Fx = ½kx² (luas di bawah graf F-x).',
+  '💡 Sistem gantungan kereta menggunakan spring dan penyerap hentak.'
+], [
+  ['Komponen mengufuk daya F pada sudut θ dengan ufuk ialah', ['F kos θ', 'F sin θ', 'F tan θ', 'F/θ'], ''],
+  ['Spring dengan k = 200 N m⁻¹ diregang 0.05 m. Daya yang dikenakan ialah', ['10 N', '4000 N', '0.25 N', '40 N'], ''],
+  ['Objek dalam keseimbangan mempunyai daya paduan', ['sifar', 'maksimum', 'sama dengan berat', 'negatif'], ''],
+  ['Tenaga keupayaan kenyal spring diberi oleh', ['½kx²', 'kx', 'mgh', '½mv²'], ''],
+  ['Kotak 10 kg di atas satah licin condong 30°. Daya yang menarik kotak menuruni satah ialah (g = 10)', ['50 N', '100 N', '86.6 N', '10 N'], 'mg sin 30°.', 1],
+  ['Dua spring serupa disambung selari. Berbanding satu spring, pemanjangan di bawah beban sama ialah', ['separuh', 'dua kali', 'sama', 'empat kali'], '', 1]
+]],
+['Tekanan', [
+  'Tekanan P = F/A (pascal, Pa).',
+  '**Tekanan cecair** P = hρg — bergantung kedalaman dan ketumpatan, bukan bentuk bekas.',
+  '**Tekanan atmosfera** ≈ 101 kPa (76 cmHg) — diukur dengan barometer; berkurang dengan ketinggian.',
+  'Tekanan gas diukur dengan manometer dan tolok Bourdon.',
+  '**Prinsip Pascal**: tekanan pada bendalir tertutup dipindahkan seragam — sistem hidraulik F₁/A₁ = F₂/A₂ (jek, brek hidraulik).',
+  '**Prinsip Archimedes**: daya apungan = berat bendalir disesarkan = ρVg. Objek terapung: apungan = berat.',
+  '**Prinsip Bernoulli**: laju bendalir tinggi → tekanan rendah — daya angkat sayap (aerofoil), penyembur, karburetor.',
+  '💡 Kapal selam mengawal kedalaman dengan mengisi/mengosongkan tangki balast.'
+], [
+  ['Tekanan air pada kedalaman 10 m (ρ = 1000, g = 10) ialah', ['100 000 Pa', '10 000 Pa', '1000 Pa', '1 000 000 Pa'], ''],
+  ['Sistem brek hidraulik berfungsi berdasarkan prinsip', ['Pascal', 'Archimedes', 'Bernoulli', 'Hooke'], ''],
+  ['Kapal terapung kerana prinsip', ['Archimedes', 'Pascal', 'Bernoulli', 'Newton'], ''],
+  ['Daya angkat sayap kapal terbang diterangkan oleh prinsip', ['Bernoulli', 'Pascal', 'Archimedes', 'Hooke'], ''],
+  ['Jek hidraulik: omboh kecil 0.01 m², omboh besar 0.5 m². Daya 200 N pada omboh kecil boleh mengangkat', ['10 000 N', '4 N', '200 N', '100 N'], '200 × 50.', 1],
+  ['Kapal yang belayar dari laut ke sungai (air tawar) akan', ['tenggelam lebih dalam kerana ketumpatan air tawar lebih rendah', 'terapung lebih tinggi', 'tidak berubah', 'tenggelam sepenuhnya'], '', 1]
+]],
+['Elektrik', [
+  '**Arus** I = Q/t (A). **Beza keupayaan** V = W/Q (V). **Hukum Ohm**: V = IR (konduktor ohm, suhu malar).',
+  '**Rintangan** R = ρl/A: bertambah dengan panjang & suhu; berkurang dengan luas keratan rentas.',
+  'Sesiri: R = R₁ + R₂; arus sama. Selari: 1/R = 1/R₁ + 1/R₂; voltan sama.',
+  '**Daya gerak elektrik (d.g.e.)** E dan **rintangan dalam** r: E = V + Ir = I(R + r). Graf V–I: pintasan = E, kecerunan = −r.',
+  '**Kuasa** P = VI = I²R = V²/R; **tenaga** E = Pt (kWj untuk bil elektrik).',
+  'Kecekapan = output ÷ input × 100%.',
+  '💡 Wayar pemanas menggunakan nikrom (rintangan tinggi, takat lebur tinggi).'
+], [
+  ['Kuasa perintang 10 Ω yang membawa arus 2 A ialah', ['40 W', '20 W', '5 W', '200 W'], ''],
+  ['Rintangan dawai bertambah apabila', ['panjang dawai bertambah', 'luas keratan rentas bertambah', 'panjang berkurang', 'arus berkurang'], ''],
+  ['Dua perintang 6 Ω disambung selari. Rintangan berkesan ialah', ['3 Ω', '12 Ω', '6 Ω', '36 Ω'], ''],
+  ['Daripada graf V melawan I bagi sel kering, kecerunan mewakili', ['−r (rintangan dalam)', 'd.g.e.', 'kuasa', 'arus'], ''],
+  ['Sel d.g.e. 6 V, r = 1 Ω, disambung ke perintang 5 Ω. Arus ialah', ['1 A', '6 A', '1.2 A', '5 A'], 'I = E/(R + r).', 1],
+  ['Pemanas 2000 W digunakan 3 jam sehari selama 30 hari pada 50 sen/kWj. Kos ialah', ['RM90', 'RM30', 'RM180', 'RM9'], '2 × 3 × 30 × 0.5.', 1]
+]],
+['Keelektromagnetan', [
+  'Medan magnet di sekeliling konduktor berarus — **petua genggaman tangan kanan**.',
+  '**Daya ke atas konduktor berarus dalam medan magnet** — **petua tangan kiri Fleming** (ibu jari: gerakan; telunjuk: medan; jari tengah: arus). Prinsip **motor elektrik**.',
+  'Motor a.t.: komutator membalikkan arus setiap separuh putaran. Laju bertambah dengan arus, lilitan, magnet kuat.',
+  '**Aruhan elektromagnet** — **Hukum Faraday**: d.g.e. aruhan ∝ kadar perubahan fluks magnet.',
+  '**Hukum Lenz**: arus aruhan menentang perubahan yang menghasilkannya. **Petua tangan kanan Fleming** — penjana.',
+  'Penjana a.u. (gelang gelincir) dan a.t. (komutator).',
+  '**Transformer unggul**: Vₚ/Vₛ = Nₚ/Nₛ; VₚIₚ = VₛIₛ. Kehilangan tenaga: arus pusar (teras berlamina), histerisis (besi lembut), rintangan gegelung (wayar tebal), kebocoran fluks.',
+  '💡 Teras transformer berlamina mengurangkan arus pusar.'
+], [
+  ['Prinsip motor elektrik ditentukan menggunakan', ['petua tangan kiri Fleming', 'petua tangan kanan Fleming', 'hukum Hooke', 'prinsip Archimedes'], ''],
+  ['Arus aruhan menentang perubahan yang menghasilkannya — hukum', ['Lenz', 'Faraday', 'Ohm', 'Boyle'], ''],
+  ['Transformer unggul: Nₚ = 1000, Nₛ = 50, Vₚ = 240 V. Vₛ ialah', ['12 V', '4800 V', '24 V', '120 V'], ''],
+  ['Teras transformer berlamina untuk mengurangkan', ['arus pusar', 'voltan', 'bilangan lilitan', 'frekuensi'], ''],
+  ['Untuk meningkatkan laju motor a.t., cara yang TIDAK berkesan ialah', ['menggunakan teras plastik', 'menambah arus', 'menambah lilitan', 'menggunakan magnet lebih kuat'], '', 1],
+  ['Magnet dijatuhkan melalui tiub kuprum dan jatuh lebih perlahan daripada biasa. Penjelasannya ialah', ['arus pusar aruhan menghasilkan medan yang menentang gerakan magnet (Lenz)', 'kuprum menarik magnet', 'geseran udara', 'graviti berkurang'], '', 1]
+]],
+['Elektronik', [
+  '**Pancaran termion**: elektron dipancarkan dari permukaan logam panas. **Sinar katod**: alur elektron dalam tiub vakum — dipesongkan medan elektrik & magnet.',
+  'Tenaga kinetik elektron: ½mv² = eV.',
+  '**Semikonduktor**: silikon, germanium; pendopan → jenis-n (elektron) & jenis-p (lohong).',
+  '**Diod**: pincang depan (arus mengalir) & pincang songsang (tiada arus).',
+  '**Rektifikasi**: separuh gelombang (1 diod), gelombang penuh (4 diod — rektifikasi tetimbang); **kapasitor** melicinkan output.',
+  '**Transistor** (tapak, pengumpul, pengeluar): arus tapak kecil mengawal arus pengumpul besar — suis automatik & penguat.',
+  'Litar suis automatik: LDR (gelap → lampu menyala), termistor (panas → kipas/penggera).',
+  '💡 Transistor ialah asas semua cip komputer.'
+], [
+  ['Komponen yang membenarkan arus satu arah sahaja ialah', ['diod', 'kapasitor', 'perintang', 'transformer'], ''],
+  ['Proses menukar a.u. kepada a.t. dipanggil', ['rektifikasi', 'aruhan', 'amplifikasi', 'modulasi'], ''],
+  ['Komponen yang melicinkan output rektifikasi ialah', ['kapasitor', 'diod', 'LDR', 'transistor'], ''],
+  ['Pancaran elektron dari logam panas dipanggil', ['pancaran termion', 'kesan fotoelektrik', 'pendopan', 'aruhan'], ''],
+  ['Litar lampu jalan automatik menyala pada waktu malam kerana', ['rintangan LDR meningkat dalam gelap lalu menghidupkan transistor', 'diod terbakar', 'kapasitor kosong', 'bateri dicas'], '', 1],
+  ['Bilangan diod minimum untuk rektifikasi gelombang penuh tetimbang ialah', ['4', '1', '2', '8'], '', 1]
+]],
+['Fizik Nuklear', [
+  'Nukleus: proton + neutron (nukleon). Notasi ᴬ_Z X.',
+  'Pereputan: **alfa** (⁴₂He — A −4, Z −2), **beta** (elektron — Z +1), **gama** (tiada perubahan A & Z).',
+  '**Separuh hayat** T½: N = N₀(½)ⁿ, n = t/T½.',
+  '**Cacat jisim**: jisim nukleus < jisim nukleon berasingan → **E = mc²** (c = 3 × 10⁸ m s⁻¹).',
+  '**Pembelahan nukleus** (U-235 + neutron → tindak balas berantai) — reaktor. **Pelakuran nukleus** (deuterium + tritium → helium) — Matahari.',
+  'Reaktor: rod bahan api, moderator (grafit/air berat), rod kawalan (boron/kadmium), penyejuk, perisai konkrit.',
+  'Kegunaan radioisotop: perubatan (Co-60, I-131, Tc-99m), pertanian, industri, pentarikhan C-14.',
+  '💡 1 u (unit jisim atom) ≈ 931.5 MeV tenaga.'
+], [
+  ['Pereputan alfa mengurangkan nombor nukleon sebanyak', ['4', '2', '1', '0'], ''],
+  ['Persamaan E = mc² menghubungkan', ['jisim dan tenaga', 'daya dan pecutan', 'voltan dan arus', 'tekanan dan isi padu'], ''],
+  ['Fungsi moderator dalam reaktor ialah', ['memperlahankan neutron', 'menyerap neutron', 'menyejukkan', 'menghasilkan uranium'], ''],
+  ['Pereputan beta menambah nombor proton sebanyak', ['1', '2', '4', '0'], ''],
+  ['Sampel radioaktif berjisim 64 g mereput menjadi 8 g dalam 15 hari. Separuh hayatnya ialah', ['5 hari', '3 hari', '7.5 hari', '15 hari'], '3 separuh hayat.', 1],
+  ['Cacat jisim 0.001 kg ditukar sepenuhnya kepada tenaga. Tenaga dibebaskan ialah', ['9 × 10¹³ J', '3 × 10⁵ J', '9 × 10¹⁶ J', '3 × 10⁸ J'], '0.001 × (3×10⁸)².', 1]
+]],
+['Fizik Kuantum', [
+  'Teori kuantum Planck: tenaga dipancarkan dalam paket diskret (**kuantum**). **E = hf**, h = 6.63 × 10⁻³⁴ J s.',
+  '**Foton**: kuantum cahaya. Tenaga foton bergantung frekuensi, bukan keamatan.',
+  '**Kesan fotoelektrik**: elektron dipancarkan apabila cahaya berfrekuensi ≥ **frekuensi ambang** menyinari logam; berlaku serta-merta.',
+  'Keamatan ↑ → bilangan fotoelektron ↑ (tenaga kinetik tidak berubah). Frekuensi ↑ → tenaga kinetik maksimum ↑.',
+  '**Persamaan Einstein**: hf = W + ½mv²ₘₐₖₛ; W = hf₀ (fungsi kerja).',
+  '**Dualiti gelombang-zarah**: λ = h/p = h/mv (de Broglie); pembelauan elektron membuktikan sifat gelombang.',
+  'Aplikasi: sel suria, sensor kamera, pintu automatik, mikroskop elektron.',
+  '💡 Cahaya merah terang tidak dapat membebaskan elektron jika frekuensinya di bawah ambang.'
+], [
+  ['Tenaga foton bergantung kepada', ['frekuensi', 'keamatan', 'amplitud', 'jisim'], ''],
+  ['Frekuensi minimum untuk membebaskan elektron dipanggil', ['frekuensi ambang', 'frekuensi asli', 'frekuensi resonans', 'frekuensi gelombang'], ''],
+  ['Pemalar Planck ialah', ['6.63 × 10⁻³⁴ J s', '3 × 10⁸ m s⁻¹', '9.81 m s⁻²', '1.6 × 10⁻¹⁹ C'], ''],
+  ['Panjang gelombang de Broglie diberi oleh', ['λ = h/p', 'λ = v/f sahaja', 'E = hf', 'E = mc²'], ''],
+  ['Meningkatkan keamatan cahaya (frekuensi melebihi ambang) dalam kesan fotoelektrik menyebabkan', ['lebih banyak fotoelektron tetapi tenaga kinetik maksimum sama', 'tenaga kinetik bertambah', 'tiada elektron', 'frekuensi ambang berubah'], '', 1],
+  ['Cahaya ultraungu membebaskan elektron dari zink tetapi cahaya nampak terang tidak. Penjelasan terbaik ialah', ['frekuensi cahaya nampak di bawah frekuensi ambang zink', 'cahaya nampak terlalu malap', 'zink tiada elektron', 'UV lebih perlahan'], '', 1]
+]]
+]);

@@ -1,0 +1,119 @@
+GT.add(5, 'mtt', [
+['Sukatan Membulat', [
+  '**Radian**: sudut dicangkum lengkok yang sama panjang dengan jejari. **π rad = 180°**; 1 rad ≈ 57.3°.',
+  'Tukar: darjah → radian × π/180; radian → darjah × 180/π.',
+  'Panjang lengkok **s = jθ** (θ dalam radian).',
+  'Luas sektor **A = ½j²θ**.',
+  'Luas tembereng = luas sektor − luas segi tiga = ½j²(θ − sin θ).',
+  'Perentas: panjang = 2j sin(θ/2).',
+  '💡 Pastikan kalkulator dalam mod radian apabila mengira sin θ dengan θ dalam radian.'
+], [
+  ['Tukarkan 180° kepada radian.', ['π rad', '2π rad', 'π/2 rad', '1 rad'], ''],
+  ['Panjang lengkok bulatan berjejari 5 cm yang mencangkum 2 rad ialah', ['10 cm', '25 cm', '2.5 cm', '50 cm'], ''],
+  ['Luas sektor berjejari 4 cm dengan sudut 1.5 rad ialah', ['12 cm²', '6 cm²', '24 cm²', '3 cm²'], ''],
+  ['60° dalam radian ialah', ['π/3', 'π/6', 'π/2', '2π/3'], ''],
+  ['Kipas berjejari 30 cm berputar 2π/3 rad. Jarak dilalui hujung bilah ialah', ['20π cm ≈ 62.8 cm', '10π cm', '60π cm', '30 cm'], '30 × 2π/3.', 1],
+  ['Sektor berjejari 6 cm mempunyai luas 27 cm². Sudut sektor dalam radian ialah', ['1.5', '0.75', '4.5', '3'], '27 = ½(36)θ.', 1]
+]],
+['Pembezaan', [
+  'Had: kecerunan tangen = had (δy/δx) apabila δx → 0. **Pembezaan prinsip pertama**.',
+  'Petua: d/dx(axⁿ) = naxⁿ⁻¹; d/dx(pemalar) = 0.',
+  '**Petua rantai**: dy/dx = dy/du × du/dx — d/dx (2x + 1)³ = 6(2x + 1)².',
+  '**Petua hasil darab**: d(uv)/dx = u dv/dx + v du/dx. **Petua hasil bahagi**: d(u/v)/dx = (v du/dx − u dv/dx)/v².',
+  'Kecerunan tangen; persamaan tangen y − y₁ = m(x − x₁); normal m₁m₂ = −1.',
+  '**Titik pegun** dy/dx = 0: d²y/dx² > 0 minimum; < 0 maksimum.',
+  '**Kadar perubahan terhubung**: dy/dt = dy/dx × dx/dt. **Perubahan kecil**: δy ≈ (dy/dx)δx.',
+  '💡 Masalah pengoptimuman: ungkapkan dalam satu pemboleh ubah, bezakan, samakan dengan 0.'
+], [
+  ['Jika y = 3x⁴, maka dy/dx =', ['12x³', '3x³', '12x⁴', '4x³'], ''],
+  ['Jika y = (2x + 1)³, maka dy/dx =', ['6(2x + 1)²', '3(2x + 1)²', '2(2x + 1)²', '6(2x + 1)³'], ''],
+  ['Titik pegun bagi y = x² − 6x + 2 berlaku pada x =', ['3', '−3', '6', '2'], ''],
+  ['Jika d²y/dx² > 0 di titik pegun, titik itu ialah', ['minimum', 'maksimum', 'lengkok balas', 'pintasan'], ''],
+  ['Jejari belon bertambah pada kadar 0.5 cm s⁻¹. Kadar perubahan isi padu apabila j = 10 cm ialah (V = ⁴⁄₃πj³)', ['200π cm³ s⁻¹', '400π cm³ s⁻¹', '50π cm³ s⁻¹', '100π cm³ s⁻¹'], '4πj² × 0.5.', 1],
+  ['Petani mempunyai 40 m pagar untuk segi empat tepat dengan luas maksimum. Dimensinya ialah', ['10 m × 10 m', '15 m × 5 m', '20 m × 0 m', '12 m × 8 m'], 'A = x(20 − x), maksimum x = 10.', 1]
+]],
+['Pengamiran', [
+  'Pengamiran: proses songsang pembezaan.',
+  '∫axⁿ dx = axⁿ⁺¹/(n + 1) + c, n ≠ −1. ∫(ax + b)ⁿ dx = (ax + b)ⁿ⁺¹/[a(n + 1)] + c.',
+  'Pemalar c ditentukan menggunakan titik yang diberi.',
+  '**Kamiran tentu** ∫ₐᵇ f(x) dx = F(b) − F(a).',
+  'Sifat: ∫ₐᵇ f(x) dx = −∫ᵦₐ f(x) dx; ∫ₐᵇ kf(x) dx = k∫ₐᵇ f(x) dx.',
+  '**Luas di bawah lengkung** = ∫ₐᵇ y dx (di atas paksi-x positif; di bawah negatif — ambil nilai mutlak). Luas antara paksi-y: ∫ x dy.',
+  '**Isi padu kisaran** (paksi-x) = π∫ₐᵇ y² dx; (paksi-y) = π∫ x² dy.',
+  '💡 Diberi kecerunan dy/dx, kamirkan untuk mendapat persamaan lengkung.'
+], [
+  ['∫ 6x² dx =', ['2x³ + c', '12x + c', '6x³ + c', '3x² + c'], ''],
+  ['∫₀² 3x² dx =', ['8', '12', '6', '4'], ''],
+  ['Isi padu kisaran mengelilingi paksi-x diberi oleh', ['π∫ y² dx', '∫ y dx', 'π∫ x dy', '2π∫ y dx'], ''],
+  ['∫ (2x + 1)³ dx =', ['(2x + 1)⁴/8 + c', '(2x + 1)⁴/4 + c', '3(2x + 1)² + c', '(2x + 1)⁴ + c'], ''],
+  ['Kecerunan lengkung dy/dx = 4x − 3 dan lengkung melalui (1, 5). Persamaan lengkung ialah', ['y = 2x² − 3x + 6', 'y = 2x² − 3x', 'y = 4x² − 3x + 4', 'y = 2x² + 3x'], '5 = 2 − 3 + c.', 1],
+  ['Luas di bawah lengkung y = x² dari x = 0 hingga x = 3 ialah', ['9 unit²', '27 unit²', '3 unit²', '6 unit²'], '[x³/3]₀³.', 1]
+]],
+['Pilih Atur dan Gabungan', [
+  '**Petua pendaraban**: m cara × n cara.',
+  '**Faktorial** n! = n × (n − 1) × … × 1; 0! = 1.',
+  '**Pilih atur** (susunan penting): ⁿPᵣ = n!/(n − r)!.',
+  'Pilih atur dengan objek serupa: n!/(a!b!…) — perkataan "MALAYSIA".',
+  'Susunan bulatan: (n − 1)!.',
+  '**Gabungan** (susunan tidak penting): ⁿCᵣ = n!/[r!(n − r)!]; ⁿCᵣ = ⁿCₙ₋ᵣ.',
+  'Syarat: objek mesti bersebelahan (anggap satu unit), tidak boleh bersebelahan (jumlah − bersebelahan).',
+  '💡 "Pilih jawatankuasa" → gabungan; "susun dalam barisan/pengerusi & setiausaha" → pilih atur.'
+], [
+  ['Bilangan cara menyusun 4 buku berlainan dalam satu baris ialah', ['24', '16', '4', '12'], ''],
+  ['Bilangan cara memilih 2 orang daripada 5 ialah', ['10', '20', '25', '5'], ''],
+  ['⁶P₂ =', ['30', '15', '36', '12'], ''],
+  ['0! =', ['1', '0', 'tidak tertakrif', '∞'], ''],
+  ['Bilangan cara menyusun huruf perkataan "KAKAK" ialah', ['10', '120', '20', '60'], '5!/(3!2!).', 1],
+  ['Jawatankuasa 3 orang dipilih daripada 5 lelaki dan 4 perempuan dengan sekurang-kurangnya seorang perempuan. Bilangan cara ialah', ['74', '84', '10', '64'], '⁹C₃ − ⁵C₃ = 84 − 10.', 1]
+]],
+['Taburan Kebarangkalian', [
+  'Pemboleh ubah rawak **diskret** (bilangan) dan **selanjar** (ukuran).',
+  '**Taburan binomial** X ~ B(n, p): n cubaan tak bersandar, dua kesudahan, p tetap. P(X = r) = ⁿCᵣ pʳ qⁿ⁻ʳ, q = 1 − p.',
+  'Min μ = np; varians σ² = npq; sisihan piawai √(npq).',
+  '**Taburan normal** X ~ N(μ, σ²): lengkung loceng simetri pada μ; luas di bawah lengkung = 1.',
+  '**Skor-z** Z = (X − μ)/σ → taburan normal piawai Z ~ N(0, 1); guna jadual/kalkulator untuk P(Z > z).',
+  'P(Z > 0) = 0.5; P(Z < −a) = P(Z > a).',
+  '💡 Aplikasi: anggaran bilangan pelajar yang mendapat markah melebihi nilai tertentu.'
+], [
+  ['Bagi X ~ B(10, 0.3), min X ialah', ['3', '0.3', '7', '2.1'], ''],
+  ['Jika X ~ N(50, 4²), skor-z bagi X = 58 ialah', ['2', '8', '0.5', '−2'], ''],
+  ['P(Z > 0) bagi taburan normal piawai ialah', ['0.5', '1', '0', '0.25'], ''],
+  ['Varians bagi X ~ B(20, 0.5) ialah', ['5', '10', '2.5', '20'], 'npq.'],
+  ['Kebarangkalian seorang pelajar lulus ialah 0.8. Daripada 3 pelajar, P(tepat 2 lulus) ialah', ['0.384', '0.64', '0.128', '0.512'], '³C₂(0.8)²(0.2).', 1],
+  ['Tinggi pelajar N(160, 5²). Peratus pelajar lebih tinggi daripada 170 cm dengan P(Z > 2) = 0.0228 ialah', ['2.28%', '22.8%', '97.72%', '50%'], '', 1]
+]],
+['Fungsi Trigonometri', [
+  'Sudut positif (lawan jam) & negatif; sudut dalam empat sukuan.',
+  '**sek θ = 1/kos θ**, **kosek θ = 1/sin θ**, **kot θ = 1/tan θ**.',
+  'Identiti asas: sin²θ + kos²θ = 1; 1 + tan²θ = sek²θ; 1 + kot²θ = kosek²θ.',
+  'Rumus sudut majmuk: sin(A ± B) = sin A kos B ± kos A sin B; kos(A ± B) = kos A kos B ∓ sin A sin B.',
+  'Sudut berganda: sin 2A = 2 sin A kos A; kos 2A = kos²A − sin²A = 2kos²A − 1 = 1 − 2sin²A; tan 2A = 2tan A/(1 − tan²A).',
+  'Graf y = a sin bx + c: amplitud |a|, kala 360°/b, anjakan c; y = |sin x|.',
+  '💡 Selesaikan persamaan trigonometri dalam julat diberi dengan sudut rujukan dan sukuan.'
+], [
+  ['sin²θ + kos²θ =', ['1', '0', 'tan²θ', 'sek²θ'], ''],
+  ['Kala graf y = sin 2x ialah', ['180°', '360°', '90°', '720°'], ''],
+  ['sek θ =', ['1/kos θ', '1/sin θ', '1/tan θ', 'sin θ/kos θ'], ''],
+  ['sin 2A =', ['2 sin A kos A', 'sin²A − kos²A', '2 sin A', 'sin A + kos A'], ''],
+  ['Selesaikan 2 sin x = 1 untuk 0° ≤ x ≤ 360°.', ['30° dan 150°', '30° sahaja', '60° dan 120°', '30° dan 330°'], '', 1],
+  ['Diberi sin A = 3/5 (A tirus), nilai sin 2A ialah', ['24/25', '6/5', '12/25', '7/25'], '2(3/5)(4/5).', 1]
+]],
+['Pengaturcaraan Linear dan Kinematik', [
+  '## Pengaturcaraan Linear',
+  'Bina ketaksamaan daripada kekangan; lorek **rantau tersaur**.',
+  '**Fungsi objektif** k = ax + by: cari nilai maksimum/minimum dengan garis k atau menguji bucu rantau.',
+  '## Kinematik Gerakan Linear',
+  'Sesaran s, halaju v = ds/dt, pecutan a = dv/dt = d²s/dt².',
+  'Daripada a → v = ∫a dt; daripada v → s = ∫v dt.',
+  'Zarah **berhenti seketika** apabila v = 0; halaju maksimum/minimum apabila a = 0.',
+  '**Jumlah jarak** dilalui perlu mengambil kira perubahan arah (pecah selang pada v = 0).',
+  '💡 Sesaran negatif bermaksud zarah berada di sebelah kiri titik tetap O.'
+], [
+  ['Jika s = t³ − 3t, halaju pada t = 2 ialah', ['9', '2', '12', '6'], 'v = 3t² − 3.'],
+  ['Zarah berhenti seketika apabila', ['halaju sifar', 'pecutan sifar', 'sesaran sifar', 'masa sifar'], ''],
+  ['Kawasan yang memuaskan semua kekangan dipanggil', ['rantau tersaur', 'fungsi objektif', 'garis k', 'paksi'], ''],
+  ['Pecutan ialah', ['dv/dt', 'ds/dt', '∫v dt', 's/t'], ''],
+  ['Kilang menghasilkan x unit A (untung RM5) dan y unit B (untung RM8). Bucu rantau tersaur: (0, 0), (20, 0), (10, 15), (0, 18). Keuntungan maksimum ialah', ['RM170', 'RM144', 'RM100', 'RM150'], '10(5) + 15(8) = 170.', 1],
+  ['Halaju zarah v = 6t − t². Halaju maksimum ialah', ['9 m s⁻¹', '6 m s⁻¹', '3 m s⁻¹', '12 m s⁻¹'], 'a = 0 pada t = 3.', 1]
+]]
+]);

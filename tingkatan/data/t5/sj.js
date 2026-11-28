@@ -1,0 +1,115 @@
+GT.add(5, 'sj', [
+['Kedaulatan Negara', [
+  '**Kedaulatan**: kuasa tertinggi negara mentadbir wilayah dan rakyatnya tanpa campur tangan luar.',
+  'Ciri: wilayah bersempadan, rakyat, kerajaan sah, perlembagaan, pengiktirafan antarabangsa.',
+  'Mempertahankan kedaulatan: **ATM**, **PDRM**, **Maritim Malaysia (APMM)**, diplomasi, rundingan, mahkamah antarabangsa.',
+  'Isu: **Pulau Batu Puteh** (ICJ 2008 — milik Singapura; Batuan Tengah milik Malaysia), **Sipadan & Ligitan** (ICJ 2002 — milik Malaysia), **pencerobohan Lahad Datu (2013)** — Op Daulat.',
+  'Konsep **Zon Ekonomi Eksklusif (ZEE)** 200 batu nautika.',
+  'Peranan rakyat: patriotisme, perpaduan, mematuhi undang-undang.',
+  '💡 Kedaulatan dipertahankan bukan sahaja dengan senjata tetapi juga melalui diplomasi dan undang-undang antarabangsa.'
+], [
+  ['Mahkamah Keadilan Antarabangsa memutuskan Sipadan dan Ligitan milik Malaysia pada', ['2002', '2008', '1963', '2013'], ''],
+  ['Operasi menangani pencerobohan Lahad Datu dikenali sebagai', ['Op Daulat', 'Op Lalang', 'Op Sayang', 'Op Tegas'], ''],
+  ['Zon Ekonomi Eksklusif sejauh', ['200 batu nautika', '12 batu nautika', '50 batu nautika', '1000 batu nautika'], ''],
+  ['Ciri kedaulatan termasuk', ['pengiktirafan antarabangsa', 'penjajahan', 'tiada sempadan', 'tiada perlembagaan'], ''],
+  ['Malaysia membawa pertikaian Sipadan dan Ligitan ke ICJ dan bukan berperang. Ini menunjukkan', ['penyelesaian secara aman melalui undang-undang antarabangsa', 'Malaysia lemah', 'Malaysia tidak peduli', 'peperangan lebih baik'], '', 1],
+  ['Peranan pelajar mempertahankan kedaulatan negara ialah', ['memupuk semangat patriotik dan menjaga perpaduan', 'menyertai pencerobohan', 'menyebarkan berita palsu', 'mengabaikan sejarah'], '', 1]
+]],
+['Perlembagaan Persekutuan', [
+  'Perlembagaan Persekutuan: **undang-undang tertinggi** (Perkara 4) — undang-undang bercanggah tidak sah.',
+  '**Perkara 3**: Islam agama bagi Persekutuan; agama lain bebas diamalkan.',
+  '**Perkara 152**: Bahasa Melayu bahasa kebangsaan; bahasa lain bebas digunakan (bukan urusan rasmi).',
+  '**Perkara 153**: kedudukan istimewa orang Melayu & Bumiputera Sabah dan Sarawak serta kepentingan sah kaum lain.',
+  '**Perkara 32**: Yang di-Pertuan Agong Ketua Utama Negara. **Perkara 38**: Majlis Raja-Raja.',
+  'Kerakyatan (Perkara 14–31): kuat kuasa undang-undang, pendaftaran, naturalisasi, percantuman wilayah.',
+  'Kebebasan asasi (Perkara 5–13). Pindaan memerlukan majoriti 2/3 Parlimen (sesetengah perkara perlu persetujuan Majlis Raja-Raja).',
+  '**Kontrak sosial**: persetujuan antara kaum sebelum merdeka — kerakyatan ↔ kedudukan istimewa, Islam, bahasa Melayu, Raja-raja.',
+  '💡 Unsur tradisi (Raja, Islam, bahasa Melayu, kedudukan istimewa) tidak boleh dipinda tanpa persetujuan Majlis Raja-Raja.'
+], [
+  ['Undang-undang tertinggi negara ialah', ['Perlembagaan Persekutuan', 'Rukun Negara', 'Akta Hasutan', 'Kanun Keseksaan'], ''],
+  ['Perkara yang menyatakan Islam agama bagi Persekutuan ialah', ['Perkara 3', 'Perkara 152', 'Perkara 153', 'Perkara 32'], ''],
+  ['Perkara 152 berkaitan dengan', ['bahasa kebangsaan', 'agama Islam', 'kedudukan istimewa', 'kerakyatan'], ''],
+  ['Pindaan Perlembagaan biasanya memerlukan sokongan', ['majoriti dua pertiga Parlimen', 'majoriti mudah', 'seorang menteri', 'pungutan suara'], ''],
+  ['Kontrak sosial sebelum merdeka melibatkan persetujuan antara', ['pemimpin pelbagai kaum tentang kerakyatan dan kedudukan istimewa', 'British dan Jepun', 'Raja-raja dan Portugis', 'Malaysia dan Indonesia'], '', 1],
+  ['Mengapakah unsur tradisi dalam Perlembagaan memerlukan persetujuan Majlis Raja-Raja untuk dipinda?', ['Untuk melindungi asas jati diri dan kestabilan negara', 'Supaya tidak boleh dipinda langsung', 'Untuk memudahkan pindaan', 'Kerana British menetapkannya'], '', 1]
+]],
+['Raja Berperlembagaan dan Demokrasi Berparlimen', [
+  '**Raja berperlembagaan**: raja bertindak mengikut nasihat kerajaan dan Perlembagaan.',
+  '**Yang di-Pertuan Agong**: dipilih **Majlis Raja-Raja** secara giliran untuk **5 tahun**; ketua negara, ketua agama Islam (Wilayah Persekutuan, Melaka, Pulau Pinang, Sabah, Sarawak), Pemerintah Tertinggi ATM; kuasa budi bicara — melantik PM, tidak mempersetujui pembubaran Parlimen.',
+  '**Parlimen** = YDPA + **Dewan Negara** (senator, dilantik & dipilih) + **Dewan Rakyat** (ahli dipilih, 222 kerusi).',
+  '**Pengasingan kuasa**: **perundangan** (Parlimen), **eksekutif** (Kabinet — PM & menteri), **kehakiman** (Mahkamah Persekutuan, Rayuan, Tinggi).',
+  'Pilihan raya umum sekurang-kurangnya setiap 5 tahun — **SPR**; umur mengundi **18 tahun** (Undi18, automatik).',
+  'Proses pembuatan undang-undang: bacaan pertama, kedua, peringkat jawatankuasa, ketiga → Dewan Negara → perkenan YDPA.',
+  '💡 Pengasingan kuasa mengelak penyalahgunaan kuasa melalui semak dan imbang.'
+], [
+  ['Yang di-Pertuan Agong dipilih oleh', ['Majlis Raja-Raja', 'Dewan Rakyat', 'Perdana Menteri', 'rakyat melalui undi'], ''],
+  ['Parlimen Malaysia terdiri daripada', ['Yang di-Pertuan Agong, Dewan Negara dan Dewan Rakyat', 'Dewan Rakyat sahaja', 'Kabinet dan mahkamah', 'Majlis Raja-Raja dan SPR'], ''],
+  ['Badan yang menjalankan kuasa kehakiman ialah', ['mahkamah', 'Kabinet', 'Dewan Rakyat', 'SPR'], ''],
+  ['Tempoh pemerintahan Yang di-Pertuan Agong ialah', ['5 tahun', '4 tahun', 'seumur hidup', '10 tahun'], ''],
+  ['Tujuan utama pengasingan kuasa ialah', ['mengelak penyalahgunaan kuasa melalui semak dan imbang', 'menambah kuasa eksekutif', 'menghapuskan mahkamah', 'melambatkan kerajaan'], '', 1],
+  ['Rang undang-undang telah diluluskan Dewan Rakyat. Langkah seterusnya ialah', ['dibahaskan dan diluluskan Dewan Negara sebelum diperkenan YDPA', 'terus menjadi undang-undang', 'dibawa ke mahkamah', 'dibatalkan'], '', 1]
+]],
+['Sistem Persekutuan', [
+  'Malaysia mengamalkan **sistem persekutuan**: kuasa dibahagi antara kerajaan Persekutuan dan negeri (13 negeri + 3 Wilayah Persekutuan).',
+  '**Jadual Kesembilan**: **Senarai Persekutuan** (pertahanan, hal ehwal luar, keselamatan dalam negeri, kewangan, pendidikan, kesihatan, perdagangan), **Senarai Negeri** (tanah, agama Islam, hutan, pertanian, kerajaan tempatan, adat Melayu), **Senarai Bersama** (kebajikan, biasiswa, perancangan bandar, saliran).',
+  'Jika bercanggah dalam senarai bersama, undang-undang Persekutuan diutamakan.',
+  'Kerajaan negeri: Raja/Yang Dipertua Negeri, Dewan Undangan Negeri, Majlis Mesyuarat Kerajaan Negeri (Menteri Besar/Ketua Menteri).',
+  'Sabah & Sarawak mempunyai kuasa tambahan (imigresen, perkara di bawah Perjanjian Malaysia 1963).',
+  '💡 Sistem persekutuan membolehkan keperluan tempatan setiap negeri dipenuhi.'
+], [
+  ['Pembahagian kuasa Persekutuan dan negeri dinyatakan dalam', ['Jadual Kesembilan', 'Perkara 3', 'Rukun Negara', 'Akta Pendidikan'], ''],
+  ['Hal ehwal tanah terletak di bawah', ['Senarai Negeri', 'Senarai Persekutuan', 'Senarai Bersama', 'Senarai Antarabangsa'], ''],
+  ['Pertahanan negara terletak di bawah', ['Senarai Persekutuan', 'Senarai Negeri', 'Senarai Bersama', 'Majlis Daerah'], ''],
+  ['Ketua kerajaan negeri bagi negeri beraja ialah', ['Menteri Besar', 'Ketua Menteri', 'Perdana Menteri', 'Gabenor'], ''],
+  ['Undang-undang negeri tentang biasiswa bercanggah dengan undang-undang Persekutuan. Undang-undang yang terpakai ialah', ['undang-undang Persekutuan', 'undang-undang negeri', 'kedua-duanya batal', 'ditentukan secara undian'], '', 1],
+  ['Sabah dan Sarawak mempunyai kuasa imigresen sendiri kerana', ['dijamin dalam syarat Perjanjian Malaysia 1963', 'mereka negara berasingan', 'British menetapkan selepas 2000', 'keputusan mahkamah antarabangsa'], '', 1]
+]],
+['Pembinaan Negara dan Bangsa', [
+  '**Tragedi 13 Mei 1969** → **MAGERAN** (Majlis Gerakan Negara, Tun Abdul Razak) & **Majlis Perundingan Negara**.',
+  '**Rukun Negara** diisytiharkan **31 Ogos 1970**: Kepercayaan kepada Tuhan; Kesetiaan kepada Raja dan Negara; Keluhuran Perlembagaan; Kedaulatan Undang-undang; Kesopanan dan Kesusilaan.',
+  '**Dasar Pendidikan Kebangsaan**: **Penyata Razak 1956**, Laporan Rahman Talib 1960, **Akta Pelajaran 1961**, Akta Pendidikan 1996 — bahasa Melayu bahasa pengantar utama, kurikulum seragam.',
+  '**Dasar Kebudayaan Kebangsaan (1971)**: berteraskan budaya rakyat asal rantau ini, unsur budaya lain yang sesuai, Islam unsur penting.',
+  'Usaha perpaduan: Rukun Tetangga (1975), Sekolah Wawasan, PLKN, Jabatan Perpaduan Negara.',
+  'Simbol: Jalur Gemilang, Negaraku, Jata Negara, bunga raya.',
+  '💡 Rukun Negara menjadi ideologi kebangsaan untuk menyatukan rakyat berbilang kaum.'
+], [
+  ['Rukun Negara diisytiharkan pada', ['31 Ogos 1970', '31 Ogos 1957', '13 Mei 1969', '16 September 1963'], ''],
+  ['Majlis yang mentadbir negara selepas Tragedi 13 Mei 1969 ialah', ['MAGERAN', 'Majlis Raja-Raja', 'Dewan Negara', 'SPR'], ''],
+  ['Asas Dasar Pendidikan Kebangsaan ialah', ['Penyata Razak 1956', 'Laporan Cobbold', 'Perjanjian Pangkor', 'Malayan Union'], ''],
+  ['Dasar Kebudayaan Kebangsaan diperkenalkan pada', ['1971', '1957', '1990', '2000'], ''],
+  ['Tujuan utama Rukun Negara digubal ialah', ['membina perpaduan dan ideologi kebangsaan selepas Tragedi 13 Mei', 'menggantikan Perlembagaan', 'menghapuskan Raja-raja', 'menyokong satu kaum sahaja'], '', 1],
+  ['Penggunaan bahasa Melayu sebagai bahasa pengantar utama dalam sistem pendidikan bertujuan', ['menyatukan pelajar pelbagai kaum melalui bahasa yang sama', 'menghapuskan bahasa lain', 'mengurangkan sekolah', 'menyekat pelajaran sains'], '', 1]
+]],
+['Pembangunan Ekonomi dan Sosial', [
+  'Rancangan pembangunan lima tahun: **Rancangan Malaysia** (RMK-1 1966 hingga RMK-12).',
+  '**Dasar Ekonomi Baru (DEB) 1971–1990**: serampang dua mata — **membasmi kemiskinan** tanpa mengira kaum & **menyusun semula masyarakat** (hapuskan pengenalan kaum mengikut fungsi ekonomi).',
+  '**Dasar Pembangunan Nasional (1991–2000)**, **Dasar Wawasan Negara (2001–2010)**, **Wawasan 2020** (Tun Dr. Mahathir, 1991), **Wawasan Kemakmuran Bersama 2030**.',
+  'Agensi: **FELDA** (1956), **RISDA**, **MARA**, **FAMA**, **PERNAS**.',
+  'Perindustrian: Proton (1983), Koridor Raya Multimedia (MSC 1996), Putrajaya & Cyberjaya.',
+  'Sosial: pendidikan percuma, kesihatan awam, perumahan rakyat.',
+  '💡 Dasar Pandang ke Timur (1982) mencontohi etika kerja Jepun dan Korea Selatan.'
+], [
+  ['Dasar Ekonomi Baru dilaksanakan dalam tempoh', ['1971–1990', '1957–1970', '1991–2000', '2001–2010'], ''],
+  ['Agensi yang ditubuhkan pada 1956 untuk peneroka ialah', ['FELDA', 'MARA', 'RISDA', 'FAMA'], ''],
+  ['Wawasan 2020 dilancarkan oleh', ['Tun Dr. Mahathir Mohamad', 'Tunku Abdul Rahman', 'Tun Abdul Razak', 'Tun Hussein Onn'], ''],
+  ['Dua matlamat DEB ialah', ['membasmi kemiskinan dan menyusun semula masyarakat', 'menambah import dan eksport', 'membina Putrajaya dan KLIA', 'menghapuskan cukai'], ''],
+  ['Rancangan FELDA membantu pembangunan luar bandar dengan', ['memberi tanah dan pendapatan kepada peneroka miskin', 'memindahkan penduduk ke bandar', 'menutup ladang', 'mengimport buruh'], '', 1],
+  ['Dasar Pandang ke Timur bertujuan', ['mencontohi etika kerja dan disiplin Jepun serta Korea', 'menolak pelaburan asing', 'menyokong penjajahan', 'menghentikan perindustrian'], '', 1]
+]],
+['Dasar Luar Malaysia', [
+  'Prinsip: **berkecuali**, hubungan baik dengan semua negara, menyokong keamanan & keadilan, kerjasama serantau.',
+  'Era Tunku: pro-Barat, anti-komunis, Komanwel. Era Tun Razak: **berkecuali**, hubungan dengan China (1974).',
+  '**ASEAN** ditubuhkan **8 Ogos 1967** melalui **Deklarasi Bangkok** (Malaysia, Indonesia, Filipina, Singapura, Thailand).',
+  '**ZOPFAN (1971)** — Zon Aman, Bebas dan Berkecuali (Deklarasi Kuala Lumpur).',
+  'Keahlian: **PBB** (1957), **Komanwel**, **OIC** (Tunku Setiausaha Agung pertama), **NAM** (Pergerakan Negara Berkecuali), **APEC**.',
+  'Sumbangan: pasukan pengaman PBB (Congo, Bosnia, Somalia, Lubnan), bantuan kemanusiaan.',
+  '💡 Malaysia pernah menjadi ahli tidak tetap Majlis Keselamatan PBB.'
+], [
+  ['ASEAN ditubuhkan melalui', ['Deklarasi Bangkok 1967', 'Perjanjian Paris', 'Deklarasi Kuala Lumpur 1971', 'Piagam PBB'], ''],
+  ['ZOPFAN bermaksud', ['Zon Aman, Bebas dan Berkecuali', 'Zon Perdagangan Bebas ASEAN', 'Zon Ekonomi Eksklusif', 'Zon Pertahanan Asia'], ''],
+  ['Setiausaha Agung pertama OIC ialah', ['Tunku Abdul Rahman', 'Tun Abdul Razak', 'Tun Hussein Onn', 'Tun Dr. Mahathir'], ''],
+  ['Malaysia menyertai PBB pada tahun', ['1957', '1963', '1967', '1945'], ''],
+  ['Penghantaran pasukan pengaman Malaysia ke Bosnia menunjukkan dasar luar yang', ['menyokong keamanan dan kemanusiaan sejagat', 'mahu menjajah', 'menyokong peperangan', 'mengasingkan diri'], '', 1],
+  ['Penubuhan ASEAN penting kepada Malaysia kerana', ['mewujudkan kestabilan serantau dan kerjasama ekonomi', 'menyatukan semua negara Asia', 'menghapuskan sempadan', 'menentang PBB'], '', 1]
+]]
+]);
