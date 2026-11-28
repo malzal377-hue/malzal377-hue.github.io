@@ -80,3 +80,25 @@ GT.add(2, 'pi', [
   ['Hadis "seseorang mengikut agama sahabatnya" mengingatkan remaja supaya', ['memilih sahabat yang baik', 'tidak berkawan', 'berkawan dengan sesiapa sahaja tanpa had', 'meniru semua tingkah laku kawan'], '', 1]
 ]]
 ]);
+GT.more(2, 'pi', {
+0: [{d: 'table', cap: 'Hukum mim sakinah', h: ['Hukum', 'Huruf selepas', 'Cara bacaan'], r: [['Ikhfa\' syafawi', 'ب', 'samar di bibir + dengung'], ['Idgham mithlain', 'م', 'masuk + dengung'], ['Izhar syafawi', 'selain ب dan م', 'jelas']]}, {d: 'bar', cap: 'Kadar panjang bacaan mad', unit: 'harakat', data: [['Mad asli', 2], ['Mad jaiz munfasil', 4], ['Mad wajib muttasil', 5], ['Mad lazim', 6]]}],
+2: [{d: 'table', cap: 'Solat jamak dan qasar', h: ['Jenis', 'Maksud', 'Contoh'], r: [['Jamak taqdim', 'himpun dalam waktu pertama', 'Zohor + Asar dalam waktu Zohor'], ['Jamak takhir', 'himpun dalam waktu kedua', 'Maghrib + Isyak dalam waktu Isyak'], ['Qasar', 'pendekkan 4 rakaat → 2', 'Zohor, Asar, Isyak sahaja']]}, {d: 'box', t: 'Syarat qasar', b: ['Musafir ≥ 2 marhalah (≈ 81 km)', 'Perjalanan harus (bukan maksiat)', 'Solat 4 rakaat sahaja', 'Niat qasar semasa takbiratul ihram']}],
+3: [{d: 'timeline', cap: 'Peristiwa dakwah Rasulullah SAW', items: [['610 M', 'Wahyu pertama'], ['613 M', 'Dakwah terang-terangan'], ['615 M', 'Hijrah ke Habsyah'], ['619 M', 'Tahun Dukacita'], ['620 M', 'Israk dan Mikraj'], ['622 M', 'Hijrah ke Madinah']]}],
+add: [
+  ['Muamalat: Jual Beli dalam Islam', [
+    'Jual beli hukumnya **harus** (al-Baqarah 275: "Allah menghalalkan jual beli dan mengharamkan riba").',
+    {d: 'icons', cap: 'Rukun jual beli', items: [['🧑‍💼', 'Penjual'], ['🧑', 'Pembeli'], ['📦', 'Barang'], ['💵', 'Harga'], ['🤝', 'Sighah (ijab & qabul)']]},
+    {d: 'table', cap: 'Jual beli yang dilarang', h: ['Jenis', 'Contoh'], r: [['Riba', 'pinjam RM100, pulang RM120'], ['Gharar (tidak pasti)', 'jual ikan dalam laut'], ['Barang haram', 'arak, babi'], ['Menipu timbangan', 'mengurangkan sukatan'], ['Ihtikar (sorok barang)', 'sorok gula untuk naikkan harga']]},
+    'Syarat barang: suci, bermanfaat, milik penjual, boleh diserah, diketahui.',
+    'Akhlak peniaga: jujur, amanah, tidak bersumpah palsu, memberi timbangan cukup.',
+    '💡 Peniaga yang jujur bersama para nabi, siddiqin dan syuhada (riwayat at-Tirmizi).'
+  ], [
+    ['Hukum asal jual beli ialah', ['harus', 'haram', 'wajib', 'makruh'], ''],
+    ['Contoh riba ialah', ['meminjam RM100 dan membayar balik RM120 kerana syarat', 'membeli roti dengan RM2', 'memberi hadiah', 'bersedekah'], ''],
+    ['Ijab dan qabul termasuk dalam rukun', ['sighah', 'barang', 'harga', 'penjual'], ''],
+    ['Menjual burung yang masih terbang di udara termasuk', ['gharar', 'riba', 'sah', 'sedekah'], ''],
+    ['Peniaga menyorok minyak masak semasa kekurangan untuk menaikkan harga. Perbuatan ini', ['haram kerana ihtikar yang menzalimi pengguna', 'harus', 'sunat', 'digalakkan'], '', 1],
+    ['Kesan amalan timbangan jujur dalam masyarakat ialah', ['kepercayaan dan keberkatan dalam ekonomi', 'harga naik mendadak', 'peniaga rugi besar', 'pembeli menipu'], '', 1]
+  ]]
+]
+});

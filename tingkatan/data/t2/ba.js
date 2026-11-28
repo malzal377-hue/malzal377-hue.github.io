@@ -59,3 +59,23 @@ GT.add(2, 'ba', [
   ['Pembeli merasakan harga baju terlalu tinggi. Ayat paling sesuai ialah', ['هٰذَا غَالٍ جِدًّا', 'هٰذَا رَخِيْصٌ جِدًّا', 'أَنَا جَائِعٌ', 'أَيْنَ الْمَسْجِدُ؟'], '', 1]
 ]]
 ]);
+GT.more(2, 'ba', {
+0: [{d: 'icons', cap: 'Bilik di rumah', items: [['🛋️', 'غُرْفَةُ الْجُلُوسِ', 'ruang tamu'], ['🛏️', 'غُرْفَةُ النَّوْمِ', 'bilik tidur'], ['🍳', 'الْمَطْبَخُ', 'dapur'], ['🚿', 'الْحَمَّامُ', 'bilik air'], ['🌳', 'الْحَدِيقَةُ', 'taman']]}],
+1: [{d: 'table', cap: 'Makanan dan minuman', h: ['Arab', 'Maksud'], r: [['أَرُزٌّ', 'nasi'], ['خُبْزٌ', 'roti'], ['سَمَكٌ', 'ikan'], ['دَجَاجٌ', 'ayam'], ['مَاءٌ', 'air'], ['حَلِيبٌ', 'susu'], ['شَايٌ', 'teh']]}],
+add: [
+  ['الْأَعْدَادُ وَالْوَقْتُ (Nombor dan Masa)', [
+    {d: 'table', cap: 'Nombor 1–10', h: ['Angka', 'Arab', 'Sebutan'], r: [['1 ١', 'وَاحِدٌ', 'wahid'], ['2 ٢', 'اِثْنَانِ', 'ithnan'], ['3 ٣', 'ثَلَاثَةٌ', 'thalathah'], ['4 ٤', 'أَرْبَعَةٌ', 'arba\'ah'], ['5 ٥', 'خَمْسَةٌ', 'khamsah'], ['6 ٦', 'سِتَّةٌ', 'sittah'], ['7 ٧', 'سَبْعَةٌ', 'sab\'ah'], ['8 ٨', 'ثَمَانِيَةٌ', 'thamaniyah'], ['9 ٩', 'تِسْعَةٌ', 'tis\'ah'], ['10 ١٠', 'عَشَرَةٌ', '\'asyarah']]},
+    'Bertanya masa: كَمِ السَّاعَةُ الْآنَ؟ (Pukul berapa sekarang?)',
+    'Jawapan: السَّاعَةُ الثَّالِثَةُ (Pukul tiga). وَالنِّصْفُ = setengah, وَالرُّبْعُ = suku.',
+    {d: 'table', cap: 'Hari dalam seminggu', h: ['Arab', 'Maksud'], r: [['يَوْمُ الْأَحَدِ', 'Ahad'], ['يَوْمُ الْإِثْنَيْنِ', 'Isnin'], ['يَوْمُ الثُّلَاثَاءِ', 'Selasa'], ['يَوْمُ الْأَرْبِعَاءِ', 'Rabu'], ['يَوْمُ الْخَمِيسِ', 'Khamis'], ['يَوْمُ الْجُمُعَةِ', 'Jumaat'], ['يَوْمُ السَّبْتِ', 'Sabtu']]},
+    '💡 Angka Arab ditulis dari kiri ke kanan walaupun tulisan dari kanan ke kiri.'
+  ], [
+    ['خَمْسَةٌ bermaksud', ['lima', 'empat', 'enam', 'tujuh'], ''],
+    ['يَوْمُ الْجُمُعَةِ ialah hari', ['Jumaat', 'Khamis', 'Sabtu', 'Ahad'], ''],
+    ['كَمِ السَّاعَةُ الْآنَ؟ bermaksud', ['Pukul berapa sekarang?', 'Hari apa sekarang?', 'Di mana kamu?', 'Siapa nama kamu?'], ''],
+    ['وَالنِّصْفُ bermaksud', ['setengah', 'suku', 'tepat', 'lewat'], ''],
+    ['Jika hari ini يَوْمُ الْإِثْنَيْنِ, esok ialah', ['يَوْمُ الثُّلَاثَاءِ', 'يَوْمُ الْأَحَدِ', 'يَوْمُ الْخَمِيسِ', 'يَوْمُ السَّبْتِ'], 'Isnin → Selasa.', 1],
+    ['ثَلَاثَةٌ + أَرْبَعَةٌ =', ['سَبْعَةٌ', 'سِتَّةٌ', 'ثَمَانِيَةٌ', 'خَمْسَةٌ'], '3 + 4 = 7.', 1]
+  ]]
+]
+});

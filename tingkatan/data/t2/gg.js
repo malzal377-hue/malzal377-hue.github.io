@@ -93,3 +93,28 @@ GT.add(2, 'gg', [
   ['Pembinaan ECRL dijangka memberi kesan kepada pantai timur, iaitu', ['meningkatkan pelaburan dan peluang pekerjaan', 'mengurangkan pelancong', 'menghentikan perdagangan', 'menutup pelabuhan'], '', 1]
 ]]
 ]);
+GT.more(2, 'gg', {
+0: [{d: 'fig', n: 'bumi', cap: 'Garisan latitud dan longitud'}, {d: 'table', cap: 'Garisan latitud penting', h: ['Garisan', 'Darjah'], r: [['Khatulistiwa', '0°'], ['Garisan Sartan', '23½° U'], ['Garisan Jadi', '23½° S'], ['Bulatan Artik', '66½° U'], ['Bulatan Antartik', '66½° S']]}],
+1: [{d: 'box', t: 'Pengiraan zon waktu', b: ['360° ÷ 24 jam = 15° sejam', '1° = 4 minit', 'Ke timur: tambah masa', 'Ke barat: tolak masa']}, {d: 'table', cap: 'Waktu bandar apabila 12:00 t.h. di Kuala Lumpur (GMT+8)', h: ['Bandar', 'GMT', 'Waktu'], r: [['London', '+0', '4:00 pagi'], ['Dubai', '+4', '8:00 pagi'], ['Kuala Lumpur', '+8', '12:00 t.h.'], ['Tokyo', '+9', '1:00 ptg'], ['Sydney', '+10', '2:00 ptg']]}],
+2: [{d: 'table', cap: 'Tafsiran garisan kontur', h: ['Corak kontur', 'Bentuk muka bumi'], r: [['Rapat', 'cerun curam'], ['Jarang', 'cerun landai'], ['Bulatan berpusat', 'bukit'], ['Bentuk V menghala tanah tinggi', 'lembah'], ['Bentuk V menghala tanah rendah', 'rabung'], ['Dua bukit dengan tanah rendah di antara', 'pelana']]}, {d: 'box', t: 'Skala peta', b: ['1 : 50 000 → 1 cm = 500 m', '2 cm di peta = 1 km sebenar', 'Skala lebih besar = lebih terperinci']}],
+3: [{d: 'table', cap: 'Musim di Hemisfera Utara', h: ['Tarikh', 'Kedudukan matahari', 'Musim HU'], r: [['21 Mac', 'Khatulistiwa', 'Bunga'], ['21 Jun', 'Garisan Sartan', 'Panas'], ['23 Sept', 'Khatulistiwa', 'Luruh'], ['22 Dis', 'Garisan Jadi', 'Sejuk']]}],
+4: [{d: 'bar', cap: 'Taburan hujan tahunan mengikut jenis hutan', unit: 'mm', data: [['Hutan hujan tropika', 2500], ['Hutan monsun', 1500], ['Savana', 900], ['Gurun', 150]]}],
+5: [{d: 'pie', cap: 'Anggaran sumbangan sektor kepada KDNK Malaysia', data: [['Perkhidmatan', 58], ['Pembuatan', 23], ['Perlombongan', 7], ['Pertanian', 7], ['Pembinaan', 5]]}, {d: 'table', cap: 'Mod pengangkutan', h: ['Mod', 'Kelebihan', 'Kelemahan'], r: [['Jalan raya', 'fleksibel, pintu ke pintu', 'kesesakan'], ['Kereta api', 'muatan besar, murah', 'laluan tetap'], ['Air', 'paling murah untuk muatan berat', 'perlahan'], ['Udara', 'paling laju', 'mahal']]}],
+add: [
+  ['Cuaca dan Iklim Malaysia', [
+    '**Cuaca**: keadaan atmosfera dalam tempoh singkat. **Iklim**: purata cuaca dalam tempoh panjang (30 tahun).',
+    {d: 'line', cap: 'Klimograf Kuala Lumpur (anggaran)', xl: 'Bulan', yl: 'Hujan (mm) / Suhu ×10', xr: [1, 12], yr: [0, 300], series: [{n: 'Hujan (mm)', p: [[1, 170], [2, 165], [3, 240], [4, 290], [5, 230], [6, 135], [7, 125], [8, 160], [9, 205], [10, 285], [11, 290], [12, 220]]}, {n: 'Suhu ×10 (°C)', p: [[1, 275], [2, 280], [3, 280], [4, 280], [5, 282], [6, 281], [7, 278], [8, 278], [9, 277], [10, 276], [11, 275], [12, 274]]}]},
+    {d: 'table', cap: 'Monsun di Malaysia', h: ['Monsun', 'Bulan', 'Kesan'], r: [['Timur Laut', 'Nov – Mac', 'hujan lebat di pantai timur'], ['Peralihan', 'Apr & Okt', 'ribut petir petang'], ['Barat Daya', 'Mei – Sept', 'kering, banyak di Sabah barat']]},
+    {d: 'icons', cap: 'Alat cuaca', items: [['🌡️', 'Termometer', 'suhu'], ['🌧️', 'Tolok hujan', 'hujan'], ['🧭', 'Ram angin', 'arah angin'], ['🌀', 'Anemometer', 'kelajuan angin'], ['💧', 'Higrometer', 'kelembapan']]},
+    'Iklim Malaysia: khatulistiwa — panas (26–28°C), lembap (>80%), hujan > 2000 mm setahun.',
+    '💡 Julat suhu tahunan Malaysia kecil (≈ 1–2°C) kerana kedudukan dekat khatulistiwa.'
+  ], [
+    ['Purata cuaca dalam tempoh panjang dipanggil', ['iklim', 'cuaca', 'monsun', 'kelembapan'], ''],
+    ['Monsun Timur Laut membawa hujan lebat ke', ['pantai timur Semenanjung', 'pantai barat Semenanjung', 'gurun', 'Kutub Utara'], ''],
+    ['Alat untuk mengukur kelajuan angin ialah', ['anemometer', 'termometer', 'tolok hujan', 'barometer'], ''],
+    ['Suhu purata tahunan Malaysia ialah lebih kurang', ['27°C', '10°C', '40°C', '0°C'], ''],
+    ['Berdasarkan klimograf, bulan paling kering di Kuala Lumpur ialah', ['Julai', 'April', 'November', 'Oktober'], '125 mm.', 1],
+    ['Pesawah di Kelantan menanam padi selepas November kerana', ['Monsun Timur Laut membekalkan air hujan', 'musim sejuk', 'tiada hujan', 'tanah membeku'], '', 1]
+  ]]
+]
+});

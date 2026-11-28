@@ -48,7 +48,7 @@
     function Y(v) { return T + ph - (v - yr[0]) / (yr[1] - yr[0]) * ph; }
     var g = '', v;
     function steps(r, n) { var st = o.step || nice((r[1] - r[0]) / n); if (st > (r[1] - r[0]) / 3) st = nice((r[1] - r[0]) / 4) / 2 || st; var a = [], k = Math.ceil(r[0] / st - 1e-9) * st; for (; k <= r[1] + 1e-9; k += st) a.push(Math.round(k * 1e6) / 1e6); return a; }
-    (o.xticks || steps(xr, 6)).forEach(function (v) { g += '<line x1="' + X(v) + '" y1="' + T + '" x2="' + X(v) + '" y2="' + (T + ph) + '" class="gr"/>' + t(X(v), H - B + 14, num(v), 'middle', 'ts'); });
+    (o.xticks || steps(xr, 6)).forEach(function (v) { var lb = Array.isArray(v) ? v[1] : num(v); v = Array.isArray(v) ? v[0] : v; g += '<line x1="' + X(v) + '" y1="' + T + '" x2="' + X(v) + '" y2="' + (T + ph) + '" class="gr"/>' + t(X(v), H - B + 14, lb, 'middle', 'ts'); });
     (o.yticks || steps(yr, 5)).forEach(function (v) { g += '<line x1="' + L + '" y1="' + Y(v) + '" x2="' + (L + pw) + '" y2="' + Y(v) + '" class="gr"/>' + t(L - 4, Y(v) + 3, num(v), 'end', 'ts'); });
     if (xr[0] <= 0 && xr[1] >= 0) g += '<line x1="' + X(0) + '" y1="' + T + '" x2="' + X(0) + '" y2="' + (T + ph) + '" class="ax"/>';
     if (yr[0] <= 0 && yr[1] >= 0) g += '<line x1="' + L + '" y1="' + Y(0) + '" x2="' + (L + pw) + '" y2="' + Y(0) + '" class="ax"/>';

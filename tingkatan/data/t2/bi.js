@@ -93,3 +93,27 @@ GT.add(2, 'bi', [
   ['"Driving after drinking is extremely ___." Choose the best word.', ['dangerous', 'danger', 'dangerously', 'endanger'], 'Adjective needed.', 1]
 ]]
 ]);
+GT.more(2, 'bi', {
+0: [{d: 'table', cap: 'Present perfect vs past simple', h: ['', 'Present perfect', 'Past simple'], r: [['Form', 'have/has + past participle', 'verb-ed / irregular'], ['Time', 'unfinished / not stated', 'finished, stated'], ['Signal words', 'already, yet, ever, since, for', 'yesterday, last week, ago'], ['Example', 'I have visited Penang.', 'I visited Penang in 2023.']]}, {d: 'numline', cap: '"I have lived here since 2020" — from past until now', from: 2018, to: 2026, seg: 8, marks: [{v: 2020, dir: 'r'}, {v: 2026}]}],
+1: [{d: 'table', cap: 'Future forms', h: ['Form', 'Use', 'Example'], r: [['will', 'sudden decision, prediction', 'I will help you.'], ['be going to', 'plan, evidence', 'It is going to rain.'], ['present continuous', 'fixed arrangement', 'I am meeting Ali at 5.'], ['present simple', 'timetable', 'The train leaves at 8.']]}],
+2: [{d: 'bar', cap: 'Modal verbs: degree of certainty', unit: '%', data: [['must', 95], ['should', 75], ['may', 50], ['might', 35], ['can\'t', 5]]}],
+3: [{d: 'table', cap: 'Connectors', h: ['Function', 'Connectors'], r: [['Addition', 'and, also, moreover, furthermore'], ['Contrast', 'but, however, although, whereas'], ['Cause', 'because, since, as'], ['Result', 'so, therefore, as a result'], ['Sequence', 'first, then, after that, finally']]}],
+4: [{d: 'flow', cap: 'Story structure', items: ['Orientation (who, where, when)', 'Complication (problem)', 'Climax', 'Resolution', 'Coda (lesson)']}],
+add: [
+  ['Reading Graphs and Charts', [
+    'Information transfer: describe data from charts using accurate language.',
+    {d: 'bar', cap: 'Favourite sports of Form 2 students', unit: 'students', data: [['Football', 45], ['Badminton', 38], ['Netball', 22], ['Swimming', 15]]},
+    'Useful language: "The most popular sport is football, chosen by 45 students." "Swimming is the least popular."',
+    {d: 'line', cap: 'Rainfall in Kuala Lumpur (mm)', xl: 'Month', yl: 'mm', xr: [1, 6], yr: [0, 300], xticks: [[1, 'Jan'], [2, 'Feb'], [3, 'Mar'], [4, 'Apr'], [5, 'May'], [6, 'Jun']], series: [{n: 'Rainfall', p: [[1, 160], [2, 180], [3, 240], [4, 280], [5, 210], [6, 130]]}]},
+    {d: 'table', cap: 'Trend vocabulary', h: ['Movement', 'Verb', 'Noun'], r: [['↗', 'increase, rise, climb', 'an increase, a rise'], ['↘', 'decrease, fall, drop', 'a decrease, a fall'], ['→', 'remain stable', 'stability'], ['⇅', 'fluctuate', 'fluctuation'], ['⬆ max', 'peak at', 'a peak']]},
+    '💡 Use adverbs for degree: slightly, gradually, steadily, sharply, dramatically.'
+  ], [
+    ['From the bar chart, the least popular sport is', ['swimming', 'football', 'badminton', 'netball'], ''],
+    ['Rainfall in Kuala Lumpur peaked in', ['April', 'January', 'June', 'February'], ''],
+    ['A word meaning "go up and down" is', ['fluctuate', 'remain', 'peak', 'drop'], ''],
+    ['"Rainfall fell sharply from May to June" describes a', ['big decrease', 'small increase', 'stable trend', 'peak'], ''],
+    ['How many more students chose football than netball?', ['23', '7', '17', '67'], '45 − 22.', 1],
+    ['The best sentence to describe March to April rainfall is', ['Rainfall rose from 240 mm to 280 mm.', 'Rainfall dropped to 240 mm.', 'Rainfall remained stable.', 'Rainfall fluctuated wildly.'], '', 1]
+  ]]
+]
+});

@@ -76,3 +76,25 @@ GT.add(2, 'pjk', [
   ['Kes denggi di taman perumahan meningkat. Tindakan masyarakat paling berkesan ialah', ['gotong-royong memusnahkan tempat air bertakung', 'menutup tingkap sahaja', 'membeli ubat nyamuk sahaja', 'menunggu pihak berkuasa'], '', 1]
 ]]
 ]);
+GT.more(2, 'pjk', {
+0: [{d: 'table', cap: 'Ujian SEGAK', h: ['Ujian', 'Komponen diuji'], r: [['Naik turun bangku 3 min', 'daya tahan kardiovaskular'], ['Tekan tubi', 'kekuatan & daya tahan otot atas'], ['Ringkuk tubi separa', 'daya tahan otot abdomen'], ['Jangkauan melunjur', 'kelenturan'], ['Indeks jisim badan (BMI)', 'komposisi badan']]}, {d: 'box', t: 'Kira BMI', b: ['BMI = jisim (kg) ÷ tinggi² (m²)', 'Cth: 50 kg, 1.60 m → 50 ÷ 2.56 = 19.5', '18.5 – 24.9 = normal']}],
+3: [{d: 'icons', cap: 'Perubahan akil baligh', items: [['📏', 'Fizikal', 'tinggi, suara berubah'], ['💭', 'Emosi', 'mudah berubah'], ['👥', 'Sosial', 'rapat dengan rakan']]}],
+4: [{d: 'flow', cap: 'Pertolongan cemas DRSABC', items: ['Danger (bahaya)', 'Response (respons)', 'Send for help', 'Airway', 'Breathing', 'Circulation (CPR)']}, {d: 'box', t: 'Rawatan RICE (kecederaan tisu lembut)', b: ['R – Rest (rehat)', 'I – Ice (tuam ais 15–20 min)', 'C – Compression (balut)', 'E – Elevation (tinggikan)']}],
+add: [
+  ['Pengurusan Stres dan Kesihatan Mental', [
+    'Stres ialah tindak balas badan dan minda terhadap tekanan (contoh peperiksaan, konflik).',
+    {d: 'table', cap: 'Tanda stres', h: ['Fizikal', 'Emosi', 'Tingkah laku'], r: [['sakit kepala', 'cemas', 'sukar tidur'], ['jantung berdebar', 'mudah marah', 'kurang/terlebih makan'], ['letih', 'sedih', 'mengasingkan diri']]},
+    {d: 'icons', cap: 'Cara mengurus stres', items: [['🏃', 'Bersenam'], ['😴', 'Tidur 8–10 jam'], ['🗣️', 'Berbual dengan orang dipercayai'], ['📅', 'Urus masa'], ['🧘', 'Pernafasan dalam']]},
+    {d: 'box', t: 'Teknik pernafasan 4-7-8', b: ['Tarik nafas 4 saat', 'Tahan 7 saat', 'Hembus 8 saat', 'Ulang 4 kali']},
+    'Dapatkan bantuan: kaunselor sekolah, ibu bapa, Talian Kasih 15999, Befrienders.',
+    '💡 Meminta bantuan ialah tanda kekuatan, bukan kelemahan.'
+  ], [
+    ['Tanda fizikal stres ialah', ['sakit kepala', 'gembira', 'tenang', 'bersemangat'], ''],
+    ['Tempoh tidur yang disyorkan untuk remaja ialah', ['8–10 jam', '3–4 jam', '12–14 jam', '5 jam'], ''],
+    ['Individu di sekolah yang sesuai membantu masalah emosi ialah', ['guru kaunselor', 'pengawal keselamatan', 'peniaga kantin', 'pemandu bas'], ''],
+    ['Teknik pernafasan 4-7-8 membantu', ['menenangkan minda', 'meningkatkan stres', 'membina otot', 'mengurangkan tinggi'], ''],
+    ['Haziq tertekan kerana peperiksaan dan tidak dapat tidur. Pelan terbaik ialah', ['buat jadual ulang kaji, bersenam dan berbincang dengan kaunselor', 'belajar sepanjang malam tanpa tidur', 'bermain gajet hingga lewat', 'tidak hadir sekolah'], '', 1],
+    ['Rakan kerap mengasingkan diri dan berkata dia tidak berguna. Tindakan terbaik ialah', ['dengar dengan empati dan maklumkan kepada orang dewasa dipercayai', 'abaikan', 'ketawakan', 'sebarkan di media sosial'], '', 1]
+  ]]
+]
+});

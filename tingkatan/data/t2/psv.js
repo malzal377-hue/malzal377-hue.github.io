@@ -75,3 +75,24 @@ GT.add(2, 'psv', [
   ['Mengapakah menghayati karya seni tempatan penting?', ['Memahami budaya dan sejarah bangsa', 'Karya tempatan murah', 'Tidak penting', 'Untuk menjualnya'], '', 1]
 ]]
 ]);
+GT.more(2, 'psv', {
+0: [{d: 'table', cap: 'Media lukisan dan catan', h: ['Media', 'Ciri', 'Teknik'], r: [['Pensel', 'mudah dipadam', 'lorekan, garis silang'], ['Cat air', 'lutsinar', 'basah atas basah, sapuan rata'], ['Cat poster', 'legap', 'sapuan rata, impasto nipis'], ['Pastel minyak', 'warna terang', 'sgraffito, adunan'], ['Dakwat', 'kontras tinggi', 'titik (stippling), garisan']]}],
+1: [{d: 'icons', cap: 'Jenis fon tipografi', items: [['🅰️', 'Serif', 'formal (Times)'], ['🔤', 'Sans serif', 'moden (Arial)'], ['✍️', 'Skrip', 'tulisan tangan'], ['🎨', 'Dekoratif', 'hiasan']]}],
+2: [{d: 'table', cap: 'Kraf tradisional', h: ['Kraf', 'Negeri terkenal', 'Bahan'], r: [['Batik', 'Kelantan, Terengganu', 'kain, lilin, pewarna'], ['Songket', 'Terengganu', 'benang emas'], ['Tekat', 'Perak', 'benang emas atas baldu'], ['Labu sayong', 'Perak', 'tanah liat'], ['Anyaman', 'seluruh negara', 'mengkuang, rotan, buluh'], ['Ukiran kayu', 'Kelantan, Terengganu', 'kayu cengal']]}],
+add: [
+  ['Seni Pameran dan Kurator', [
+    'Pameran ialah aktiviti mempamerkan karya kepada umum.',
+    {d: 'flow', cap: 'Langkah mengurus pameran', items: ['Tema & tarikh', 'Pilih karya', 'Susun atur ruang', 'Label & promosi', 'Perasmian', 'Bersihkan & refleksi']},
+    {d: 'box', t: 'Contoh label karya', b: ['Tajuk: "Senja di Kampung"', 'Pelukis: Nur Aina, 2 Bestari', 'Media: Cat air atas kertas', 'Saiz: 42 × 30 cm', 'Tahun: 2026']},
+    {d: 'table', cap: 'Jawatankuasa pameran', h: ['Jawatan', 'Tugas'], r: [['Kurator', 'pilih & susun karya'], ['Setiausaha', 'surat & jadual'], ['Bendahari', 'kos'], ['Publisiti', 'poster, media sosial'], ['Teknikal', 'lampu, panel']]},
+    '💡 Gantung karya pada paras mata (≈ 150 cm dari lantai ke tengah karya).'
+  ], [
+    ['Individu yang memilih dan menyusun karya pameran ialah', ['kurator', 'bendahari', 'pengawal', 'penonton'], ''],
+    ['Maklumat yang perlu pada label karya ialah', ['tajuk, pelukis dan media', 'harga makanan', 'nombor telefon penonton', 'cuaca'], ''],
+    ['Ketinggian gantungan karya yang sesuai ialah', ['paras mata penonton', 'dekat lantai', 'di siling', 'secara rawak'], ''],
+    ['Jawatan yang mengurus poster ialah', ['publisiti', 'teknikal', 'bendahari', 'kurator'], ''],
+    ['Penonton sukar melihat butiran lukisan kecil kerana bilik gelap. Penyelesaian terbaik ialah', ['tambah pencahayaan fokus pada karya', 'buang karya kecil', 'tutup pintu', 'besarkan label sahaja'], '', 1],
+    ['Tema pameran "Alam Sekitar" paling sesuai disertai karya', ['catan hutan yang tercemar dan arca bahan kitar semula', 'potret selebriti', 'reka bentuk kereta', 'karikatur ahli sukan'], '', 1]
+  ]]
+]
+});

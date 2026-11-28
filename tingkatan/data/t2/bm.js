@@ -97,3 +97,25 @@ GT.add(2, 'bm', [
   ['Watak utama novel berjaya kerana tabah walaupun miskin. Pengajaran yang relevan untuk remaja ialah', ['kita perlu tabah menghadapi cabaran untuk berjaya', 'kemiskinan menghalang kejayaan', 'kita perlu bergantung kepada orang lain', 'berputus asa apabila susah'], '', 1]
 ]]
 ]);
+GT.more(2, 'bm', {
+0: [{d: 'table', cap: 'Jenis frasa', h: ['Frasa', 'Inti', 'Contoh'], r: [['Frasa nama (FN)', 'kata nama', 'rumah batu itu'], ['Frasa kerja (FK)', 'kata kerja', 'sedang membaca buku'], ['Frasa adjektif (FA)', 'kata adjektif', 'sangat cantik'], ['Frasa sendi nama (FS)', 'kata sendi + FN', 'di dalam kelas']]}, {d: 'table', cap: 'Pola ayat dasar', h: ['Pola', 'Subjek', 'Predikat'], r: [['FN + FN', 'Ayah saya', 'seorang guru'], ['FN + FK', 'Adik', 'sedang tidur'], ['FN + FA', 'Bunga itu', 'harum sekali'], ['FN + FS', 'Buku itu', 'di atas meja']]}],
+2: [{d: 'table', cap: 'Ayat aktif → pasif', h: ['Jenis', 'Contoh'], r: [['Aktif transitif', 'Ali menendang bola itu.'], ['Pasif (di-)', 'Bola itu ditendang oleh Ali.'], ['Pasif diri pertama', 'Bola itu saya tendang.'], ['Pasif diri kedua', 'Bola itu kamu tendang.']]}, {d: 'icons', cap: 'Ayat majmuk', items: [['➕', 'Gabungan', 'dan, tetapi, atau'], ['🔗', 'Pancangan', 'yang, kerana, apabila'], ['🔀', 'Campuran', 'gabungan + pancangan']]}],
+3: [{d: 'flow', cap: 'Langkah menulis rumusan', items: ['Baca & faham petikan', 'Garis isi tersurat', 'Cari isi tersirat', 'Susun isi', 'Tulis ≤ 120 patah perkataan', 'Semak bahasa']}, {d: 'box', t: 'Format rumusan', b: ['Pendahuluan: frasa tajuk', 'Isi: 5–7 isi dalam ayat sendiri', 'Penutup: kesimpulan ringkas', 'Tiada contoh, dialog atau pendapat sendiri']}],
+4: [{d: 'table', cap: 'Surat kiriman rasmi vs tidak rasmi', h: ['Ciri', 'Rasmi', 'Tidak rasmi'], r: [['Alamat', 'pengirim & penerima', 'pengirim + tarikh sahaja'], ['Salam', 'Tuan/Puan,', 'Adik yang dirindui,'], ['Tajuk', 'ada, huruf besar/tebal', 'tiada'], ['Bahasa', 'formal, bernombor', 'mesra'], ['Penutup', 'Sekian, terima kasih + tandatangan', 'Salam sayang']]}],
+add: [
+  ['Peribahasa dan Simpulan Bahasa', [
+    'Peribahasa ialah susunan kata yang tetap dengan maksud tersirat. Jenis: simpulan bahasa, perumpamaan, pepatah, bidalan, kata hikmat.',
+    {d: 'table', cap: 'Simpulan bahasa', h: ['Simpulan bahasa', 'Maksud'], r: [['berat tulang', 'malas'], ['ringan tulang', 'rajin'], ['buah hati', 'kekasih / anak yang disayangi'], ['kaki bangku', 'tidak pandai bermain bola'], ['tangan terbuka', 'pemurah'], ['lintah darat', 'peminjam wang yang mengenakan faedah tinggi']]},
+    {d: 'table', cap: 'Perumpamaan (guna bagai, seperti, umpama)', h: ['Perumpamaan', 'Maksud'], r: [['bagai aur dengan tebing', 'saling bantu-membantu'], ['seperti kacang lupakan kulit', 'lupa asal usul'], ['bagai melepaskan batok di tangga', 'kerja tidak sempurna'], ['seperti katak di bawah tempurung', 'berpengetahuan sempit']]},
+    {d: 'table', cap: 'Pepatah & bidalan', h: ['Peribahasa', 'Maksud'], r: [['Hendak seribu daya, tak hendak seribu dalih', 'jika mahu, ada caranya'], ['Bersatu teguh, bercerai roboh', 'perpaduan membawa kekuatan'], ['Sediakan payung sebelum hujan', 'bersedia sebelum berlaku'], ['Melentur buluh biarlah dari rebungnya', 'didik anak sejak kecil']]},
+    '💡 Dalam karangan, gunakan peribahasa yang tepat dengan konteks untuk markah gaya bahasa.'
+  ], [
+    ['"Berat tulang" bermaksud', ['malas', 'rajin', 'kuat', 'sakit'], ''],
+    ['"Bagai aur dengan tebing" bermaksud', ['saling bantu-membantu', 'bermusuhan', 'lupa diri', 'sombong'], ''],
+    ['Peribahasa yang sesuai untuk orang yang lupa asal usul ialah', ['seperti kacang lupakan kulit', 'bagai aur dengan tebing', 'ringan tulang', 'buah hati'], ''],
+    ['"Tangan terbuka" bermaksud', ['pemurah', 'kedekut', 'pencuri', 'kuat bekerja'], ''],
+    ['Pak Mat menyimpan wang untuk kecemasan. Peribahasa yang sesuai ialah', ['sediakan payung sebelum hujan', 'bagai melepaskan batok di tangga', 'seperti katak di bawah tempurung', 'berat tulang'], '', 1],
+    ['Penduduk kampung bergotong-royong membina jambatan dengan cepat. Peribahasa paling tepat ialah', ['bersatu teguh, bercerai roboh', 'lintah darat', 'kaki bangku', 'seperti kacang lupakan kulit'], '', 1]
+  ]]
+]
+});

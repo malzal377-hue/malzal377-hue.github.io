@@ -61,3 +61,26 @@ GT.add(2, 'ask', [
   ['Laman web sekolah sukar dibaca di telefon. Penambahbaikan utama ialah', ['menjadikan reka bentuk responsif', 'menambah lebih banyak imej besar', 'menggunakan fon sangat kecil', 'membuang navigasi'], '', 1]
 ]]
 ]);
+GT.more(2, 'ask', {
+0: [{d: 'flow', v: 1, cap: 'Carta alir: kira purata 3 markah', items: ['MULA', 'Input m1, m2, m3', 'jumlah = m1 + m2 + m3', 'purata = jumlah ÷ 3', 'Papar purata', 'TAMAT']}, {d: 'table', cap: 'Simbol carta alir', h: ['Simbol', 'Maksud'], r: [['Bujur (⬭)', 'mula / tamat'], ['Segi empat selari (▱)', 'input / output'], ['Segi empat (▭)', 'proses'], ['Berlian (◇)', 'keputusan'], ['Anak panah (→)', 'aliran']]}],
+1: [{d: 'table', cap: 'Jenis data Python', h: ['Jenis', 'Contoh', 'Keterangan'], r: [['int', '25', 'integer'], ['float', '3.14', 'nombor perpuluhan'], ['str', '"Ali"', 'rentetan'], ['bool', 'True / False', 'Boolean']]}, {d: 'table', cap: 'Operator', h: ['Jenis', 'Operator'], r: [['Aritmetik', '+  −  *  /  //  %  **'], ['Hubungan', '==  !=  >  <  >=  <='], ['Logik', 'and  or  not']]}],
+2: [{d: 'box', t: 'Contoh atur cara Python', b: ['markah = int(input("Markah: "))', 'if markah >= 50:', '    print("Lulus")', 'else:', '    print("Gagal")']}],
+3: [{d: 'box', t: 'Struktur asas HTML', b: ['<html>', '  <head><title>Tajuk</title></head>', '  <body>', '    <h1>Selamat Datang</h1>', '    <p>Perenggan</p>', '  </body>', '</html>']}],
+add: [
+  ['Struktur Kawalan Ulangan', [
+    'Ulangan (gelung) melaksanakan arahan berulang kali.',
+    {d: 'table', cap: 'Jenis gelung Python', h: ['Gelung', 'Bila digunakan', 'Contoh'], r: [['for', 'bilangan ulangan diketahui', 'for i in range(5):'], ['while', 'ulang selagi syarat benar', 'while baki > 0:']]},
+    {d: 'box', t: 'Cetak 1 hingga 5', b: ['for i in range(1, 6):', '    print(i)', 'Output: 1 2 3 4 5']},
+    {d: 'flow', v: 1, cap: 'Carta alir gelung while', items: ['MULA', 'kiraan = 1', ['kiraan ≤ 5?', 'Ya → papar, kiraan + 1, ulang'], 'Tidak → TAMAT']},
+    'range(a, b) menghasilkan a hingga b − 1. range(0, 10, 2) → 0, 2, 4, 6, 8.',
+    '💡 Pastikan syarat while akan menjadi palsu — elak gelung tak terhingga.'
+  ], [
+    ['Gelung yang sesuai apabila bilangan ulangan diketahui ialah', ['for', 'while True tanpa henti', 'if', 'else'], ''],
+    ['range(1, 6) menghasilkan', ['1, 2, 3, 4, 5', '1 hingga 6', '0 hingga 5', '6 nombor bermula 0'], ''],
+    ['range(0, 10, 2) menghasilkan', ['0, 2, 4, 6, 8', '0, 2, 4, 6, 8, 10', '2, 4, 6, 8, 10', '1, 3, 5, 7, 9'], ''],
+    ['Gelung tak terhingga berlaku apabila', ['syarat gelung tidak pernah palsu', 'gelung for digunakan', 'tiada print', 'pemboleh ubah integer'], ''],
+    ['Berapakah output atur cara: jumlah = 0; for i in range(1, 5): jumlah += i; print(jumlah)?', ['10', '15', '5', '4'], '1+2+3+4.', 1],
+    ['Atur cara meminta kata laluan sehingga betul. Struktur paling sesuai ialah', ['gelung while', 'gelung for dengan range(3)', 'jujukan sahaja', 'tiada gelung'], '', 1]
+  ]]
+]
+});

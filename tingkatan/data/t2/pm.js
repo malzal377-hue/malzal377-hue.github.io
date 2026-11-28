@@ -71,3 +71,24 @@ GT.add(2, 'pm', [
   ['Cara remaja menyumbang kepada pembangunan negara ialah', ['menguasai ilmu dan kemahiran untuk kerjaya masa depan', 'menghabiskan masa di media sosial', 'merosakkan kemudahan awam', 'mengabaikan pelajaran'], '', 1]
 ]]
 ]);
+GT.more(2, 'pm', {
+0: [{d: 'cycle', cap: 'Kitaran kesukarelaan', items: ['Kenal pasti keperluan', 'Rancang', 'Laksana', 'Refleksi', 'Tambah baik']}],
+2: [{d: 'icons', cap: 'Etika digital', items: [['🔐', 'Lindungi privasi'], ['🗣️', 'Komen sopan'], ['©️', 'Hormat hak cipta'], ['🔎', 'Semak fakta sebelum kongsi'], ['🛑', 'Tolak buli siber']]}, {d: 'flow', cap: 'Langkah menangani berita palsu', items: ['Baca keseluruhan', 'Semak sumber', 'Banding laman rasmi (cth. sebenarnya.my)', 'Jangan kongsi jika ragu']}],
+3: [{d: 'pie', cap: 'Komposisi etnik warganegara Malaysia (anggaran)', data: [['Bumiputera', 70], ['Cina', 23], ['India', 7]]}],
+add: [
+  ['Hak Asasi Kanak-kanak', [
+    'Malaysia menandatangani **Konvensyen Hak Kanak-kanak (CRC)** Pertubuhan Bangsa-Bangsa Bersatu pada 1995. Akta Kanak-kanak 2001 melindungi kanak-kanak di bawah 18 tahun.',
+    {d: 'icons', cap: 'Empat hak utama kanak-kanak', items: [['🌱', 'Hak hidup', 'makanan, kesihatan'], ['🛡️', 'Hak perlindungan', 'daripada penderaan'], ['📚', 'Hak perkembangan', 'pendidikan, bermain'], ['🙋', 'Hak penyertaan', 'bersuara']]},
+    {d: 'table', cap: 'Hak dan tanggungjawab', h: ['Hak', 'Tanggungjawab'], r: [['Mendapat pendidikan', 'belajar bersungguh-sungguh'], ['Dilindungi', 'mematuhi peraturan keselamatan'], ['Bersuara', 'menghormati pendapat orang lain'], ['Bermain', 'menjaga kemudahan awam']]},
+    'Talian bantuan: Talian Kasih 15999 untuk melaporkan penderaan.',
+    '💡 Setiap hak datang bersama tanggungjawab.'
+  ], [
+    ['Akta yang melindungi kanak-kanak di Malaysia ialah', ['Akta Kanak-kanak 2001', 'Akta Jalan Raya', 'Akta Pendidikan Tinggi', 'Akta Hak Cipta'], ''],
+    ['Hak untuk mendapat pendidikan termasuk hak', ['perkembangan', 'penyertaan', 'perlindungan', 'politik'], ''],
+    ['Talian untuk melaporkan penderaan kanak-kanak ialah', ['Talian Kasih 15999', '999 sahaja untuk bomba', '1300 bank', '103 maklumat'], ''],
+    ['Tanggungjawab yang seiring hak bersuara ialah', ['menghormati pendapat orang lain', 'memaksa orang bersetuju', 'menjerit', 'tidak bercakap'], ''],
+    ['Amir melihat jirannya kerap memukul anak hingga cedera. Tindakan bermoral ialah', ['melaporkan kepada pihak berkuasa atau Talian Kasih', 'diam kerana hal orang lain', 'merakam dan menularkan', 'turut memarahi kanak-kanak itu'], '', 1],
+    ['Mengapa hak bermain penting untuk kanak-kanak?', ['membantu perkembangan fizikal, sosial dan emosi', 'membuang masa', 'mengurangkan kecerdasan', 'tidak penting'], '', 1]
+  ]]
+]
+});

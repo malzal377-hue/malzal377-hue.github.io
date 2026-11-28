@@ -75,3 +75,25 @@ GT.add(2, 'rbt', [
   ['Lampu taman perlu menyala sendiri apabila senja. Gabungan komponen paling sesuai ialah', ['LDR dan transistor', 'buzzer dan suis', 'kapasitor sahaja', 'diod dan motor'], '', 1]
 ]]
 ]);
+GT.more(2, 'rbt', {
+0: [{d: 'icons', cap: 'Prinsip reka bentuk grafik', items: [['⚖️', 'Keseimbangan'], ['🔆', 'Kontras'], ['🎯', 'Penegasan'], ['🔁', 'Pengulangan'], ['📐', 'Penjajaran']]}],
+2: [{d: 'pie', cap: 'Pinggan Sihat Malaysia', data: [['Sayur & buah', 50], ['Bijirin', 25], ['Protein', 25]]}, {d: 'flow', cap: 'Proses reka bentuk makanan', items: ['Kenal pasti kumpulan sasaran', 'Pilih bahan', 'Resipi & kos', 'Masak & uji rasa', 'Pembungkusan & label']}],
+3: [{d: 'table', cap: 'Sistem mekanikal', h: ['Sistem', 'Fungsi', 'Contoh'], r: [['Tuas', 'gandakan daya', 'gunting, jongkang-jongket'], ['Gear', 'ubah kelajuan/arah', 'basikal, jam'], ['Takal', 'angkat beban', 'kren, perigi'], ['Sesondol', 'putaran → linear', 'enjin kereta']]}, {d: 'box', t: 'Nisbah gear', b: ['Nisbah = gigi gear dipacu ÷ gigi gear pemacu', '40 gigi ÷ 20 gigi = 2 : 1', 'Gear dipacu berputar separuh laju']}],
+4: [{d: 'table', cap: 'Komponen elektronik', h: ['Komponen', 'Fungsi'], r: [['Perintang', 'hadkan arus'], ['LED', 'mengeluarkan cahaya (ada kekutuban)'], ['Kapasitor', 'simpan cas'], ['Transistor', 'suis / penguat'], ['LDR', 'rintangan berubah ikut cahaya']]}],
+add: [
+  ['Reka Bentuk Pembungkusan', [
+    'Pembungkusan melindungi produk, memberi maklumat dan menarik pembeli.',
+    {d: 'icons', cap: 'Fungsi pembungkusan', items: [['🛡️', 'Melindungi'], ['ℹ️', 'Maklumat'], ['🛒', 'Promosi'], ['🚚', 'Mudah diangkut']]},
+    {d: 'table', cap: 'Maklumat wajib pada label makanan', h: ['Maklumat', 'Contoh'], r: [['Nama produk', 'Kerepek Pisang'], ['Ramuan', 'pisang, minyak sawit, garam'], ['Berat bersih', '150 g'], ['Tarikh luput', '12/2027'], ['Pengilang & alamat', 'Syarikat ABC, Johor'], ['Logo halal', 'JAKIM']]},
+    {d: 'table', cap: 'Bahan pembungkusan', h: ['Bahan', 'Kelebihan', 'Kelemahan'], r: [['Kertas/kadbod', 'boleh kitar, murah', 'tidak kalis air'], ['Plastik', 'ringan, kalis air', 'sukar terurai'], ['Kaca', 'kalis udara, boleh guna semula', 'berat, mudah pecah'], ['Aluminium', 'ringan, boleh kitar', 'kos tinggi']]},
+    '💡 Pilih pembungkusan mesra alam: kurangkan plastik, guna bahan kitar semula.'
+  ], [
+    ['Maklumat yang WAJIB pada label makanan ialah', ['tarikh luput', 'nama pereka', 'harga saingan', 'warna kegemaran'], ''],
+    ['Bahan pembungkus yang paling sukar terurai ialah', ['plastik', 'kertas', 'kadbod', 'daun pisang'], ''],
+    ['Fungsi utama pembungkusan ialah', ['melindungi produk', 'menambah berat', 'menyembunyikan ramuan', 'menaikkan suhu'], ''],
+    ['Bahan pembungkus yang kalis udara dan boleh diguna semula ialah', ['kaca', 'kertas', 'kain', 'kadbod'], ''],
+    ['Usahawan kerepek mahu produk mesra alam dan tahan lembap. Pilihan terbaik ialah', ['beg kertas berlapis bio-plastik terurai', 'kotak kadbod biasa', 'plastik tebal sekali guna', 'tin keluli berat'], '', 1],
+    ['Jualan jem rendah walaupun rasa sedap. Penambahbaikan pembungkusan yang paling berkesan ialah', ['label menarik dengan maklumat jelas', 'buang label', 'botol tanpa penutup', 'kurangkan maklumat'], '', 1]
+  ]]
+]
+});

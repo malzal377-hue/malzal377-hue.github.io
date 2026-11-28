@@ -83,3 +83,26 @@ GT.add(2, 'sj', [
   ['Cara terbaik generasi muda menghargai warisan Kesultanan Melayu ialah', ['mempelajari sejarahnya dan memelihara tinggalan warisan', 'merobohkan bangunan lama', 'mengabaikan karya sastera', 'menganggapnya tidak relevan'], '', 1]
 ]]
 ]);
+GT.more(2, 'sj', {
+1: [{d: 'timeline', cap: 'Kesultanan Melayu Melaka', items: [['1400', 'Parameswara membuka Melaka'], ['1405', 'Laksamana Cheng Ho tiba'], ['1414', 'Megat Iskandar Syah memerintah'], ['1446', 'Sultan Muzaffar Syah, Hukum Kanun Melaka'], ['1456–1477', 'Sultan Mansur Syah, zaman kegemilangan'], ['1511', 'Melaka jatuh ke tangan Portugis']]}, {d: 'flow', v: 1, cap: 'Sistem pembesar empat lipatan', items: [['Sultan', 'ketua kerajaan'], ['Bendahara', 'ketua pentadbir'], ['Penghulu Bendahari', 'kewangan'], ['Temenggung', 'keamanan bandar'], ['Laksamana', 'ketua angkatan laut']]}],
+2: [{d: 'icons', cap: 'Faktor kegemilangan Melaka', items: [['⚓', 'Pelabuhan strategik', 'Selat Melaka, terlindung'], ['🌬️', 'Angin monsun', 'pedagang menunggu'], ['⚖️', 'Undang-undang', 'Hukum Kanun Melaka'], ['🤝', 'Hubungan diplomatik', 'China, Pasai'], ['🏪', 'Kemudahan', 'gudang, syahbandar']]}, {d: 'table', cap: 'Syahbandar mengikut pedagang', h: ['Syahbandar', 'Pedagang'], r: [['1', 'Gujerat'], ['2', 'India, Benggala, Pegu, Pasai'], ['3', 'Jawa, Maluku, Palembang'], ['4', 'China, Ryukyu, Champa']]}],
+3: [{d: 'timeline', cap: 'Kesultanan Johor-Riau', items: [['1528', 'Sultan Alauddin Riayat Syah II asas Johor'], ['1641', 'Johor bantu Belanda tawan Melaka'], ['1699', 'Sultan Mahmud Mangkat Dijulang'], ['1722', 'Bugis berpengaruh (Yang Dipertuan Muda)']]}],
+add: [
+  ['Perdagangan dan Ekonomi Kerajaan Alam Melayu', [
+    'Kerajaan Alam Melayu menjadi pusat perdagangan entrepot kerana kedudukan antara India dan China.',
+    {d: 'table', cap: 'Barangan dagangan', h: ['Asal', 'Barangan'], r: [['China', 'sutera, tembikar, teh'], ['India', 'kain, permaidani'], ['Kepulauan Melayu', 'rempah, kapur barus, emas, timah'], ['Arab & Parsi', 'minyak wangi, kurma']]},
+    {d: 'flow', cap: 'Perdagangan entrepot', items: ['Pedagang tiba', 'Barang disimpan di gudang', 'Cukai dibayar', 'Barang ditukar / dijual', 'Barang dieksport semula']},
+    {d: 'pie', cap: 'Anggaran sumber pendapatan Melaka (ilustrasi)', data: [['Cukai pelabuhan', 45], ['Ufti', 20], ['Perdagangan diraja', 25], ['Hasil tempatan', 10]]},
+    'Mata wang: Melaka menggunakan wang timah; Kedah dan Pasai mempunyai mata wang emas.',
+    'Sistem cukai: pedagang dari barat bayar 6%, dari timur bayar dalam bentuk hadiah.',
+    '💡 Perdagangan menyebarkan agama Islam, bahasa Melayu dan budaya ke seluruh rantau.'
+  ], [
+    ['Perdagangan entrepot bermaksud', ['barang diimport kemudian dieksport semula', 'barang dihasilkan sendiri', 'barang dijual secara runcit', 'barang ditukar dengan hamba'], ''],
+    ['Barangan utama dari China ialah', ['sutera dan tembikar', 'rempah', 'timah', 'kurma'], ''],
+    ['Mata wang Melaka diperbuat daripada', ['timah', 'perak', 'kertas', 'tembaga merah'], ''],
+    ['Pegawai yang mengurus pedagang di pelabuhan ialah', ['syahbandar', 'laksamana', 'bendahara', 'temenggung'], ''],
+    ['Mengapa Melaka mampu menarik pedagang dari timur dan barat?', ['Terletak di tengah laluan monsun dan mempunyai kemudahan pelabuhan', 'Melaka mempunyai gurun', 'Pedagang dipaksa datang', 'Tiada pelabuhan lain di dunia'], '', 1],
+    ['Kesan perdagangan terhadap bahasa Melayu ialah', ['menjadi lingua franca di rantau ini', 'bahasa Melayu pupus', 'hanya digunakan di istana', 'diganti bahasa Portugis sepenuhnya'], '', 1]
+  ]]
+]
+});

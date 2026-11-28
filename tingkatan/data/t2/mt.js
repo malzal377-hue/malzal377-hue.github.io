@@ -176,3 +176,32 @@ GT.add(2, 'mt', [
   ['Sebuah beg ada 12 guli. P(hijau) = ¼. Berapa guli hijau perlu ditambah supaya P(hijau) = ½?', ['6', '3', '4', '12'], '3 hijau; (3 + x)/(12 + x) = ½ → x = 6.', 1]
 ]]
 ]);
+GT.more(2, 'mt', {
+0: [{d: 'table', cap: 'Jenis pola nombor', h: ['Pola', 'Contoh', 'Sebutan ke-n'], r: [['Tambah tetap', '3, 7, 11, 15', '4n − 1'], ['Darab tetap', '2, 6, 18, 54', '2 × 3ⁿ⁻¹'], ['Nombor kuasa dua', '1, 4, 9, 16', 'n²'], ['Fibonacci', '1, 1, 2, 3, 5, 8', 'tambah dua sebelumnya'], ['Segi tiga Pascal', '1, 1 1, 1 2 1', 'jumlah dua di atas']]}, {d: 'bar', cap: 'Nombor segi tiga: 1, 3, 6, 10, 15', unit: '', data: [['T1', 1], ['T2', 3], ['T3', 6], ['T4', 10], ['T5', 15]]}],
+1: [{d: 'box', t: 'Kembangan & pemfaktoran', b: ['(a + b)² = a² + 2ab + b²', '(a − b)² = a² − 2ab + b²', 'a² − b² = (a + b)(a − b)', 'Cth: x² + 5x + 6 = (x + 2)(x + 3)']}],
+3: [{d: 'table', cap: 'Sudut poligon sekata', h: ['Poligon', 'Sisi', 'Jumlah sudut dalam', 'Sudut dalam', 'Sudut luar'], r: [['Segi tiga', '3', '180°', '60°', '120°'], ['Segi empat sama', '4', '360°', '90°', '90°'], ['Pentagon', '5', '540°', '108°', '72°'], ['Heksagon', '6', '720°', '120°', '60°'], ['Oktagon', '8', '1080°', '135°', '45°']]}, {d: 'box', t: 'Rumus', b: ['Jumlah sudut dalam = (n − 2) × 180°', 'Sudut luar sekata = 360° ÷ n', 'Lilitan bulatan = 2πj', 'Luas bulatan = πj²']}],
+4: [{d: 'table', cap: 'Bentuk 3D', h: ['Bentuk', 'Isi padu', 'Luas permukaan'], r: [['Kubus', 's³', '6s²'], ['Kuboid', 'p × l × t', '2(pl + pt + lt)'], ['Silinder', 'πj²t', '2πj² + 2πjt'], ['Kon', '⅓πj²t', 'πj² + πjs'], ['Sfera', '⁴⁄₃πj³', '4πj²'], ['Piramid', '⅓ × luas tapak × t', 'tapak + sisi condong']]}],
+5: [{d: 'plot', cap: 'Graf fungsi linear dan kuadratik', f: ['2*x+1', 'x*x-2'], x: [-3, 3], y: [-4, 8], n: ['y = 2x + 1', 'y = x² − 2'], pts: [[0, 1, '(0,1)']]}, {d: 'table', cap: 'Jadual nilai y = 2x + 1', h: ['x', '−2', '−1', '0', '1', '2'], r: [['y', '−3', '−1', '1', '3', '5']]}],
+6: [{d: 'line', cap: 'Graf jarak–masa perjalanan bas', xl: 'Masa (jam)', yl: 'Jarak (km)', xr: [0, 4], yr: [0, 200], series: [{n: 'Bas', p: [[0, 0], [1, 60], [2, 120], [2.5, 120], [4, 200]]}]}, {d: 'box', t: 'Laju & pecutan', b: ['Laju = jarak ÷ masa', 'Laju purata = jumlah jarak ÷ jumlah masa', 'Pecutan = (v − u) ÷ t', 'Rehat = garis mengufuk pada graf jarak–masa']}],
+7: [{d: 'plot', cap: 'Kecerunan: positif, negatif, sifar', f: ['x', '-x+2', '1'], x: [-3, 3], y: [-3, 4], n: ['m = 1', 'm = −1', 'm = 0']}, {d: 'box', t: 'Kecerunan m', b: ['m = (y₂ − y₁) ÷ (x₂ − x₁)', 'm = jarak mencancang ÷ jarak mengufuk', 'Garis mencancang: m tidak tertakrif']}],
+8: [{d: 'table', cap: 'Transformasi isometri', h: ['Transformasi', 'Diperlukan', 'Saiz & bentuk'], r: [['Translasi', 'vektor (a, b)', 'kekal'], ['Pantulan', 'paksi pantulan', 'kekal, orientasi songsang'], ['Putaran', 'pusat, sudut, arah', 'kekal']]}],
+9: [{d: 'bar', cap: 'Markah 10 murid', unit: 'markah', data: [['A', 45], ['B', 60], ['C', 60], ['D', 70], ['E', 75], ['F', 80], ['G', 60], ['H', 90], ['I', 55], ['J', 65]]}, {d: 'box', t: 'Dari data di atas', b: ['Min = 660 ÷ 10 = 66', 'Mod = 60 (3 kali)', 'Susun: 45 55 60 60 60 65 70 75 80 90', 'Median = (60 + 65) ÷ 2 = 62.5']}],
+10: [{d: 'table', cap: 'Ruang sampel dua syiling', h: ['', 'G', 'A'], rh: 1, r: [['G', 'GG', 'GA'], ['A', 'AG', 'AA']]}, {d: 'numline', cap: 'Skala kebarangkalian', from: 0, to: 1, seg: 4, marks: [{v: 0}, {v: 0.5}, {v: 1}]}],
+add: [
+  ['Pembinaan Geometri dan Lokus Asas', [
+    'Pembinaan geometri menggunakan jangka lukis, pembaris dan pensel sahaja.',
+    {d: 'flow', v: 1, cap: 'Membina pembahagi dua sama serenjang AB', items: ['Buka jangka lebih separuh AB', 'Lukis lengkok dari A (atas & bawah)', 'Ulang dari B dengan jejari sama', 'Sambung dua titik persilangan']},
+    {d: 'table', cap: 'Pembinaan asas', h: ['Pembinaan', 'Hasil'], r: [['Pembahagi dua sama sudut', 'sudut dibahagi dua sama'], ['Sudut 60°', 'lengkok sama jejari → segi tiga sama sisi'], ['Sudut 90°', 'pembahagi serenjang'], ['Sudut 30°, 45°', 'bahagi dua 60°, 90°']]},
+    '**Lokus**: set titik yang memenuhi syarat tertentu.',
+    {d: 'icons', cap: 'Lokus asas', items: [['⭕', 'Jarak tetap dari titik', 'bulatan'], ['🟰', 'Jarak tetap dari garis', '2 garis selari'], ['⊥', 'Sama jarak dari 2 titik', 'pembahagi serenjang'], ['∠', 'Sama jarak dari 2 garis bersilang', 'pembahagi sudut']]},
+    '💡 Jangan padam garisan pembinaan — ia bukti kaedah anda.'
+  ], [
+    ['Lokus titik yang sentiasa 3 cm dari titik P ialah', ['bulatan berjejari 3 cm berpusat P', 'garis lurus', 'segi empat sama', 'dua garis selari'], ''],
+    ['Lokus titik yang sama jarak dari titik A dan B ialah', ['pembahagi dua sama serenjang AB', 'garis AB', 'bulatan pusat A', 'pembahagi sudut'], ''],
+    ['Sudut 30° dibina dengan', ['membahagi dua sama sudut 60°', 'membahagi dua sudut 90°', 'mengukur dengan protraktor sahaja', 'melukis bulatan'], ''],
+    ['Alat yang TIDAK digunakan dalam pembinaan geometri ialah', ['protraktor', 'jangka lukis', 'pembaris', 'pensel'], ''],
+    ['Sebuah menara mesti dibina sama jarak dari dua kampung. Lokus kedudukannya ialah', ['pembahagi dua sama serenjang garis yang menghubungkan kampung', 'bulatan pusat kampung pertama', 'garis selari jalan', 'mana-mana titik'], '', 1],
+    ['Seekor kambing ditambat dengan tali 5 m pada tiang. Kawasan rumput yang boleh dimakan berbentuk', ['bulatan berjejari 5 m', 'segi empat 5 m', 'garis 5 m', 'segi tiga'], 'Luas = π(5²) ≈ 78.5 m².', 1]
+  ]]
+]
+});

@@ -58,3 +58,23 @@ GT.add(2, 'mz', [
   ['Kesan cetak rompak muzik kepada industri ialah', ['pendapatan pencipta lagu berkurang', 'lagu menjadi lebih baik', 'tiada kesan', 'pencipta mendapat lebih royalti'], '', 1]
 ]]
 ]);
+GT.more(2, 'mz', {
+0: [{d: 'box', t: 'Skel major (C major)', b: ['C – D – E – F – G – A – B – C', 'Corak: T – T – S – T – T – T – S', 'T = ton, S = semiton']}, {d: 'table', cap: 'Interval dari C', h: ['Not', 'Interval'], r: [['C–D', 'Major 2nd'], ['C–E', 'Major 3rd'], ['C–F', 'Perfect 4th'], ['C–G', 'Perfect 5th'], ['C–C\'', 'Oktaf']]}],
+1: [{d: 'table', cap: 'Klasifikasi alat muzik (Hornbostel-Sachs)', h: ['Kelas', 'Penghasilan bunyi', 'Contoh'], r: [['Idiofon', 'badan alat bergetar', 'gong, kesi'], ['Membranofon', 'membran dipalu', 'kompang, rebana'], ['Kordofon', 'tali bergetar', 'sape, gitar'], ['Aerofon', 'udara bergetar', 'seruling, serunai'], ['Elektrofon', 'elektronik', 'keyboard']]}],
+add: [
+  ['Dinamik dan Tempo', [
+    '**Dinamik**: kuat lembut bunyi. **Tempo**: kelajuan muzik.',
+    {d: 'bar', cap: 'Tahap dinamik', unit: '', data: [['pp', 1], ['p', 2], ['mp', 3], ['mf', 4], ['f', 5], ['ff', 6]]},
+    {d: 'table', cap: 'Istilah dinamik', h: ['Simbol', 'Itali', 'Maksud'], r: [['pp', 'pianissimo', 'sangat lembut'], ['p', 'piano', 'lembut'], ['mf', 'mezzo forte', 'sederhana kuat'], ['f', 'forte', 'kuat'], ['<', 'crescendo', 'beransur kuat'], ['>', 'decrescendo', 'beransur lembut']]},
+    {d: 'table', cap: 'Istilah tempo', h: ['Istilah', 'Maksud', 'Anggaran BPM'], r: [['Largo', 'sangat perlahan', '40–60'], ['Andante', 'kelajuan berjalan', '76–108'], ['Moderato', 'sederhana', '108–120'], ['Allegro', 'cepat', '120–168'], ['Presto', 'sangat cepat', '168–200']]},
+    '💡 Lagu "Negaraku" dimainkan dengan tempo maestoso (megah) dan dinamik forte.'
+  ], [
+    ['Simbol "f" bermaksud', ['kuat', 'lembut', 'perlahan', 'cepat'], ''],
+    ['Crescendo bermaksud', ['beransur kuat', 'beransur lembut', 'berhenti', 'sangat cepat'], ''],
+    ['Tempo "Allegro" bermaksud', ['cepat', 'sangat perlahan', 'kelajuan berjalan', 'senyap'], ''],
+    ['Dinamik paling lembut antara berikut ialah', ['pp', 'mf', 'f', 'ff'], ''],
+    ['Untuk menggambarkan suasana tenang lagu dodoi, pilihan paling sesuai ialah', ['tempo Largo dan dinamik p', 'tempo Presto dan ff', 'tempo Allegro dan f', 'tempo Presto dan p'], '', 1],
+    ['Muzik filem yang menggambarkan kereta api semakin hampir sesuai menggunakan', ['crescendo', 'decrescendo', 'pianissimo sahaja', 'senyap'], '', 1]
+  ]]
+]
+});
