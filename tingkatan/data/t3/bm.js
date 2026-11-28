@@ -97,3 +97,26 @@ GT.add(3, 'bm', [
   ['Watak utama novel berubah daripada pemalas kepada rajin selepas kegagalan. Pengajaran yang paling sesuai ialah', ['kegagalan boleh menjadi pendorong kejayaan jika kita berubah', 'kemalasan membawa kejayaan', 'kegagalan tidak boleh diperbaiki', 'jangan berusaha'], '', 1]
 ]]
 ]);
+GT.more(3, 'bm', {
+0: [{d: 'table', cap: 'Penanda wacana', h: ['Fungsi', 'Contoh'], r: [['Permulaan', 'Pada era globalisasi ini, Sejak akhir-akhir ini'], ['Tambahan', 'Selain itu, Di samping itu, Tambahan pula'], ['Pertentangan', 'Walau bagaimanapun, Namun begitu'], ['Sebab-akibat', 'Oleh itu, Natijahnya, Justeru'], ['Penutup', 'Kesimpulannya, Intihanya, Konklusinya']]}],
+1: [{d: 'table', cap: 'Gaya bahasa', h: ['Gaya', 'Maksud', 'Contoh'], r: [['Simile', 'perbandingan dengan bagai/seperti', 'wajahnya bagai bulan purnama'], ['Metafora', 'perbandingan terus', 'lautan ilmu'], ['Personifikasi', 'benda bersifat manusia', 'angin berbisik'], ['Hiperbola', 'gambaran berlebihan', 'air mata mengalir bagai sungai'], ['Repetisi', 'pengulangan kata', 'Bangunlah, bangunlah anak bangsa'], ['Anafora', 'ulangan di awal baris', 'Kita... / Kita...']]}],
+2: [{d: 'flow', cap: 'Struktur karangan', items: ['Pendahuluan', 'Isi 1 (+ huraian & contoh)', 'Isi 2', 'Isi 3', 'Isi 4', 'Penutup']}, {d: 'box', t: 'Teknik perenggan isi (PHC)', b: ['P – Pernyataan isi', 'H – Huraian', 'C – Contoh', 'Ulasan / kesan + penanda wacana']}],
+3: [{d: 'table', cap: 'Kesalahan bahasa lazim', h: ['Salah', 'Betul', 'Sebab'], r: [['para-para guru', 'para guru', 'para sudah jamak'], ['di mana dia tinggal di situ', 'dia tinggal di situ', 'di mana bukan kata hubung'], ['saling bantu-membantu', 'saling membantu / bantu-membantu', 'lewah'], ['daripada Kuala Lumpur', 'dari Kuala Lumpur', 'dari untuk tempat/masa'], ['berbagai-bagai', 'pelbagai / berbagai-bagai', 'kedua-duanya diterima'], ['kepada kerajaan (milik)', 'kerajaan punya / milik kerajaan', 'kepada untuk pihak menerima']]}],
+add: [
+  ['Komunikasi Lisan dan Pengucapan Awam', [
+    'Pengucapan awam: ucapan, syarahan, pidato, perbahasan, forum.',
+    {d: 'flow', cap: 'Struktur syarahan', items: ['Sapaan hormat (Yang Berusaha Pengerusi Majlis...)', 'Pengenalan tajuk', 'Isi 1–3 + contoh', 'Kesimpulan', 'Penutup & ucapan terima kasih']},
+    {d: 'table', cap: 'Jenis wacana lisan', h: ['Jenis', 'Ciri'], r: [['Syarahan', 'seorang penyampai, memberi maklumat'], ['Pidato', 'menyeru/memujuk, emosi'], ['Perbahasan', 'pihak kerajaan vs pembangkang'], ['Forum', 'beberapa ahli panel + moderator']]},
+    {d: 'icons', cap: 'Unsur penyampaian berkesan', items: [['👀', 'Kontak mata'], ['🗣️', 'Intonasi & sebutan baku'], ['🙌', 'Gerak tangan'], ['⏱️', 'Pengurusan masa']]},
+    'Sapaan mengikut darjat: Yang Amat Berhormat (Perdana Menteri), Yang Berhormat (ahli parlimen), Yang Berusaha (pengetua).',
+    '💡 Mulakan dengan pantun atau soalan retorik untuk menarik perhatian.'
+  ], [
+    ['Wacana lisan yang mempunyai moderator dan ahli panel ialah', ['forum', 'syarahan', 'pidato', 'bercerita'], ''],
+    ['Sapaan untuk ahli parlimen ialah', ['Yang Berhormat', 'Yang Amat Mulia', 'Tuan Hamba', 'Saudara'], ''],
+    ['Unsur yang membantu penyampai menarik perhatian ialah', ['kontak mata dengan audiens', 'membaca teks tanpa melihat audiens', 'bercakap terlalu perlahan', 'berpaling ke belakang'], ''],
+    ['Perbahasan melibatkan', ['dua pihak yang berbeza pendirian', 'seorang penyampai sahaja', 'nyanyian', 'drama'], ''],
+    ['Penyampai syarahan melebihi masa. Kesan utamanya ialah', ['markah dipotong dan audiens hilang tumpuan', 'audiens lebih fokus', 'markah bertambah', 'tiada kesan'], '', 1],
+    ['Pembukaan paling berkesan untuk syarahan bertajuk "Bahaya Vape" ialah', ['soalan retorik tentang statistik remaja yang menghisap vape', 'terus membaca kesimpulan', 'menyanyi lagu', 'diam selama seminit'], '', 1]
+  ]]
+]
+});

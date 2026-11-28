@@ -99,3 +99,25 @@ GT.add(3, 'sj', [
   ['Kesan dasar pecah dan perintah British yang masih dirasai selepas merdeka ialah', ['jurang ekonomi dan petempatan mengikut kaum', 'perpaduan yang kukuh', 'sistem pendidikan seragam', 'tiada masalah kaum'], '', 1]
 ]]
 ]);
+GT.more(3, 'sj', {
+0: [{d: 'timeline', cap: 'Kedatangan kuasa Barat', items: [['1511', 'Portugis menawan Melaka'], ['1641', 'Belanda menawan Melaka'], ['1786', 'Francis Light di Pulau Pinang'], ['1819', 'Stamford Raffles di Singapura'], ['1824', 'Perjanjian Inggeris-Belanda'], ['1826', 'Negeri-negeri Selat dibentuk']]}, {d: 'icons', cap: 'Motif kuasa Barat (3G)', items: [['💰', 'Gold', 'ekonomi'], ['✝️', 'Gospel', 'agama'], ['👑', 'Glory', 'kemegahan']]}],
+2: [{d: 'timeline', cap: 'Campur tangan British', items: [['1874', 'Perjanjian Pangkor — Residen di Perak'], ['1875', 'J.W.W. Birch dibunuh di Pasir Salak'], ['1888', 'Residen di Pahang'], ['1896', 'Negeri-negeri Melayu Bersekutu'], ['1909', 'Perjanjian Bangkok — Kedah, Kelantan, Terengganu, Perlis'], ['1914', 'Penasihat British di Johor']]}, {d: 'venn', cap: 'NNMB vs NNMTB', a: 'NNMB', b: 'NNMTB', ao: 'Perak, Selangor, N. Sembilan, Pahang; Residen', ab: 'Di bawah pengaruh British', bo: 'Johor, Kedah, Kelantan, Terengganu, Perlis; Penasihat'}],
+4: [{d: 'table', cap: 'Penentangan masyarakat tempatan', h: ['Tokoh', 'Tempat', 'Tahun', 'Sebab'], r: [['Dato\' Maharaja Lela', 'Perak', '1875', 'Birch campur tangan adat'], ['Dato\' Bahaman', 'Pahang', '1891', 'hilang hak memungut cukai'], ['Mat Kilau', 'Pahang', '1891', 'sokong Bahaman'], ['Tok Janggut', 'Kelantan', '1915', 'sistem cukai baharu'], ['Rentap', 'Sarawak', '1853', 'tentang Brooke'], ['Mat Salleh', 'Sabah', '1894', 'tentang SBUB'], ['Antanom', 'Sabah', '1915', 'kerahan buruh']]}],
+5: [{d: 'pie', cap: 'Komposisi penduduk Tanah Melayu 1931 (anggaran)', data: [['Melayu', 49], ['Cina', 34], ['India', 15], ['Lain-lain', 2]]}, {d: 'flow', cap: 'Kesan ekonomi kolonial', items: ['Perlombongan bijih timah', 'Ladang getah', 'Kemasukan buruh asing', 'Masyarakat majmuk', 'Pembangunan bandar & jalan kereta api']}],
+add: [
+  ['Nasionalisme Awal di Tanah Melayu', [
+    '**Nasionalisme**: semangat cinta akan tanah air dan keinginan bebas daripada penjajahan.',
+    {d: 'icons', cap: 'Faktor kebangkitan nasionalisme', items: [['🕌', 'Gerakan Islah', 'Kaum Muda'], ['📰', 'Akhbar & majalah', 'Al-Imam, Utusan Melayu'], ['🎓', 'Pendidikan', 'SITC, MCKK'], ['🌏', 'Pengaruh luar', 'Jepun kalahkan Rusia 1905']]},
+    {d: 'timeline', cap: 'Perkembangan nasionalisme', items: [['1906', 'Majalah Al-Imam'], ['1922', 'Maktab Perguruan Sultan Idris (SITC)'], ['1926', 'Kesatuan Melayu Singapura'], ['1938', 'Kesatuan Melayu Muda (KMM)'], ['1939', 'Utusan Melayu diterbitkan']]},
+    {d: 'table', cap: 'Tokoh dan sumbangan', h: ['Tokoh', 'Sumbangan'], r: [['Syed Syeikh al-Hadi', 'reformasi Islam, Al-Ikhwan'], ['Za\'ba', 'bahasa Melayu & pendidikan'], ['Ibrahim Yaakob', 'mengasaskan KMM'], ['Abdul Rahim Kajai', 'Bapa Kewartawanan Melayu']]},
+    '💡 SITC dikenali sebagai "tempat bersemainya nasionalisme Melayu".'
+  ], [
+    ['Majalah Al-Imam diterbitkan pada tahun', ['1906', '1922', '1957', '1874'], ''],
+    ['Kesatuan Melayu Muda diasaskan oleh', ['Ibrahim Yaakob', 'Za\'ba', 'Dato\' Onn', 'Tunku Abdul Rahman'], ''],
+    ['Bapa Kewartawanan Melayu ialah', ['Abdul Rahim Kajai', 'Syed Syeikh al-Hadi', 'Rentap', 'Mat Kilau'], ''],
+    ['Maktab yang melahirkan ramai nasionalis Melayu ialah', ['SITC', 'Kolej Victoria', 'Universiti Oxford', 'Sekolah Pondok Kedah'], ''],
+    ['Kemenangan Jepun ke atas Rusia pada 1905 membangkitkan nasionalisme kerana', ['membuktikan bangsa Asia mampu mengalahkan kuasa Barat', 'Jepun menjajah Tanah Melayu', 'Rusia menyerang Melaka', 'British menyokong Rusia'], '', 1],
+    ['Peranan utama akhbar dalam gerakan nasionalisme ialah', ['menyebarkan kesedaran politik dan kritikan terhadap penjajah', 'mengiklankan barangan British', 'menghiburkan semata-mata', 'menyekat maklumat'], '', 1]
+  ]]
+]
+});

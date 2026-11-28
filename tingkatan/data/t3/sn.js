@@ -163,3 +163,34 @@ GT.add(3, 'sn', [
   ['Kepentingan satelit pemetaan seperti RazakSAT kepada Malaysia ialah', ['memantau tanah, hutan dan bencana', 'menghantar surat', 'menjana elektrik', 'mengukur suhu badan'], '', 1]
 ]]
 ]);
+GT.more(3, 'sn', {
+0: [{d: 'fig', n: 'neuron', cap: 'Struktur neuron'}, {d: 'flow', cap: 'Lengkung refleks (tangan tersentuh benda panas)', items: ['Reseptor kulit', 'Neuron deria', 'Saraf tunjang (neuron perantaraan)', 'Neuron motor', 'Efektor: otot tarik tangan']}, {d: 'fig', n: 'mata', cap: 'Struktur mata'}],
+1: [{d: 'table', cap: 'Respirasi aerob vs anaerob', h: ['Ciri', 'Aerob', 'Anaerob (otot)'], r: [['Oksigen', 'perlu', 'tidak perlu'], ['Hasil', 'CO₂ + air + tenaga', 'asid laktik + sedikit tenaga'], ['Tenaga', 'banyak', 'sedikit'], ['Persamaan', 'glukosa + O₂ → CO₂ + H₂O', 'glukosa → asid laktik']]}],
+2: [{d: 'icons', cap: 'Pengangkutan dalam tumbuhan', items: [['💧', 'Xilem', 'air & garam mineral ke atas'], ['🍬', 'Floem', 'makanan (sukrosa) ke seluruh tumbuhan'], ['🍃', 'Transpirasi', 'kehilangan air di stoma']]}, {d: 'line', cap: 'Kadar transpirasi sepanjang hari', xl: 'Jam', yl: 'Kadar (relatif)', xr: [0, 24], yr: [0, 10], xticks: [0, 6, 12, 18, 24], series: [{n: 'Transpirasi', p: [[0, 1], [6, 2], [9, 5], [12, 9], [15, 8], [18, 3], [24, 1]]}]}],
+3: [{d: 'bar', cap: 'Siri kereaktifan logam dengan oksigen', unit: 'kereaktifan', data: [['K', 10], ['Na', 9], ['Ca', 8], ['Mg', 7], ['Al', 6], ['C', 5], ['Zn', 4], ['Fe', 3], ['Pb', 2], ['Cu', 1]]}, {d: 'box', t: 'Pengekstrakan logam', b: ['Lebih reaktif daripada karbon → elektrolisis (Na, Al)', 'Kurang reaktif daripada karbon → penurunan oleh karbon (Fe, Zn)', 'Bijih besi + karbon → besi + karbon dioksida']}],
+4: [{d: 'table', cap: 'Tindak balas termokimia', h: ['Jenis', 'Haba', 'Suhu', 'Contoh'], r: [['Eksotermik', 'dibebaskan', 'naik', 'pembakaran, peneutralan, pek panas'], ['Endotermik', 'diserap', 'turun', 'fotosintesis, ammonium nitrat + air, pek sejuk']]}],
+5: [{d: 'flow', cap: 'Penjanaan & pengagihan elektrik', items: ['Stesen jana kuasa (11 kV)', 'Transformer injak naik (275 kV)', 'Grid Nasional', 'Transformer injak turun', 'Rumah (240 V)']}, {d: 'box', t: 'Transformer', b: ['Vs ÷ Vp = Ns ÷ Np', 'Injak naik: Ns > Np', 'Injak turun: Ns < Np', 'Voltan tinggi kurangkan arus → kurang tenaga hilang']}],
+6: [{d: 'table', cap: 'Kuasa peralatan & kos', h: ['Alat', 'Kuasa', 'Masa sehari', 'Tenaga (kWj)'], r: [['Lampu LED', '10 W', '10 j', '0.1'], ['Kipas', '60 W', '8 j', '0.48'], ['Penyaman udara', '1000 W', '6 j', '6'], ['Pemanas air', '3000 W', '0.5 j', '1.5']]}, {d: 'box', t: 'Rumus', b: ['P = V × I', 'E = P × t (kWj = kW × jam)', 'Kos = kWj × kadar (cth. 21.8 sen/kWj)']}],
+7: [{d: 'line', cap: 'Lengkung reputan radioaktif (separuh hayat)', xl: 'Bilangan separuh hayat', yl: 'Jisim tinggal (%)', xr: [0, 4], yr: [0, 100], series: [{n: 'Jisim', p: [[0, 100], [1, 50], [2, 25], [3, 12.5], [4, 6.25]]}]}, {d: 'table', cap: 'Sinaran radioaktif', h: ['Sinaran', 'Cas', 'Kuasa penembusan', 'Dihalang oleh'], r: [['Alfa (α)', '+2', 'rendah', 'kertas'], ['Beta (β)', '−1', 'sederhana', 'aluminium 5 mm'], ['Gama (γ)', '0', 'tinggi', 'plumbum tebal / konkrit']]}],
+8: [{d: 'icons', cap: 'Fenomena cuaca angkasa', items: [['🌞', 'Tompok matahari'], ['💥', 'Nyalaan suria'], ['🌬️', 'Angin suria'], ['🌌', 'Aurora']]}],
+9: [{d: 'timeline', cap: 'Penerokaan angkasa lepas', items: [['1957', 'Sputnik 1 (satelit pertama)'], ['1961', 'Yuri Gagarin — manusia pertama di angkasa'], ['1969', 'Apollo 11 mendarat di Bulan'], ['1998', 'Stesen Angkasa Antarabangsa dibina'], ['2007', 'Dr. Sheikh Muszaphar, angkasawan Malaysia'], ['2021', 'Teleskop James Webb dilancarkan']]}],
+add: [
+  ['Sistem Pembiakan Manusia dan Tumbuhan', [
+    '## Pembiakan manusia',
+    {d: 'table', cap: 'Organ pembiakan', h: ['Lelaki', 'Fungsi', 'Perempuan', 'Fungsi'], r: [['Testis', 'hasilkan sperma', 'Ovari', 'hasilkan ovum'], ['Duktus sperma', 'salur sperma', 'Tiub Falopio', 'tempat persenyawaan'], ['Uretra', 'salur keluar', 'Uterus', 'perkembangan fetus']]},
+    {d: 'line', cap: 'Kitar haid 28 hari (ketebalan dinding uterus)', xl: 'Hari', yl: 'Ketebalan', xr: [1, 28], yr: [0, 10], xticks: [1, 5, 14, 21, 28], series: [{n: 'Dinding uterus', p: [[1, 6], [5, 2], [10, 5], [14, 7], [21, 9], [28, 7]]}]},
+    'Hari 1–5 haid; ovulasi sekitar hari ke-14; tempoh subur hari 11–17.',
+    '## Pembiakan tumbuhan berbunga',
+    {d: 'fig', n: 'bunga', cap: 'Struktur bunga'},
+    {d: 'flow', cap: 'Pendebungaan → persenyawaan', items: ['Debunga ke stigma', 'Tiub debunga tumbuh', 'Nukleus jantan bersenyawa dengan ovul', 'Ovul → biji benih', 'Ovari → buah']},
+    '💡 Pendebungaan oleh serangga: bunga berwarna terang, berbau, bernektar.'
+  ], [
+    ['Persenyawaan manusia berlaku di', ['tiub Falopio', 'uterus', 'ovari', 'vagina'], ''],
+    ['Ovulasi berlaku sekitar hari ke', ['14', '1', '28', '5'], ''],
+    ['Selepas persenyawaan, ovari bunga menjadi', ['buah', 'biji benih', 'daun', 'akar'], ''],
+    ['Organ yang menghasilkan sperma ialah', ['testis', 'uretra', 'prostat', 'ovari'], ''],
+    ['Berdasarkan graf, dinding uterus paling tebal pada hari 21 kerana', ['bersedia menerima embrio', 'haid berlaku', 'ovum hancur', 'tiada hormon'], '', 1],
+    ['Bunga kecil, tidak berbau dan stigmanya berbulu kemungkinan didebungakan oleh', ['angin', 'lebah', 'rama-rama', 'burung'], '', 1]
+  ]]
+]
+});

@@ -92,3 +92,25 @@ GT.add(3, 'bi', [
   ['Using PEE, after stating a point you should', ['give evidence from the text and explain it', 'start a new topic', 'write the title again', 'copy the whole poem'], '', 1]
 ]]
 ]);
+GT.more(3, 'bi', {
+0: [{d: 'table', cap: 'Passive voice forms', h: ['Tense', 'Active', 'Passive'], r: [['Present simple', 'They clean the room.', 'The room is cleaned.'], ['Past simple', 'Ali wrote the letter.', 'The letter was written by Ali.'], ['Present perfect', 'She has finished it.', 'It has been finished.'], ['Future', 'We will build a bridge.', 'A bridge will be built.'], ['Modal', 'You must wear a mask.', 'A mask must be worn.']]}],
+1: [{d: 'table', cap: 'Reported speech: tense backshift', h: ['Direct', 'Reported'], r: [['present simple "I am tired"', 'past: she was tired'], ['past simple "I went"', 'past perfect: he had gone'], ['will', 'would'], ['can', 'could'], ['today / tomorrow', 'that day / the next day'], ['here / this', 'there / that']]}],
+2: [{d: 'table', cap: 'Conditionals', h: ['Type', 'Form', 'Use', 'Example'], r: [['Zero', 'if + present, present', 'facts', 'If you heat ice, it melts.'], ['First', 'if + present, will', 'real future', 'If it rains, I will stay home.'], ['Second', 'if + past, would', 'unreal present', 'If I were rich, I would travel.'], ['Third', 'if + past perfect, would have', 'unreal past', 'If I had studied, I would have passed.']]}],
+3: [{d: 'icons', cap: 'Relative pronouns', items: [['🧑', 'who', 'people'], ['📦', 'which', 'things'], ['🔗', 'that', 'people/things'], ['👜', 'whose', 'possession'], ['📍', 'where', 'places']]}],
+add: [
+  ['Guided Writing: Informal and Formal Emails', [
+    {d: 'table', cap: 'Formal vs informal emails', h: ['Feature', 'Formal', 'Informal'], r: [['Greeting', 'Dear Sir/Madam, / Dear Mr Tan,', 'Hi Amy, / Dear Ali,'], ['Opening', 'I am writing to enquire about...', 'How are you? Hope you are well.'], ['Language', 'no contractions, polite', 'contractions, friendly'], ['Closing', 'Yours faithfully / Yours sincerely', 'Take care, / Love,']]},
+    {d: 'flow', cap: 'Email structure', items: ['Subject line', 'Greeting', 'Purpose (paragraph 1)', 'Details (paragraphs 2–3)', 'Closing request / action', 'Sign-off']},
+    'Yours faithfully = you do not know the name (Dear Sir/Madam). Yours sincerely = you know the name (Dear Ms Lim).',
+    {d: 'box', t: 'Useful phrases', b: ['I would be grateful if you could...', 'Please find attached...', 'I look forward to hearing from you.', 'Could you please let me know...']},
+    '💡 Cover every bullet point in the task to score full marks for content.'
+  ], [
+    ['"Yours faithfully" is used when the greeting is', ['Dear Sir/Madam', 'Dear Mr Tan', 'Hi Ali', 'Dear Mum'], ''],
+    ['Which phrase is suitable for a formal email?', ['I look forward to hearing from you.', 'See ya!', 'What\'s up?', 'Gotta go.'], ''],
+    ['Contractions such as "I\'m" are suitable in', ['informal emails', 'formal complaints', 'job applications', 'official reports'], ''],
+    ['The first paragraph of an email should state the', ['purpose', 'sign-off', 'attachments only', 'date of birth'], ''],
+    ['You want to complain to a hotel manager whose name is Mr Wong. The best closing is', ['Yours sincerely,', 'Yours faithfully,', 'Love,', 'Cheers,'], 'You know the name.', 1],
+    ['Which sentence is the most polite request?', ['I would be grateful if you could send me a refund.', 'Send me my money now.', 'Give refund.', 'You must refund me today.'], '', 1]
+  ]]
+]
+});

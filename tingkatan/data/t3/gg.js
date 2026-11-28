@@ -79,3 +79,26 @@ GT.add(3, 'gg', [
   ['Bilangan pelancong ke sebuah pulau meningkat mendadak dan terumbu karang rosak. Langkah terbaik ialah', ['menghadkan bilangan pelawat dan menguatkuasa zon larangan', 'membina lebih banyak hotel di pantai', 'membenarkan memancing di terumbu', 'menutup pulau selamanya tanpa kajian'], '', 1]
 ]]
 ]);
+GT.more(3, 'gg', {
+0: [{d: 'bar', cap: 'Contoh carta palang: pengeluaran getah (ribu tan)', unit: 'ribu tan', data: [['2015', 722], ['2017', 740], ['2019', 640], ['2021', 470], ['2023', 340]]}, {d: 'box', t: 'Ukur jarak & keluasan peta', b: ['Jarak = ukuran peta × skala', 'Skala 1:50 000 → 4 cm = 2 km', 'Keluasan = bilangan petak grid × luas sepetak (1 km²)']}],
+1: [{d: 'pie', cap: 'Campuran sumber tenaga elektrik Malaysia (anggaran)', data: [['Gas asli', 40], ['Arang batu', 40], ['Hidro', 14], ['Solar & boleh baharu', 6]]}, {d: 'cycle', cap: 'Kitar hidrologi', items: ['Sejatan', 'Kondensasi', 'Kerpasan', 'Air larian', 'Penyusupan']}],
+2: [{d: 'bar', cap: 'Pengeluar minyak sawit dunia (juta tan, anggaran)', unit: 'juta tan', data: [['Indonesia', 47], ['Malaysia', 19], ['Thailand', 3], ['Colombia', 2]]}, {d: 'table', cap: 'Jenis pertanian', h: ['Jenis', 'Ciri', 'Contoh'], r: [['Sara diri', 'untuk keluarga', 'padi huma'], ['Komersial', 'untuk jualan, skala besar', 'kelapa sawit, getah'], ['Pindah', 'tebang & bakar, berpindah', 'pedalaman Sarawak'], ['Pintar (IoT)', 'sensor & dron', 'fertigasi cili']]}],
+3: [{d: 'flow', cap: 'Kesan pembalakan haram', items: ['Penebangan hutan', 'Hakisan tanah', 'Pemendapan sungai', 'Banjir kilat', 'Kehilangan habitat']}, {d: 'icons', cap: 'Pengurusan alam sekitar', items: [['🌳', 'Penghutanan semula'], ['⚖️', 'Akta Kualiti Alam Sekeliling 1974'], ['♻️', 'Kitar semula'], ['🏞️', 'Taman negara']]}],
+4: [{d: 'line', cap: 'Ketibaan pelancong ke Malaysia (juta)', xl: 'Tahun', yl: 'Juta', xr: [2016, 2024], yr: [0, 30], xticks: [2016, 2018, 2020, 2022, 2024], series: [{n: 'Pelancong', p: [[2016, 26.8], [2018, 25.8], [2019, 26.1], [2020, 4.3], [2021, 0.1], [2022, 10.1], [2023, 20.1], [2024, 25]]}]}, {d: 'bar', cap: 'Kadar pembandaran Malaysia', unit: '%', data: [['1970', 27], ['1991', 51], ['2010', 71], ['2020', 75]]}],
+add: [
+  ['Bencana Alam dan Pengurusan Risiko', [
+    {d: 'table', cap: 'Bencana alam di Malaysia', h: ['Bencana', 'Punca', 'Kawasan'], r: [['Banjir', 'hujan monsun lebat, saliran tersumbat', 'Kelantan, Terengganu, Pahang'], ['Tanah runtuh', 'cerun curam, hujan, pembangunan', 'Cameron Highlands, Genting'], ['Jerebu', 'pembakaran hutan', 'seluruh negara'], ['Gempa bumi', 'pergerakan plat', 'Ranau, Sabah (2015)'], ['Kemarau', 'El Niño', 'utara Semenanjung']]},
+    {d: 'cycle', cap: 'Kitaran pengurusan bencana', items: ['Pencegahan', 'Kesiapsiagaan', 'Tindak balas', 'Pemulihan']},
+    {d: 'table', cap: 'Indeks Pencemaran Udara (IPU)', h: ['IPU', 'Status'], r: [['0–50', 'Baik'], ['51–100', 'Sederhana'], ['101–200', 'Tidak sihat'], ['201–300', 'Sangat tidak sihat'], ['> 300', 'Berbahaya']]},
+    'Agensi: NADMA (Agensi Pengurusan Bencana Negara), JPS (banjir), MetMalaysia (amaran cuaca).',
+    '💡 Sediakan beg kecemasan: air, makanan kering, ubat, lampu suluh, dokumen penting.'
+  ], [
+    ['Punca utama jerebu di Malaysia ialah', ['pembakaran hutan', 'gempa bumi', 'tsunami', 'salji'], ''],
+    ['IPU 150 berstatus', ['tidak sihat', 'baik', 'sederhana', 'berbahaya'], ''],
+    ['Agensi pengurusan bencana negara ialah', ['NADMA', 'LHDN', 'JPJ', 'KWSP'], ''],
+    ['Gempa bumi Ranau berlaku pada tahun', ['2015', '2004', '1990', '2020'], ''],
+    ['Penduduk menyediakan beg kecemasan sebelum musim tengkujuh. Ini peringkat', ['kesiapsiagaan', 'pemulihan', 'tindak balas', 'penilaian kerugian'], '', 1],
+    ['Langkah paling berkesan mengurangkan tanah runtuh di kawasan tanah tinggi ialah', ['mengawal pembangunan cerun dan menanam tumbuhan penutup bumi', 'menebang semua pokok', 'membina lebih banyak rumah di cerun', 'menyekat saliran'], '', 1]
+  ]]
+]
+});

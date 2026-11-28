@@ -158,3 +158,29 @@ GT.add(3, 'mt', [
   ['Garis y = x + 1 dan y = −x + 5 bersilang pada', ['(2, 3)', '(3, 2)', '(1, 2)', '(5, 1)'], '', 1]
 ]]
 ]);
+GT.more(3, 'mt', {
+0: [{d: 'table', cap: 'Hukum indeks', h: ['Hukum', 'Contoh'], r: [['aᵐ × aⁿ = aᵐ⁺ⁿ', '2³ × 2² = 2⁵ = 32'], ['aᵐ ÷ aⁿ = aᵐ⁻ⁿ', '5⁶ ÷ 5⁴ = 5² = 25'], ['(aᵐ)ⁿ = aᵐⁿ', '(3²)³ = 3⁶'], ['a⁰ = 1', '7⁰ = 1'], ['a⁻ⁿ = 1/aⁿ', '2⁻³ = 1/8'], ['a^(1/n) = ⁿ√a', '8^(1/3) = 2']]}, {d: 'plot', cap: 'Pertumbuhan eksponen y = 2ˣ', f: ['Math.pow(2,x)'], x: [-2, 4], y: [0, 16], n: ['y = 2ˣ'], pts: [[0, 1, '(0,1)'], [3, 8, '(3,8)']]}],
+1: [{d: 'table', cap: 'Bentuk piawai A × 10ⁿ (1 ≤ A < 10)', h: ['Nombor', 'Bentuk piawai'], r: [['150 000 000 km (Bumi–Matahari)', '1.5 × 10⁸'], ['0.000 001 m (mikrometer)', '1 × 10⁻⁶'], ['33 000 000 (penduduk Malaysia)', '3.3 × 10⁷'], ['0.0045', '4.5 × 10⁻³']]}],
+2: [{d: 'line', cap: 'Faedah mudah vs faedah kompaun (RM1000, 5% setahun)', xl: 'Tahun', yl: 'Nilai (RM)', xr: [0, 10], yr: [1000, 1700], series: [{n: 'Mudah', p: [[0, 1000], [2, 1100], [4, 1200], [6, 1300], [8, 1400], [10, 1500]]}, {n: 'Kompaun', p: [[0, 1000], [2, 1102.5], [4, 1215.5], [6, 1340.1], [8, 1477.5], [10, 1628.9]]}]}, {d: 'box', t: 'Rumus', b: ['Faedah mudah I = Prt', 'Kompaun MV = P(1 + r/n)ⁿᵗ', 'Pulangan pelaburan ROI = (keuntungan ÷ modal) × 100%']}],
+3: [{d: 'table', cap: 'Kredit vs hutang', h: ['Jenis', 'Ciri', 'Risiko'], r: [['Kad kredit', 'faedah ≈ 15–18% setahun atas baki', 'hutang bertimbun jika bayar minimum'], ['Pinjaman peribadi', 'kadar rata', 'jumlah bayaran tinggi'], ['Pinjaman kereta', 'kadar rata, tempoh 5–9 tahun', 'kereta disita jika gagal bayar']]}],
+5: [{d: 'tri', cap: 'Nisbah trigonometri', ang: 'θ', adj: 'sisi bersebelahan', opp: 'sisi bertentangan', hyp: 'hipotenus'}, {d: 'table', cap: 'Nilai sudut khas', h: ['θ', 'sin θ', 'kos θ', 'tan θ'], r: [['30°', '½', '√3/2', '1/√3'], ['45°', '1/√2', '1/√2', '1'], ['60°', '√3/2', '½', '√3']]}, {d: 'box', t: 'SOH CAH TOA', b: ['sin = bertentangan ÷ hipotenus', 'kos = bersebelahan ÷ hipotenus', 'tan = bertentangan ÷ bersebelahan']}],
+6: [{d: 'box', t: 'Sifat sudut & tangen bulatan', b: ['Sudut di pusat = 2 × sudut di lilitan', 'Sudut dalam semibulatan = 90°', 'Sudut bertentangan sisi empat kitaran = 180°', 'Tangen ⊥ jejari di titik sentuhan', 'Dua tangen dari titik luar sama panjang']}],
+9: [{d: 'plot', cap: 'Garis lurus y = mx + c', f: ['2*x-1', '-0.5*x+3'], x: [-2, 4], y: [-4, 6], n: ['y = 2x − 1', 'y = −½x + 3'], pts: [[1.6, 2.2, 'titik persilangan']]}, {d: 'box', t: 'Persamaan garis lurus', b: ['y = mx + c (m = kecerunan, c = pintasan-y)', 'Pintasan-x: letak y = 0', 'Garis selari: kecerunan sama', 'm = −(pintasan-y ÷ pintasan-x)']}],
+add: [
+  ['Teorem Pythagoras dan Aplikasi', [
+    {d: 'tri', cap: 'Segi tiga bersudut tegak', ang: '', adj: 'a', opp: 'b', hyp: 'c'},
+    '**Teorem Pythagoras**: c² = a² + b², dengan c ialah hipotenus (sisi terpanjang, bertentangan sudut tegak).',
+    {d: 'table', cap: 'Tigaan Pythagoras', h: ['a', 'b', 'c'], r: [['3', '4', '5'], ['5', '12', '13'], ['8', '15', '17'], ['7', '24', '25'], ['6', '8', '10']]},
+    'Akas: jika c² = a² + b², maka segi tiga itu bersudut tegak.',
+    {d: 'box', t: 'Contoh', b: ['Tangga 5 m bersandar pada dinding, kaki tangga 3 m dari dinding.', 'Tinggi = √(5² − 3²) = √16 = 4 m']},
+    '💡 Gunakan untuk jarak dua titik: d = √((x₂−x₁)² + (y₂−y₁)²).'
+  ], [
+    ['Sisi terpanjang segi tiga bersudut tegak dipanggil', ['hipotenus', 'tapak', 'tinggi', 'jejari'], ''],
+    ['Jika a = 6 dan b = 8, maka c ialah', ['10', '14', '12', '48'], '√(36 + 64).'],
+    ['Set yang merupakan tigaan Pythagoras ialah', ['5, 12, 13', '2, 3, 4', '4, 5, 6', '1, 2, 3'], ''],
+    ['Segi tiga bersisi 7, 24, 25 ialah', ['bersudut tegak', 'sama sisi', 'tirus', 'cakah'], '49 + 576 = 625.'],
+    ['Jarak antara titik (1, 2) dan (4, 6) ialah', ['5 unit', '7 unit', '25 unit', '3 unit'], '√(9 + 16).', 1],
+    ['Skrin TV 50 inci (pepenjuru) dengan lebar 40 inci mempunyai tinggi', ['30 inci', '10 inci', '45 inci', '90 inci'], '√(2500 − 1600) = 30.', 1]
+  ]]
+]
+});
