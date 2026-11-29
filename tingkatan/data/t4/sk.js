@@ -116,3 +116,23 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'sk', {add: [
+  ['Pengenalan Pengaturcaraan Berorientasikan Objek', [
+    '**Kelas** ialah pelan tindakan (blueprint); **objek** ialah contoh (instance) kelas.',
+    {d: 'box', t: 'Contoh kelas Python', b: ['class Murid:', '    def __init__(self, nama, markah):', '        self.nama = nama', '        self.markah = markah', '    def lulus(self):', '        return self.markah >= 40', 'm = Murid("Aina", 75); print(m.lulus())  # True']},
+    {d: 'table', cap: 'Konsep OOP', h: ['Konsep', 'Maksud'], r: [['Atribut', 'data objek (nama, markah)'], ['Kaedah (method)', 'fungsi dalam kelas'], ['Pengkapsulan', 'menyembunyikan data dalaman'], ['Pewarisan', 'kelas anak mewarisi kelas induk'], ['Polimorfisme', 'kaedah sama, tingkah laku berbeza']]},
+    {d: 'flow', v: 1, cap: 'Pewarisan', items: [['Kenderaan', 'roda, bergerak()'], ['Kereta', '4 roda'], ['Motosikal', '2 roda']]},
+    '💡 OOP memudahkan program besar diselenggara dan kod diguna semula.'
+  ], [
+    ['Pelan tindakan untuk mencipta objek ialah', ['kelas', 'gelung', 'senarai', 'operator'], ''],
+    ['Fungsi yang ditakrifkan dalam kelas dipanggil', ['kaedah', 'atribut', 'pemboleh ubah global', 'modul'], ''],
+    ['Kelas anak mewarisi atribut kelas induk melalui', ['pewarisan', 'pengkapsulan', 'gelung', 'rekursi'], ''],
+    ['Kaedah __init__ dalam Python digunakan untuk', ['memulakan atribut objek', 'memadam objek', 'mencetak', 'mengisih'], ''],
+    ['Menyembunyikan data dalaman objek ialah', ['pengkapsulan', 'pewarisan', 'polimorfisme', 'penyulitan'], ''],
+    ['self.nama ialah contoh', ['atribut', 'kaedah', 'kelas', 'gelung'], ''],
+    ['m = Murid("Ben", 35). Nilai m.lulus() ialah', ['False', 'True', '35', 'None'], '', 1],
+    ['Kelas Kereta dan Motosikal kedua-duanya mempunyai kaedah bunyi() tetapi bunyi berbeza. Konsep ini ialah', ['polimorfisme', 'pengkapsulan', 'gelung', 'tatasusunan'], '', 1],
+    ['Kelebihan utama OOP dalam projek besar ialah', ['kod boleh diguna semula dan mudah diselenggara', 'atur cara lebih panjang', 'tiada ralat langsung', 'tidak perlu ujian'], '', 1],
+    ['Atribut baki akaun bank sebaiknya dikapsulkan supaya', ['hanya diubah melalui kaedah seperti deposit() dan keluar()', 'sesiapa boleh mengubahnya terus', 'tidak boleh dibaca langsung', 'boleh dipadam'], '', 1]
+  ]]
+]});

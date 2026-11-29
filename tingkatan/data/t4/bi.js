@@ -112,3 +112,23 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'bi', {add: [
+  ['Writing Reports and Proposals', [
+    {d: 'table', cap: 'Report vs proposal', h: ['', 'Report', 'Proposal'], r: [['Purpose', 'describe what happened / findings', 'suggest a plan for the future'], ['Tense', 'mainly past', 'future / modal (will, should)'], ['Ending', 'conclusion & recommendations', 'benefits & request for approval']]},
+    {d: 'flow', v: 1, cap: 'Report structure', items: ['Title', 'Introduction (purpose)', 'Findings (with headings)', 'Conclusion', 'Recommendations', 'Prepared by: name, position']},
+    {d: 'pie', cap: 'Survey: how students travel to school', data: [['Bus', 40], ['Parents', 35], ['Walk/cycle', 15], ['Others', 10]]},
+    {d: 'box', t: 'Report language', b: ['The aim of this report is to...', 'According to the survey, 40% of students...', 'It is recommended that...', 'In conclusion,...']},
+    '💡 Use headings and formal, impersonal language (avoid "I think").'
+  ], [
+    ['A report mainly uses the', ['past tense', 'future tense', 'imperative', 'present continuous'], ''],
+    ['A proposal aims to', ['suggest a plan', 'describe a past event', 'tell a story', 'entertain'], ''],
+    ['"It is recommended that..." is used in the', ['recommendations', 'title', 'introduction only', 'greeting'], ''],
+    ['Reports should use language that is', ['formal and impersonal', 'slang', 'emotional', 'poetic'], ''],
+    ['Based on the chart, the most common way to travel is', ['bus', 'parents', 'walking', 'others'], ''],
+    ['A report ends with "Prepared by" followed by', ['name and position', 'a poem', 'a question', 'a joke'], ''],
+    ['Which sentence best reports the data?', ['Forty percent of students travel to school by bus.', 'I think buses are nice.', 'Buses are the best in the world.', 'Everyone walks.'], '', 1],
+    ['Based on the chart, what percentage of students do not travel by bus?', ['60%', '40%', '35%', '75%'], '', 1],
+    ['Which is the most suitable recommendation for reducing traffic jams at the school gate?', ['It is recommended that more students use the school bus.', 'Students should stay home.', 'Traffic is bad.', 'I hate traffic.'], '', 1],
+    ['A proposal to the principal should end with', ['a polite request for approval', 'a story ending', 'a list of complaints only', 'a riddle'], '', 1]
+  ]]
+]});

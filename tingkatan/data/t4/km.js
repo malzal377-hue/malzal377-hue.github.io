@@ -162,3 +162,22 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'km', {add: [
+  ['Bahan Buatan: Kaca, Seramik dan Komposit', [
+    {d: 'table', cap: 'Jenis kaca', h: ['Kaca', 'Komposisi utama', 'Ciri', 'Kegunaan'], r: [['Silika terlakur', 'SiO₂', 'takat lebur sangat tinggi, lutsinar UV', 'kanta teleskop'], ['Soda kapur', 'SiO₂, Na₂CO₃, CaO', 'murah, mudah dibentuk', 'tingkap, botol'], ['Borosilikat', 'SiO₂, B₂O₃', 'tahan kejutan haba', 'alat kaca makmal, pyrex'], ['Plumbum', 'SiO₂, PbO', 'indeks biasan tinggi, berkilau', 'kristal hiasan']]},
+    {d: 'icons', cap: 'Sifat seramik', items: [['🔥', 'Tahan haba tinggi'], ['💪', 'Keras & kuat mampatan'], ['⚡', 'Penebat elektrik'], ['🧪', 'Lengai kimia'], ['💔', 'Rapuh']]},
+    {d: 'table', cap: 'Bahan komposit', h: ['Komposit', 'Komponen', 'Kegunaan'], r: [['Konkrit bertetulang', 'konkrit + keluli', 'bangunan, jambatan'], ['Gentian kaca', 'kaca + plastik', 'bot, topi keledar'], ['Gentian optik', 'kaca berlapis', 'telekomunikasi'], ['Superkonduktor', 'seramik + logam', 'kereta api maglev'], ['Kaca fotokromik', 'kaca + AgCl', 'cermin mata yang menggelap']]},
+    '💡 Komposit menggabungkan kelebihan dua bahan: konkrit kuat mampatan, keluli kuat tegangan.'
+  ], [
+    ['Kaca yang tahan kejutan haba untuk makmal ialah', ['borosilikat', 'soda kapur', 'plumbum', 'fotokromik'], ''],
+    ['Komponen utama semua jenis kaca ialah', ['silika (SiO₂)', 'natrium klorida', 'karbon', 'besi'], ''],
+    ['Sifat seramik yang menghadkan kegunaannya ialah', ['rapuh', 'tahan haba', 'keras', 'penebat'], ''],
+    ['Konkrit bertetulang terdiri daripada', ['konkrit dan keluli', 'kaca dan plastik', 'seramik dan perak', 'kayu dan getah'], ''],
+    ['Kaca yang paling murah dan banyak digunakan ialah', ['soda kapur', 'silika terlakur', 'borosilikat', 'plumbum'], ''],
+    ['Kaca fotokromik mengandungi', ['argentum klorida', 'plumbum oksida', 'boron oksida', 'kalsium karbonat'], ''],
+    ['Bahan paling sesuai untuk jubin muncung roket yang terdedah suhu sangat tinggi ialah', ['seramik', 'plastik', 'aluminium tulen', 'kaca soda kapur'], '', 1],
+    ['Mengapa konkrit diperkuat dengan keluli?', ['konkrit lemah terhadap tegangan, keluli kuat tegangan', 'keluli lebih murah', 'konkrit tidak kuat mampatan', 'supaya ringan'], '', 1],
+    ['Gentian optik lebih baik daripada kabel kuprum kerana', ['menghantar data lebih laju dengan kehilangan isyarat rendah', 'lebih berat', 'boleh berkarat', 'mengalirkan elektrik'], '', 1],
+    ['Bekas kaca biasa retak apabila air panas dituang tetapi pyrex tidak. Sebabnya ialah', ['borosilikat mempunyai pekali pengembangan haba rendah', 'pyrex lebih tebal sahaja', 'pyrex plastik', 'air panas tiada kesan'], '', 1]
+  ]]
+]});

@@ -78,3 +78,24 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'rc', {add: [
+  ['Ergonomik dan Reka Bentuk Berpusatkan Pengguna', [
+    '**Ergonomik** ialah kajian kesesuaian produk dengan tubuh dan keupayaan manusia.',
+    {d: 'table', cap: 'Data antropometri remaja (anggaran persentil ke-50)', h: ['Ukuran', 'Lelaki', 'Perempuan'], r: [['Tinggi', '165 cm', '155 cm'], ['Panjang tangan', '18 cm', '17 cm'], ['Lebar genggaman', '4.5 cm', '4 cm'], ['Tinggi duduk–siku', '23 cm', '22 cm']]},
+    {d: 'box', t: 'Prinsip persentil', b: ['Reka untuk julat persentil ke-5 hingga ke-95', 'Ketinggian pintu → persentil ke-95 (orang tinggi)', 'Jangkauan butang → persentil ke-5 (orang rendah)']},
+    {d: 'flow', cap: 'Reka bentuk berpusatkan pengguna', items: ['Kenal pengguna (persona)', 'Kaji keperluan', 'Prototaip', 'Uji dengan pengguna', 'Ulang & tambah baik']},
+    {d: 'icons', cap: 'Reka bentuk inklusif', items: [['♿', 'Pengguna kerusi roda'], ['👴', 'Warga emas'], ['🤚', 'Kidal'], ['👓', 'Rabun']]},
+    '💡 Pemegang berus gigi yang tebal lebih mudah digenggam oleh warga emas yang lemah tangan.'
+  ], [
+    ['Ergonomik ialah kajian', ['kesesuaian produk dengan manusia', 'warna produk', 'harga produk', 'sejarah produk'], ''],
+    ['Data ukuran tubuh manusia dipanggil', ['antropometri', 'demografi', 'biometrik kewangan', 'topografi'], ''],
+    ['Ketinggian pintu direka mengikut persentil', ['ke-95', 'ke-5', 'ke-50 sahaja', 'ke-1'], ''],
+    ['Jangkauan rak tinggi direka mengikut persentil', ['ke-5', 'ke-95', 'ke-99', 'ke-100'], ''],
+    ['Langkah yang melibatkan pengguna sebenar menguji produk ialah', ['ujian pengguna', 'lakaran', 'kajian pesaing', 'pemasaran'], ''],
+    ['Reka bentuk inklusif bermaksud', ['produk boleh digunakan oleh pelbagai golongan', 'produk untuk orang kaya sahaja', 'produk mahal', 'produk tanpa ujian'], ''],
+    ['Pengguna mengadu sakit pergelangan selepas lama menggunakan tetikus. Penambahbaikan ergonomik ialah', ['tetikus berbentuk menegak mengikut posisi semula jadi tangan', 'tetikus lebih kecil', 'warna lebih terang', 'butang lebih keras'], '', 1],
+    ['Kerusi kantin sekolah direka mengikut ukuran orang dewasa. Masalah yang timbul ialah', ['kaki murid tergantung dan postur tidak selesa', 'kerusi terlalu rendah', 'tiada masalah', 'kerusi lebih kukuh'], '', 1],
+    ['Pemegang gunting untuk pengguna kidal memerlukan', ['bilah dan pemegang yang disongsangkan', 'bilah lebih tajam sahaja', 'warna berbeza', 'saiz lebih kecil'], '', 1],
+    ['Mengapa persona pengguna dibina awal?', ['membantu pereka memahami keperluan sebenar pengguna sasaran', 'untuk menghias laporan', 'menambah kos', 'tiada fungsi'], '', 1]
+  ]]
+]});

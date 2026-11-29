@@ -120,3 +120,24 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'pn', {add: [
+  ['Pengurusan Inventori dan Rantaian Bekalan', [
+    '**Inventori** ialah stok bahan mentah, barang dalam proses dan barang siap.',
+    {d: 'flow', cap: 'Rantaian bekalan', items: ['Pembekal bahan mentah', 'Pengilang', 'Pemborong', 'Peruncit', 'Pengguna']},
+    {d: 'line', cap: 'Paras inventori (titik pesanan semula)', xl: 'Minggu', yl: 'Unit stok', xr: [0, 8], yr: [0, 500], series: [{n: 'Stok', p: [[0, 500], [3, 200], [3.5, 150], [4, 500], [7, 200], [7.5, 150], [8, 500]]}, {n: 'Paras pesanan semula', p: [[0, 200], [8, 200]]}]},
+    {d: 'table', cap: 'Kaedah pengurusan stok', h: ['Kaedah', 'Maksud'], r: [['FIFO', 'stok masuk dahulu keluar dahulu'], ['Just-in-Time (JIT)', 'bahan tiba tepat ketika diperlukan'], ['Stok penimbal', 'stok keselamatan untuk kecemasan'], ['Kod bar / RFID', 'menjejak stok secara automatik']]},
+    {d: 'box', t: 'Kos inventori', b: ['Stok berlebihan: kos simpanan, rosak, luput', 'Stok kurang: jualan hilang, pelanggan kecewa', 'Matlamat: keseimbangan']},
+    '💡 FIFO sangat penting bagi barang mudah rosak seperti makanan dan ubat.'
+  ], [
+    ['Kaedah stok masuk dahulu keluar dahulu ialah', ['FIFO', 'JIT', 'LIFO', 'SWOT'], ''],
+    ['Just-in-Time bertujuan', ['mengurangkan kos simpanan stok', 'menambah stok berlebihan', 'melambatkan pengeluaran', 'menyimpan stok bertahun'], ''],
+    ['Pihak terakhir dalam rantaian bekalan ialah', ['pengguna', 'pembekal', 'pengilang', 'pemborong'], ''],
+    ['Stok keselamatan juga dikenali sebagai', ['stok penimbal', 'stok mati', 'stok luput', 'stok jualan'], ''],
+    ['Kesan kekurangan stok ialah', ['kehilangan jualan', 'kos simpanan tinggi', 'barang luput', 'gudang penuh'], ''],
+    ['Teknologi menjejak stok secara automatik ialah', ['kod bar / RFID', 'kalkulator', 'mesin taip', 'telefon awam'], ''],
+    ['Berdasarkan graf, pesanan baharu dibuat apabila stok mencapai', ['200 unit', '500 unit', '150 unit', '0 unit'], '', 1],
+    ['Kedai roti sesuai menggunakan FIFO kerana', ['roti mudah rosak dan perlu dijual mengikut tarikh', 'roti tahan lama', 'roti mahal', 'tiada sebab'], '', 1],
+    ['Banjir menyekat penghantaran bahan mentah. Kilang yang mengamalkan JIT sepenuhnya berisiko', ['pengeluaran terhenti kerana tiada stok simpanan', 'untung bertambah', 'stok berlebihan', 'tiada kesan'], '', 1],
+    ['Jualan purata 50 unit seminggu dan penghantaran mengambil 3 minggu. Paras pesanan semula minimum ialah', ['150 unit', '50 unit', '53 unit', '17 unit'], '50 × 3.', 1]
+  ]]
+]});

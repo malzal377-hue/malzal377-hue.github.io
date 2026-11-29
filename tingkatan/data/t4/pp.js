@@ -118,3 +118,23 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'pp', {add: [
+  ['Pembetulan Kesilapan dan Akaun Gantung', [
+    {d: 'table', cap: 'Kesilapan yang TIDAK menjejaskan Imbangan Duga', h: ['Kesilapan', 'Contoh'], r: [['Peninggalan', 'urus niaga langsung tidak direkod'], ['Pelakuan', 'direkod dalam akaun pihak yang salah (Ali vs Alias)'], ['Prinsip', 'belian perabot direkod dalam Akaun Belian'], ['Catatan pertama', 'amaun salah di buku catatan pertama'], ['Songsangan', 'debit dan kredit tertukar'], ['Imbangan', 'dua kesilapan sama nilai saling membatalkan']]},
+    {d: 'box', t: 'Kesilapan yang menjejaskan Imbangan Duga', b: ['Catatan sebelah sahaja', 'Amaun debit ≠ kredit', 'Kesilapan menjumlah / membawa baki', 'Perbezaan dimasukkan ke Akaun Gantung sementara']},
+    {d: 'box', t: 'Contoh pembetulan (kesilapan prinsip)', b: ['Perabot RM800 didebitkan ke Akaun Belian', 'Jurnal am: Dt Perabot RM800, Kt Belian RM800']},
+    {d: 'flow', cap: 'Kesan ke atas untung', items: ['Kenal pasti akaun terlibat', 'Hasil/belanja?', 'Belanja terlebih → untung terkurang', 'Laraskan untung bersih']},
+    '💡 Akaun Gantung ditutup apabila semua kesilapan yang menjejaskan Imbangan Duga dibetulkan.'
+  ], [
+    ['Kesilapan merekod belian kenderaan dalam Akaun Belian ialah kesilapan', ['prinsip', 'pelakuan', 'peninggalan', 'songsangan'], ''],
+    ['Urus niaga yang langsung tidak direkod ialah kesilapan', ['peninggalan', 'prinsip', 'imbangan', 'pelakuan'], ''],
+    ['Akaun Gantung digunakan apabila', ['Imbangan Duga tidak seimbang', 'untung tinggi', 'tunai berlebihan', 'tiada urus niaga'], ''],
+    ['Kesilapan yang menjejaskan Imbangan Duga ialah', ['catatan sebelah sahaja', 'peninggalan', 'songsangan', 'pelakuan'], ''],
+    ['Mendebitkan akaun Ali sedangkan sepatutnya Alias ialah kesilapan', ['pelakuan', 'prinsip', 'peninggalan', 'imbangan'], ''],
+    ['Jurnal pembetulan direkod dalam', ['jurnal am', 'jurnal jualan', 'buku tunai', 'jurnal belian'], ''],
+    ['Perabot RM800 didebitkan ke Akaun Belian. Kesan ke atas untung bersih ialah', ['untung terkurang RM800', 'untung terlebih RM800', 'tiada kesan', 'untung terlebih RM1 600'], 'Belian (belanja) terlebih.', 1],
+    ['Jurnal am untuk membetulkan kesilapan itu ialah', ['Dt Perabot, Kt Belian RM800', 'Dt Belian, Kt Perabot RM800', 'Dt Tunai, Kt Belian', 'Dt Modal, Kt Perabot'], '', 1],
+    ['Sewa diterima RM500 tidak direkod langsung. Kesan ke atas untung ialah', ['untung terkurang RM500', 'untung terlebih RM500', 'tiada kesan', 'untung terkurang RM1 000'], '', 1],
+    ['Jumlah debit Imbangan Duga RM50 200 dan kredit RM50 000. Akaun Gantung akan berbaki', ['kredit RM200', 'debit RM200', 'kredit RM50 200', 'tiada baki'], '', 1]
+  ]]
+]});

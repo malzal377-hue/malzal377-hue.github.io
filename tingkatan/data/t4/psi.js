@@ -80,3 +80,23 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'psi', {add: [
+  ['Ibadah Haji dan Umrah', [
+    'Haji ialah rukun Islam kelima, wajib sekali seumur hidup bagi yang **mampu (istita\'ah)**.',
+    {d: 'table', cap: 'Rukun haji dan umrah', h: ['Rukun', 'Haji', 'Umrah'], r: [['Ihram (niat)', '✓', '✓'], ['Wukuf di Arafah', '✓', '✗'], ['Tawaf ifadah / tawaf umrah', '✓', '✓'], ['Sa\'ie', '✓', '✓'], ['Bercukur / bergunting', '✓', '✓'], ['Tertib', '✓', '✓']]},
+    {d: 'timeline', cap: 'Perjalanan haji', items: [['8 Zulhijjah', 'Hari Tarwiyah — ke Mina'], ['9 Zulhijjah', 'Wukuf di Arafah'], ['Malam 10', 'Bermalam di Muzdalifah'], ['10 Zulhijjah', 'Lontar Jamrah Aqabah, korban, bercukur, tawaf ifadah'], ['11–13 Zulhijjah', 'Hari Tasyrik — lontar tiga jamrah']]},
+    {d: 'table', cap: 'Wajib haji (tinggal → dam)', h: ['Wajib haji'], r: [['Ihram dari miqat'], ['Bermalam di Muzdalifah'], ['Bermalam di Mina'], ['Melontar jamrah'], ['Tawaf wada\'']]},
+    '💡 Tabung Haji membantu umat Islam Malaysia menyimpan dan menguruskan perjalanan haji.'
+  ], [
+    ['Rukun haji yang tiada dalam umrah ialah', ['wukuf di Arafah', 'tawaf', 'sa\'ie', 'ihram'], ''],
+    ['Wukuf di Arafah berlaku pada', ['9 Zulhijjah', '10 Zulhijjah', '1 Syawal', '8 Zulhijjah'], ''],
+    ['Meninggalkan wajib haji dikenakan', ['dam', 'qada', 'kafarah zihar', 'tiada apa'], ''],
+    ['Hari Tasyrik ialah', ['11–13 Zulhijjah', '1–3 Syawal', '8–9 Zulhijjah', '27 Ramadan'], ''],
+    ['Sa\'ie dilakukan antara bukit', ['Safa dan Marwah', 'Arafah dan Mina', 'Uhud dan Thur', 'Muzdalifah dan Mina'], ''],
+    ['Tawaf sebelum meninggalkan Mekah ialah', ['tawaf wada\'', 'tawaf ifadah', 'tawaf qudum', 'tawaf sunat'], ''],
+    ['Seorang yang mempunyai wang tetapi sakit kronik tidak mampu ke Mekah. Hukumnya', ['boleh mewakilkan (badal haji) jika memenuhi syarat', 'wajib pergi juga', 'berdosa besar', 'gugur selama-lamanya tanpa pilihan'], '', 1],
+    ['Hikmah wukuf di Arafah dengan pakaian ihram yang sama ialah', ['menunjukkan persamaan semua manusia di sisi Allah', 'menunjukkan kekayaan', 'fesyen', 'tiada hikmah'], '', 1],
+    ['Jemaah tidak bermalam di Muzdalifah tanpa uzur. Kesannya ialah', ['hajinya sah tetapi wajib membayar dam', 'hajinya batal', 'wajib ulang haji tahun depan', 'tiada kesan'], '', 1],
+    ['Kepentingan menyimpan di Tabung Haji ialah', ['membantu perancangan kewangan haji secara patuh syariah', 'mengelak haji', 'membayar cukai', 'membeli kereta'], '', 1]
+  ]]
+]});

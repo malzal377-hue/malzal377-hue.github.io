@@ -82,3 +82,22 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'srt', {add: [
+  ['Penjagaan Pakaian dan Fabrik', [
+    {d: 'table', cap: 'Simbol label penjagaan', h: ['Simbol', 'Maksud'], r: [['🫧 bekas air 30°', 'basuh pada suhu maksimum 30°C'], ['✋ dalam bekas air', 'basuh tangan sahaja'], ['△ dipangkah', 'jangan guna peluntur'], ['Seterika 1 titik', 'suhu rendah (≈ 110°C) — nilon, sutera'], ['Seterika 3 titik', 'suhu tinggi (≈ 200°C) — kapas, linen'], ['○ dalam segi empat', 'boleh dikeringkan dalam mesin']]},
+    {d: 'flow', cap: 'Langkah membasuh', items: ['Baca label', 'Asingkan warna & jenis', 'Rawat kotoran degil', 'Basuh', 'Bilas', 'Keringkan', 'Seterika & simpan']},
+    {d: 'table', cap: 'Menanggalkan kotoran', h: ['Kotoran', 'Kaedah'], r: [['Darah', 'air sejuk (air panas mengentalkan protein)'], ['Minyak', 'serbuk talkum / sabun pencuci pinggan'], ['Dakwat', 'alkohol / sanitizer'], ['Teh / kopi', 'air suam + jus lemon'], ['Lumpur', 'biar kering, berus, kemudian basuh']]},
+    '💡 Basuh pakaian gelap secara terbalik untuk mengekalkan warna.'
+  ], [
+    ['Simbol segi tiga dipangkah bermaksud', ['jangan guna peluntur', 'basuh tangan', 'seterika panas', 'cuci kering'], ''],
+    ['Kesan darah sebaiknya dibasuh dengan', ['air sejuk', 'air mendidih', 'seterika', 'minyak'], ''],
+    ['Kain yang memerlukan seterika suhu tinggi ialah', ['kapas dan linen', 'nilon', 'sutera', 'poliester nipis'], ''],
+    ['Langkah pertama sebelum membasuh ialah', ['membaca label penjagaan', 'menyeterika', 'menjemur', 'melipat'], ''],
+    ['Kotoran minyak boleh diserap menggunakan', ['serbuk talkum', 'air panas sahaja', 'garam', 'gula'], ''],
+    ['Pakaian gelap dibasuh terbalik untuk', ['mengekalkan warna', 'menambah kotoran', 'mempercepat kering', 'mengurangkan air'], ''],
+    ['Baju putih menjadi merah jambu selepas dibasuh. Punca paling mungkin ialah', ['dibasuh bersama pakaian merah yang luntur', 'air terlalu sejuk', 'terlalu banyak bilasan', 'seterika rendah'], '', 1],
+    ['Blaus sutera berkedut. Tetapan seterika yang selamat ialah', ['suhu rendah (1 titik) dengan kain pelapik', 'suhu tertinggi', 'tanpa seterika selama-lamanya', 'stim maksimum terus'], '', 1],
+    ['Mengapa air panas tidak sesuai untuk kesan darah?', ['haba mengentalkan protein dan melekatkannya pada fabrik', 'air panas terlalu mahal', 'darah larut lebih cepat', 'tiada sebab'], '', 1],
+    ['Kaedah mesra alam untuk membasuh ialah', ['basuh muatan penuh dengan air sejuk dan jemur di bawah matahari', 'basuh sehelai demi sehelai dengan air panas', 'guna peluntur berlebihan', 'pengering mesin setiap kali'], '', 1]
+  ]]
+]});

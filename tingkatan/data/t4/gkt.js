@@ -83,3 +83,23 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'gkt', {add: [
+  ['Lukisan Isometri dan Bulatan Isometri', [
+    'Lukisan isometri menggunakan tiga paksi: satu menegak dan dua condong **30°** dari garis ufuk. Semua ukuran sepanjang paksi menggunakan skala sebenar.',
+    {d: 'table', cap: 'Garisan dalam isometri', h: ['Garisan', 'Sifat'], r: [['Garisan isometri', 'selari paksi — ukur terus'], ['Garisan bukan isometri', 'condong — tidak boleh diukur terus, sambung titik hujung'], ['Garisan tersembunyi', 'biasanya tidak ditunjukkan']]},
+    {d: 'flow', cap: 'Membina bulatan isometri (kaedah empat pusat)', items: ['Lukis rombus isometri', 'Cari titik tengah setiap sisi', 'Tarik garis ke bucu sudut cakah', 'Dapatkan 4 pusat', 'Lukis 4 lengkok']},
+    {d: 'box', t: 'Alat', b: ['Sesiku 30°/60°', 'Pembaris T atau papan lukis', 'Jangka lukis', 'Kertas grid isometri']},
+    '💡 Bulatan dalam isometri kelihatan seperti elips.'
+  ], [
+    ['Sudut paksi condong dalam lukisan isometri ialah', ['30°', '45°', '60°', '90°'], ''],
+    ['Bulatan dalam lukisan isometri kelihatan seperti', ['elips', 'bulatan sempurna', 'segi empat', 'segi tiga'], ''],
+    ['Garisan yang boleh diukur terus dalam isometri ialah', ['garisan isometri', 'garisan bukan isometri', 'garisan lengkung', 'garisan pepenjuru'], ''],
+    ['Kaedah melukis bulatan isometri ialah', ['kaedah empat pusat', 'kaedah satu titik', 'unjuran ortografik', 'bentangan'], ''],
+    ['Alat utama untuk melukis sudut 30° ialah', ['sesiku 30°/60°', 'protraktor sahaja', 'jangka sudu', 'pembaris lengkung'], ''],
+    ['Bilangan paksi dalam lukisan isometri ialah', ['3', '2', '4', '1'], ''],
+    ['Permukaan condong pada blok perlu dilukis dengan', ['menyambung titik hujung pada garisan isometri', 'mengukur terus pada sudut 45°', 'mengabaikannya', 'menggunakan unjuran pertama'], '', 1],
+    ['Lukisan isometri lebih sesuai daripada ortografik untuk', ['memberi gambaran 3D kepada pelanggan', 'memberi dimensi pembuatan terperinci', 'menunjukkan keratan dalaman', 'pelan tapak'], '', 1],
+    ['Lubang bulat pada permukaan atas blok isometri dilukis sebagai', ['elips dalam rombus', 'bulatan biasa', 'segi empat', 'garis lurus'], '', 1],
+    ['Kertas grid isometri membantu pelajar kerana', ['garisannya telah berada pada sudut 30° dan menegak', 'berwarna', 'lebih tebal', 'tiada grid'], '', 1]
+  ]]
+]});

@@ -78,3 +78,23 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'ti', {add: [
+  ['Kepimpinan Menurut Islam', [
+    'Kepimpinan ialah **amanah** yang akan dipersoalkan di akhirat: "Setiap kamu adalah pemimpin dan setiap kamu akan ditanya tentang orang yang dipimpinnya" (riwayat al-Bukhari).',
+    {d: 'table', cap: 'Sifat pemimpin Islam', h: ['Sifat', 'Maksud'], r: [['Siddiq', 'benar & jujur'], ['Amanah', 'bertanggungjawab'], ['Tabligh', 'menyampaikan dengan jelas'], ['Fatanah', 'bijaksana'], ['Adil', 'tidak berat sebelah'], ['Syura', 'bermesyuarat']]},
+    {d: 'timeline', cap: 'Teladan kepimpinan', items: [['Abu Bakar', 'tegas mempertahankan zakat'], ['Umar', 'adil — meronda malam membantu rakyat'], ['Uthman', 'pemurah — wakaf telaga Rumah'], ['Ali', 'ilmu & keadilan kehakiman'], ['Umar Abdul Aziz', 'zakat tiada penerima — rakyat makmur']]},
+    {d: 'icons', cap: 'Pemimpin di peringkat pelajar', items: [['🎖️', 'Pengawas'], ['📚', 'Ketua kelas'], ['🏀', 'Kapten pasukan'], ['🕌', 'Imam surau']]},
+    '💡 Umar al-Khattab: "Jika seekor keldai tergelincir di Iraq, aku bimbang Allah akan menyoalku."'
+  ], [
+    ['Kepimpinan dalam Islam ialah', ['amanah', 'keistimewaan peribadi', 'peluang kaya', 'warisan sahaja'], ''],
+    ['Khalifah yang terkenal meronda pada waktu malam ialah', ['Umar al-Khattab', 'Uthman', 'Ali', 'Abu Bakar'], ''],
+    ['Pada zaman Umar Abdul Aziz, rakyat sangat makmur sehingga', ['sukar mencari penerima zakat', 'tiada makanan', 'cukai dinaikkan', 'perang berlaku'], ''],
+    ['Prinsip bermesyuarat dalam kepimpinan ialah', ['syura', 'tabligh', 'fatanah', 'wakaf'], ''],
+    ['Sifat pemimpin yang tidak berat sebelah ialah', ['adil', 'pemurah', 'garang', 'pendiam'], ''],
+    ['Saidina Uthman mewakafkan', ['telaga Rumah', 'Masjid Nabawi', 'Kaabah', 'Baitulmaqdis'], ''],
+    ['Ketua kelas mendapati sahabat baiknya meniru. Tindakan pemimpin yang adil ialah', ['melaporkan mengikut peraturan tanpa pilih kasih', 'merahsiakan kerana kawan', 'menghukum sendiri', 'membantu meniru'], '', 1],
+    ['Kata-kata Umar tentang keldai di Iraq menunjukkan', ['tanggungjawab pemimpin yang menyeluruh', 'Umar suka haiwan sahaja', 'Iraq tiada pemimpin', 'kepimpinan tidak penting'], '', 1],
+    ['Pemimpin yang membuat keputusan tanpa berbincang dengan ahli pasukan melanggar prinsip', ['syura', 'amanah', 'siddiq', 'fatanah'], '', 1],
+    ['Kesan pemimpin yang amanah kepada organisasi ialah', ['kepercayaan anggota meningkat dan organisasi maju', 'rasuah bertambah', 'konflik meningkat', 'anggota keluar'], '', 1]
+  ]]
+]});

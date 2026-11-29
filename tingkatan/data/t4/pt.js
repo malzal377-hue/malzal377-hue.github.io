@@ -83,3 +83,23 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'pt', {add: [
+  ['Hortikultur: Sayur dan Bunga', [
+    {d: 'table', cap: 'Jenis tanaman hortikultur', h: ['Kumpulan', 'Contoh', 'Tempoh tuai'], r: [['Sayur daun', 'bayam, sawi, kangkung', '25–35 hari'], ['Sayur buah', 'cili, terung, timun', '60–90 hari'], ['Sayur akar/ubi', 'lobak, keledek', '90–120 hari'], ['Bunga keratan', 'orkid, kekwa', 'mengikut jenis'], ['Herba', 'serai, pegaga', 'berterusan']]},
+    {d: 'flow', cap: 'Penanaman sawi dalam polibeg', items: ['Sediakan media (tanah + kompos)', 'Semai biji', 'Pindah anak benih (7–10 hari)', 'Siram & baja', 'Kawal perosak', 'Tuai (≈ 30 hari)']},
+    {d: 'line', cap: 'Pertumbuhan tinggi sawi', xl: 'Hari', yl: 'Tinggi (cm)', xr: [0, 30], yr: [0, 30], series: [{n: 'Tinggi', p: [[0, 0], [7, 3], [14, 9], [21, 18], [28, 25], [30, 26]]}]},
+    {d: 'icons', cap: 'Teknik penanaman', items: [['🪴', 'Polibeg'], ['💧', 'Fertigasi'], ['🏠', 'Rumah lindungan hujan'], ['🌿', 'Sungkupan']]},
+    '💡 Sungkupan (jerami/plastik) mengekalkan lembapan tanah dan mengurangkan rumpai.'
+  ], [
+    ['Sayur daun yang cepat dituai ialah', ['sawi', 'lobak', 'keledek', 'cili'], ''],
+    ['Tempoh tuai sayur buah seperti cili lebih kurang', ['60–90 hari', '7 hari', '1 tahun', '5 tahun'], ''],
+    ['Sungkupan berfungsi untuk', ['mengekalkan lembapan dan mengurangkan rumpai', 'menambah perosak', 'mengeringkan tanah', 'menyekat cahaya daun'], ''],
+    ['Bunga keratan utama eksport Malaysia ialah', ['orkid', 'bunga raya', 'mawar', 'teratai'], ''],
+    ['Media semaian biasanya campuran', ['tanah dan kompos', 'pasir sahaja', 'batu', 'plastik'], ''],
+    ['Rumah lindungan hujan digunakan untuk', ['melindungi tanaman daripada hujan lebat', 'menyimpan baja', 'menternak ayam', 'menyimpan hasil'], ''],
+    ['Berdasarkan graf, pertumbuhan paling pesat berlaku antara hari', ['14 dan 21', '0 dan 7', '28 dan 30', '7 dan 14'], '+9 cm.', 1],
+    ['Daun sawi berlubang-lubang. Kawalan mesra alam terbaik ialah', ['jaring serangga dan racun biologi (Bt)', 'racun kimia berlebihan', 'membakar tanaman', 'membiarkan'], '', 1],
+    ['Petani bandar dengan ruang kecil paling sesuai menggunakan', ['penanaman menegak dalam polibeg/hidroponik', 'sawah padi', 'ladang sawit', 'penternakan lembu'], '', 1],
+    ['Mengapa sawi dituai lebih awal berbanding lobak?', ['bahagian yang dimakan ialah daun yang cepat membesar', 'lobak tidak boleh dimakan', 'sawi berakar besar', 'sama sahaja'], '', 1]
+  ]]
+]});

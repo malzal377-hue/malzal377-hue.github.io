@@ -209,3 +209,23 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'bio', {add: [
+  ['Sistem Rangka, Otot dan Kesihatan Muskuloskeletal', [
+    {d: 'table', cap: 'Rangka manusia (206 tulang)', h: ['Bahagian', 'Tulang', 'Fungsi'], r: [['Rangka paksi', 'tengkorak, turus vertebra, sangkar rusuk', 'lindungi organ penting'], ['Rangka apendaj', 'anggota, lengkung bahu & pelvis', 'pergerakan']]},
+    {d: 'table', cap: 'Tisu penghubung', h: ['Tisu', 'Menghubungkan', 'Ciri'], r: [['Ligamen', 'tulang ke tulang', 'kuat, kenyal'], ['Tendon', 'otot ke tulang', 'kuat, tidak kenyal'], ['Rawan', 'hujung tulang di sendi', 'kurangkan geseran']]},
+    {d: 'flow', cap: 'Pergerakan lengan (otot antagonis)', items: ['Biseps mengecut, triseps mengendur', 'Lengan bengkok', 'Triseps mengecut, biseps mengendur', 'Lengan lurus']},
+    {d: 'table', cap: 'Penyakit muskuloskeletal', h: ['Penyakit', 'Punca', 'Pencegahan'], r: [['Osteoporosis', 'kekurangan kalsium, hormon', 'kalsium, vitamin D, senaman'], ['Artritis', 'radang sendi', 'berat badan sihat'], ['Kekejangan otot', 'asid laktik, dehidrasi', 'memanaskan badan, air'], ['Distrofi otot', 'genetik', 'fisioterapi']]},
+    '💡 Pembentukan jisim tulang paling aktif semasa remaja — pastikan cukup kalsium.'
+  ], [
+    ['Bilangan tulang manusia dewasa ialah', ['206', '106', '306', '256'], ''],
+    ['Tisu yang menghubungkan otot ke tulang ialah', ['tendon', 'ligamen', 'rawan', 'saraf'], ''],
+    ['Ligamen menghubungkan', ['tulang ke tulang', 'otot ke tulang', 'otot ke otot', 'saraf ke otot'], ''],
+    ['Ketika lengan dibengkokkan, otot yang mengecut ialah', ['biseps', 'triseps', 'kedua-duanya', 'tiada'], ''],
+    ['Penyakit tulang rapuh akibat kekurangan kalsium ialah', ['osteoporosis', 'artritis', 'distrofi otot', 'skoliosis'], ''],
+    ['Sangkar rusuk melindungi', ['jantung dan paru-paru', 'otak', 'ginjal sahaja', 'perut'], ''],
+    ['Pasangan otot yang bertindak bertentangan dipanggil', ['otot antagonis', 'otot sinergi', 'otot licin', 'otot kardium'], '', 1],
+    ['Wanita selepas menopaus berisiko osteoporosis kerana', ['aras estrogen menurun menyebabkan kehilangan jisim tulang', 'terlalu banyak kalsium', 'otot bertambah', 'tulang bertambah'], '', 1],
+    ['Atlet kerap kekejangan semasa perlawanan panas. Langkah terbaik ialah', ['minum air dan elektrolit secukupnya', 'kurangkan air', 'berlari lebih laju', 'makan gula sahaja'], '', 1],
+    ['Rawan haus di sendi lutut akan menyebabkan', ['geseran tulang dan kesakitan', 'pergerakan lebih licin', 'tulang lebih kuat', 'tiada kesan'], '', 1]
+  ]]
+]});

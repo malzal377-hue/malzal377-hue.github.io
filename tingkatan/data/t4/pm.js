@@ -76,3 +76,23 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'pm', {add: [
+  ['Pengurusan Emosi dan Kesejahteraan Diri', [
+    '**Kecerdasan emosi (EQ)** ialah keupayaan mengenal, memahami dan mengurus emosi diri dan orang lain.',
+    {d: 'icons', cap: 'Lima domain kecerdasan emosi (Goleman)', items: [['🪞', 'Kesedaran kendiri'], ['🎛️', 'Pengawalan kendiri'], ['🔥', 'Motivasi'], ['💞', 'Empati'], ['🤝', 'Kemahiran sosial']]},
+    {d: 'table', cap: 'Mengurus emosi negatif', h: ['Emosi', 'Strategi sihat'], r: [['Marah', 'kira 1–10, tarik nafas, beredar seketika'], ['Sedih', 'berkongsi dengan orang dipercayai'], ['Cemas', 'pernafasan dalam, rancang langkah'], ['Kecewa', 'refleksi, tetapkan matlamat baharu']]},
+    {d: 'flow', cap: 'Model STOP', items: ['S – Stop (berhenti)', 'T – Take a breath (tarik nafas)', 'O – Observe (perhati perasaan)', 'P – Proceed (teruskan dengan bijak)']},
+    '💡 Empati: cuba "memakai kasut" orang lain sebelum menilai.'
+  ], [
+    ['EQ bermaksud', ['kecerdasan emosi', 'kecerdasan matematik', 'kecergasan fizikal', 'kelayakan akademik'], ''],
+    ['Keupayaan memahami perasaan orang lain ialah', ['empati', 'motivasi', 'kesedaran kendiri', 'simpati palsu'], ''],
+    ['Huruf "T" dalam model STOP bermaksud', ['Take a breath', 'Talk loudly', 'Throw', 'Tell everyone'], ''],
+    ['Strategi sihat ketika marah ialah', ['mengira 1–10 dan bernafas dalam', 'menjerit', 'memukul meja', 'menghantar mesej marah'], ''],
+    ['Domain EQ yang berkaitan mengawal tindakan impulsif ialah', ['pengawalan kendiri', 'empati', 'kemahiran sosial', 'motivasi'], ''],
+    ['Berkongsi masalah dengan orang dipercayai membantu mengurus', ['kesedihan', 'kegembiraan', 'kelaparan', 'keletihan fizikal'], ''],
+    ['Rakan menghantar komen kasar kepada Aina dalam kumpulan WhatsApp. Tindak balas paling matang ialah', ['bertenang, tidak membalas segera dan berbincang secara peribadi', 'membalas dengan kata kesat', 'memalukan rakan di kumpulan', 'keluar kumpulan sambil marah'], '', 1],
+    ['Seorang murid gagal ujian dan berasa kecewa. Tindakan menunjukkan motivasi diri ialah', ['menganalisis kesilapan dan merancang ulang kaji', 'menyalahkan guru', 'berhenti belajar', 'menyorokkan keputusan'], '', 1],
+    ['Kesan EQ yang tinggi dalam kerjaya ialah', ['hubungan kerja baik dan kepimpinan berkesan', 'konflik meningkat', 'sukar bekerjasama', 'tiada kesan'], '', 1],
+    ['Contoh empati ialah', ['menemani rakan yang kehilangan ahli keluarga dan mendengar luahannya', 'mengatakan "itu biasa sahaja"', 'menukar topik', 'mengetawakan'], '', 1]
+  ]]
+]});

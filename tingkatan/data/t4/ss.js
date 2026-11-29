@@ -85,3 +85,23 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'ss', {add: [
+  ['Antropometri dan Ujian Kecergasan Atlet', [
+    {d: 'table', cap: 'Ujian kecergasan', h: ['Ujian', 'Komponen', 'Unit'], r: [['Ujian bleep (20 m)', 'kapasiti aerobik (VO₂ maks)', 'aras'], ['Lompat menegak', 'kuasa kaki', 'cm'], ['Lari pecut 30 m', 'kelajuan', 's'], ['Illinois agility', 'ketangkasan', 's'], ['Duduk & jangkau', 'kelenturan', 'cm'], ['Genggaman tangan', 'kekuatan', 'kg']]},
+    {d: 'table', cap: 'Somatotip', h: ['Jenis', 'Ciri', 'Sukan sesuai'], r: [['Endomorf', 'bulat, lemak tinggi', 'angkat berat (berat), sumo'], ['Mesomorf', 'berotot, bahu lebar', 'pecut, gimnastik, ragbi'], ['Ektomorf', 'kurus, tinggi', 'maraton, lompat tinggi']]},
+    {d: 'bar', cap: 'Contoh keputusan lompat menegak (cm)', unit: 'cm', data: [['Atlet A', 52], ['Atlet B', 45], ['Atlet C', 61], ['Atlet D', 38]]},
+    {d: 'box', t: 'Kebolehpercayaan & kesahan', b: ['Kesahan: ujian mengukur apa yang sepatutnya', 'Kebolehpercayaan: keputusan konsisten jika diulang', 'Standardkan: masa, permukaan, pemanasan badan']},
+    '💡 Ujian dijalankan sebelum, semasa dan selepas program latihan untuk menilai kemajuan.'
+  ], [
+    ['Ujian bleep mengukur', ['kapasiti aerobik', 'kelenturan', 'kekuatan genggaman', 'kuasa kaki'], ''],
+    ['Somatotip berotot dengan bahu lebar ialah', ['mesomorf', 'endomorf', 'ektomorf', 'hipomorf'], ''],
+    ['Lompat menegak mengukur', ['kuasa kaki', 'kelenturan', 'daya tahan', 'ketangkasan'], ''],
+    ['Kebolehpercayaan ujian bermaksud', ['keputusan konsisten apabila diulang', 'mengukur perkara betul', 'ujian mudah', 'ujian mahal'], ''],
+    ['Somatotip yang sesuai untuk maraton ialah', ['ektomorf', 'endomorf', 'mesomorf berat', 'tiada'], ''],
+    ['Ujian Illinois mengukur', ['ketangkasan', 'kekuatan', 'kelenturan', 'VO₂ maks'], ''],
+    ['Berdasarkan carta, atlet yang paling sesuai untuk bola tampar (lompatan) ialah', ['Atlet C', 'Atlet A', 'Atlet B', 'Atlet D'], '', 1],
+    ['Jurulatih menjalankan ujian pecut di padang basah, kemudian di trek kering. Masalah utama ialah', ['keputusan tidak boleh dipercayai kerana keadaan tidak seragam', 'ujian terlalu mudah', 'tiada masalah', 'atlet terlalu ramai'], '', 1],
+    ['Mengapa ujian diulang selepas program latihan 8 minggu?', ['menilai keberkesanan program', 'untuk menambah kerja', 'tiada sebab', 'mengganti latihan'], '', 1],
+    ['Atlet bertubuh tinggi dan kurus paling berpotensi dalam', ['lompat tinggi', 'sumo', 'angkat berat kelas berat', 'lontar peluru'], '', 1]
+  ]]
+]});

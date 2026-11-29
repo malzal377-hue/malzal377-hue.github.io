@@ -100,3 +100,23 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'gg', {add: [
+  ['Tanih dan Hakisan Tanih', [
+    {d: 'flow', v: 1, cap: 'Profil tanih', items: [['Horizon O', 'humus, daun reput'], ['Horizon A', 'tanih atas, subur'], ['Horizon B', 'tanih bawah, mineral terkumpul'], ['Horizon C', 'batuan terluluh'], ['Horizon R', 'batuan dasar']]},
+    {d: 'table', cap: 'Faktor pembentukan tanih', h: ['Faktor', 'Kesan'], r: [['Iklim', 'panas lembap → luluhawa pantas'], ['Batuan induk', 'menentukan mineral'], ['Organisma', 'cacing, mikrob menambah humus'], ['Topografi', 'cerun → tanih nipis'], ['Masa', 'tanih matang mengambil ribuan tahun']]},
+    {d: 'bar', cap: 'Kadar hakisan mengikut guna tanah (tan/ha/tahun, ilustrasi)', unit: 'tan', data: [['Hutan', 1], ['Ladang bertutup', 5], ['Tanah terbuka', 50], ['Tapak pembinaan', 150]]},
+    {d: 'icons', cap: 'Kawalan hakisan', items: [['🪜', 'Tanaman berteres'], ['🌿', 'Tanaman penutup bumi'], ['〰️', 'Membajak ikut kontur'], ['🧱', 'Tembok penahan'], ['🌳', 'Penghutanan semula']]},
+    '💡 Tanih laterit merah yang biasa di Malaysia terbentuk akibat luluhawa kimia dan larut resap dalam iklim panas lembap.'
+  ], [
+    ['Horizon tanih paling subur ialah', ['A', 'C', 'R', 'B'], ''],
+    ['Horizon O mengandungi', ['humus', 'batuan dasar', 'pasir sahaja', 'air bawah tanah'], ''],
+    ['Tanih di Malaysia banyak berwarna merah kerana', ['kandungan oksida besi', 'salji', 'garam', 'humus tebal'], ''],
+    ['Guna tanah dengan kadar hakisan tertinggi ialah', ['tapak pembinaan', 'hutan', 'ladang bertutup', 'padang rumput'], ''],
+    ['Kaedah tanaman berteres sesuai di kawasan', ['bercerun', 'rata', 'pantai', 'paya'], ''],
+    ['Organisma yang menambah kesuburan tanih ialah', ['cacing tanah', 'ulat bulu', 'nyamuk', 'lalat'], ''],
+    ['Pemaju membersihkan bukit untuk perumahan. Kesan utama kepada sungai berhampiran ialah', ['pemendapan dan air menjadi keruh', 'air lebih jernih', 'banjir berkurang', 'ikan bertambah'], '', 1],
+    ['Teh di Cameron Highlands ditanam secara berteres untuk', ['mengurangkan hakisan dan larian air', 'menambah hakisan', 'mempercepat aliran air', 'mengurangkan cahaya'], '', 1],
+    ['Mengapa hutan mempunyai kadar hakisan paling rendah?', ['kanopi dan akar menahan hujan dan mencengkam tanih', 'hutan tiada hujan', 'tanah hutan keras seperti batu', 'tiada tanih di hutan'], '', 1],
+    ['Langkah segera untuk cerun yang baru ditarah di tepi lebuh raya ialah', ['menanam rumput penutup bumi dan membina saliran', 'membiarkan terdedah', 'menambah beban di atas cerun', 'menebang lagi pokok'], '', 1]
+  ]]
+]});

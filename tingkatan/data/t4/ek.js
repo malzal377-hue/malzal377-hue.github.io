@@ -119,3 +119,23 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'ek', {add: [
+  ['Pasaran Faktor: Upah, Sewa, Faedah dan Untung', [
+    {d: 'table', cap: 'Faktor pengeluaran dan ganjaran', h: ['Faktor', 'Ganjaran', 'Contoh'], r: [['Tanah', 'sewa', 'sewa kedai'], ['Buruh', 'upah / gaji', 'gaji jurutera'], ['Modal', 'faedah', 'faedah pinjaman'], ['Usahawan', 'untung', 'untung perniagaan']]},
+    {d: 'plot', cap: 'Pasaran buruh: keseimbangan upah', f: ['20-x', '4+x'], x: [0, 20], y: [0, 20], n: ['Permintaan buruh (DL)', 'Penawaran buruh (SL)'], pts: [[8, 12, 'E: upah RM12/jam, 8 ribu pekerja']]},
+    {d: 'table', cap: 'Faktor perbezaan upah', h: ['Faktor', 'Contoh'], r: [['Kemahiran & pendidikan', 'doktor vs pembantu'], ['Risiko pekerjaan', 'pekerja pelantar minyak'], ['Kesatuan sekerja', 'perundingan gaji'], ['Lokasi', 'KL vs luar bandar'], ['Gaji minimum', 'RM1 700 (2025)']]},
+    {d: 'box', t: 'Upah nominal vs benar', b: ['Upah nominal = jumlah wang diterima', 'Upah benar = kuasa beli upah', 'Jika upah naik 3% tetapi inflasi 5%, upah benar turun']},
+    '💡 Permintaan terhadap buruh ialah permintaan terbitan — bergantung permintaan barang yang dihasilkan.'
+  ], [
+    ['Ganjaran bagi faktor tanah ialah', ['sewa', 'upah', 'faedah', 'untung'], ''],
+    ['Ganjaran bagi usahawan ialah', ['untung', 'sewa', 'upah', 'faedah'], ''],
+    ['Permintaan terhadap buruh disebut permintaan', ['terbitan', 'langsung', 'bebas', 'tetap'], ''],
+    ['Upah benar mengukur', ['kuasa beli upah', 'jumlah wang diterima', 'cukai', 'faedah bank'], ''],
+    ['Berdasarkan graf, upah keseimbangan ialah', ['RM12/jam', 'RM8/jam', 'RM20/jam', 'RM4/jam'], ''],
+    ['Pekerja berisiko tinggi biasanya mendapat upah', ['lebih tinggi', 'lebih rendah', 'sama', 'tiada'], ''],
+    ['Upah nominal naik 3% dan inflasi 5%. Upah benar', ['turun lebih kurang 2%', 'naik 8%', 'naik 3%', 'tidak berubah'], '', 1],
+    ['Kerajaan menetapkan gaji minimum di atas upah keseimbangan. Kesan yang mungkin berlaku ialah', ['lebihan penawaran buruh (pengangguran)', 'kekurangan pekerja', 'upah turun', 'tiada kesan'], '', 1],
+    ['Permintaan terhadap tukang masak meningkat apabila', ['permintaan terhadap makanan restoran meningkat', 'restoran ditutup', 'harga makanan tinggi tanpa pembeli', 'mesin menggantikan semua tukang masak'], 'Permintaan terbitan.', 1],
+    ['Cara terbaik individu meningkatkan pendapatan jangka panjang ialah', ['meningkatkan kemahiran dan pendidikan', 'bekerja tanpa latihan', 'berhenti kerja', 'mengurangkan produktiviti'], '', 1]
+  ]]
+]});

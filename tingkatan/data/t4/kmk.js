@@ -79,3 +79,23 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'kmk', {add: [
+  ['Gurindam, Seloka dan Teromba', [
+    {d: 'table', cap: 'Perbandingan puisi tradisional', h: ['Puisi', 'Bentuk', 'Fungsi', 'Contoh'], r: [['Gurindam', '2 baris, rima a-a, baris 1 syarat, baris 2 jawapan', 'nasihat, agama', 'Gurindam Dua Belas (Raja Ali Haji)'], ['Seloka', 'bebas, panjang', 'sindiran, jenaka', 'Seloka Pak Pandir'], ['Teromba', 'bebas, berulang', 'adat (Adat Perpatih)', 'teromba Negeri Sembilan'], ['Mantera', 'bebas, magis', 'perubatan tradisional', 'mantera pawang']]},
+    {d: 'box', t: 'Contoh gurindam', b: ['Apabila terpelihara mata,', 'sedikitlah cita-cita.', '— Gurindam Dua Belas, Fasal 3']},
+    {d: 'box', t: 'Contoh seloka (petikan)', b: ['Baik budi emak si Randang,', 'Dagang lalu ditanakkan,', 'Tiada berkayu rumah diruntuhkan...', '→ menyindir sikap terlalu memanjakan orang lain hingga merugikan diri']},
+    {d: 'icons', cap: 'Ciri seloka', items: [['😏', 'Sindiran'], ['😂', 'Jenaka'], ['📏', 'Baris bebas'], ['🧠', 'Pengajaran tersirat']]},
+    '💡 Gurindam Dua Belas dikarang oleh Raja Ali Haji pada 1847.'
+  ], [
+    ['Gurindam terdiri daripada', ['2 baris serangkap', '4 baris serangkap', '6 baris', 'bebas'], ''],
+    ['Pengarang Gurindam Dua Belas ialah', ['Raja Ali Haji', 'Hamzah Fansuri', 'Usman Awang', 'Abdullah Munsyi'], ''],
+    ['Puisi yang berkaitan Adat Perpatih ialah', ['teromba', 'gurindam', 'syair', 'pantun dua kerat'], ''],
+    ['Fungsi utama seloka ialah', ['menyindir', 'memuji raja', 'menyembuh penyakit', 'mengira'], ''],
+    ['Rima akhir gurindam ialah', ['a-a', 'a-b-a-b', 'a-a-a-a', 'bebas'], ''],
+    ['Baris pertama gurindam berfungsi sebagai', ['syarat', 'jawapan', 'pembayang', 'refrain'], ''],
+    ['Seloka "emak si Randang" menyindir sikap', ['terlalu baik hingga merugikan diri sendiri', 'rajin bekerja', 'jujur', 'berjimat'], '', 1],
+    ['Maksud "Apabila terpelihara mata, sedikitlah cita-cita" ialah', ['menjaga pandangan mengurangkan keinginan nafsu yang tidak baik', 'mata perlu diperiksa', 'cita-cita mesti tinggi', 'jangan melihat buku'], '', 1],
+    ['Teromba penting kepada masyarakat Negeri Sembilan kerana', ['mengandungi peraturan adat yang diwarisi', 'hiburan semata-mata', 'untuk perubatan', 'lagu kanak-kanak'], '', 1],
+    ['Perbezaan utama gurindam dan pantun ialah', ['gurindam tiada pembayang dan hanya dua baris', 'gurindam ada pembayang', 'pantun dua baris', 'tiada beza'], '', 1]
+  ]]
+]});

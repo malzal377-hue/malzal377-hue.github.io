@@ -115,3 +115,23 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'bm', {add: [
+  ['Pemahaman Petikan dan Soalan KBAT', [
+    {d: 'table', cap: 'Jenis soalan pemahaman', h: ['Jenis', 'Ciri', 'Cara menjawab'], r: [['Tersurat', 'jawapan ada dalam petikan', 'cari & tulis dengan ayat lengkap'], ['Tersirat', 'perlu membuat inferens', 'gabung maklumat + bukti'], ['KBAT', 'pendapat, cadangan, penilaian', 'beri pendapat + huraian + contoh'], ['Maksud rangkai kata', 'makna dalam konteks', 'ganti dengan sinonim yang sesuai']]},
+    {d: 'flow', cap: 'Strategi menjawab', items: ['Baca soalan dahulu', 'Baca petikan & garis kata kunci', 'Kenal pasti jenis soalan', 'Jawab dengan ayat lengkap', 'Semak tatabahasa']},
+    {d: 'box', t: 'Contoh jawapan KBAT', b: ['Soalan: Pada pendapat anda, mengapakah remaja perlu bersukan?', 'Jawapan: Pada pendapat saya, remaja perlu bersukan kerana dapat menyihatkan badan dan mengurangkan tekanan.', 'Rumus: pendapat + sebab (+ contoh)']},
+    {d: 'icons', cap: 'Kata kerja soalan KBAT', items: [['🤔', 'Nilaikan'], ['💡', 'Cadangkan'], ['⚖️', 'Bandingkan'], ['🔎', 'Rumuskan']]},
+    '💡 Soalan pendapat memerlukan sekurang-kurangnya dua isi bagi markah penuh.'
+  ], [
+    ['Jawapan soalan tersurat terdapat', ['secara terus dalam petikan', 'di luar petikan', 'dalam kamus sahaja', 'dalam tajuk sahaja'], ''],
+    ['Soalan tersirat memerlukan calon', ['membuat inferens', 'menyalin ayat', 'menulis pantun', 'mengira'], ''],
+    ['Frasa pembuka jawapan pendapat yang sesuai ialah', ['"Pada pendapat saya,"', '"Sekian, terima kasih."', '"Pada suatu hari,"', '"Kepada pengetua,"'], ''],
+    ['Langkah pertama menjawab pemahaman ialah', ['membaca soalan dahulu', 'menulis jawapan segera', 'membaca tajuk sahaja', 'meninggalkan soalan'], ''],
+    ['Soalan "Cadangkan dua langkah..." ialah soalan', ['KBAT', 'tersurat', 'ejaan', 'tanda baca'], ''],
+    ['Jawapan pemahaman perlu ditulis dalam', ['ayat lengkap', 'satu perkataan', 'simbol', 'bahasa Inggeris'], ''],
+    ['Petikan: "Walaupun hujan lebat, Pak Mat tetap ke kebun." Sifat Pak Mat yang tersirat ialah', ['rajin dan tekun', 'malas', 'penakut', 'pemarah'], '', 1],
+    ['Jawapan KBAT paling lengkap bagi "Mengapa kita perlu menjimatkan air?" ialah', ['Kita perlu menjimatkan air kerana bekalan air bersih terhad dan pembaziran boleh menyebabkan catuan.', 'Air penting.', 'Kerana air.', 'Jimat air.'], '', 1],
+    ['"Tangan terbuka" dalam ayat "Datuk Ali bertangan terbuka kepada anak yatim" bermaksud', ['pemurah', 'kuat', 'luka', 'malas'], '', 1],
+    ['Dua langkah yang paling sesuai untuk mengurangkan penggunaan gajet dalam kalangan remaja ialah', ['ibu bapa menetapkan had masa skrin dan menggalakkan aktiviti luar', 'membeli gajet baharu dan menambah data', 'menutup sekolah', 'membiarkan sahaja'], '', 1]
+  ]]
+]});

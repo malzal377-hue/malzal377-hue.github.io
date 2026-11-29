@@ -97,3 +97,23 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'pi', {add: [
+  ['Surah al-Hujurat: Adab Bermasyarakat', [
+    'Surah al-Hujurat (Madaniyah, 18 ayat) mengandungi panduan akhlak bermasyarakat.',
+    {d: 'table', cap: 'Pengajaran ayat pilihan', h: ['Ayat', 'Pengajaran'], r: [['6', 'selidik berita daripada orang fasik (tabayyun)'], ['10', 'orang mukmin bersaudara — damaikan perselisihan'], ['11', 'larangan mengejek & memanggil gelaran buruk'], ['12', 'larangan buruk sangka, mengintip & mengumpat'], ['13', 'manusia dicipta berbangsa-bangsa untuk saling mengenal; paling mulia ialah paling bertakwa']]},
+    {d: 'flow', cap: 'Tabayyun dalam media sosial', items: ['Terima berita', 'Semak sumber', 'Banding sumber sahih', 'Kongsi hanya jika benar & bermanfaat']},
+    {d: 'icons', cap: 'Akhlak yang dilarang', items: [['😏', 'Mengejek'], ['🗣️', 'Mengumpat'], ['🕵️', 'Mengintip'], ['🤨', 'Buruk sangka']]},
+    '💡 Mengumpat diumpamakan seperti memakan daging saudara yang telah mati (ayat 12).'
+  ], [
+    ['Surah al-Hujurat mengandungi', ['18 ayat', '7 ayat', '286 ayat', '5 ayat'], ''],
+    ['Tabayyun bermaksud', ['menyelidik kesahihan berita', 'mengumpat', 'mengejek', 'berdiam diri'], ''],
+    ['Ayat yang melarang mengumpat ialah ayat', ['12', '6', '10', '13'], ''],
+    ['Menurut ayat 13, manusia paling mulia ialah', ['paling bertakwa', 'paling kaya', 'paling cantik', 'paling berkuasa'], ''],
+    ['Mengumpat diumpamakan seperti', ['memakan daging saudara yang telah mati', 'minum air', 'tidur', 'berjalan'], ''],
+    ['Ayat 10 menyeru agar', ['mendamaikan saudara yang berselisih', 'memusuhi jiran', 'mengejek kaum lain', 'mengintip'], ''],
+    ['Mesej tular tentang bahan beracun dalam makanan diterima. Tindakan selaras ayat 6 ialah', ['menyemak dengan sumber rasmi sebelum berkongsi', 'terus kongsi', 'menambah cerita', 'memarahi penghantar'], '', 1],
+    ['Ayat 13 menjadi asas kepada', ['perpaduan masyarakat berbilang kaum', 'perkauman', 'permusuhan', 'pengasingan'], '', 1],
+    ['Memberi gelaran buruk kepada rakan di media sosial dilarang kerana', ['menyakiti hati dan merosakkan ukhuwah', 'tiada sebab', 'menambah kawan', 'menjadi popular'], '', 1],
+    ['Dua rakan bergaduh kerana salah faham. Tindakan selaras ayat 10 ialah', ['menjadi orang tengah untuk mendamaikan mereka', 'memihak kepada salah seorang', 'menyebarkan cerita', 'mengabaikan'], '', 1]
+  ]]
+]});

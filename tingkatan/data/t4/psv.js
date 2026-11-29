@@ -76,3 +76,22 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'psv', {add: [
+  ['Teknik Catan Cat Air', [
+    {d: 'table', cap: 'Teknik cat air', h: ['Teknik', 'Cara', 'Kesan'], r: [['Sapuan rata (flat wash)', 'warna sekata pada kertas', 'latar langit'], ['Sapuan gradasi', 'warna beransur cair', 'langit senja'], ['Basah atas basah', 'cat pada kertas basah', 'lembut, meresap'], ['Basah atas kering', 'cat pada kertas kering', 'tepi tajam, butiran'], ['Berus kering', 'berus hampir kering', 'jalinan kasar'], ['Garam', 'tabur garam pada cat basah', 'jalinan bintang']]},
+    {d: 'flow', cap: 'Langkah catan landskap', items: ['Lakaran ringan', 'Lapisan terang (langit, air)', 'Lapisan tengah (bukit, pokok)', 'Butiran gelap', 'Sorotan & kemasan']},
+    {d: 'icons', cap: 'Bahan', items: [['🖌️', 'Berus bulat & rata'], ['📄', 'Kertas cat air ≥ 200 gsm'], ['🎨', 'Palet'], ['💧', 'Bekas air dua'], ['🧽', 'Span / tisu']]},
+    '💡 Cat air lutsinar: kerja dari warna terang ke gelap; putih ialah warna kertas.'
+  ], [
+    ['Teknik cat air yang menghasilkan kesan lembut dan meresap ialah', ['basah atas basah', 'basah atas kering', 'berus kering', 'sapuan rata'], ''],
+    ['Dalam cat air, kawasan putih dihasilkan dengan', ['membiarkan kertas kosong', 'cat putih tebal', 'kapur', 'pensel putih'], ''],
+    ['Teknik untuk langit senja yang beransur cair ialah', ['sapuan gradasi', 'berus kering', 'garam', 'impasto'], ''],
+    ['Kertas cat air yang sesuai biasanya', ['≥ 200 gsm', '50 gsm', 'kertas surat khabar', 'kertas tisu'], ''],
+    ['Urutan warna dalam cat air ialah', ['terang ke gelap', 'gelap ke terang', 'rawak', 'hitam dahulu'], ''],
+    ['Teknik berus kering menghasilkan', ['jalinan kasar', 'warna rata', 'kesan meresap', 'kesan bintang'], ''],
+    ['Pelukis mahu menunjukkan kilauan pada permukaan tasik. Teknik terbaik ialah', ['berus kering di atas lapisan air yang kering', 'sapuan rata gelap', 'membanjirkan cat', 'menggunakan cat poster putih tebal'], '', 1],
+    ['Kertas berkedut selepas dicat kerana', ['kertas terlalu nipis untuk kandungan air', 'cat terlalu mahal', 'berus terlalu besar', 'warna terlalu terang'], '', 1],
+    ['Untuk mendapatkan tepi daun yang tajam, gunakan teknik', ['basah atas kering', 'basah atas basah', 'garam', 'semburan air'], '', 1],
+    ['Mengapa dua bekas air digunakan?', ['satu membilas berus, satu air bersih supaya warna tidak kotor', 'supaya cantik', 'untuk minum', 'tiada sebab'], '', 1]
+  ]]
+]});

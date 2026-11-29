@@ -133,3 +133,25 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'fz', {add: [
+  ['Jatuh Bebas dan Gerakan Projektil', [
+    '**Jatuh bebas**: objek jatuh hanya di bawah pengaruh graviti, pecutan g = 9.81 m s⁻² (tiada rintangan udara).',
+    {d: 'line', cap: 'Graf v–t jatuh bebas', xl: 't (s)', yl: 'v (m/s)', xr: [0, 3], yr: [0, 30], series: [{n: 'v = gt', p: [[0, 0], [1, 9.81], [2, 19.62], [3, 29.43]]}]},
+    {d: 'box', t: 'Persamaan (u = 0)', b: ['v = gt', 's = ½gt²', 'v² = 2gs', 'Cth: jatuh 2 s → s = ½(9.81)(4) = 19.6 m']},
+    {d: 'plot', cap: 'Lintasan projektil mengufuk (u = 10 m/s dari 20 m)', f: ['20-4.905*(x/10)*(x/10)'], x: [0, 22], y: [0, 22], n: ['lintasan'], pts: [[20.2, 0, 'mendarat ≈ 20.2 m']]},
+    {d: 'table', cap: 'Komponen gerakan projektil mengufuk', h: ['Arah', 'Halaju', 'Pecutan'], r: [['Mengufuk', 'malar (u)', '0'], ['Menegak', 'bertambah (gt)', 'g ke bawah']]},
+    '**Halaju terminal**: apabila rintangan udara = berat, objek jatuh dengan halaju malar (contoh: penerjun payung terjun).',
+    '💡 Dalam vakum, bulu dan tukul jatuh serentak — eksperimen Apollo 15 di Bulan.'
+  ], [
+    ['Pecutan jatuh bebas di Bumi ialah lebih kurang', ['9.81 m s⁻²', '1.6 m s⁻²', '0 m s⁻²', '98.1 m s⁻²'], ''],
+    ['Batu dijatuhkan dari rehat. Halajunya selepas 3 s ialah', ['29.4 m/s', '9.8 m/s', '3 m/s', '44.1 m/s'], 'v = gt.'],
+    ['Jarak jatuh dalam 2 s dari rehat ialah', ['19.6 m', '9.8 m', '39.2 m', '4.9 m'], ''],
+    ['Dalam gerakan projektil mengufuk, halaju mengufuk', ['malar', 'bertambah', 'berkurang', 'sifar'], ''],
+    ['Halaju terminal dicapai apabila', ['rintangan udara sama dengan berat', 'berat sifar', 'graviti hilang', 'pecutan maksimum'], ''],
+    ['Bentuk lintasan projektil ialah', ['parabola', 'garis lurus', 'bulatan', 'zigzag'], ''],
+    ['Bola dilontar mengufuk dari meja 1.25 m tinggi. Masa untuk sampai ke lantai (g = 10) ialah', ['0.5 s', '1.25 s', '0.25 s', '2 s'], 'h = ½gt².', 1],
+    ['Dua bola dilepaskan serentak: A dijatuhkan, B dilontar mengufuk dari ketinggian sama. Yang sampai ke lantai dahulu ialah', ['kedua-duanya serentak', 'A', 'B', 'bergantung jisim'], 'Gerakan menegak sama.', 1],
+    ['Penerjun membuka payung terjun. Halajunya berkurang kerana', ['rintangan udara meningkat melebihi berat', 'berat bertambah', 'graviti hilang', 'jisim berkurang'], '', 1],
+    ['Bola dilontar mengufuk 10 m/s dan mendarat selepas 2 s. Jarak mengufuk ialah', ['20 m', '10 m', '5 m', '40 m'], 's = ut.', 1]
+  ]]
+]});

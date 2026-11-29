@@ -158,3 +158,23 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'sj', {add: [
+  ['Peranan Wanita dan Akhbar dalam Perjuangan Kemerdekaan', [
+    {d: 'table', cap: 'Tokoh wanita', h: ['Tokoh', 'Sumbangan'], r: [['Tan Sri Aishah Ghani', 'Ketua Kaum Ibu UMNO, menteri wanita'], ['Ibu Zain (Zainun Munsyi Sulaiman)', 'pendidikan wanita, ahli Dewan Rakyat'], ['Shamsiah Fakeh', 'Angkatan Wanita Sedar (AWAS)'], ['Puan Sri Saleha Mohd Ali', 'pergerakan wanita']]},
+    {d: 'timeline', cap: 'Pertubuhan wanita', items: [['1945', 'Angkatan Wanita Sedar (AWAS)'], ['1949', 'Kaum Ibu UMNO'], ['1950-an', 'Wanita MCA & MIC'], ['1957', 'Wanita turut mengundi pilihan raya']]},
+    {d: 'table', cap: 'Akhbar & majalah', h: ['Akhbar', 'Tahun', 'Peranan'], r: [['Al-Imam', '1906', 'reformasi Islam'], ['Majlis', '1931', 'kesedaran politik'], ['Utusan Melayu', '1939', 'suara bangsa Melayu'], ['Warta Malaya', '1930', 'isu orang Melayu']]},
+    {d: 'icons', cap: 'Peranan akhbar', items: [['📢', 'Menyebar kesedaran'], ['🗳️', 'Membentuk pendapat'], ['🧭', 'Mengkritik penjajah'], ['🤝', 'Menyatukan rakyat']]},
+    '💡 Penglibatan wanita membuktikan perjuangan kemerdekaan melibatkan semua lapisan masyarakat.'
+  ], [
+    ['Pertubuhan wanita radikal yang ditubuhkan pada 1945 ialah', ['AWAS', 'Kaum Ibu UMNO', 'Wanita MCA', 'KMM'], ''],
+    ['Kaum Ibu UMNO kemudiannya dipimpin oleh', ['Tan Sri Aishah Ghani', 'Shamsiah Fakeh', 'Tunku Abdul Rahman', 'Dato\' Onn'], ''],
+    ['Akhbar Utusan Melayu mula diterbitkan pada tahun', ['1939', '1906', '1957', '1874'], ''],
+    ['Ibu Zain terkenal dalam bidang', ['pendidikan wanita', 'ketenteraan', 'perlombongan', 'perkapalan'], ''],
+    ['Majalah Al-Imam memperjuangkan', ['reformasi Islam', 'perlombongan', 'sukan', 'hiburan'], ''],
+    ['Peranan utama akhbar dalam gerakan kemerdekaan ialah', ['menyebarkan kesedaran politik', 'mengiklankan barangan British', 'menghiburkan sahaja', 'menyekat maklumat'], ''],
+    ['Penglibatan wanita dalam politik 1950-an menunjukkan', ['kesedaran bahawa kemerdekaan perjuangan semua golongan', 'wanita tiada peranan', 'wanita menentang kemerdekaan', 'hanya lelaki mengundi'], '', 1],
+    ['British menyekat akhbar tertentu kerana', ['bimbang akhbar membangkitkan semangat anti-penjajah', 'akhbar terlalu mahal', 'kertas tidak cukup', 'tiada pembaca'], '', 1],
+    ['Nilai yang boleh dicontohi daripada tokoh wanita kemerdekaan ialah', ['berani dan bersemangat juang', 'mementingkan diri', 'takut perubahan', 'bergantung kepada orang lain'], '', 1],
+    ['Peranan media hari ini yang selari dengan akhbar zaman kemerdekaan ialah', ['menyampaikan maklumat sahih untuk membina negara', 'menyebar fitnah', 'menghasut perkauman', 'menyembunyikan kebenaran'], '', 1]
+  ]]
+]});

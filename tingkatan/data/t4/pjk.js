@@ -79,3 +79,23 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'pjk', {add: [
+  ['Pemakanan Sukan dan Hidrasi', [
+    {d: 'pie', cap: 'Pengambilan tenaga atlet remaja', data: [['Karbohidrat', 55], ['Lemak', 25], ['Protein', 20]]},
+    {d: 'table', cap: 'Masa makan & sukan', h: ['Masa', 'Cadangan'], r: [['3–4 jam sebelum', 'hidangan penuh: nasi, ayam, sayur'], ['1 jam sebelum', 'snek ringan: pisang, roti'], ['Semasa (> 60 min)', 'air / minuman isotonik'], ['30 min selepas', 'karbohidrat + protein: susu coklat, sandwic']]},
+    {d: 'line', cap: 'Kesan dehidrasi terhadap prestasi', xl: '% berat badan hilang (air)', yl: 'Prestasi (%)', xr: [0, 5], yr: [60, 100], series: [{n: 'Prestasi', p: [[0, 100], [1, 97], [2, 90], [3, 82], [4, 75], [5, 68]]}]},
+    {d: 'icons', cap: 'Tanda dehidrasi', items: [['🥵', 'Pening'], ['🟡', 'Air kencing gelap'], ['😴', 'Letih'], ['💓', 'Nadi laju']]},
+    '💡 Timbang berat sebelum dan selepas latihan: setiap 1 kg hilang ≈ 1.5 L air perlu diganti.'
+  ], [
+    ['Sumber tenaga utama atlet ialah', ['karbohidrat', 'protein', 'vitamin', 'mineral'], ''],
+    ['Snek sesuai 1 jam sebelum bersukan ialah', ['pisang', 'nasi beriani berlemak', 'burger besar', 'kerepek pedas'], ''],
+    ['Tanda dehidrasi ialah', ['air kencing berwarna gelap', 'air kencing jernih', 'tenaga bertambah', 'nadi perlahan'], ''],
+    ['Minuman isotonik sesuai untuk aktiviti melebihi', ['60 minit', '5 minit', '10 saat', '1 minit'], ''],
+    ['Makanan pemulihan selepas latihan sebaiknya mengandungi', ['karbohidrat dan protein', 'lemak sahaja', 'gula sahaja', 'kafein'], ''],
+    ['Hidangan penuh sebelum pertandingan sebaiknya diambil', ['3–4 jam sebelum', '5 minit sebelum', 'semasa pertandingan', 'selepas tamat'], ''],
+    ['Berdasarkan graf, kehilangan 2% berat badan akibat dehidrasi menurunkan prestasi sebanyak', ['10%', '2%', '25%', '0%'], '', 1],
+    ['Atlet 60 kg menjadi 59 kg selepas latihan. Air yang perlu diminum ialah lebih kurang', ['1.5 L', '0.5 L', '5 L', '100 mL'], '', 1],
+    ['Pelari maraton mengamalkan "carbo-loading" sebelum perlumbaan untuk', ['memaksimumkan simpanan glikogen otot', 'menambah lemak badan', 'mengurangkan berat', 'membina otot cepat'], '', 1],
+    ['Mengapa minuman bergas tidak sesuai semasa sukan?', ['menyebabkan kembung dan tinggi gula', 'terlalu masin', 'terlalu sejuk', 'tiada sebab'], '', 1]
+  ]]
+]});

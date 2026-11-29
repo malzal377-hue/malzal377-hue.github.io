@@ -190,3 +190,24 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'mt', {add: [
+  ['Teori Graf: Laluan Terpendek dan Pokok', [
+    'Graf terdiri daripada **bucu** (titik) dan **tepi** (garis). Graf berpemberat mempunyai nilai (jarak, kos, masa) pada setiap tepi.',
+    {d: 'table', cap: 'Contoh graf berpemberat (jarak km)', h: ['Tepi', 'A–B', 'A–C', 'B–C', 'B–D', 'C–D', 'D–E', 'C–E'], r: [['Jarak', '4', '2', '1', '5', '8', '3', '10']]},
+    {d: 'box', t: 'Laluan terpendek A → E', b: ['A–C–B–D–E = 2 + 1 + 5 + 3 = 11', 'A–B–D–E = 4 + 5 + 3 = 12', 'A–C–E = 2 + 10 = 12', 'Terpendek: A–C–B–D–E (11 km)']},
+    {d: 'table', cap: 'Istilah', h: ['Istilah', 'Maksud'], r: [['Darjah bucu', 'bilangan tepi pada bucu'], ['Pokok', 'graf terkait tanpa kitaran; n bucu, n − 1 tepi'], ['Pokok merentang minimum', 'pokok yang menghubungkan semua bucu dengan jumlah pemberat terkecil'], ['Hasil tambah darjah', '2 × bilangan tepi']]},
+    {d: 'icons', cap: 'Aplikasi', items: [['🗺️', 'Navigasi GPS'], ['📶', 'Rangkaian telekomunikasi'], ['🚚', 'Laluan penghantaran'], ['👥', 'Rangkaian media sosial']]},
+    '💡 Aplikasi Waze menggunakan algoritma laluan terpendek (seperti Dijkstra).'
+  ], [
+    ['Pokok dengan 6 bucu mempunyai bilangan tepi', ['5', '6', '7', '12'], ''],
+    ['Graf dengan 7 tepi mempunyai hasil tambah darjah', ['14', '7', '21', '3.5'], ''],
+    ['Pokok ialah graf yang', ['terkait tanpa kitaran', 'mempunyai kitaran', 'tidak terkait', 'tiada tepi'], ''],
+    ['Graf berpemberat mempunyai', ['nilai pada setiap tepi', 'tiada bucu', 'tepi berwarna', 'satu bucu sahaja'], ''],
+    ['Berdasarkan jadual, jarak terpendek dari A ke B ialah', ['3 km melalui C', '4 km terus', '5 km', '1 km'], 'A–C–B = 2 + 1.'],
+    ['Darjah bucu bermaksud', ['bilangan tepi yang bertemu pada bucu', 'jarak bucu', 'bilangan graf', 'sudut bucu'], ''],
+    ['Berdasarkan jadual, laluan terpendek dari A ke E ialah', ['11 km', '12 km', '10 km', '14 km'], '', 1],
+    ['Syarikat mahu menyambung kabel ke 5 bangunan dengan kos minimum. Konsep yang digunakan ialah', ['pokok merentang minimum', 'kitaran Euler', 'graf lengkap', 'darjah maksimum'], '', 1],
+    ['Jika jalan C–E ditutup, laluan terpendek A ke E menjadi', ['11 km (A–C–B–D–E)', '12 km', '13 km', 'tiada laluan'], 'Tidak terjejas.', 1],
+    ['Graf lengkap dengan 5 bucu mempunyai bilangan tepi', ['10', '5', '20', '25'], '5 × 4 ÷ 2.', 1]
+  ]]
+]});

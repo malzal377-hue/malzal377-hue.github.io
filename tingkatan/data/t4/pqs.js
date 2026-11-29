@@ -80,3 +80,23 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'pqs', {add: [
+  ['Adab Membaca dan Menghafaz al-Quran', [
+    {d: 'table', cap: 'Adab membaca al-Quran', h: ['Adab', 'Penerangan'], r: [['Berwuduk', 'suci daripada hadas'], ['Menghadap kiblat', 'digalakkan'], ['Isti\'azah & basmalah', 'أَعُوذُ بِاللهِ ... / بِسْمِ اللهِ ...'], ['Tartil', 'perlahan, betul tajwid'], ['Tadabbur', 'memahami & menghayati makna'], ['Sujud tilawah', 'apabila bertemu ayat sajdah']]},
+    {d: 'flow', cap: 'Teknik menghafaz (contoh)', items: ['Baca ayat 3–5 kali melihat', 'Hafaz tanpa melihat', 'Sambung dengan ayat sebelum', 'Talaqqi dengan guru', "Muraja'ah (ulang) harian"]},
+    {d: 'bar', cap: 'Contoh jadual murajaah mingguan (halaman)', unit: 'muka surat', data: [['Isnin', 2], ['Selasa', 2], ['Rabu', 3], ['Khamis', 2], ['Jumaat', 5], ['Sabtu', 3]]},
+    {d: 'icons', cap: 'Kelebihan', items: [['🌟', 'Setiap huruf 10 kebaikan'], ['👑', 'Mahkota untuk ibu bapa'], ['🤲', 'Syafaat di akhirat']]},
+    '💡 Sebaik-baik kamu ialah yang mempelajari al-Quran dan mengajarkannya (riwayat al-Bukhari).'
+  ], [
+    ['Membaca al-Quran secara perlahan dengan tajwid betul dipanggil', ['tartil', 'tadabbur', 'talaqqi', 'tasmi\''], ''],
+    ['Belajar terus berhadapan dengan guru dipanggil', ['talaqqi', 'tartil', 'murajaah', 'tafsir'], ''],
+    ['Mengulang hafazan dipanggil', ['murajaah', 'isti\'azah', 'basmalah', 'sajdah'], ''],
+    ['Sujud apabila membaca ayat sajdah dipanggil', ['sujud tilawah', 'sujud sahwi', 'sujud syukur', 'sujud solat'], ''],
+    ['Setiap huruf al-Quran yang dibaca mendapat', ['10 kebaikan', '1 kebaikan', '100 kebaikan', 'tiada'], ''],
+    ['Tadabbur bermaksud', ['menghayati makna ayat', 'membaca laju', 'menulis ayat', 'menyanyi'], ''],
+    ['Berdasarkan carta, jumlah halaman murajaah seminggu ialah', ['17', '15', '12', '20'], '', 1],
+    ['Hafazan seorang pelajar mudah hilang. Strategi paling berkesan ialah', ['murajaah berjadual setiap hari dan membaca dalam solat', 'menghafaz lebih banyak ayat baharu sahaja', 'berhenti murajaah', 'membaca sekali seminggu'], '', 1],
+    ['Kelebihan talaqqi berbanding belajar sendiri ialah', ['kesalahan sebutan dan tajwid dapat dibetulkan segera', 'lebih cepat tanpa guru', 'tidak perlu tajwid', 'tiada kelebihan'], '', 1],
+    ['Hadis "Sebaik-baik kamu..." mendorong pelajar untuk', ['belajar dan mengajarkan al-Quran', 'menyimpan ilmu sendiri', 'meninggalkan al-Quran', 'hanya membaca sekali'], '', 1]
+  ]]
+]});

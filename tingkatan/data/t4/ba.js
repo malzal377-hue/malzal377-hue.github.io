@@ -79,3 +79,23 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'ba', {add: [
+  ['الْإِضَافَةُ وَالنَّعْتُ (Idafah dan Sifat)', [
+    '**Idafah** (mudaf + mudaf ilaih) menunjukkan milik: كِتَابُ الطَّالِبِ (buku pelajar).',
+    {d: 'table', cap: 'Peraturan idafah', h: ['Bahagian', 'Hukum', 'Contoh'], r: [['Mudaf', 'tiada ال dan tiada tanwin', 'بَابُ'], ['Mudaf ilaih', 'sentiasa majrur', 'الْمَدْرَسَةِ'], ['Ayat', '', 'بَابُ الْمَدْرَسَةِ (pintu sekolah)']]},
+    '**Na\'at (sifat)** mengikut man\'ut dalam 4 perkara: i\'rab, jantina, bilangan, ma\'rifah/nakirah.',
+    {d: 'table', cap: 'Contoh na\'at', h: ['Ayat', 'Maksud'], r: [['طَالِبٌ مُجْتَهِدٌ', 'seorang pelajar yang rajin'], ['الطَّالِبَةُ الْمُجْتَهِدَةُ', 'pelajar perempuan yang rajin itu'], ['رَأَيْتُ بَيْتًا كَبِيرًا', 'saya melihat sebuah rumah besar'], ['فِي الْمَسْجِدِ الْكَبِيرِ', 'di masjid besar itu']]},
+    '💡 Beza: بَيْتُ الْمُدِيرِ (rumah pengetua — idafah) vs الْبَيْتُ الْكَبِيرُ (rumah besar — na\'at).'
+  ], [
+    ['Mudaf ilaih sentiasa', ['majrur', 'marfu\'', 'mansub', 'majzum'], ''],
+    ['Mudaf tidak boleh menerima', ['ال dan tanwin', 'baris depan', 'huruf ب', 'baris atas'], ''],
+    ['بَابُ الْمَدْرَسَةِ bermaksud', ['pintu sekolah', 'sekolah besar', 'pintu besar', 'guru sekolah'], ''],
+    ['Na\'at mengikut man\'ut dalam', ['empat perkara', 'satu perkara', 'dua perkara', 'tiada'], ''],
+    ['"Pelajar perempuan yang rajin itu" ialah', ['الطَّالِبَةُ الْمُجْتَهِدَةُ', 'الطَّالِبَةُ الْمُجْتَهِدُ', 'طَالِبَةٌ الْمُجْتَهِدَةُ', 'الطَّالِبُ الْمُجْتَهِدَةُ'], ''],
+    ['كِتَابُ الطَّالِبِ ialah contoh', ['idafah', 'na\'at', 'fi\'il', 'huruf jar'], ''],
+    ['Pilih yang betul: "Saya melihat sebuah rumah besar"', ['رَأَيْتُ بَيْتًا كَبِيرًا', 'رَأَيْتُ بَيْتًا كَبِيرٌ', 'رَأَيْتُ الْبَيْتُ كَبِيرًا', 'رَأَيْتُ بَيْتٌ كَبِيرٍ'], 'Man\'ut mansub, na\'at ikut.', 1],
+    ['"Kereta guru itu baharu" — frasa "kereta guru" ialah', ['سَيَّارَةُ الْمُدَرِّسِ', 'السَّيَّارَةُ الْمُدَرِّسُ', 'سَيَّارَةٌ الْمُدَرِّسِ', 'السَّيَّارَةِ مُدَرِّسٌ'], '', 1],
+    ['Dalam فِي الْمَسْجِدِ الْكَبِيرِ, kata الْكَبِيرِ majrur kerana', ['mengikut man\'utnya yang majrur selepas فِي', 'ia mudaf', 'ia fi\'il', 'ia khabar'], '', 1],
+    ['Frasa yang merupakan na\'at, BUKAN idafah, ialah', ['الْقَلَمُ الْجَدِيدُ', 'قَلَمُ أَحْمَدَ', 'بَابُ الْفَصْلِ', 'كِتَابُ اللهِ'], '', 1]
+  ]]
+]});

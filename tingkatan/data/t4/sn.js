@@ -135,3 +135,23 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'sn', {add: [
+  ['Tenaga Boleh Diperbaharui di Malaysia', [
+    {d: 'table', cap: 'Sumber tenaga boleh diperbaharui', h: ['Sumber', 'Prinsip', 'Contoh di Malaysia'], r: [['Suria', 'sel fotovolta: cahaya → elektrik', 'program NEM, ladang suria'], ['Hidro', 'air jatuh memutar turbin', 'Empangan Bakun, Kenyir'], ['Biojisim', 'bakar sisa sawit / biogas', 'kilang sawit'], ['Angin', 'turbin angin', 'terhad (angin lemah)'], ['Geoterma', 'haba dalam Bumi', 'Tawau (kajian)']]},
+    {d: 'flow', cap: 'Panel suria rumah', items: ['Cahaya matahari', 'Panel fotovolta (DC)', 'Penyongsang (DC → AU)', 'Peralatan rumah', 'Lebihan ke grid TNB']},
+    {d: 'bar', cap: 'Sasaran tenaga boleh diperbaharui Malaysia (% kapasiti)', unit: '%', data: [['2025', 31], ['2035', 40], ['2050', 70]]},
+    {d: 'venn', cap: 'Kelebihan dan kekangan suria', a: 'Kelebihan', b: 'Kekangan', ao: 'bersih; percuma; matahari sepanjang tahun', ab: 'Tenaga suria', bo: 'kos awal; bergantung cuaca; perlu bateri malam'},
+    '💡 Empangan Bakun di Sarawak berkapasiti ≈ 2 400 MW — antara terbesar di Asia Tenggara.'
+  ], [
+    ['Sel yang menukar cahaya kepada elektrik ialah', ['sel fotovolta', 'sel kering', 'sel bahan api', 'sel darah'], ''],
+    ['Empangan Bakun terletak di', ['Sarawak', 'Pahang', 'Johor', 'Kedah'], ''],
+    ['Alat yang menukar arus terus kepada arus ulang-alik ialah', ['penyongsang', 'transformer', 'perintang', 'diod'], ''],
+    ['Biojisim di Malaysia banyak diperoleh daripada', ['sisa kelapa sawit', 'salji', 'arang batu', 'uranium'], ''],
+    ['Tenaga angin terhad di Malaysia kerana', ['kelajuan angin rendah', 'terlalu banyak angin', 'tiada laut', 'terlalu sejuk'], ''],
+    ['Sasaran tenaga boleh diperbaharui Malaysia menjelang 2050 ialah', ['70%', '10%', '31%', '100%'], ''],
+    ['Kekangan utama sistem suria pada waktu malam boleh diatasi dengan', ['bateri penyimpan tenaga', 'menambah panel', 'menutup panel', 'menggunakan lebih banyak lampu'], '', 1],
+    ['Kesan negatif empangan hidro besar ialah', ['penempatan semula penduduk dan kehilangan hutan', 'pencemaran udara tinggi', 'menghasilkan CO₂ banyak', 'tiada kesan'], '', 1],
+    ['Mengapa kerajaan menggalakkan suria atas bumbung (NEM)?', ['mengurangkan pergantungan bahan api fosil dan bil elektrik', 'meningkatkan pencemaran', 'menaikkan bil', 'mengurangkan cahaya'], '', 1],
+    ['Panel 5 kW beroperasi 4 jam sehari. Tenaga sebulan (30 hari) ialah', ['600 kWj', '20 kWj', '150 kWj', '6000 kWj'], '5 × 4 × 30.', 1]
+  ]]
+]});

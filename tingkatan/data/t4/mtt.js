@@ -187,3 +187,24 @@ add: [
   ]]
 ]
 });
+GT.more(4, 'mtt', {add: [
+  ['Persamaan Kuadratik: Hasil Tambah dan Hasil Darab Punca', [
+    'Bagi ax² + bx + c = 0 dengan punca α dan β:',
+    {d: 'box', t: 'Hubungan punca', b: ['α + β = −b/a', 'αβ = c/a', 'Persamaan baharu: x² − (α + β)x + αβ = 0']},
+    {d: 'box', t: 'Contoh', b: ['2x² − 6x + 4 = 0', 'α + β = 6/2 = 3, αβ = 4/2 = 2', 'Punca: 1 dan 2 ✓']},
+    {d: 'table', cap: 'Ungkapan simetri', h: ['Ungkapan', 'Dalam sebutan α + β dan αβ'], r: [['α² + β²', '(α + β)² − 2αβ'], ['1/α + 1/β', '(α + β)/αβ'], ['(α − β)²', '(α + β)² − 4αβ']]},
+    {d: 'plot', cap: 'y = x² − 3x + 2: punca x = 1, 2', f: ['x*x-3*x+2'], x: [-1, 4], y: [-1, 6], n: ['y'], pts: [[1, 0, 'α = 1'], [2, 0, 'β = 2']]},
+    '💡 Semak: punca yang diperoleh mesti memenuhi kedua-dua α + β dan αβ.'
+  ], [
+    ['Bagi x² − 5x + 6 = 0, nilai α + β ialah', ['5', '−5', '6', '−6'], ''],
+    ['Bagi x² − 5x + 6 = 0, nilai αβ ialah', ['6', '5', '−6', '1'], ''],
+    ['Bagi 3x² + 9x − 12 = 0, nilai α + β ialah', ['−3', '3', '−4', '4'], ''],
+    ['Persamaan kuadratik dengan punca 2 dan 5 ialah', ['x² − 7x + 10 = 0', 'x² + 7x + 10 = 0', 'x² − 10x + 7 = 0', 'x² − 3x − 10 = 0'], ''],
+    ['α² + β² bersamaan', ['(α + β)² − 2αβ', '(α + β)²', 'α + β − αβ', '2αβ'], ''],
+    ['Jika α + β = 4 dan αβ = 3, nilai 1/α + 1/β ialah', ['4/3', '3/4', '7', '12'], ''],
+    ['Jika α + β = 5 dan αβ = 4, nilai α² + β² ialah', ['17', '25', '21', '9'], '25 − 8.', 1],
+    ['Punca x² − 6x + k = 0 ialah α dan 2α. Nilai k ialah', ['8', '6', '4', '9'], '3α = 6 → α = 2, k = 2 × 4.', 1],
+    ['Persamaan dengan punca 2α dan 2β jika α + β = 3, αβ = 1 ialah', ['x² − 6x + 4 = 0', 'x² − 3x + 1 = 0', 'x² + 6x + 4 = 0', 'x² − 6x + 2 = 0'], 'Hasil tambah 6, hasil darab 4.', 1],
+    ['Satu punca x² + px + 12 = 0 ialah 3. Nilai p ialah', ['−7', '7', '−4', '4'], 'Punca lain 4, jumlah 7 = −p.', 1]
+  ]]
+]});
