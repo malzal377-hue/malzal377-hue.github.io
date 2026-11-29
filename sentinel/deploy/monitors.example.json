@@ -7,10 +7,68 @@
     "cert_warn_days": 30
   },
   "monitors": [
-    { "name": "Sentinel web server", "tcp": "127.0.0.1:443" },
-    { "name": "Intranet portal", "url": "https://intranet.example.internal/", "keyword": "Intranet" },
-    { "name": "Mail relay", "tcp": "mail.example.internal:25" },
-    { "name": "Directory server (LDAPS)", "tcp": "10.0.0.10:636" },
-    { "name": "Core switch management", "tcp": "10.0.0.2:22", "enabled": false }
+    {
+      "name": "Sentinel web server",
+      "tcp": "127.0.0.1:443",
+      "site": "Kuala Lumpur",
+      "type": "web",
+      "criticality": "high",
+      "group": "Core"
+    },
+    {
+      "name": "Intranet portal",
+      "url": "https://intranet.example.internal/",
+      "keyword": "Intranet",
+      "site": "Kuala Lumpur",
+      "type": "web",
+      "criticality": "high",
+      "group": "Core"
+    },
+    {
+      "name": "Mail relay",
+      "tcp": "mail.example.internal:25",
+      "site": "Kuala Lumpur",
+      "type": "mail",
+      "criticality": "medium",
+      "group": "Core"
+    },
+    {
+      "name": "Directory server (LDAPS)",
+      "tcp": "10.0.0.10:636",
+      "site": "Kuala Lumpur",
+      "type": "directory",
+      "criticality": "critical",
+      "group": "Core"
+    },
+    {
+      "name": "Regional gateway - north",
+      "tcp": "10.1.0.1:443",
+      "site": "Butterworth",
+      "type": "network",
+      "criticality": "high",
+      "group": "Regional sites"
+    },
+    {
+      "name": "Regional gateway - east",
+      "tcp": "10.2.0.1:443",
+      "site": "Kuching",
+      "type": "network",
+      "criticality": "high",
+      "group": "Regional sites"
+    },
+    {
+      "name": "Remote site with exact coordinates",
+      "tcp": "10.3.0.1:22",
+      "site": {
+        "name": "Site X",
+        "lat": 5.98,
+        "lon": 116.07,
+        "code": "SX"
+      },
+      "type": "server",
+      "criticality": "medium",
+      "group": "Regional sites",
+      "enabled": false
+    }
   ]
 }

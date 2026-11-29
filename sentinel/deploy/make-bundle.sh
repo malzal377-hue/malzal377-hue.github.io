@@ -9,7 +9,7 @@ NAME=sentinel-$VER
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 B=$TMP/$NAME
 mkdir -p "$B/www/icons" "$B/bin" "$B/deploy"
-for f in index.html app.js crypto.js app.css sw.js manifest.webmanifest; do cp "$SRC/$f" "$B/www/"; done
+for f in index.html app.js crypto.js map.js geo-land.js app.css sw.js manifest.webmanifest; do cp "$SRC/$f" "$B/www/"; done
 cp "$SRC"/icons/* "$B/www/icons/"
 cp "$SRC/cloud/check.py" "$B/bin/check.py"
 (cd "$SRC/deploy" && cp -R config.json monitors.example.json sentinel.env.example install.sh add-user.sh \

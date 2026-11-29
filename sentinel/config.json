@@ -4,5 +4,8 @@
   "serverMonitorLabel": "24/7 cloud monitors",
   "breachCheckUrl": "https://api.pwnedpasswords.com/range/",
   "orgName": "",
-  "brands": {}
+  "brands": {},
+  "appName": "",
+  "hub": "",
+  "mapView": "auto"
 }

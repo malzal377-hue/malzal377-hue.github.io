@@ -17,7 +17,7 @@ Sentinel is a security monitoring and encryption app that runs entirely on your 
 
 | Component | What it does |
 |---|---|
-| **Web app** (static files served by nginx) | Dashboard, browser monitors, device audit, **encryption** (messages and files, passphrase or public-key), password checks, URL scanner, file integrity, event log |
+| **Web app** (static files served by nginx) | Security operations console:<br>• overview with KPI trends<br>• offline **asset map** of your sites<br>• live event stream<br>• alert triage<br>• assets and data sources<br>• security tools: **encryption** (messages and files, passphrase or public-key), device audit, password check, URL scanner and file integrity |
 | **sentinel-monitor** (one Python file, standard library only) | Checks targets around the clock and emails alerts. Targets can be HTTPS URLs (status code, response time, page keyword, certificate expiry) or TCP ports (any service) |
 
 ## 1. Server requirements
@@ -71,9 +71,21 @@ Set `server_name` in `/etc/nginx/conf.d/sentinel.conf` to the server's DNS name.
 ## 5. Configure monitoring and email alerts
 **Targets:** `/etc/sentinel/monitors.json`. Changes apply on the next check; no restart is needed.
 ```json
-{ "name": "Intranet portal", "url": "https://intranet.example.internal/", "keyword": "Intranet" }
-{ "name": "Directory server (LDAPS)", "tcp": "10.0.0.10:636" }
+{ "name": "Intranet portal", "url": "https://intranet.example.internal/", "keyword": "Intranet",
+  "site": "Kuala Lumpur", "type": "web", "criticality": "high", "group": "Core" }
+{ "name": "Directory server (LDAPS)", "tcp": "10.0.0.10:636", "site": "Putrajaya", "type": "directory", "criticality": "critical" }
+{ "name": "Remote site", "tcp": "10.3.0.1:22", "site": { "name": "Site X", "lat": 5.98, "lon": 116.07, "code": "SX" } }
 ```
+**Asset details** (all optional) drive the console's map, alerts and filters:
+
+| Field | What it does |
+|---|---|
+| `site` | Where the asset is, so it appears on the **asset map**. Use either: <br>• a town name from the built-in list, which covers Malaysian state capitals and major towns (including Lumut, Butterworth, Kuantan, Gong Kedak, Port Dickson, Kuching, Labuan, Tawau) and regional and world cities <br>• `{ "name", "lat", "lon", "code" }` for exact coordinates and a short map label |
+| `type` | `web`, `server`, `database`, `directory`, `mail`, `dns`, `network`, `firewall`, `endpoint`, `vpn` or `service`. Sets the icon. Guessed from the port when left out |
+| `criticality` | `critical`, `high` (default), `medium` or `low`. Becomes the **severity** of the alert raised when the asset goes down, and appears in the email subject (`DOWN [CRITICAL]`) |
+| `group`, `owner`, `description` | Free text, used to filter and search assets |
+
+Health-check options for each target:
 Optional fields for each target:
 
 | Field | What it does | Value in the example file |
@@ -107,12 +119,15 @@ systemctl status sentinel-monitor; journalctl -u sentinel-monitor -f
 
 | Key | Purpose |
 |---|---|
-| `orgName` | shown in the browser tab title |
+| `orgName` | Workspace name, shown in the sidebar, breadcrumb and browser tab |
+| `appName` | Product name shown in the sidebar (default `Sentinel`) |
+| `hub` | The monitoring centre drawn on the map. Every site is linked to it, and the links turn red and dashed when a site is down. Use a town (`"Kuala Lumpur"`) or `{ "name", "lat", "lon", "code" }` |
+| `mapView` | Starting map area when no sites are placed: `"malaysia"`, `"asean"`, `"world"` or `{ "lat", "lon", "zoom" }`. Once sites exist, the map zooms to fit them |
 | `breachCheckUrl` | `""` = offline (default). Can point at an internal mirror of a k-anonymity password-range API, e.g. `"/pwned/range/"` |
 | `brands` | extra phishing watch-list for the URL scanner: `{ "keyword": ["allowed-registrable-label", ...] }`. Any link that mentions the keyword under a different registered domain is flagged as impersonation |
 
 ## 7. Using the encryption features
-Open **Encrypt** in the app. Everything happens inside the user's browser, and nothing is uploaded to the server.
+Open **Encryption** in the app. Everything happens inside the user's browser, and nothing is uploaded to the server.
 - **Passphrase mode:** encrypt a message or file with a shared passphrase. Send the encrypted block or `.sntl` file one way, and the passphrase another way (in person, or by phone).
 - **Public-key mode:**
   1. Each user creates a key pair (name + key passphrase) and shares the **public key** block.
@@ -153,7 +168,8 @@ docker compose up -d
 - **This is a proof of concept.** It has not been through security accreditation or penetration testing. Do not use it for classified or official-secret material until it has passed your organisation's approval process.
 - **Logins** use HTTP basic authentication over TLS. For production, integrate with your directory or SSO (for example nginx with LDAP/Kerberos, or client certificates/PKI cards) and enforce MFA.
 - **Crypto validation:** the encryption runs on the browser's native Web Crypto. If you need FIPS 140-validated or nationally certified cryptography, run browsers and operating systems in their validated modes, and have the design reviewed by your crypto authority.
-- **Browser monitors** (the Monitors page, "Browser monitors" section) run only while the app is open and are stored per device. The **24/7 server monitor** is the authoritative source.
+- **Browser monitors** (Assets page, "Browser monitors" section) run only while the app is open and are stored per device. The **24/7 server monitor** is the authoritative source.
+- **Alert triage is per device.** Acknowledging, resolving and adding notes is stored in each operator's browser and is not yet shared between operators. Server alerts still resolve automatically when the service recovers, and every alert is emailed and logged to the SIEM. A shared triage service is the next step for production.
 - **What is logged:**
   - the web server keeps standard nginx access logs
   - the event log stays in each user's browser

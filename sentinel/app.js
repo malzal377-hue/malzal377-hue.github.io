@@ -1,10 +1,11 @@
-/* Sentinel Security Monitor — runs entirely in the browser. Data is kept in localStorage on this device only. */
+/* Sentinel — security operations console. Runs entirely in the browser; device data stays in localStorage.
+ * Pages: overview, asset map, event stream, alerts, assets, data sources, and security tools (encryption, audit, password, URL, integrity). */
 (function () {
   'use strict';
 
   // ---------- storage ----------
   var KEY = 'sentinel.v1';
-  var MAX_EVENTS = 1000, MAX_HISTORY = 120;
+  var MAX_EVENTS = 1000, MAX_HISTORY = 720;
   function load() {
     try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.monitors) return s; } catch (e) {}
     return { monitors: [], events: [], baselines: [], settings: { notify: false, theme: 'auto', slowMs: 2000 } };
@@ -17,9 +18,12 @@
     serverMonitorLabel: '24/7 cloud monitors',
     breachCheckUrl: 'https://api.pwnedpasswords.com/range/', // '' disables (offline); or an internal mirror
     orgName: '',
+    appName: '',                  // product name shown in the sidebar (default "Sentinel")
+    hub: null,                    // monitoring hub drawn on the map: "Kuala Lumpur" or { "name": "SOC", "lat": 3.1, "lon": 101.7 }
+    mapView: 'auto',              // 'auto' (fit sites), 'world', 'malaysia', 'asean' or { "lat", "lon", "zoom" }
     brands: {}                    // extra impersonation watch-list: { "keyword": ["allowed-registrable-label", ...] }
   };
-  S.settings = Object.assign({ notify: false, theme: 'auto', slowMs: 2000 }, S.settings);
+  S.settings = Object.assign({ notify: false, theme: 'auto', slowMs: 2000, range: '24h' }, S.settings);
   var saveTimer = null;
   function save() {
     clearTimeout(saveTimer);
@@ -59,7 +63,13 @@
     if (notify && S.settings.notify && 'Notification' in window && Notification.permission === 'granted') {
       try { new Notification('Sentinel · ' + src, { body: msg, icon: 'icons/icon.svg', tag: src + msg }); } catch (e) {}
     }
-    if (route() === 'log' || route() === '') render();
+    refreshChrome();
+    if (route() === 'events' || route() === '') render();
+  }
+  function notify(title, body) {
+    if (S.settings.notify && 'Notification' in window && Notification.permission === 'granted') {
+      try { new Notification(title, { body: body, icon: 'icons/icon.svg', tag: title + body }); } catch (e) {}
+    }
   }
 
   // ---------- uptime monitors ----------
@@ -91,13 +101,15 @@
       if (m.history.length > MAX_HISTORY) m.history.splice(0, m.history.length - MAX_HISTORY);
       m.status = now; m.err = r.err || '';
       if (prev !== now) {
+        if (now === 'down') raiseAlert('bm:' + m.id, m.criticality || 'medium', 'Unreachable from this device', m.name, r.err);
+        else clearAlert('bm:' + m.id);
         if (now === 'down') logEvent('critical', 'Monitor', m.name + ' is DOWN — ' + r.err, true);
         else if (now === 'slow') logEvent('warning', 'Monitor', m.name + ' is slow (' + r.ms + ' ms)', true);
         else if (prev === 'down' || prev === 'slow') logEvent('ok', 'Monitor', m.name + ' recovered (' + r.ms + ' ms)', true);
         else logEvent('info', 'Monitor', m.name + ' is up (' + r.ms + ' ms)');
       }
       save();
-      if (route() === 'monitors' || route() === '') render();
+      if (route() === 'assets' || route() === '' || route() === 'map') render(); else refreshChrome();
     });
   }
   function uptime(m) {
@@ -143,15 +155,15 @@
     return fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 't=' + Math.floor(Date.now() / 60000), { cache: 'no-store', credentials: same ? 'same-origin' : 'omit', referrerPolicy: 'no-referrer' })
       .then(function (r) { if (r.status === 404) throw new Error('no-data'); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) {
-        var prev = cloud.data ? cloud.data.monitors.reduce(function (o, m) { o[m.id] = m.status; return o; }, {}) : null;
+        var prevGen = cloud.data ? cloud.data.generated : 0, same = prevGen === d.generated;
         cloud.data = d; cloud.err = ''; cloud.loaded = Date.now();
-        if (prev) d.monitors.forEach(function (m) {
-          if (prev[m.id] && prev[m.id] !== m.status && (m.status === 'down' || prev[m.id] === 'down'))
-            logEvent(m.status === 'down' ? 'critical' : 'ok', '24/7', m.name + (m.status === 'down' ? ' is DOWN — ' + (m.error || '') : ' recovered'), true);
+        if (prevGen) (d.events || []).forEach(function (e) {
+          if (e.t > prevGen && (e.sev === 'critical' || e.kind === 'recovered')) notify((CFG.appName || 'Sentinel') + ' · ' + (e.title || e.kind), e.msg || e.name);
         });
-        if (route() === '' || route() === 'monitors') render();
+        if (same) { refreshChrome(); return; }
+        if (['', 'map', 'assets', 'events', 'alerts', 'sources'].indexOf(route()) >= 0) render(); else refreshChrome();
       })
-      .catch(function (e) { cloud.err = e.message; if (route() === 'monitors') render(); });
+      .catch(function (e) { cloud.err = e.message; if (route() === 'assets' || route() === 'sources') render(); else refreshChrome(); });
   }
   function cloudStale() { return cloud.data && Date.now() / 1000 - cloud.data.generated > 30 * 60; }
 
@@ -215,6 +227,7 @@
       var sc = score(l), prev = lastAudit && lastAudit.score;
       lastAudit = { list: l, score: sc, t: Date.now() };
       if (prev == null || prev !== sc) logEvent(sc >= 80 ? 'ok' : sc >= 60 ? 'warning' : 'critical', 'Audit', 'Device security score ' + sc + '/100');
+      if (sc < 60) raiseAlert('audit', 'medium', 'Weak device security posture (' + sc + '/100)', 'This device', 'See Device audit for the failing checks'); else clearAlert('audit');
       return lastAudit;
     });
   }
@@ -307,118 +320,537 @@
   }
 
   // ---------- views ----------
-  function route() { return (location.hash.replace(/^#\/?/, '').split('/')[0]) || ''; }
+  function route() { return (location.hash.replace(/^#\/?/, '').split(/[/?]/)[0]) || ''; }
   var views = {};
-
   function pillFor(st) {
-    var map = { up: ['ok', 'UP'], slow: ['warn', 'SLOW'], down: ['bad live', 'DOWN'], paused: ['idle', 'PAUSED'] };
-    var p = map[st] || ['idle', 'PENDING'];
+    var map = { up: ['ok', 'Up'], slow: ['warn', 'Slow'], down: ['bad live', 'Down'], paused: ['idle', 'Paused'], pending: ['idle', 'Pending'] };
+    var p = map[st] || ['idle', 'Pending'];
     return '<span class="pill ' + p[0] + '">' + p[1] + '</span>';
   }
 
-  views[''] = function () {
-    var mons = S.monitors, down = mons.filter(function (m) { return m.status === 'down' && !m.paused; }).length;
-    var slow = mons.filter(function (m) { return m.status === 'slow' && !m.paused; }).length;
-    var day = Date.now() - 86400000;
-    var recent = S.events.filter(function (e) { return e.t > day; });
-    var crit = recent.filter(function (e) { return e.sev === 'critical'; }).length, warn = recent.filter(function (e) { return e.sev === 'warning'; }).length;
-    var sc = lastAudit ? lastAudit.score : null;
-    var col = sc == null ? 'var(--dim)' : sc >= 80 ? 'var(--ok)' : sc >= 60 ? 'var(--warn)' : 'var(--bad)';
-    var C = 2 * Math.PI * 52, off = C * (1 - (sc || 0) / 100);
-    var cm = cloud.data ? cloud.data.monitors : [];
-    var cDown = cm.filter(function (m) { return m.status === 'down'; }).length;
-    var threat = down || crit || cDown ? ['bad', 'ELEVATED'] : slow || warn ? ['warn', 'GUARDED'] : ['ok', 'NORMAL'];
-    var ups = mons.map(uptime).filter(function (x) { return x != null; });
-    var avgUp = ups.length ? (ups.reduce(function (a, b) { return a + b; }, 0) / ups.length).toFixed(1) + '%' : '—';
-    return '<h1>Security overview</h1><p class="lead">Live status of your monitored services and this device. Everything runs locally in your browser.</p>' +
-      '<div class="grid">' +
-        '<div class="card"><div class="row" style="flex-wrap:nowrap;gap:16px"><div class="ring"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--panel2)" stroke-width="12"/>' +
-          '<circle cx="60" cy="60" r="52" fill="none" stroke="' + col + '" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg>' +
-          '<div class="lbl"><div><b>' + (sc == null ? '…' : sc) + '</b><small>SCORE</small></div></div></div>' +
-          '<div class="stat"><div class="k">Threat level</div><div class="v ' + threat[0] + '" style="font-size:22px">' + threat[1] + '</div><a href="#/audit" class="s">Open device audit →</a></div></div></div>' +
-        '<div class="card stat"><div class="k">Monitors</div><div class="v">' + mons.length + '</div><div class="s">' +
-          (mons.length ? '<span class="ok">' + mons.filter(function (m) { return m.status === 'up'; }).length + ' up</span> · <span class="warn">' + slow + ' slow</span> · <span class="bad">' + down + ' down</span>' : '<a href="#/monitors">Add your first monitor →</a>') + '</div></div>' +
-        '<div class="card stat"><div class="k">' + (CFG.mode === 'selfhosted' ? '24/7 server' : '24/7 cloud') + '</div><div class="v ' + (cDown ? 'bad' : cm.length ? 'ok' : '') + '">' + (cm.length ? (cm.length - cDown) + '/' + cm.length : '—') + '</div><div class="s">' +
-          (cloud.data ? (cDown ? '<span class="bad">' + cDown + ' down</span> · ' : 'all up · ') + 'run ' + ago(cloud.data.generated * 1000) + (cloudStale() ? ' <span class="warn">(stale)</span>' : '') : '<a href="#/monitors">Set up 24/7 monitoring →</a>') + '</div></div>' +
-        '<div class="card stat"><div class="k">Average uptime</div><div class="v">' + avgUp + '</div><div class="s">Across recorded checks</div></div>' +
-        '<div class="card stat"><div class="k">Alerts · 24h</div><div class="v ' + (crit ? 'bad' : warn ? 'warn' : 'ok') + '">' + (crit + warn) + '</div><div class="s">' + crit + ' critical · ' + warn + ' warning</div></div>' +
-      '</div>' +
-      '<div class="grid two">' +
-        '<div class="card"><div class="row"><h2>Service status</h2><span class="spacer"></span><a href="#/monitors" class="btn sm ghost">Manage</a></div>' +
-          (mons.length ? '<div class="tbl-wrap"><table><tbody>' + mons.slice(0, 8).map(function (m) {
-            return '<tr><td>' + pillFor(m.paused ? 'paused' : m.status) + '</td><td><b>' + esc(m.name) + '</b><div class="dim mono" style="font-size:12px">' + (m.history.length ? (m.history[m.history.length - 1].ms != null ? m.history[m.history.length - 1].ms + ' ms · ' : '') : '') + ago(m.last) + '</div></td><td>' + spark(m) + '</td></tr>';
-          }).join('') + '</tbody></table></div>' : '<p class="empty">No monitors yet.</p>') + '</div>' +
-        '<div class="card"><div class="row"><h2>Recent events</h2><span class="spacer"></span><a href="#/log" class="btn sm ghost">Full log</a></div>' + logList(S.events.slice(0, 8), true) + '</div>' +
-      '</div>';
+  // ---------- icons (inline SVG, stroke style) ----------
+  var ICONS = {
+    grid: ['M4 4h6v6H4z', 'M14 4h6v6h-6z', 'M4 14h6v6H4z', 'M14 14h6v6h-6z'],
+    globe: ['c12,12,9', 'M3 12h18', 'M12 3a14 14 0 0 1 0 18', 'M12 3a14 14 0 0 0 0 18'],
+    activity: ['M3 12h4l3-8 4 16 3-8h4'],
+    bell: ['M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z', 'M10 21a2 2 0 0 0 4 0'],
+    server: ['M4 4h16v6H4z', 'M4 14h16v6H4z', 'M8 7h.01', 'M8 17h.01'],
+    plug: ['M9 2v5', 'M15 2v5', 'M6 7h12v4a6 6 0 0 1-12 0z', 'M12 17v5'],
+    lock: ['M5 11h14v10H5z', 'M8 11V7a4 4 0 0 1 8 0v4'],
+    shield: ['M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'],
+    shieldCheck: ['M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', 'M9 12l2 2 4-4'],
+    shieldX: ['M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', 'M9.5 9.5l5 5', 'M14.5 9.5l-5 5'],
+    key: ['c8,15,4', 'M11 12l9-9', 'M17 6l3 3', 'M15 8l2 2'],
+    link: ['M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1', 'M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'],
+    file: ['M6 2h9l5 5v15H6z', 'M14 2v6h6', 'M9 15l2 2 4-4'],
+    gear: ['c12,12,3', 'M12 2v3', 'M12 19v3', 'M4.9 4.9l2.1 2.1', 'M17 17l2.1 2.1', 'M2 12h3', 'M19 12h3', 'M4.9 19.1L7 17', 'M17 7l2.1-2.1'],
+    search: ['c11,11,7', 'M20 20l-4-4'],
+    menu: ['M4 6h16', 'M4 12h16', 'M4 18h16'],
+    calendar: ['M4 6h16v14H4z', 'M4 10h16', 'M8 3v5', 'M16 3v5'],
+    alert: ['M12 3l10 18H2z', 'M12 10v5', 'M12 18h.01'],
+    check: ['c12,12,9', 'M8 12l3 3 5-6'],
+    x: ['M6 6l12 12', 'M18 6L6 18'],
+    plus: ['M12 5v14', 'M5 12h14'],
+    minus: ['M5 12h14'],
+    expand: ['M4 9V4h5', 'M20 9V4h-5', 'M4 15v5h5', 'M20 15v5h-5'],
+    target: ['c12,12,7', 'M12 2v4', 'M12 18v4', 'M2 12h4', 'M18 12h4'],
+    radio: ['c12,12,2', 'M7.8 7.8a6 6 0 0 0 0 8.4', 'M16.2 7.8a6 6 0 0 1 0 8.4', 'M5 5a10 10 0 0 0 0 14', 'M19 5a10 10 0 0 1 0 14'],
+    wifi: ['M2 9a15 15 0 0 1 20 0', 'M5 12.5a10 10 0 0 1 14 0', 'M8.5 16a5 5 0 0 1 7 0', 'M12 19.5h.01'],
+    clock: ['c12,12,9', 'M12 7v5l3 2'],
+    layers: ['M12 3l9 5-9 5-9-5z', 'M3 13l9 5 9-5'],
+    refresh: ['M20 11a8 8 0 1 0-2.3 5.7', 'M20 4v7h-7'],
+    user: ['c12,8,4', 'M4 21a8 8 0 0 1 16 0'],
+    download: ['M12 3v12', 'M7 10l5 5 5-5', 'M4 21h16'],
+    up: ['M3 17l6-6 4 4 8-8', 'M15 7h6v6'],
+    down: ['M3 7l6 6 4-4 8 8', 'M15 17h6v-6'],
+    chevron: ['M6 9l6 6 6-6'],
+    pulse: ['M3 12h4l2-5 3 10 2-5h7'],
+    sliders: ['M4 7h10', 'M18 7h2', 'c16,7,2', 'M4 17h4', 'M12 17h8', 'c10,17,2'],
+    mail: ['M3 5h18v14H3z', 'M3 6l9 7 9-7'],
+    db: ['M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z', 'M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6', 'M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3'],
+    monitor: ['M3 4h18v12H3z', 'M8 20h8', 'M12 16v4'],
+    router: ['M3 14h18v6H3z', 'M7 17h.01', 'M11 17h.01', 'M8 10a5 5 0 0 1 8 0', 'M5 7a9 9 0 0 1 14 0']
   };
+  function ic(name, cls) {
+    var parts = (ICONS[name] || ICONS.grid).map(function (d) {
+      if (d[0] === 'c' && d.indexOf(',') > 0) { var a = d.slice(1).split(','); return '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="' + a[2] + '"/>'; }
+      return '<path d="' + d + '"/>';
+    }).join('');
+    return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + parts + '</svg>';
+  }
+  var TYPE_ICON = { web: 'globe', server: 'server', database: 'db', directory: 'user', mail: 'mail', dns: 'globe', network: 'router', firewall: 'shield', endpoint: 'monitor', service: 'pulse', vpn: 'lock' };
 
-  function logList(list, compact) {
-    if (!list.length) return '<p class="empty">No events recorded.</p>';
-    return '<ul class="log">' + list.map(function (e) {
-      return '<li><span class="mono dim">' + (compact ? ago(e.t) : esc(fmtTime(e.t))) + '</span><span class="sev ' + e.sev + '">' + e.sev + '</span><span class="src dim">' + esc(e.src) + '</span><span class="msg">' + esc(e.msg) + '</span></li>';
+  // ---------- unified data model ----------
+  var RANGES = { '1h': 3600000, '24h': 86400000, '7d': 604800000 };
+  var RANGE_LABEL = { '1h': 'Last hour', '24h': 'Last 24 hours', '7d': 'Last 7 days' };
+  var SEV_ORDER = { critical: 0, high: 1, medium: 2, low: 3 };
+  function range() { return RANGES[S.settings.range] ? S.settings.range : '24h'; }
+
+  function siteOf(m) {
+    var s = m.site, SM = window.SentinelMap;
+    if (!s) return null;
+    if (typeof s === 'object') {
+      if (isFinite(s.lat) && isFinite(s.lon) && s.lat !== null && s.lon !== null) return { name: s.name || (s.lat + ', ' + s.lon), lat: +s.lat, lon: +s.lon, code: s.code || m.code };
+      var q = SM && SM.place(s.name);
+      return q ? { name: s.name, lat: q[0], lon: q[1], code: s.code || m.code } : { name: s.name };
+    }
+    if (m.lat != null && m.lon != null) return { name: s, lat: +m.lat, lon: +m.lon, code: m.code };
+    var pl = SM && SM.place(s);
+    return pl ? { name: s, lat: pl[0], lon: pl[1], code: m.code } : { name: s };
+  }
+  function guessType(target) {
+    var u = target || '';
+    if (/^tcp:\/\//.test(u)) {
+      var port = +(u.split(':').pop());
+      return { 22: 'server', 3389: 'server', 5432: 'database', 3306: 'database', 1433: 'database', 1521: 'database', 27017: 'database', 6379: 'database',
+        636: 'directory', 389: 'directory', 88: 'directory', 25: 'mail', 587: 'mail', 465: 'mail', 53: 'dns', 443: 'web', 80: 'web', 161: 'network', 500: 'vpn', 1194: 'vpn' }[port] || 'service';
+    }
+    return 'web';
+  }
+  function serverAssets() {
+    if (!cloud.data) return [];
+    return cloud.data.monitors.map(function (m) {
+      return { key: 'srv:' + m.id, id: m.id, source: 'server', name: m.name, target: m.url,
+        status: m.status === 'up' && m.slow ? 'slow' : m.status, error: m.error, code: m.code, ms: m.ms,
+        since: m.since * 1000, checked: m.checked * 1000, uptime: m.uptime24, cert: m.cert_days,
+        type: m.type || guessType(m.url), criticality: SEV_ORDER[m.criticality] != null ? m.criticality : 'high',
+        group: m.group || '', owner: m.owner || '', description: m.description || '', site: siteOf(m),
+        history: (m.history || []).map(function (h) { return { t: h[0] * 1000, ok: !!h[1], ms: h[2] }; }), hourly: m.hourly || [] };
+    });
+  }
+  function browserAssets() {
+    return S.monitors.map(function (m) {
+      var last = m.history[m.history.length - 1] || {};
+      return { key: 'bm:' + m.id, id: m.id, source: 'browser', name: m.name, target: m.url, status: m.paused ? 'paused' : m.status,
+        error: m.err, ms: last.ms, checked: m.last, uptime: uptime(m), type: m.type || 'web', criticality: m.criticality || 'medium',
+        group: m.group || '', site: siteOf(m), history: m.history, hourly: [] };
+    });
+  }
+  function allAssets() { return serverAssets().concat(browserAssets()); }
+
+  // alerts: server incidents + certificate warnings + alerts raised on this device; triage state is per device
+  function titleFor(err) {
+    err = err || '';
+    if (/keyword/.test(err)) return 'Content check failed';
+    if (/^HTTP 5/.test(err)) return 'Server error (' + err + ')';
+    if (/^HTTP /.test(err)) return 'Unexpected response (' + err + ')';
+    if (/SSL|certificate|TLS/i.test(err)) return 'TLS certificate error';
+    if (/timeout/i.test(err)) return 'Service not responding';
+    if (/refused/.test(err)) return 'Connection refused';
+    if (/DNS/.test(err)) return 'DNS resolution failed';
+    return 'Service unreachable';
+  }
+  function allAlerts() {
+    var out = [], byId = {};
+    serverAssets().forEach(function (a) { byId[a.id] = a; });
+    if (cloud.data) {
+      (cloud.data.incidents || []).forEach(function (i) {
+        var a = byId[i.id] || {};
+        out.push({ id: 'srv:' + i.id + ':' + i.start, title: titleFor(i.error), detail: i.error, severity: a.criticality || 'high', asset: i.name,
+          assetKey: 'srv:' + i.id, t: i.start * 1000, end: i.end ? i.end * 1000 : null, source: 'Server monitor' });
+      });
+      (cloud.data.events || []).forEach(function (e) {
+        if (e.kind !== 'cert') return;
+        var a = byId[e.id] || {};
+        out.push({ id: 'srv:cert:' + e.id + ':' + e.t, title: 'Certificate expires in ' + e.days + ' day' + (e.days === 1 ? '' : 's'), detail: e.msg,
+          severity: e.days <= 7 ? 'high' : 'medium', asset: e.name, assetKey: 'srv:' + e.id, t: e.t * 1000,
+          end: a.cert != null && a.cert > e.days + 14 ? a.checked : null, source: 'Server monitor' });
+      });
+    }
+    (S.alerts || []).forEach(function (a) { out.push(Object.assign({ source: 'This device' }, a)); });
+    var st = S.alertState || {};
+    out.forEach(function (a) {
+      var s = st[a.id];
+      a.status = a.end ? 'resolved' : s ? s.status : 'open';
+      a.triage = s || null;
+    });
+    var o = { open: 0, ack: 1, resolved: 2 };
+    return out.sort(function (x, y) { return o[x.status] - o[y.status] || SEV_ORDER[x.severity] - SEV_ORDER[y.severity] || y.t - x.t; });
+  }
+  function openAlerts() { return allAlerts().filter(function (a) { return a.status !== 'resolved'; }); }
+  function raiseAlert(key, sev, title, asset, detail) {
+    S.alerts = S.alerts || [];
+    if (S.alerts.some(function (a) { return a.key === key && !a.end; })) return;
+    S.alerts.unshift({ id: 'loc:' + key + ':' + Date.now(), key: key, severity: sev, title: title, asset: asset, detail: detail, t: Date.now(), end: null });
+    if (S.alerts.length > 300) S.alerts.length = 300;
+    save(); refreshChrome();
+  }
+  function clearAlert(key) {
+    var ch = false;
+    (S.alerts || []).forEach(function (a) { if (a.key === key && !a.end) { a.end = Date.now(); ch = true; } });
+    if (ch) { save(); refreshChrome(); }
+  }
+  function setAlertStatus(id, status, note) {
+    S.alertState = S.alertState || {};
+    var prev = S.alertState[id] || {};
+    S.alertState[id] = { status: status, at: Date.now(), by: S.settings.operator || 'Operator', note: note != null ? note : prev.note };
+    if (status === 'resolved') (S.alerts || []).forEach(function (a) { if (a.id === id && !a.end) a.end = Date.now(); });
+    save();
+  }
+
+  // events: server monitor stream + this device's log
+  function kindOf(e) {
+    var s = e.src;
+    if (s === 'Encryption') return 'key';
+    if (s === 'Integrity') return 'file';
+    if (s === 'Audit') return 'shield';
+    if (s === 'Network') return 'wifi';
+    if (s === 'URL scan') return 'link';
+    if (s === 'Password') return 'key';
+    if (s === 'Monitor' || s === '24/7') return e.sev === 'critical' ? 'down' : e.sev === 'ok' ? 'recovered' : e.sev === 'warning' ? 'slow' : 'start';
+    return 'system';
+  }
+  var EV_STYLE = { down: ['shieldX', 'bad'], 'still-down': ['shieldX', 'bad'], recovered: ['check', 'ok'], normal: ['check', 'ok'], slow: ['alert', 'warn'],
+    cert: ['lock', 'warn'], start: ['pulse', 'info'], key: ['key', 'violet'], file: ['file', 'info'], shield: ['shieldCheck', 'ok'], wifi: ['wifi', 'info'],
+    link: ['link', 'info'], system: ['sliders', 'violet'] };
+  function allEvents() {
+    var out = [];
+    if (cloud.data) (cloud.data.events || []).forEach(function (e) {
+      out.push({ t: e.t * 1000, sev: e.sev, title: e.title || e.kind, sub: e.name, msg: e.msg, kind: e.kind, src: 'Server monitor' });
+    });
+    S.events.forEach(function (e) {
+      var k = kindOf(e);
+      out.push({ t: e.t, sev: e.sev, title: e.msg, sub: e.src, msg: e.msg, kind: k, src: 'This device' });
+    });
+    return out.sort(function (a, b) { return b.t - a.t; });
+  }
+  function evIcon(e) {
+    var s = EV_STYLE[e.kind] || EV_STYLE.system;
+    if (e.sev === 'critical' && s[1] !== 'bad') s = ['alert', 'bad'];
+    return '<span class="ev-ic ' + s[1] + '">' + ic(s[0]) + '</span>';
+  }
+
+  // KPI series: buckets over the selected range, from server minute history (1h) or hourly roll-ups (24h / 7d)
+  function bucketDef(r) { return r === '1h' ? { step: 300000, n: 12 } : r === '7d' ? { step: 21600000, n: 28 } : { step: 3600000, n: 24 }; }
+  function series(r, shift) {
+    var b = bucketDef(r), span = b.step * b.n, end = Date.now() - (shift || 0) * span, start = end - span;
+    function z() { var a = []; for (var i = 0; i < b.n; i++) a.push(0); return a; }
+    var n = z(), f = z(), ms = z(), msn = z(), al = z();
+    function add(t, cnt, fails, msSum, msCnt) {
+      if (t < start || t >= end) return;
+      var i = Math.floor((t - start) / b.step); n[i] += cnt; f[i] += fails; ms[i] += msSum; msn[i] += msCnt;
+    }
+    function addPoint(h) { add(h.t, 1, h.ok ? 0 : 1, h.ok && h.ms != null ? h.ms : 0, h.ok && h.ms != null ? 1 : 0); }
+    serverAssets().forEach(function (a) {
+      if (r === '1h' || !a.hourly.length) a.history.forEach(addPoint);
+      else a.hourly.forEach(function (h) { add(h[0] * 1000 + 1800000, h[1], h[2], h[3], h[4]); });
+    });
+    S.monitors.forEach(function (m) { m.history.forEach(addPoint); });
+    allAlerts().forEach(function (a) { if (a.t >= start && a.t < end) al[Math.floor((a.t - start) / b.step)]++; });
+    return { n: n, f: f, ms: ms, msn: msn, alerts: al, start: start, end: end, step: b.step };
+  }
+  function sum(a) { return a.reduce(function (s, x) { return s + x; }, 0); }
+  function earliestData() {
+    var t = Infinity;
+    serverAssets().forEach(function (a) { if (a.hourly.length) t = Math.min(t, a.hourly[0][0] * 1000); if (a.history.length) t = Math.min(t, a.history[0].t); });
+    S.monitors.forEach(function (m) { if (m.history.length) t = Math.min(t, m.history[0].t); });
+    return t;
+  }
+  function delta(cur, prev, prevStart, goodUp) {
+    if (earliestData() > prevStart + 600000) return '<span class="delta dim">No prior period yet</span>';
+    if (!prev) return cur ? '<span class="delta dim">New this period</span>' : '<span class="delta dim">No change</span>';
+    var pc = (cur - prev) / prev * 100, upv = pc >= 0, good = goodUp == null ? null : (upv === goodUp);
+    if (Math.abs(pc) < 0.05) return '<span class="delta dim">No change vs. prior period</span>';
+    return '<span class="delta ' + (good == null ? 'info' : good ? 'ok' : 'bad') + '">' + ic(upv ? 'up' : 'down') + Math.abs(pc).toFixed(1) + '%</span><span class="dim"> vs. prior period</span>';
+  }
+  function sparkSvg(vals, color, opts) {
+    opts = opts || {};
+    var W = 140, H = 44, n = vals.length;
+    if (!n) return '';
+    var max = Math.max.apply(null, vals.concat([opts.min || 1])), lo = opts.floor != null ? opts.floor : 0;
+    var span = Math.max(max - lo, 1e-9), step = W / Math.max(1, n - 1);
+    var pts = vals.map(function (v, i) { return [i * step, H - 4 - (Math.max(lo, v) - lo) / span * (H - 10)]; });
+    var d = pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('');
+    var gid = 'g' + Math.random().toString(36).slice(2, 8);
+    return '<svg class="kpi-spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="' + gid + '" x1="0" x2="0" y1="0" y2="1">' +
+      '<stop offset="0" stop-color="' + color + '" stop-opacity=".28"/><stop offset="1" stop-color="' + color + '" stop-opacity="0"/></linearGradient></defs>' +
+      '<path d="' + d + 'L' + W + ' ' + H + 'L0 ' + H + 'Z" fill="url(#' + gid + ')"/><path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="1.8" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
+  }
+  function liveState() {
+    if (!cloud.data) return { cls: 'idle', label: cloud.err === 'not-configured' ? 'Not connected' : 'No data' };
+    if (cloudStale()) return { cls: 'warn', label: 'Stale' };
+    return { cls: 'ok', label: 'Live' };
+  }
+  function sevPill(s) { return '<span class="sev-pill ' + s + '">' + s.charAt(0).toUpperCase() + s.slice(1) + '</span>'; }
+  function statusPill(s) { var l = { open: 'Open', ack: 'Acknowledged', resolved: 'Resolved' }[s] || s; return '<span class="st-pill ' + s + '">' + l + '</span>'; }
+  function hhmm(t, secs) {
+    var d = new Date(t), today = new Date().toDateString() === d.toDateString();
+    var tm = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: secs ? '2-digit' : undefined, hour12: false });
+    return today ? tm : d.toLocaleDateString([], { day: '2-digit', month: 'short' }) + ' ' + tm;
+  }
+  function pageHead(title, sub, withRange) {
+    return '<div class="page-head"><div><h1>' + esc(title) + '</h1><p class="lead">' + sub + '</p></div>' +
+      (withRange ? '<label class="range">' + ic('calendar') + '<select id="rangeSel" aria-label="Time range">' + Object.keys(RANGES).map(function (k) {
+        return '<option value="' + k + '"' + (k === range() ? ' selected' : '') + '>' + RANGE_LABEL[k] + '</option>'; }).join('') + '</select>' + ic('chevron', 'chev') + '</label>' : '') + '</div>';
+  }
+  function bindRange() { var r = $('#rangeSel'); if (r) r.onchange = function () { S.settings.range = this.value; save(); render(true); }; }
+
+  // ---------- map wiring ----------
+  var mapInst = null;
+  function hubNode() {
+    var h = CFG.hub; if (!h) return null;
+    var s = siteOf({ site: h });
+    return s && isFinite(s.lat) ? { id: '__hub', name: s.name, code: (typeof h === 'object' && h.code) || 'HUB', lat: s.lat, lon: s.lon, status: 'up', hub: true } : null;
+  }
+  function siteGroups() {
+    var g = {}, unplaced = [];
+    allAssets().forEach(function (a) {
+      if (!a.site || !isFinite(a.site.lat)) { unplaced.push(a); return; }
+      var k = a.site.name.toLowerCase();
+      (g[k] = g[k] || { id: 'site:' + k, name: a.site.name, code: a.site.code || (window.SentinelMap ? SentinelMap.codeFor(a.site.name) : ''), lat: a.site.lat, lon: a.site.lon, assets: [] }).assets.push(a);
+    });
+    var list = Object.keys(g).map(function (k) {
+      var s = g[k], st = s.assets.map(function (a) { return a.status; });
+      s.status = st.indexOf('down') >= 0 ? 'down' : st.indexOf('slow') >= 0 ? 'slow' : st.every(function (x) { return x === 'up'; }) ? 'up' : st.indexOf('up') >= 0 ? 'up' : 'pending';
+      s.down = st.filter(function (x) { return x === 'down'; }).length; s.count = st.length;
+      return s;
+    });
+    return { sites: list, unplaced: unplaced };
+  }
+  function mountMap(el, full) {
+    if (!el || !window.SentinelMap) return;
+    if (mapInst) { mapInst.destroy(); mapInst = null; }
+    var sg = siteGroups();
+    mapInst = SentinelMap.create(el, {
+      wheel: full, defaultView: CFG.mapView || 'world', label: 'Map of monitored sites',
+      tooltip: function (n) {
+        if (n.hub) return '<b>' + esc(n.name) + '</b><div class="dim">Monitoring hub</div>';
+        return '<b>' + esc(n.name) + '</b><div class="dim">' + n.count + ' asset' + (n.count === 1 ? '' : 's') + (n.down ? ' · <span class="bad">' + n.down + ' down</span>' : '') + '</div>' +
+          n.assets.slice(0, 6).map(function (a) { return '<div class="tip-row"><i class="dotst ' + a.status + '"></i>' + esc(a.name) + '</div>'; }).join('') + (n.assets.length > 6 ? '<div class="dim">+' + (n.assets.length - 6) + ' more</div>' : '');
+      },
+      onSelect: function (n) { if (!n.hub) location.hash = '#/assets?site=' + encodeURIComponent(n.name); }
+    });
+    mapInst.setNodes(sg.sites, hubNode());
+    if (CFG.mapView && CFG.mapView !== 'auto' && !sg.sites.length) mapInst.view(CFG.mapView);
+    var ov = el.parentNode.querySelector('.map-empty');
+    if (ov) ov.hidden = sg.sites.length > 0;
+  }
+  function mapCard(full) {
+    var ls = liveState(), sg = siteGroups();
+    return '<div class="card flush map-card' + (full ? ' full' : '') + '"><div class="card-head">' + ic('globe') + '<h2>' + (full ? 'Sites and links' : 'Asset map') + '</h2><span class="spacer"></span><span class="live ' + ls.cls + '">' + ls.label + '</span></div>' +
+      '<div class="map-wrap"><div class="map" id="mapEl"></div><div class="map-empty"' + (sg.sites.length ? ' hidden' : '') + '><b>No sites placed yet</b><span>Add <code>"site": "Kuala Lumpur"</code> (or any town, or <code>lat</code>/<code>lon</code>) to a monitor in <code>monitors.json</code>, or set a site on a browser monitor.</span></div></div>' +
+      '<div class="card-foot"><span class="lg"><i class="dotst up"></i>Up</span><span class="lg"><i class="dotst slow"></i>Degraded</span><span class="lg"><i class="dotst down"></i>Down</span>' + (hubNode() ? '<span class="lg"><i class="dotst hub"></i>Hub</span>' : '') +
+      '<span class="spacer"></span>' + (full ? '<button class="icon-btn sq" id="mapOut" aria-label="Zoom out">' + ic('minus') + '</button><button class="icon-btn sq" id="mapIn" aria-label="Zoom in">' + ic('plus') + '</button><button class="icon-btn sq" id="mapFit" aria-label="Fit all sites">' + ic('target') + '</button>'
+        : '<a class="icon-btn sq" href="#/map" aria-label="Open full map">' + ic('expand') + '</a>') + '</div></div>';
+  }
+  function bindMap(full) {
+    mountMap($('#mapEl'), full);
+    if (full) { $('#mapIn').onclick = function () { mapInst.zoomBy(1.6); }; $('#mapOut').onclick = function () { mapInst.zoomBy(1 / 1.6); }; $('#mapFit').onclick = function () { mapInst.fit(); }; }
+  }
+
+  // ---------- pages ----------
+  function feedList(list, n) {
+    if (!list.length) return '<p class="empty">No events yet.</p>';
+    return '<ul class="feed">' + list.slice(0, n).map(function (e) {
+      return '<li>' + evIcon(e) + '<div class="feed-main"><b>' + esc(e.title) + '</b><span class="mono dim">' + esc(e.sub || '') + '</span></div><time class="mono dim">' + hhmm(e.t) + '</time></li>';
     }).join('') + '</ul>';
   }
-
-  views.monitors = function () {
-    return '<h1>Uptime monitors</h1><p class="lead">Checks whether websites and services are reachable, tracks response time and raises alerts when something goes down.</p>' +
-      cloudCard() +
-      '<div class="card"><h2>Browser monitors <span class="dim" style="font-weight:400;font-size:13px">· run while this app is open</span></h2><h2 style="font-size:14px">Add monitor</h2><form id="addMon" class="form-grid" autocomplete="off">' +
-        '<label class="f">Name<input type="text" name="name" placeholder="My website" maxlength="60" required></label>' +
-        '<label class="f">URL<input type="url" name="url" placeholder="https://example.com" required></label>' +
-        '<label class="f">Every<select name="interval"><option value="30">30 s</option><option value="60" selected>1 min</option><option value="300">5 min</option><option value="900">15 min</option></select></label>' +
-        '<div class="row"><button class="btn" type="submit">Add monitor</button><button class="btn ghost" type="button" id="checkAll">Check all now</button></div>' +
-      '</form><p class="note">Monitoring runs while Sentinel is open (keep a tab or the installed app open). Browsers hide cross-origin responses, so “UP” means the server answered; “DOWN” means it could not be reached (offline, DNS failure, TLS error, timeout or blocked). A response slower than ' + S.settings.slowMs + ' ms is marked “SLOW”.</p></div>' +
-      '<div class="card"><h2>Monitored services</h2>' + (S.monitors.length ?
-        '<div class="tbl-wrap"><table><thead><tr><th>Status</th><th>Name</th><th>URL</th><th>Response</th><th>Uptime</th><th>Trend</th><th>Last check</th><th></th></tr></thead><tbody>' +
-        S.monitors.map(function (m) {
-          var last = m.history[m.history.length - 1], up = uptime(m), avg = avgMs(m);
-          return '<tr data-id="' + m.id + '"><td>' + pillFor(m.paused ? 'paused' : m.status) + '</td><td><b>' + esc(m.name) + '</b>' + (m.err && m.status === 'down' ? '<div class="bad" style="font-size:12px">' + esc(m.err) + '</div>' : '') + '</td>' +
-            '<td class="url mono" title="' + esc(m.url) + '">' + esc(m.url) + '</td>' +
-            '<td class="mono">' + (last && last.ms != null ? last.ms + ' ms' : '—') + (avg != null ? '<div class="dim" style="font-size:12px">avg ' + avg + ' ms</div>' : '') + '</td>' +
-            '<td class="mono">' + (up == null ? '—' : up + '%') + '</td><td>' + spark(m) + '</td><td class="dim">' + ago(m.last) + '<div style="font-size:12px">every ' + (m.interval >= 60 ? m.interval / 60 + ' min' : m.interval + ' s') + '</div></td>' +
-            '<td><div class="row" style="flex-wrap:nowrap;gap:6px"><button class="btn sm ghost" data-act="check">Check</button><button class="btn sm ghost" data-act="pause">' + (m.paused ? 'Resume' : 'Pause') + '</button><button class="btn sm danger" data-act="del" aria-label="Delete ' + esc(m.name) + '">✕</button></div></td></tr>';
-        }).join('') + '</tbody></table></div>' : '<p class="empty">Nothing monitored yet. Add a website above.</p>') + '</div>';
-  };
-  function cloudCard() {
-    var head = '<div class="card"><div class="row"><h2 style="margin:0">' + esc(CFG.serverMonitorLabel) + '</h2><span class="pill ' + (cloud.data ? (cloudStale() ? 'warn' : 'ok') : 'idle') + '">' +
-      (cloud.data ? (cloudStale() ? 'STALE' : 'ACTIVE') : 'NOT SET UP') + '</span><span class="spacer"></span>' + (cloud.data ? '<span class="dim" style="font-size:13px">last run ' + ago(cloud.data.generated * 1000) + '</span>' : '') +
-      '<button class="btn sm ghost" id="cloudRefresh">Refresh</button></div>';
-    if (!cloud.data) {
-      return head + '<p class="dim">' + (cloud.err === 'not-configured' ? 'Set the status URL in Settings.' : cloud.err === 'no-data' || !cloud.err ? 'No results yet.' : 'Could not load results (' + esc(cloud.err) + ').') +
-        (CFG.mode === 'selfhosted' ? ' The server monitor (sentinel-monitor service) checks your hosts every few minutes and emails alerts. Check that the service is running and that its monitors are set in <code>/etc/sentinel/monitors.json</code>.'
-          : ' The 24/7 monitor runs on GitHub Actions every 5 minutes — even when your devices are off — and emails you when a site goes down. Edit <code>sentinel/monitors.json</code> in the repository to choose sites, and add the SMTP secrets described in <code>sentinel/README.md</code>.') + '</p></div>';
-    }
-    var d = cloud.data;
-    var rows = d.monitors.map(function (m) {
-      var st = m.status === 'up' && m.slow ? 'slow' : m.status;
-      var hist = { history: (m.history || []).map(function (h) { return { t: h[0] * 1000, ok: !!h[1], ms: h[2] }; }) };
-      var cert = m.cert_days == null ? '—' : '<span class="' + (m.cert_days <= 14 ? 'bad' : m.cert_days <= 30 ? 'warn' : '') + '">' + m.cert_days + ' d</span>';
-      return '<tr><td>' + pillFor(st) + '</td><td><b>' + esc(m.name) + '</b>' + (m.error ? '<div class="' + (m.status === 'down' ? 'bad' : 'warn') + '" style="font-size:12px">' + esc(m.error) + '</div>' : '') +
-        (m.status === 'down' ? '<div class="dim" style="font-size:12px">down for ' + ago(m.since * 1000).replace(' ago', '') + '</div>' : '') + '</td>' +
-        '<td class="url mono" title="' + esc(m.url) + '">' + esc(m.url) + '</td><td class="mono">' + (m.code || '—') + '</td><td class="mono">' + (m.ms != null ? m.ms + ' ms' : '—') + '</td>' +
-        '<td class="mono">' + (m.uptime24 == null ? '—' : m.uptime24 + '%') + '</td><td class="mono">' + cert + '</td><td>' + spark(hist) + '</td></tr>';
+  function alertRows(list, actions) {
+    return list.map(function (a) {
+      return '<tr data-aid="' + esc(a.id) + '"><td><b>' + esc(a.title) + '</b>' + (a.detail && a.detail !== a.title ? '<div class="dim small">' + esc(a.detail) + '</div>' : '') +
+        (a.triage && a.triage.note ? '<div class="small note-inline">' + ic('sliders') + esc(a.triage.note) + '</div>' : '') + '</td>' +
+        '<td>' + sevPill(a.severity) + '</td><td class="mono">' + esc(a.asset || '—') + '</td><td class="mono dim nowrap">' + hhmm(a.t, true) + '</td><td>' + statusPill(a.status) + '</td>' +
+        (actions ? '<td class="nowrap">' + (a.status === 'open' ? '<button class="btn sm ghost" data-ack="1">Acknowledge</button>' : '') +
+          (a.status !== 'resolved' ? '<button class="btn sm ghost" data-res="1">Resolve</button>' : (a.end ? '' : '<button class="btn sm ghost" data-reopen="1">Reopen</button>')) +
+          '<button class="btn sm ghost" data-note="1" aria-label="Add note">Note</button></td>' : '') + '</tr>';
     }).join('');
-    var inc = (d.incidents || []).slice(0, 6).map(function (i) {
-      return '<li><span class="mono dim">' + esc(fmtTime(i.start * 1000)) + '</span><span class="sev ' + (i.end ? 'ok' : 'critical') + '">' + (i.end ? 'resolved' : 'ongoing') + '</span><span class="src dim">' + esc(i.name) + '</span><span class="msg">' +
-        esc(i.error || '') + (i.end ? ' · lasted ' + ago(Date.now() - (i.end - i.start) * 1000).replace(' ago', '') : '') + '</span></li>';
-    }).join('');
-    return head + (d.email === 'failed' ? '<p class="bad" style="font-size:13px"><b>Alert email failed to send on the last run.</b> Check the SMTP secrets and the workflow log on GitHub.</p>' : '') +
-      '<div class="tbl-wrap"><table><thead><tr><th>Status</th><th>Name</th><th>URL</th><th>HTTP</th><th>Response</th><th>Uptime 24h</th><th>SSL</th><th>Trend</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-      (inc ? '<h2 style="margin-top:16px;font-size:14px">Incidents</h2><ul class="log">' + inc + '</ul>' : '') +
-      '<p class="note">Checked ' + (CFG.mode === 'selfhosted' ? 'by the Sentinel server' : 'from GitHub’s servers') + ' every ~' + (d.interval_min || 5) + ' minutes, around the clock. Email alerts go out when a target fails 2 checks in a row, recovers, stays down (reminder every 6 h) or its SSL certificate is about to expire. Targets are set in <code>' + (CFG.mode === 'selfhosted' ? '/etc/sentinel/monitors.json' : 'sentinel/monitors.json') + '</code>.</p></div>';
   }
-  function bindMonitors() {
-    var cr = $('#cloudRefresh'); if (cr) cr.onclick = function () { cr.disabled = true; loadCloud().then(function () { toast(cloud.data ? 'Cloud results updated' : 'No cloud results'); render(); }); };
+
+  views[''] = function () {
+    var r = range(), cur = series(r, 0), prev = series(r, 1), assets = allAssets(), oa = openAlerts();
+    var checks = sum(cur.n), fails = sum(cur.f), hi = oa.filter(function (a) { return a.severity === 'critical' || a.severity === 'high'; }).length;
+    var down = assets.filter(function (a) { return a.status === 'down'; }).length, reporting = assets.filter(function (a) { return a.status === 'up' || a.status === 'slow'; }).length;
+    var avail = cur.n.map(function (x, i) { return x ? (x - cur.f[i]) / x * 100 : 100; });
+    var availNow = checks ? ((checks - fails) / checks * 100) : null;
+    function kpi(icon, cls, label, value, sub, spark) {
+      return '<div class="card kpi"><div class="kpi-head"><span class="kpi-ic ' + cls + '">' + ic(icon) + '</span>' + label + '</div><div class="kpi-body"><div class="kpi-v">' + value + '</div>' + spark + '</div><div class="kpi-sub">' + sub + '</div></div>';
+    }
+    var c = getComputedStyle(document.documentElement);
+    var col = function (v) { return c.getPropertyValue(v).trim(); };
+    var evs = allEvents();
+    return pageHead('Security overview', 'A live view of your monitored assets, alerts and security activity.', true) +
+      '<div class="kpis">' +
+        kpi('activity', 'ok', 'Health checks run', checks.toLocaleString(), delta(checks, sum(prev.n), prev.start, null), sparkSvg(cur.n, col('--ok'))) +
+        kpi('shieldX', 'bad', 'Failures detected', fails.toLocaleString(), delta(fails, sum(prev.f), prev.start, false), sparkSvg(cur.f, col('--bad'))) +
+        kpi('alert', 'warn', 'Active alerts', String(oa.length), '<span class="delta ' + (hi ? 'warn' : 'dim') + '">● ' + hi + ' high priority</span>', sparkSvg(cur.alerts, col('--warn'))) +
+        kpi('server', 'info', 'Monitored assets', String(assets.length), '<span class="delta info">● ' + reporting + ' reporting' + (down ? '</span> <span class="delta bad">· ' + down + ' down' : '') + '</span>' +
+          (availNow != null ? '<span class="dim"> · ' + availNow.toFixed(availNow === 100 ? 0 : 2) + '% available</span>' : ''), sparkSvg(avail, col('--info'), { floor: Math.min.apply(null, avail.concat([99])) - 1, min: 100 })) +
+      '</div>' +
+      '<div class="split">' + mapCard(false) +
+        '<div class="card flush"><div class="card-head">' + ic('activity') + '<h2>Live event feed</h2><span class="spacer"></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>' +
+          feedList(evs, 6) + '<a class="card-link" href="#/events">View event stream</a></div>' +
+      '</div>' +
+      '<div class="card flush"><div class="card-head">' + ic('alert') + '<h2>Recent alerts</h2><span class="count">' + oa.length + '</span><span class="spacer"></span><a class="btn sm ghost" href="#/alerts">View all alerts</a></div>' +
+        (allAlerts().length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Alert name</th><th>Severity</th><th>Asset</th><th>Detected</th><th>Status</th></tr></thead><tbody>' + alertRows(allAlerts().slice(0, 6), false) + '</tbody></table></div>'
+          : '<p class="empty">No alerts. Everything monitored is healthy.</p>') + '</div>' +
+      '<div class="split even">' +
+        '<div class="card"><div class="card-head bare">' + ic('shieldCheck') + '<h2>Device posture</h2><span class="spacer"></span><a class="btn sm ghost" href="#/audit">Audit</a></div>' + postureBlock() + '</div>' +
+        '<div class="card"><div class="card-head bare">' + ic('lock') + '<h2>Security tools</h2></div><div class="tools">' +
+          [['encrypt', 'lock', 'Encrypt', 'Messages & files'], ['url', 'link', 'URL scanner', 'Check suspicious links'], ['password', 'key', 'Password check', 'Strength & breaches'], ['integrity', 'file', 'File integrity', 'Detect tampering']]
+            .map(function (t) { return '<a class="tool" href="#/' + t[0] + '">' + ic(t[1]) + '<b>' + t[2] + '</b><span>' + t[3] + '</span></a>'; }).join('') + '</div></div>' +
+      '</div>';
+  };
+  function postureBlock() {
+    var a = lastAudit;
+    if (!a) return '<p class="dim">Checking this device…</p>';
+    var col = a.score >= 80 ? 'var(--ok)' : a.score >= 60 ? 'var(--warn)' : 'var(--bad)', C = 2 * Math.PI * 34;
+    var issues = a.list.filter(function (x) { return x.level === 'fail' || x.level === 'warn'; });
+    return '<div class="posture"><div class="ring sm"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="var(--panel2)" stroke-width="8"/>' +
+      '<circle cx="40" cy="40" r="34" fill="none" stroke="' + col + '" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - a.score / 100)).toFixed(1) + '" transform="rotate(-90 40 40)"/></svg><div class="lbl"><b>' + a.score + '</b></div></div>' +
+      '<div>' + (issues.length ? issues.slice(0, 3).map(function (x) { return '<div class="small"><span class="' + (x.level === 'fail' ? 'bad' : 'warn') + '">●</span> ' + esc(x.title) + '</div>'; }).join('') : '<div class="ok small">● No issues found on this device</div>') +
+      '<div class="dim small">Checked ' + ago(a.t) + '</div></div></div>';
+  }
+
+  views.map = function () {
+    var r = range(), sg = siteGroups(), b = bucketDef(r), start = Date.now() - b.step * b.n;
+    var rows = sg.sites.sort(function (x, y) { return y.down - x.down || y.count - x.count; }).map(function (s) {
+      var n = 0, f = 0, ms = 0, mc = 0;
+      s.assets.forEach(function (a) {
+        if (a.source === 'server' && r !== '1h' && a.hourly.length) a.hourly.forEach(function (h) { if (h[0] * 1000 >= start - 3600000) { n += h[1]; f += h[2]; ms += h[3]; mc += h[4]; } });
+        else a.history.forEach(function (h) { if (h.t >= start) { n++; if (!h.ok) f++; else if (h.ms != null) { ms += h.ms; mc++; } } });
+      });
+      return '<tr><td><a href="#/assets?site=' + encodeURIComponent(s.name) + '"><b>' + esc(s.name) + '</b></a> <span class="code-tag">' + esc(s.code) + '</span></td><td class="mono">' + s.count + '</td>' +
+        '<td>' + (s.down ? '<span class="bad">' + s.down + ' down</span>' : '<span class="ok">All up</span>') + '</td><td class="mono">' + n.toLocaleString() + '</td><td class="mono ' + (f ? 'bad' : '') + '">' + f.toLocaleString() + '</td>' +
+        '<td class="mono">' + (mc ? Math.round(ms / mc) + ' ms' : '—') + '</td><td class="mono">' + (n ? ((n - f) / n * 100).toFixed(2) + '%' : '—') + '</td></tr>';
+    }).join('');
+    return pageHead('Asset map', 'Where your monitored assets are and how they are doing. Click a site to see its assets.', true) + mapCard(true) +
+      '<div class="card flush"><div class="card-head">' + ic('layers') + '<h2>Location activity</h2><span class="spacer"></span><span class="dim small">' + RANGE_LABEL[r] + '</span></div>' +
+        (rows ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Location</th><th>Assets</th><th>Status</th><th>Checks</th><th>Failures</th><th>Avg response</th><th>Availability</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '<p class="empty">No located assets yet.</p>') +
+        (sg.unplaced.length ? '<p class="note" style="margin:0 16px 16px">' + sg.unplaced.length + ' asset' + (sg.unplaced.length === 1 ? ' has' : 's have') + ' no site: ' + sg.unplaced.slice(0, 6).map(function (a) { return esc(a.name); }).join(', ') + (sg.unplaced.length > 6 ? '…' : '') +
+          '. Add <code>"site"</code> in <code>monitors.json</code> (town name from the built-in list, or <code>lat</code>/<code>lon</code>).</p>' : '') + '</div>';
+  };
+
+  var evFilter = { sev: 'all', src: 'all', q: '' };
+  views.events = function () {
+    var r = range(), since = Date.now() - RANGES[r];
+    var list = allEvents().filter(function (e) {
+      return e.t >= since && (evFilter.sev === 'all' || e.sev === evFilter.sev) && (evFilter.src === 'all' || e.src === evFilter.src) &&
+        (!evFilter.q || (e.title + ' ' + (e.sub || '') + ' ' + (e.msg || '')).toLowerCase().indexOf(evFilter.q) >= 0);
+    });
+    var sel = function (id, cur, opts) { return '<select id="' + id + '" class="inline">' + opts.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === cur ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>'; };
+    return pageHead('Event stream', 'Everything Sentinel observed: server monitor results and activity on this device.', true) +
+      '<div class="card flush"><div class="toolbar">' +
+        sel('evSev', evFilter.sev, [['all', 'All severities'], ['critical', 'Critical'], ['warning', 'Warning'], ['info', 'Info'], ['ok', 'OK']]) +
+        sel('evSrc', evFilter.src, [['all', 'All sources'], ['Server monitor', 'Server monitor'], ['This device', 'This device']]) +
+        '<input type="search" id="evQ" placeholder="Filter events…" value="' + esc(evFilter.q) + '"><span class="spacer"></span>' +
+        '<button class="btn sm ghost" id="exCsv">' + ic('download') + 'CSV</button><button class="btn sm ghost" id="exJson">' + ic('download') + 'JSON</button><button class="btn sm danger" id="clr">Clear device log</button></div>' +
+        '<div class="dim small pad">' + list.length + ' event' + (list.length === 1 ? '' : 's') + ' · ' + RANGE_LABEL[r].toLowerCase() + '</div>' +
+        (list.length ? '<ul class="feed wide">' + list.slice(0, 400).map(function (e) {
+          return '<li>' + evIcon(e) + '<div class="feed-main"><b>' + esc(e.title) + '</b><span class="dim">' + (e.sub ? '<span class="mono">' + esc(e.sub) + '</span> · ' : '') + esc(e.src) + (e.msg && e.msg !== e.title ? ' · ' + esc(e.msg) : '') + '</span></div>' +
+            '<span class="sev ' + e.sev + '">' + e.sev + '</span><time class="mono dim">' + hhmm(e.t, true) + '</time></li>';
+        }).join('') + '</ul>' : '<p class="empty">No events match.</p>') + '</div>';
+  };
+  function bindEvents() {
+    bindRange();
+    $('#evSev').onchange = function () { evFilter.sev = this.value; render(true); };
+    $('#evSrc').onchange = function () { evFilter.src = this.value; render(true); };
+    var q = $('#evQ'); q.oninput = function () { evFilter.q = q.value.toLowerCase(); clearTimeout(q.t); q.t = setTimeout(function () { render(true); var n = $('#evQ'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); };
+    $('#exCsv').onclick = function () {
+      var rows = [['time', 'severity', 'source', 'title', 'asset_or_module', 'message']].concat(allEvents().map(function (e) { return [new Date(e.t).toISOString(), e.sev, e.src, e.title, e.sub || '', e.msg || '']; }));
+      download('sentinel-events.csv', rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','); }).join('\n'), 'text/csv');
+    };
+    $('#exJson').onclick = function () { download('sentinel-events.json', JSON.stringify(allEvents(), null, 2), 'application/json'); };
+    $('#clr').onclick = function () { if (confirm('Delete the ' + S.events.length + ' events stored on this device? (Server events are not affected.)')) { S.events = []; save(); logEvent('info', 'System', 'Device event log cleared'); render(true); } };
+  }
+
+  var alFilter = { status: 'active', sev: 'all' };
+  views.alerts = function () {
+    var all = allAlerts(), list = all.filter(function (a) {
+      return (alFilter.status === 'all' || (alFilter.status === 'active' ? a.status !== 'resolved' : a.status === alFilter.status)) && (alFilter.sev === 'all' || a.severity === alFilter.sev);
+    });
+    var cnt = function (s) { return all.filter(function (a) { return s === 'active' ? a.status !== 'resolved' : s === 'all' || a.status === s; }).length; };
+    return pageHead('Alerts', 'Problems that need attention. Acknowledge what you are working on, resolve what is fixed.', false) +
+      '<div class="card flush"><div class="toolbar"><div class="seg" role="tablist">' + [['active', 'Active'], ['open', 'Open'], ['ack', 'Acknowledged'], ['resolved', 'Resolved'], ['all', 'All']].map(function (t) {
+        return '<button role="tab" data-st="' + t[0] + '" class="' + (alFilter.status === t[0] ? 'on' : '') + '">' + t[1] + ' <span class="count">' + cnt(t[0]) + '</span></button>'; }).join('') + '</div>' +
+        '<span class="spacer"></span><select id="alSev" class="inline">' + [['all', 'All severities'], ['critical', 'Critical'], ['high', 'High'], ['medium', 'Medium'], ['low', 'Low']].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === alFilter.sev ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
+        (list.length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Alert</th><th>Severity</th><th>Asset</th><th>Detected</th><th>Status</th><th></th></tr></thead><tbody>' + alertRows(list, true) + '</tbody></table></div>' : '<p class="empty">No alerts in this view.</p>') +
+      '</div><p class="note">Alerts come from the 24/7 server monitor (service outages, certificate expiry) and from this device (browser monitors, file integrity, encryption key misuse, device posture). Server alerts resolve automatically when the service recovers. ' +
+      'Acknowledgements and notes are stored on this device.</p>';
+  };
+  function bindAlerts() {
+    app.querySelectorAll('[data-st]').forEach(function (b) { b.onclick = function () { alFilter.status = b.getAttribute('data-st'); render(true); }; });
+    $('#alSev').onchange = function () { alFilter.sev = this.value; render(true); };
+    app.querySelectorAll('tr[data-aid] button').forEach(function (b) {
+      b.onclick = function () {
+        var id = b.closest('tr').getAttribute('data-aid'), a = allAlerts().filter(function (x) { return x.id === id; })[0]; if (!a) return;
+        if (b.hasAttribute('data-ack')) { setAlertStatus(id, 'ack'); logEvent('info', 'Alerts', 'Acknowledged: ' + a.title + ' (' + a.asset + ')'); }
+        else if (b.hasAttribute('data-res')) { setAlertStatus(id, 'resolved'); logEvent('ok', 'Alerts', 'Resolved: ' + a.title + ' (' + a.asset + ')'); }
+        else if (b.hasAttribute('data-reopen')) { setAlertStatus(id, 'open'); }
+        else if (b.hasAttribute('data-note')) { var n = prompt('Note for “' + a.title + '”', (a.triage && a.triage.note) || ''); if (n == null) return; setAlertStatus(id, a.status === 'resolved' ? 'resolved' : a.status, n.trim()); }
+        refreshChrome(); render(true);
+      };
+    });
+  }
+
+  var asFilter = { q: '', group: 'all' };
+  views.assets = function () {
+    var site = decodeURIComponent((location.hash.split('site=')[1] || '').split('&')[0]);
+    var sv = serverAssets(), groups = {};
+    sv.forEach(function (a) { if (a.group) groups[a.group] = 1; });
+    var list = sv.filter(function (a) {
+      return (!site || (a.site && a.site.name === site)) && (asFilter.group === 'all' || a.group === asFilter.group) &&
+        (!asFilter.q || (a.name + ' ' + a.target + ' ' + a.type + ' ' + (a.site ? a.site.name : '') + ' ' + a.group).toLowerCase().indexOf(asFilter.q) >= 0);
+    });
+    var ls = liveState(), d = cloud.data;
+    var srv = '<div class="card flush"><div class="card-head">' + ic('server') + '<h2>' + esc(CFG.serverMonitorLabel) + '</h2><span class="live ' + ls.cls + '">' + ls.label + '</span><span class="spacer"></span>' +
+      (d ? '<span class="dim small">last run ' + ago(d.generated * 1000) + '</span>' : '') + '<button class="btn sm ghost" id="cloudRefresh">' + ic('refresh') + 'Refresh</button></div>';
+    if (!d) {
+      srv += '<p class="pad dim">' + (cloud.err === 'not-configured' ? 'Set the status URL in Settings.' : cloud.err === 'no-data' || !cloud.err ? 'No results yet.' : 'Could not load results (' + esc(cloud.err) + ').') +
+        (CFG.mode === 'selfhosted' ? ' The sentinel-monitor service checks your hosts around the clock and emails alerts. Check that it is running and that targets are set in <code>/etc/sentinel/monitors.json</code>.'
+          : ' The 24/7 monitor runs on GitHub Actions every 5 minutes and emails you when a site goes down. Targets are set in <code>sentinel/monitors.json</code>.') + '</p></div>';
+    } else {
+      srv += (d.email === 'failed' ? '<p class="pad bad small"><b>Alert email failed to send on the last run.</b> Check the mail settings and the monitor log.</p>' : '') +
+        '<div class="toolbar"><input type="search" id="asQ" placeholder="Filter assets…" value="' + esc(asFilter.q) + '">' +
+        (Object.keys(groups).length ? '<select id="asGroup" class="inline"><option value="all">All groups</option>' + Object.keys(groups).sort().map(function (g) { return '<option' + (g === asFilter.group ? ' selected' : '') + '>' + esc(g) + '</option>'; }).join('') + '</select>' : '') +
+        (site ? '<a class="chip" href="#/assets">' + ic('globe') + esc(site) + ' ' + ic('x') + '</a>' : '') + '<span class="spacer"></span><span class="dim small">' + list.length + ' of ' + sv.length + '</span></div>' +
+        '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Status</th><th>Asset</th><th>Type</th><th>Site</th><th>Criticality</th><th>Response</th><th>Uptime 24h</th><th>TLS</th><th>Trend</th></tr></thead><tbody>' +
+        list.map(function (a) {
+          var cert = a.cert == null ? '—' : '<span class="' + (a.cert <= 14 ? 'bad' : a.cert <= 30 ? 'warn' : '') + '">' + a.cert + ' d</span>';
+          return '<tr><td>' + pillFor(a.status) + '</td><td><b>' + esc(a.name) + '</b><div class="mono dim small">' + esc(a.target) + '</div>' +
+            (a.error ? '<div class="' + (a.status === 'down' ? 'bad' : 'warn') + ' small">' + esc(a.error) + (a.status === 'down' ? ' · down ' + ago(a.since).replace(' ago', '') : '') + '</div>' : '') + '</td>' +
+            '<td><span class="type-tag">' + ic(TYPE_ICON[a.type] || 'pulse') + esc(a.type) + '</span></td><td>' + (a.site ? esc(a.site.name) : '<span class="dim">—</span>') + (a.group ? '<div class="dim small">' + esc(a.group) + '</div>' : '') + '</td>' +
+            '<td>' + sevPill(a.criticality) + '</td><td class="mono">' + (a.ms != null ? a.ms + ' ms' : '—') + (a.code ? '<div class="dim small">HTTP ' + a.code + '</div>' : '') + '</td>' +
+            '<td class="mono">' + (a.uptime == null ? '—' : a.uptime + '%') + '</td><td class="mono">' + cert + '</td><td>' + spark({ history: a.history }) + '</td></tr>';
+        }).join('') + '</tbody></table></div>';
+      srv += '<p class="note" style="margin:0 16px 16px">Checked ' + (CFG.mode === 'selfhosted' ? 'by the Sentinel server' : 'from GitHub’s servers') + ' every ~' + (d.interval_min || 5) + ' min. Asset details (site, type, criticality, group, owner) are set per target in <code>' + (CFG.mode === 'selfhosted' ? '/etc/sentinel/monitors.json' : 'sentinel/monitors.json') + '</code>.</p></div>';
+    }
+    var names = window.SentinelMap ? SentinelMap.placeNames() : [];
+    var bm = '<div class="card"><div class="card-head bare">' + ic('monitor') + '<h2>Browser monitors</h2><span class="dim small">run from this device while Sentinel is open</span></div>' +
+      '<form id="addMon" class="form-grid wide" autocomplete="off">' +
+        '<label class="f">Name<input type="text" name="name" placeholder="Intranet portal" maxlength="60" required></label>' +
+        '<label class="f">URL<input type="url" name="url" placeholder="https://intranet.example.internal" required></label>' +
+        '<label class="f">Site<input type="text" name="site" list="placeList" placeholder="e.g. Kuala Lumpur"></label>' +
+        '<label class="f">Criticality<select name="crit"><option value="critical">Critical</option><option value="high">High</option><option value="medium" selected>Medium</option><option value="low">Low</option></select></label>' +
+        '<label class="f">Every<select name="interval"><option value="30">30 s</option><option value="60" selected>1 min</option><option value="300">5 min</option><option value="900">15 min</option></select></label>' +
+        '<div class="row"><button class="btn" type="submit">' + ic('plus') + 'Add</button><button class="btn ghost" type="button" id="checkAll">Check all</button></div>' +
+        '<datalist id="placeList">' + names.map(function (n) { return '<option value="' + esc(n) + '">'; }).join('') + '</datalist></form>' +
+      (S.monitors.length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Status</th><th>Name</th><th>Site</th><th>Response</th><th>Uptime</th><th>Trend</th><th>Last check</th><th></th></tr></thead><tbody>' +
+        S.monitors.map(function (m) {
+          var last = m.history[m.history.length - 1], up = uptime(m), s = siteOf(m);
+          return '<tr data-id="' + m.id + '"><td>' + pillFor(m.paused ? 'paused' : m.status) + '</td><td><b>' + esc(m.name) + '</b><div class="mono dim small">' + esc(m.url) + '</div>' + (m.err && m.status === 'down' ? '<div class="bad small">' + esc(m.err) + '</div>' : '') + '</td>' +
+            '<td>' + (s ? esc(s.name) + (isFinite(s.lat) ? '' : ' <span class="warn small" title="Not in the built-in place list">(not on map)</span>') : '<span class="dim">—</span>') + '</td>' +
+            '<td class="mono">' + (last && last.ms != null ? last.ms + ' ms' : '—') + '</td><td class="mono">' + (up == null ? '—' : up + '%') + '</td><td>' + spark(m) + '</td>' +
+            '<td class="dim small">' + ago(m.last) + '<div>every ' + (m.interval >= 60 ? m.interval / 60 + ' min' : m.interval + ' s') + '</div></td>' +
+            '<td class="nowrap"><button class="btn sm ghost" data-act="check">Check</button><button class="btn sm ghost" data-act="pause">' + (m.paused ? 'Resume' : 'Pause') + '</button><button class="btn sm danger" data-act="del" aria-label="Delete ' + esc(m.name) + '">' + ic('x') + '</button></td></tr>';
+        }).join('') + '</tbody></table></div>' : '<p class="empty">No browser monitors yet.</p>') +
+      '<p class="note">Browsers hide cross-origin responses, so “UP” means the server answered and “DOWN” means it could not be reached from this device. Slower than ' + S.settings.slowMs + ' ms is “SLOW”. Use the server monitor for authoritative 24/7 checks.</p></div>';
+    return pageHead('Assets', 'Every monitored server, service and website, with its live status.', false) + srv + bm;
+  };
+  function bindAssets() {
+    var cr = $('#cloudRefresh'); if (cr) cr.onclick = function () { cr.disabled = true; loadCloud().then(function () { toast(cloud.data ? 'Server results updated' : 'No server results'); render(true); }); };
+    var q = $('#asQ'); if (q) q.oninput = function () { asFilter.q = q.value.toLowerCase(); clearTimeout(q.t); q.t = setTimeout(function () { render(true); var n = $('#asQ'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); };
+    var g = $('#asGroup'); if (g) g.onchange = function () { asFilter.group = this.value; render(true); };
     var f = $('#addMon');
     f.onsubmit = function (e) {
       e.preventDefault();
       var url = f.url.value.trim(); if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
       try { url = new URL(url).href; } catch (err) { toast('Invalid URL'); return; }
       if (location.protocol === 'https:' && url.indexOf('http:') === 0) toast('Note: browsers block plain-http checks from an https page; it will show DOWN.');
-      var m = { id: uid(), name: f.name.value.trim() || new URL(url).hostname, url: url, interval: +f.interval.value, history: [], status: 'pending', last: 0, paused: false };
+      var m = { id: uid(), name: f.name.value.trim() || new URL(url).hostname, url: url, interval: +f.interval.value, history: [], status: 'pending', last: 0, paused: false,
+        site: f.site.value.trim() || undefined, criticality: f.crit.value };
       S.monitors.push(m); save();
       logEvent('info', 'Monitor', 'Started monitoring ' + m.name + ' (' + url + ')');
-      render(); check(m);
+      render(true); check(m);
     };
     $('#checkAll').onclick = function () { S.monitors.forEach(function (m) { if (!m.paused) check(m); }); toast('Checking ' + S.monitors.length + ' monitor(s)…'); };
     app.querySelectorAll('[data-act]').forEach(function (b) {
@@ -429,10 +861,132 @@
         if (act === 'check') { m.last = 0; m.paused = false; check(m); toast('Checking ' + m.name + '…'); }
         if (act === 'pause') { m.paused = !m.paused; logEvent('info', 'Monitor', m.name + (m.paused ? ' paused' : ' resumed')); }
         if (act === 'del' && confirm('Stop monitoring “' + m.name + '” and delete its history?')) {
-          S.monitors = S.monitors.filter(function (x) { return x.id !== id; }); logEvent('info', 'Monitor', 'Removed ' + m.name);
+          S.monitors = S.monitors.filter(function (x) { return x.id !== id; }); clearAlert('bm:' + id); logEvent('info', 'Monitor', 'Removed ' + m.name);
         }
-        save(); render();
+        save(); render(true);
       };
+    });
+  }
+
+  views.sources = function () {
+    var d = cloud.data, src = (d && d.source) || {}, ls = liveState(), K = keys();
+    function card(icon, cls, title, state, rows, foot) {
+      return '<div class="card src"><div class="card-head bare"><span class="kpi-ic ' + cls + '">' + ic(icon) + '</span><h2>' + title + '</h2><span class="spacer"></span>' + state + '</div>' +
+        '<dl>' + rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl>' + (foot ? '<p class="note">' + foot + '</p>' : '') + '</div>';
+    }
+    var yes = function (b, y, n) { return b ? '<span class="ok">● ' + (y || 'Configured') + '</span>' : '<span class="dim">○ ' + (n || 'Not configured') + '</span>'; };
+    return pageHead('Data sources', 'What feeds Sentinel, and whether each source is healthy.', false) + '<div class="src-grid">' +
+      card('server', 'ok', esc(CFG.serverMonitorLabel), '<span class="live ' + ls.cls + '">' + ls.label + '</span>', d ? [
+        ['Runs on', esc(src.host || (CFG.mode === 'selfhosted' ? 'Sentinel server' : 'GitHub Actions'))], ['Last run', ago(d.generated * 1000)], ['Interval', 'every ' + (d.interval_min || 5) + ' min'],
+        ['Targets', d.monitors.length + ''], ['Email alerts', src.email == null ? (d.email === 'failed' ? '<span class="bad">● Failing</span>' : '<span class="dim">unknown</span>') : d.email === 'failed' ? '<span class="bad">● Failing</span>' : yes(src.email)],
+        ['SIEM output', src.siem == null ? '<span class="dim">unknown</span>' : yes(src.siem, 'Syslog / JSON log')], ['Status feed', '<span class="mono small">' + esc(cloudUrl() || '—') + '</span>']]
+        : [['Status', cloud.err === 'not-configured' ? 'No status URL configured' : esc(cloud.err || 'Waiting for first result')], ['Status feed', '<span class="mono small">' + esc(cloudUrl() || '—') + '</span>']],
+        'Authoritative 24/7 checks of servers and services, with email and SIEM alerting.') +
+      card('monitor', 'info', 'Browser monitors', S.monitors.length ? '<span class="live ok">' + S.monitors.length + ' active</span>' : '<span class="live idle">None</span>', [
+        ['Runs on', 'This device, while Sentinel is open'], ['Targets', S.monitors.length + ''], ['Checks stored', S.monitors.reduce(function (s, m) { return s + m.history.length; }, 0).toLocaleString()]],
+        'Quick checks from the operator’s own network position.') +
+      card('shieldCheck', 'ok', 'Device posture', lastAudit ? '<span class="live ' + (lastAudit.score >= 80 ? 'ok' : lastAudit.score >= 60 ? 'warn' : 'bad') + '">' + lastAudit.score + '/100</span>' : '', [
+        ['Checks', lastAudit ? lastAudit.list.length + ' browser & device checks' : '—'], ['Last audit', lastAudit ? ago(lastAudit.t) : '—']]) +
+      card('activity', 'violet', 'Device event log', '<span class="live ok">' + S.events.length + ' events</span>', [
+        ['Stored', 'In this browser (max ' + MAX_EVENTS + ')'], ['Export', '<a href="#/events">CSV / JSON from the event stream</a>']]) +
+      card('lock', 'violet', 'Encryption keys', K.me ? '<span class="live ok">Key pair ready</span>' : '<span class="live idle">No key pair</span>', [
+        ['My key', K.me ? esc(K.me.name) + ' <span class="mono small dim">' + esc(K.me.fingerprint.slice(0, 19)) + '…</span>' : '—'], ['Contacts', K.contacts.length + '']]) +
+      card('key', 'warn', 'Password breach check', CFG.breachCheckUrl ? '<span class="live ok">Online</span>' : '<span class="live idle">Offline mode</span>', [
+        ['Service', CFG.breachCheckUrl ? esc(new URL(CFG.breachCheckUrl, location.href).host) : 'Disabled on this deployment']]) +
+      '</div>';
+  }
+
+  // ---------- shell: navigation, breadcrumbs, monitor status, search, notifications ----------
+  var NAV = [
+    { group: 'Monitoring', items: [['', 'Overview', 'grid'], ['map', 'Asset map', 'globe'], ['events', 'Event stream', 'activity'], ['alerts', 'Alerts', 'bell']] },
+    { group: 'Workspace', items: [['assets', 'Assets', 'server'], ['sources', 'Data sources', 'plug']] },
+    { group: 'Security tools', items: [['encrypt', 'Encryption', 'lock'], ['audit', 'Device audit', 'shieldCheck'], ['password', 'Password check', 'key'], ['url', 'URL scanner', 'link'], ['integrity', 'File integrity', 'file']] },
+    { group: '', items: [['settings', 'Settings', 'gear']] }
+  ];
+  function navLabel(r) { for (var i = 0; i < NAV.length; i++) for (var j = 0; j < NAV[i].items.length; j++) if (NAV[i].items[j][0] === r) return [NAV[i].items[j][1], NAV[i].group]; return ['Overview', 'Monitoring']; }
+  function buildNav() {
+    var r = route(), oa = openAlerts().length;
+    $('#nav').innerHTML = NAV.map(function (g) {
+      return (g.group ? '<div class="nav-group">' + g.group + '</div>' : '<div class="nav-sep"></div>') + g.items.map(function (it) {
+        var badge = it[0] === 'alerts' && oa ? '<span class="badge">' + oa + '</span>' : '';
+        return '<a href="#/' + it[0] + '" class="' + (r === it[0] ? 'on' : '') + '"' + (r === it[0] ? ' aria-current="page"' : '') + '>' + ic(it[2]) + '<span>' + it[1] + '</span>' + badge + '</a>';
+      }).join('');
+    }).join('');
+  }
+  function refreshChrome() {
+    if (!$('#nav')) return;
+    buildNav();
+    var r = route(), l = navLabel(r);
+    $('#crumbs').innerHTML = '<span class="dim">' + esc(CFG.orgName || 'Workspace') + '</span><span class="sl">/</span><span>' + esc(l[0]) + '</span>';
+    // monitor status: last 32 server runs (or browser checks) as heartbeat bars
+    var runs = {};
+    serverAssets().forEach(function (a) { a.history.forEach(function (h) { var k = Math.round(h.t / 60000); (runs[k] = runs[k] || { n: 0, f: 0 }).n++; if (!h.ok) runs[k].f++; }); });
+    var keysT = Object.keys(runs).sort(function (a, b) { return a - b; }).slice(-32);
+    var bars = keysT.map(function (k) { var x = runs[k]; return '<i class="' + (x.f === 0 ? 'ok' : x.f < x.n ? 'warn' : 'bad') + '"></i>'; }).join('');
+    for (var i = keysT.length; i < 32; i++) bars = '<i></i>' + bars;
+    var ls = liveState();
+    var downNow = cloud.data ? cloud.data.monitors.filter(function (m) { return m.status === 'down'; }).length : 0;
+    var msg = cloud.data ? (ls.cls === 'ok' ? 'Monitoring active' + (downNow ? ' · ' + downNow + ' down' : '') : 'Last run ' + ago(cloud.data.generated * 1000)) : (S.monitors.length ? 'Browser monitors only' : 'Server monitor not connected');
+    $('#monStat').innerHTML = '<div class="ms-head">' + ic('radio') + 'Monitor status</div><div class="beats">' + bars + '</div><div class="ms-foot"><i class="dotst ' + (ls.cls === 'ok' ? 'up' : ls.cls === 'warn' ? 'slow' : 'pending') + '"></i>' + esc(msg) + '</div>';
+    var op = S.settings.operator || 'Operator', wds = op.trim().split(/\s+/), ini = (wds.length > 1 ? wds[0][0] + wds[1][0] : op.trim().slice(0, 2)).toUpperCase();
+    $('#operator').innerHTML = '<span class="avatar">' + esc(ini) + '</span><span class="op-t"><b>' + esc(op) + '</b><span>' + esc(S.settings.role || (CFG.mode === 'selfhosted' ? 'Operator' : 'Demo session')) + '</span></span><a href="#/settings" class="icon-btn" aria-label="Operator settings">' + ic('gear') + '</a>';
+    $('#wsName').textContent = CFG.orgName || (CFG.mode === 'selfhosted' ? 'Private network' : 'Public demo');
+    $('#appName').textContent = CFG.appName || 'Sentinel';
+    var unseen = openAlerts().filter(function (a) { return (a.severity === 'critical' || a.severity === 'high') && a.t > (S.settings.bellSeen || 0); }).length;
+    $('#bellDot').hidden = !unseen;
+  }
+  function openBell() {
+    var p = $('#bellPanel'), oa = openAlerts();
+    if (!p.hidden) { p.hidden = true; return; }
+    p.innerHTML = '<div class="bp-head"><b>Notifications</b><span class="dim small">' + oa.length + ' active alert' + (oa.length === 1 ? '' : 's') + '</span></div>' +
+      (oa.length ? oa.slice(0, 6).map(function (a) { return '<a class="bp-item" href="#/alerts">' + sevPill(a.severity) + '<span><b>' + esc(a.title) + '</b><span class="dim small mono">' + esc(a.asset || '') + ' · ' + hhmm(a.t) + '</span></span></a>'; }).join('') : '<p class="empty">You’re all caught up.</p>') +
+      '<a class="card-link" href="#/alerts">View all alerts</a>';
+    p.hidden = false;
+    S.settings.bellSeen = Date.now(); save(); refreshChrome();
+  }
+  // command palette (Ctrl/Cmd+K or "/")
+  var palIdx = 0, palItems = [];
+  function palResults(q) {
+    q = q.toLowerCase().trim();
+    var out = [];
+    NAV.forEach(function (g) { g.items.forEach(function (it) { out.push({ label: it[1], sub: g.group || 'Settings', href: '#/' + it[0], icon: it[2] }); }); });
+    allAssets().forEach(function (a) { out.push({ label: a.name, sub: 'Asset · ' + a.status + (a.site ? ' · ' + a.site.name : ''), href: a.source === 'server' ? '#/assets' : '#/assets', icon: TYPE_ICON[a.type] || 'server', q: a.target }); });
+    openAlerts().forEach(function (a) { out.push({ label: a.title, sub: 'Alert · ' + a.severity + ' · ' + (a.asset || ''), href: '#/alerts', icon: 'alert' }); });
+    if (!q) return out.slice(0, 14);
+    return out.filter(function (x) { return (x.label + ' ' + x.sub + ' ' + (x.q || '')).toLowerCase().indexOf(q) >= 0; }).slice(0, 14);
+  }
+  function drawPalette() {
+    palItems = palResults($('#palQ').value);
+    palIdx = Math.min(palIdx, Math.max(0, palItems.length - 1));
+    $('#palList').innerHTML = palItems.length ? palItems.map(function (x, i) {
+      return '<a href="' + x.href + '" class="' + (i === palIdx ? 'on' : '') + '" data-i="' + i + '">' + ic(x.icon) + '<span><b>' + esc(x.label) + '</b><span class="dim small">' + esc(x.sub) + '</span></span></a>';
+    }).join('') : '<p class="empty">No matches.</p>';
+  }
+  function openPalette() { var p = $('#palette'); p.hidden = false; var q = $('#palQ'); q.value = ''; palIdx = 0; drawPalette(); q.focus(); }
+  function closePalette() { $('#palette').hidden = true; }
+  function initShell() {
+    $('#menuBtn').innerHTML = ic('menu');
+    $('#searchBtn').insertAdjacentHTML('afterbegin', ic('search'));
+    $('#bellBtn').insertAdjacentHTML('afterbegin', ic('bell'));
+    $('#wsIc').innerHTML = ic('layers');
+    $('#palIc').innerHTML = ic('search');
+    $('#kbd').textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
+    $('#menuBtn').onclick = function () { document.body.classList.toggle(matchMedia('(min-width: 1024px)').matches ? 'nav-hidden' : 'nav-open'); };
+    $('#scrim').onclick = function () { document.body.classList.remove('nav-open'); };
+    $('#searchBtn').onclick = openPalette;
+    $('#bellBtn').onclick = function (e) { e.stopPropagation(); openBell(); };
+    document.addEventListener('click', function (e) { var p = $('#bellPanel'); if (!p.hidden && !p.contains(e.target)) p.hidden = true; });
+    $('#palQ').oninput = function () { palIdx = 0; drawPalette(); };
+    $('#palette').addEventListener('click', function (e) { if (e.target.id === 'palette') closePalette(); if (e.target.closest('#palList a')) closePalette(); });
+    document.addEventListener('keydown', function (e) {
+      var pal = !$('#palette').hidden;
+      if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey)) { e.preventDefault(); pal ? closePalette() : openPalette(); return; }
+      if (e.key === '/' && !pal && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); openPalette(); return; }
+      if (!pal) { if (e.key === 'Escape') { $('#bellPanel').hidden = true; document.body.classList.remove('nav-open'); } return; }
+      if (e.key === 'Escape') closePalette();
+      else if (e.key === 'ArrowDown') { e.preventDefault(); palIdx = Math.min(palIdx + 1, palItems.length - 1); drawPalette(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); palIdx = Math.max(palIdx - 1, 0); drawPalette(); }
+      else if (e.key === 'Enter' && palItems[palIdx]) { e.preventDefault(); location.hash = palItems[palIdx].href; closePalette(); }
     });
   }
 
@@ -551,12 +1105,12 @@
           var lines = [], lvl = 'info';
           if (expect) {
             if (r.h === expect) { lvl = 'pass'; lines.push('✓ Matches the expected checksum.'); logEvent('ok', 'Integrity', r.f.name + ' matches the expected checksum'); }
-            else { lvl = 'fail'; lines.push('✕ Does NOT match the expected checksum — do not open this file.'); logEvent('critical', 'Integrity', r.f.name + ' does not match the expected checksum', true); }
+            else { lvl = 'fail'; lines.push('✕ Does NOT match the expected checksum — do not open this file.'); logEvent('critical', 'Integrity', r.f.name + ' does not match the expected checksum', true); raiseAlert('int:exp:' + r.f.name, 'critical', 'Download checksum mismatch', r.f.name, 'Does not match the publisher’s SHA-256'); }
           }
           var base = S.baselines.filter(function (b) { return b.name === r.f.name; })[0];
           if (base) {
-            if (base.hash === r.h) { if (lvl !== 'fail') lvl = 'pass'; lines.push('✓ Unchanged since baseline (' + fmtTime(base.t) + ').'); logEvent('ok', 'Integrity', r.f.name + ' unchanged since baseline'); }
-            else { lvl = 'fail'; lines.push('✕ CHANGED since baseline recorded ' + fmtTime(base.t) + '.'); logEvent('critical', 'Integrity', r.f.name + ' has changed since its baseline', true); }
+            if (base.hash === r.h) { if (lvl !== 'fail') lvl = 'pass'; lines.push('✓ Unchanged since baseline (' + fmtTime(base.t) + ').'); logEvent('ok', 'Integrity', r.f.name + ' unchanged since baseline'); clearAlert('int:' + r.f.name); }
+            else { lvl = 'fail'; lines.push('✕ CHANGED since baseline recorded ' + fmtTime(base.t) + '.'); logEvent('critical', 'Integrity', r.f.name + ' has changed since its baseline', true); raiseAlert('int:' + r.f.name, 'critical', 'File changed since baseline', r.f.name, 'SHA-256 differs from the recorded baseline'); }
           } else {
             S.baselines.unshift({ name: r.f.name, size: r.f.size, hash: r.h, t: Date.now() }); changed = true;
             lines.push('Baseline recorded.'); logEvent('info', 'Integrity', 'Baseline recorded for ' + r.f.name);
@@ -572,33 +1126,16 @@
     });
   }
 
-  var logFilter = 'all', logQuery = '';
-  views.log = function () {
-    var list = S.events.filter(function (e) { return (logFilter === 'all' || e.sev === logFilter) && (!logQuery || (e.msg + ' ' + e.src).toLowerCase().indexOf(logQuery) >= 0); });
-    return '<h1>Security event log</h1><p class="lead">Every alert and action recorded by Sentinel on this device (last ' + MAX_EVENTS + ' events).</p>' +
-      '<div class="card"><div class="row"><select id="lf" style="width:auto;margin:0">' + ['all', 'critical', 'warning', 'info', 'ok'].map(function (s) { return '<option' + (s === logFilter ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select>' +
-      '<input type="text" id="lq" placeholder="Search…" value="' + esc(logQuery) + '" style="flex:1;min-width:140px;margin:0"><button class="btn sm ghost" id="exCsv">Export CSV</button><button class="btn sm ghost" id="exJson">Export JSON</button><button class="btn sm danger" id="clr">Clear</button></div>' +
-      '<p class="dim" style="font-size:13px">' + list.length + ' event(s)</p>' + logList(list.slice(0, 300)) + '</div>';
-  };
-  function bindLog() {
-    $('#lf').onchange = function () { logFilter = this.value; render(); };
-    var q = $('#lq'); q.oninput = function () { logQuery = q.value.toLowerCase(); clearTimeout(q.t); q.t = setTimeout(function () { render(); var n = $('#lq'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); };
-    $('#exCsv').onclick = function () {
-      var rows = [['time', 'severity', 'source', 'message']].concat(S.events.map(function (e) { return [new Date(e.t).toISOString(), e.sev, e.src, e.msg]; }));
-      download('sentinel-log.csv', rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','); }).join('\n'), 'text/csv');
-    };
-    $('#exJson').onclick = function () { download('sentinel-log.json', JSON.stringify(S.events, null, 2), 'application/json'); };
-    $('#clr').onclick = function () { if (confirm('Delete all ' + S.events.length + ' events?')) { S.events = []; save(); logEvent('info', 'System', 'Event log cleared'); } };
-  }
-
   views.settings = function () {
     var perm = 'Notification' in window ? Notification.permission : 'unsupported';
     return '<h1>Settings</h1>' +
-      '<div class="card"><h2>Alerts</h2><label class="row" style="gap:8px"><input type="checkbox" id="notify"' + (S.settings.notify ? ' checked' : '') + (perm === 'unsupported' ? ' disabled' : '') + '> Desktop / phone notifications for critical alerts</label>' +
+      '<div class="card"><h2>Notifications</h2><label class="row" style="gap:8px"><input type="checkbox" id="notify"' + (S.settings.notify ? ' checked' : '') + (perm === 'unsupported' ? ' disabled' : '') + '> Desktop / phone notifications for critical alerts</label>' +
       '<p class="dim" style="font-size:13px">Browser permission: ' + perm + '</p>' +
       '<label class="f" style="max-width:260px">Mark a response as slow above (ms)<input type="number" id="slow" min="200" max="10000" step="100" value="' + S.settings.slowMs + '"></label>' +
       '<button class="btn sm ghost" id="testN">Send test alert</button></div>' +
       '<div class="card"><h2>' + esc(CFG.serverMonitorLabel) + '</h2><label class="f">Status file URL (leave empty to detect automatically)<input type="url" id="cloudUrl" placeholder="' + esc(cloudUrl() || 'https://raw.githubusercontent.com/OWNER/REPO/sentinel-data/status.json') + '" value="' + esc(S.settings.cloudUrl || '') + '"></label></div>' +
+      '<div class="card"><h2>Operator</h2><div class="grid two" style="gap:12px"><label class="f">Name shown in the sidebar<input type="text" id="opName" maxlength="40" value="' + esc(S.settings.operator || '') + '" placeholder="Operator"></label>' +
+        '<label class="f">Role<input type="text" id="opRole" maxlength="40" value="' + esc(S.settings.role || '') + '" placeholder="e.g. SOC analyst"></label></div><p class="dim small">Used when you acknowledge or resolve alerts on this device.</p></div>' +
       '<div class="card"><h2>Appearance</h2><select id="theme" style="max-width:260px">' + [['auto', 'Follow system'], ['dark', 'Dark'], ['light', 'Light']].map(function (o) { return '<option value="' + o[0] + '"' + (S.settings.theme === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
       '<div class="card"><h2>Data</h2><p class="dim">All data stays in this browser. Back it up or move it to another device.</p><div class="row"><button class="btn ghost" id="bk">Export backup</button><button class="btn ghost" id="rs">Import backup</button><input type="file" id="rsIn" accept="application/json" hidden><button class="btn danger" id="wipe">Erase everything</button></div></div>';
   };
@@ -612,6 +1149,8 @@
     $('#slow').onchange = function () { S.settings.slowMs = Math.min(10000, Math.max(200, +this.value || 2000)); save(); };
     $('#testN').onclick = function () { logEvent('critical', 'Test', 'This is a test alert', true); toast('Test alert logged' + (S.settings.notify ? ' and notified' : '')); };
     $('#cloudUrl').onchange = function () { S.settings.cloudUrl = this.value.trim(); save(); cloud.data = null; loadCloud(); };
+    $('#opName').onchange = function () { S.settings.operator = this.value.trim(); save(); refreshChrome(); };
+    $('#opRole').onchange = function () { S.settings.role = this.value.trim(); save(); refreshChrome(); };
     $('#theme').onchange = function () { S.settings.theme = this.value; applyTheme(); save(); };
     $('#bk').onclick = function () { download('sentinel-backup-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(S), 'application/json'); };
     $('#rs').onclick = function () { $('#rsIn').click(); };
@@ -620,7 +1159,7 @@
       f.text().then(function (t) {
         var d = JSON.parse(t);
         if (!d || !Array.isArray(d.monitors) || !Array.isArray(d.events)) throw new Error('not a Sentinel backup');
-        S = { monitors: d.monitors, events: d.events, baselines: Array.isArray(d.baselines) ? d.baselines : [], keys: d.keys || S.keys, settings: Object.assign({}, S.settings, d.settings) };
+        S = { monitors: d.monitors, events: d.events, baselines: Array.isArray(d.baselines) ? d.baselines : [], keys: d.keys || S.keys, alerts: Array.isArray(d.alerts) ? d.alerts : [], alertState: d.alertState || {}, settings: Object.assign({}, S.settings, d.settings) };
         save(); applyTheme(); logEvent('info', 'System', 'Backup imported'); toast('Backup imported'); render();
       }).catch(function (e) { toast('Import failed: ' + e.message); });
     };
@@ -762,7 +1301,7 @@
       if ($('#kUnlock')) $('#kUnlock').onclick = function () {
         var p = pass.value || prompt('Key passphrase');
         if (!p) return;
-        SC.unlockPrivateKey(K.me, p).then(function (k) { setUnlocked(k); toast('Key pair unlocked for 10 minutes'); render(); }, function (e) { toast(e.message); logEvent('warning', 'Encryption', 'Failed attempt to unlock key pair'); });
+        SC.unlockPrivateKey(K.me, p).then(function (k) { setUnlocked(k); toast('Key pair unlocked for 10 minutes'); render(); }, function (e) { toast(e.message); logEvent('warning', 'Encryption', 'Failed attempt to unlock key pair'); raiseAlert('key-unlock', 'low', 'Failed key pair unlock attempt', 'This device', 'A wrong key passphrase was entered'); });
       };
       if ($('#kLock')) $('#kLock').onclick = function () { lockKey(); render(); };
       $('#kCopy').onclick = function () { navigator.clipboard.writeText(SC.publicCard(K.me)).then(function () { toast('Public key copied'); }, function () { toast('Copy failed'); }); };
@@ -800,37 +1339,54 @@
     });
   }
 
-  var binders = { monitors: bindMonitors, audit: bindAudit, password: bindPassword, url: bindUrl, integrity: bindIntegrity, encrypt: bindEncrypt, log: bindLog, settings: bindSettings };
+  var binders = {
+    '': function (keep) { bindRange(); if (!keep) bindMap(false); },
+    map: function (keep) { bindRange(); if (!keep) bindMap(true); },
+    events: bindEvents, alerts: bindAlerts, assets: bindAssets,
+    audit: bindAudit, password: bindPassword, url: bindUrl, integrity: bindIntegrity, encrypt: bindEncrypt, settings: bindSettings
+  };
+  var ALIASES = { monitors: 'assets', log: 'events' };
 
   // ---------- render ----------
   var lastRoute = null;
-  function render() {
-    var r = route(); if (!views[r]) r = '';
+  function render(force) {
+    var r = route();
+    if (ALIASES[r]) { location.replace('#/' + ALIASES[r]); return; }
+    if (!views[r]) r = '';
     var a = document.activeElement;
-    // don't wipe a form the user is typing in on a background refresh
-    if (r === lastRoute && a && app.contains(a) && /INPUT|SELECT|TEXTAREA/.test(a.tagName) && r !== 'log') return;
-    app.innerHTML = views[r]();
-    if (binders[r]) binders[r]();
-    document.querySelectorAll('#tabs a').forEach(function (t) { t.classList.toggle('on', t.getAttribute('href') === '#/' + r); });
-    if (r !== lastRoute) { window.scrollTo(0, 0); lastRoute = r; }
+    // background refreshes never wipe a field the user is typing in
+    if (!force && r === lastRoute && a && app.contains(a) && /INPUT|SELECT|TEXTAREA/.test(a.tagName)) { refreshChrome(); return; }
+    var oldMap = r === lastRoute && mapInst ? $('#mapEl') : null;
+    var scrollY = window.scrollY;
+    var html = views[r]();
+    var g = navLabel(r)[1];
+    if (g && html.indexOf('<h1>') >= 0) html = html.replace('<h1>', '<div class="eyebrow">' + esc(g === 'Monitoring' ? 'Security operations' : g) + '</div><h1>');
+    app.innerHTML = html;
+    var keep = false;
+    if (oldMap && $('#mapEl')) {
+      $('#mapEl').replaceWith(oldMap); keep = true;
+      var sg = siteGroups(); mapInst.setNodes(sg.sites, hubNode());
+      var ov = app.querySelector('.map-empty'); if (ov) ov.hidden = sg.sites.length > 0;
+    } else if (mapInst && !$('#mapEl')) { mapInst.destroy(); mapInst = null; }
+    if (binders[r]) binders[r](keep);
+    refreshChrome();
+    if (r !== lastRoute) { window.scrollTo(0, 0); lastRoute = r; document.body.classList.remove('nav-open'); $('#bellPanel').hidden = true; app.focus({ preventScroll: true }); }
+    else window.scrollTo(0, scrollY);
   }
   function applyTheme() {
     if (S.settings.theme === 'auto') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', S.settings.theme);
+    if (mapInst) mapInst.redraw();
   }
   function updateTop() {
-    var p = $('#netPill');
-    var down = S.monitors.some(function (m) { return m.status === 'down' && !m.paused; }) ||
-      !!(cloud.data && cloud.data.monitors.some(function (m) { return m.status === 'down'; }));
-    if (!navigator.onLine) { p.className = 'pill bad live'; p.textContent = 'OFFLINE'; }
-    else if (down) { p.className = 'pill bad live'; p.textContent = 'ALERT'; }
-    else { p.className = 'pill ok'; p.textContent = 'MONITORING'; }
-    $('#clock').textContent = new Date().toLocaleTimeString();
+    var off = !navigator.onLine;
+    document.body.classList.toggle('is-offline', off);
   }
 
   // ---------- boot ----------
   applyTheme();
-  window.addEventListener('hashchange', render);
+  initShell();
+  window.addEventListener('hashchange', function () { render(true); });
   window.addEventListener('pagehide', function () { unlocked = null; });
   window.addEventListener('online', function () { logEvent('ok', 'Network', 'Connection restored' + connInfo(), true); updateTop(); S.monitors.forEach(function (m) { m.last = 0; }); });
   window.addEventListener('offline', function () { logEvent('warning', 'Network', 'Device went offline', true); updateTop(); });
@@ -839,17 +1395,17 @@
   }
   if (!S.events.length) logEvent('info', 'System', 'Sentinel started for the first time on this device');
   else logEvent('info', 'System', 'Session started');
-  runAudit().then(function () { if (route() === '' || route() === 'audit') render(); });
+  runAudit().then(function () { var r = route(); if (r === '' || r === 'audit' || r === 'sources') render(); });
   fetch('config.json', { cache: 'no-store', credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
     .then(function (c) {
       Object.keys(c || {}).forEach(function (k) { if (k in CFG) CFG[k] = c[k]; });
-      if (CFG.orgName) document.title = 'Sentinel · ' + CFG.orgName;
-      render(); loadCloud();
+      document.title = (CFG.appName || 'Sentinel') + (CFG.orgName ? ' · ' + CFG.orgName : '');
+      render(true); loadCloud();
     });
-  render(); updateTop(); tick();
+  render(true); updateTop(); tick();
   setInterval(function () { tick(); updateTop(); }, 1000);
-  setInterval(function () { if (route() === '' || route() === 'monitors') render(); }, 15000);
-  setInterval(loadCloud, 120000);
+  setInterval(function () { var r = route(); if (r === '' || r === 'assets' || r === 'map' || r === 'events') render(); }, 30000);
+  setInterval(loadCloud, 60000);
 
   var deferred = null;
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; $('#installBtn').hidden = false; });

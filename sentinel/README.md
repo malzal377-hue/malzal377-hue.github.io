@@ -7,8 +7,18 @@ Sentinel runs in two ways:
 - **Self-hosted on a private network**: fully offline, with a monitoring service on your own server. Build the deployment bundle with `sh sentinel/deploy/make-bundle.sh`, then follow [`deploy/DEPLOY.md`](deploy/DEPLOY.md).
 
 ## Features
-- **Dashboard**: threat level, device score, monitor status with response-time sparklines, alert counts, and recent events.
-- **Uptime monitors**: probe websites every 30 s to 15 min, and mark each one UP, SLOW or DOWN. A change of state raises an alert and, optionally, a system notification.
+- **Security console layout**: sidebar navigation, breadcrumbs, search (Ctrl/⌘ K), a notification bell, and a monitor heartbeat with the operator's name in the sidebar.
+- **Overview**:
+  - 4 KPI cards (health checks, failures, active alerts, monitored assets) with trend sparklines and real comparisons against the previous period
+  - a 1-hour, 24-hour or 7-day time range
+  - the asset map, the live event feed, recent alerts, device posture, and shortcuts to the tools
+- **Asset map**: an offline dotted world map (`map.js` + `geo-land.js`; Natural Earth data, no map tiles).
+  - Sites are placed by town name or coordinates, coloured by live status, and linked to a monitoring hub.
+  - Pan, zoom and pinch are supported, and a location activity table lists each site.
+- **Event stream**: server monitor events merged with this device's activity. Filter by severity, source or text, and export as CSV or JSON.
+- **Alerts**: outages, certificate expiry, file-integrity changes, key-unlock failures and weak device posture, each with a severity. Operators can acknowledge, resolve and add notes.
+- **Assets**: server-monitored assets (type, site, criticality, group, response time, uptime, TLS, trend) plus browser monitors, which can be given a site and criticality.
+- **Data sources**: the health and configuration of every feed.
 - **Device audit**: checks HTTPS/secure context, tracking opt-out (GPC/DNT), passkey support, browser engine, site permissions (camera, mic, location…), WebRTC exposure and storage persistence, and combines them into a score.
 - **Password lab**: entropy and crack-time estimate, weak-pattern detection, a breach check through the Have I Been Pwned k-anonymity API (only 5 hash characters leave the device), and a passphrase generator.
 - **URL scanner**: phishing heuristics that never open the link, covering IP hosts, punycode, `@` tricks, risky TLDs, shorteners, brand impersonation (including Malaysian banks and agencies) and executable downloads.
@@ -60,7 +70,8 @@ Without the secrets, the workflow still runs and records status but sends no ema
 ## Project layout
 | Path | Contents |
 |---|---|
-| `index.html`, `app.js`, `crypto.js`, `app.css`, `sw.js` | The web app. `crypto.js` is the encryption engine (Web Crypto only) |
+| `index.html`, `app.js`, `crypto.js`, `map.js`, `geo-land.js`, `app.css`, `sw.js` | The web app. `crypto.js` is the encryption engine (Web Crypto only). `map.js` is the offline map renderer, with its list of known places. `geo-land.js` is the land outline data |
+| `tools/land.js` | Regenerates `geo-land.js` from world-atlas (Natural Earth) |
 | `config.json` | Deployment settings for the public demo. A self-hosted server uses `/etc/sentinel/config.json` instead |
 | `cloud/check.py` | The 24/7 monitor, using only Python's standard library. Used by GitHub Actions and by the self-hosted service |
 | `monitors.json` | Targets for the public demo's GitHub Actions monitor |
