@@ -100,16 +100,20 @@
       V.z = Math.min(360 / (w * pad), (360 * H / W) / (h * pad));
       clamp(); dots = null; draw();
     }
+    var scope = opts.scope || 'auto';  // 'auto' | 'world' | 'region'
     function fit() {
       userMoved = false;
-      // frame your own sites; threat origins abroad stay off-screen so their routes arrive from the edge
+      // 'region' frames your own sites; 'world' (or 'auto' when threat routes exist) frames everything incl. origins
       var own = nodes.filter(function (n) { return n.status !== 'threat'; });
-      var pts = (own.length ? own : nodes).concat(hub ? [hub] : []).filter(function (n) { return isFinite(n.lat) && isFinite(n.lon); });
+      var wide = scope === 'world' || (scope === 'auto' && routes.length > 0);
+      var pts = (wide || !own.length ? nodes : own).concat(hub ? [hub] : []).filter(function (n) { return isFinite(n.lat) && isFinite(n.lon); });
+      if (wide) return view('world');   // whole world, like a global threat map
       if (!pts.length) return view(opts.defaultView || 'world');
       var b = [180, 90, -180, -90];
       pts.forEach(function (n) { b[0] = Math.min(b[0], n.lon); b[1] = Math.min(b[1], n.lat); b[2] = Math.max(b[2], n.lon); b[3] = Math.max(b[3], n.lat); });
       var w = b[2] - b[0], h = b[3] - b[1], mw = Math.max(0, 8 - w) / 2, mh = Math.max(0, 5 - h) / 2;
-      setBounds([b[0] - mw, b[1] - mh, b[2] + mw, b[3] + mh], 1.45);
+      if (wide) { mw = Math.max(mw, w * 0.08); mh = Math.max(mh, h * 0.12 + 6); }
+      setBounds([b[0] - mw, b[1] - mh, b[2] + mw, b[3] + mh], wide ? 1.1 : 1.45);
     }
     function view(v) {
       if (v && typeof v === 'object' && isFinite(v.lat) && isFinite(v.lon)) { V.cy = +v.lat; V.cx = +v.lon; V.z = +v.zoom || 4; clamp(); dots = null; draw(); return; }
@@ -124,7 +128,7 @@
       clamp(); dots = null; draw();
     }
     function buildDots() {
-      var sp = Math.max(5, Math.min(7.5, 4.5 + Math.log2(V.z + 1) * 1.2));
+      var sp = Math.max(6, Math.min(8, 5.5 + Math.log2(V.z + 1) * 1.1));
       var gw = Math.ceil(W / sp), gh = Math.ceil(H / sp), k = 1 / sp;
       off.width = gw; off.height = gh;
       octx.clearRect(0, 0, gw, gh);
@@ -137,23 +141,52 @@
       octx.fill('evenodd');
       var d = octx.getImageData(0, 0, gw, gh).data, pts = [];
       for (var y = 0; y < gh; y++) for (var x = 0; x < gw; x++) if (d[(y * gw + x) * 4 + 3] > 80) pts.push((x + 0.5) * sp, (y + 0.5) * sp);
-      dots = { pts: pts, r: Math.max(0.9, sp * 0.2) };
+      dots = { pts: pts, r: Math.max(1.3, sp * 0.3) };
     }
     function colorOf(st, c) { return st === 'down' ? c.down : st === 'slow' ? c.slow : st === 'up' ? c.up : st === 'threat' ? c.threat : c.pending; }
     function alpha(col, a) {
       if (/^#([0-9a-f]{6})$/i.test(col)) { var n = parseInt(col.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
       return col;
     }
+    // arc control point: always bends "upwards" like a great-circle route; long routes bend more
     function ctrl(a, b) {
       var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1;
       var nx = -dy / d, ny = dx / d; if (ny > 0) { nx = -nx; ny = -ny; }
-      return [mx + nx * d * 0.22, my + ny * d * 0.22];
+      var bend = Math.min(d * 0.32, 18 + Math.abs(dx) * 0.29, 140);
+      return [mx + nx * bend, my + ny * bend];
     }
     function qpt(a, c, b, t) { var u = 1 - t; return [u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]; }
+    var RANK = { down: 0, slow: 1, up: 2, pending: 3, threat: 4 };
+    // group nodes that would overlap on screen into one cluster (e.g. all Malaysian sites at world zoom)
+    var clusters = [], clusterOf = {};
+    function buildClusters() {
+      var all = nodes.slice(); if (hub && nodes.indexOf(hub) < 0) all.push(hub);
+      all.sort(function (a, b) { return (b === hub) - (a === hub) || (a.status === 'threat') - (b.status === 'threat') || (b.count || b.threats || 0) - (a.count || a.threats || 0); });
+      clusters = []; clusterOf = {};
+      var R = V.z < 2.5 ? 30 : 20;
+      all.forEach(function (n) {
+        var q = proj(n.lon, n.lat), cl = null;
+        for (var i = 0; i < clusters.length; i++) {
+          var c = clusters[i];
+          if ((c.threat === (n.status === 'threat')) && Math.hypot(c.x - q[0], c.y - q[1]) < R) { cl = c; break; }
+        }
+        if (!cl) { cl = { x: q[0], y: q[1], lead: n, members: [], threat: n.status === 'threat', hub: false }; clusters.push(cl); }
+        cl.members.push(n);
+        if (n === hub || n.isHub) cl.hub = true;
+        clusterOf[n.id] = cl;
+      });
+      clusters.forEach(function (c) {
+        var st = 'pending';
+        c.members.forEach(function (m) { if (m !== hub || m.isHub) { if ((RANK[m.status] != null ? RANK[m.status] : 3) < RANK[st]) st = m.status; } });
+        c.status = c.threat ? 'threat' : c.members.length === 1 && c.lead === hub && !hub.isHub ? 'hub' : st;
+        c.down = c.members.filter(function (m) { return m.status === 'down'; }).length;
+      });
+    }
     function draw() {
       if (!alive || !W) return;
       if (!el.isConnected) { destroy(); return; }
       if (!dots) buildDots();
+      buildClusters();
       var c = pal(), now = performance.now(), i;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
@@ -163,76 +196,85 @@
       for (var lon = -180; lon <= 180; lon += step) { var x = proj(lon, 0)[0]; if (x >= 0 && x <= W) { ctx.moveTo(x, 0); ctx.lineTo(x, H); } }
       for (var lat = -60; lat <= 90; lat += step) { var y = proj(0, lat)[1]; if (y >= 0 && y <= H) { ctx.moveTo(0, y); ctx.lineTo(W, y); } }
       ctx.stroke();
-      // land dots
+      // land: small diamonds
       ctx.fillStyle = c.land; ctx.beginPath();
       var p = dots.pts, r = dots.r;
-      for (i = 0; i < p.length; i += 2) { ctx.moveTo(p[i] + r, p[i + 1]); ctx.arc(p[i], p[i + 1], r, 0, 6.2832); }
+      for (i = 0; i < p.length; i += 2) { ctx.moveTo(p[i], p[i + 1] - r); ctx.lineTo(p[i] + r, p[i + 1]); ctx.lineTo(p[i], p[i + 1] + r); ctx.lineTo(p[i] - r, p[i + 1]); }
       ctx.fill();
-      // links from hub
-      var anim = !reduce && nodes.length > 0;
-      if (hub) {
-        var a = proj(hub.lon, hub.lat);
-        nodes.forEach(function (n, k) {
-          if (n === hub || n.isHub || (n.lat === hub.lat && n.lon === hub.lon)) return;
-          var b = proj(n.lon, n.lat), q = ctrl(a, b), col = colorOf(n.status, c);
-          ctx.strokeStyle = alpha(col, n.status === 'down' ? 0.75 : 0.45); ctx.lineWidth = n.status === 'down' ? 1.6 : 1.2;
-          ctx.setLineDash(n.status === 'down' ? [4, 4] : []);
-          ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(q[0], q[1], b[0], b[1]); ctx.stroke();
-          ctx.setLineDash([]);
-          if (anim && n.status !== 'down') {
-            var t = ((now - t0) / 2800 + k * 0.137) % 1, m = qpt(a, q, b, t);
-            ctx.fillStyle = col; ctx.beginPath(); ctx.arc(m[0], m[1], 1.8, 0, 6.2832); ctx.fill();
-          }
-        });
-      }
-      // threat routes (origin -> target) from security logs
-      var maxR = routes.reduce(function (m, x) { return Math.max(m, x.count || 1); }, 1);
-      routes.forEach(function (rt, k) {
-        var a = proj(rt.from.lon, rt.from.lat), b = proj(rt.to.lon, rt.to.lat), q = ctrl(a, b);
-        ctx.strokeStyle = alpha(c.threat, 0.35 + 0.35 * (rt.count || 1) / maxR); ctx.lineWidth = 1 + 1.2 * (rt.count || 1) / maxR;
-        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(q[0], q[1], b[0], b[1]); ctx.stroke();
-        if (anim || (!reduce && routes.length)) {
-          var t = ((now - t0) / 2200 + k * 0.21) % 1;
-          for (var j = 0; j < 4; j++) { var m = qpt(a, q, b, Math.max(0, t - j * 0.025)); ctx.fillStyle = alpha(c.threat, 0.9 - j * 0.22); ctx.beginPath(); ctx.arc(m[0], m[1], 2.2 - j * 0.35, 0, 6.2832); ctx.fill(); }
+      var animOn = !reduce && (nodes.length > 0 || routes.length > 0);
+      function arc(a, b, col, w, dash, k, speed, trail) {
+        var q = ctrl(a, b);
+        ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash || []);
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(q[0], q[1], b[0], b[1]); ctx.stroke(); ctx.setLineDash([]);
+        if (animOn && trail) {
+          var t = ((now - t0) / speed + k * 0.173) % 1;
+          for (var j = 0; j < 5; j++) { var m = qpt(a, q, b, Math.max(0, t - j * 0.022)); ctx.fillStyle = alpha(trail, 0.95 - j * 0.18); ctx.beginPath(); ctx.arc(m[0], m[1], 2.3 - j * 0.35, 0, 6.2832); ctx.fill(); }
         }
+      }
+      // network links: hub cluster -> every other site cluster
+      var hc = hub ? clusterOf[hub.id] : null;
+      if (hc) clusters.forEach(function (cl, k) {
+        if (cl === hc || cl.threat) return;
+        var col = colorOf(cl.status, c), down = cl.status === 'down';
+        arc([hc.x, hc.y], [cl.x, cl.y], alpha(col, down ? 0.8 : 0.5), down ? 1.6 : 1.25, down ? [4, 4] : null, k, 3000, down ? null : col);
+      });
+      // threat routes: origin cluster -> target cluster
+      var agg = {}, maxR = 1;
+      routes.forEach(function (rt) {
+        var a = clusterOf[rt.from.id], b = clusterOf[rt.to.id]; if (!a || !b || a === b) return;
+        var key = clusters.indexOf(a) + '>' + clusters.indexOf(b);
+        (agg[key] = agg[key] || { a: a, b: b, count: 0 }).count += rt.count || 1;
+      });
+      Object.keys(agg).forEach(function (k) { maxR = Math.max(maxR, agg[k].count); });
+      Object.keys(agg).forEach(function (k, n) {
+        var g = agg[k], f = g.count / maxR;
+        arc([g.a.x, g.a.y], [g.b.x, g.b.y], alpha(c.threat, 0.4 + 0.35 * f), 1 + 1.1 * f, null, n, 2400, c.threat);
       });
       // nodes
-      var showLabels = nodes.length <= 14 || V.z >= 3;
       ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-      var list = nodes.slice(); if (hub && nodes.indexOf(hub) < 0) list.push(hub);
-      list.forEach(function (n) {
-        var q = proj(n.lon, n.lat);
+      var showLabels = clusters.length <= 16 || V.z >= 3;
+      clusters.forEach(function (cl) {
+        var q = [cl.x, cl.y];
         if (q[0] < -20 || q[0] > W + 20 || q[1] < -20 || q[1] > H + 20) return;
-        var isHub = n === hub && !n.isHub, col = isHub ? c.hub : colorOf(n.status, c);
-        if (n.isHub) {
+        var isHubOnly = cl.status === 'hub', col = isHubOnly ? c.hub : colorOf(cl.status, c), hov = hover === cl;
+        if (cl.hub && !isHubOnly) {
           ctx.strokeStyle = c.hub; ctx.lineWidth = 1.6; ctx.beginPath();
-          ctx.moveTo(q[0], q[1] - 11); ctx.lineTo(q[0] + 11, q[1]); ctx.lineTo(q[0], q[1] + 11); ctx.lineTo(q[0] - 11, q[1]); ctx.closePath(); ctx.stroke();
+          ctx.moveTo(q[0], q[1] - 12); ctx.lineTo(q[0] + 12, q[1]); ctx.lineTo(q[0], q[1] + 12); ctx.lineTo(q[0] - 12, q[1]); ctx.closePath(); ctx.stroke();
         }
-        if (n.status === 'down' && anim) {
+        if (cl.status === 'down' && animOn) {
           var ph = ((now - t0) / 1400) % 1;
           ctx.strokeStyle = alpha(col, 0.6 * (1 - ph)); ctx.lineWidth = 2;
           ctx.beginPath(); ctx.arc(q[0], q[1], 5 + ph * 14, 0, 6.2832); ctx.stroke();
         }
-        ctx.fillStyle = alpha(col, 0.18); ctx.beginPath(); ctx.arc(q[0], q[1], isHub ? 10 : 8, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = alpha(col, 0.07); ctx.beginPath(); ctx.arc(q[0], q[1], 15, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = alpha(col, 0.16); ctx.beginPath(); ctx.arc(q[0], q[1], 8.5, 0, 6.2832); ctx.fill();
+        ctx.strokeStyle = alpha(col, 0.5); ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(q[0], q[1], 7, 0, 6.2832); ctx.stroke();
         ctx.fillStyle = col; ctx.beginPath();
-        if (isHub) { ctx.moveTo(q[0], q[1] - 6); ctx.lineTo(q[0] + 6, q[1]); ctx.lineTo(q[0], q[1] + 6); ctx.lineTo(q[0] - 6, q[1]); ctx.closePath(); }
-        else ctx.arc(q[0], q[1], hover === n ? 5.5 : 4.2, 0, 6.2832);
+        if (isHubOnly) { ctx.moveTo(q[0], q[1] - 6); ctx.lineTo(q[0] + 6, q[1]); ctx.lineTo(q[0], q[1] + 6); ctx.lineTo(q[0] - 6, q[1]); ctx.closePath(); }
+        else ctx.arc(q[0], q[1], hov ? 4.8 : 3.6, 0, 6.2832);
         ctx.fill();
-        ctx.strokeStyle = c.labelBg; ctx.lineWidth = 1.5; ctx.stroke();
-        if (showLabels || hover === n) {
-          var label = n.code || codeFor(n.name), tw = ctx.measureText(label).width;
-          var lx = q[0] + 9, ly = q[1] - 7;
-          ctx.fillStyle = c.labelBg; ctx.strokeStyle = alpha(col, 0.5); ctx.lineWidth = 1;
-          ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(lx, ly, tw + 8, 14, 3); else ctx.rect(lx, ly, tw + 8, 14); ctx.fill(); ctx.stroke();
+        if (showLabels || hov || cl.members.length > 1 || cl.hub) {
+          var label = (cl.lead.code || codeFor(cl.lead.name)) + (cl.members.length > 1 ? ' +' + (cl.members.length - 1) : ''), tw = ctx.measureText(label).width;
+          var lx = q[0] + 10, ly = q[1] - 8;
+          ctx.fillStyle = c.labelBg; ctx.strokeStyle = alpha(col, 0.55); ctx.lineWidth = 0.8;
+          ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(lx, ly, tw + 8, 14, 2); else ctx.rect(lx, ly, tw + 8, 14); ctx.fill(); ctx.stroke();
           ctx.fillStyle = c.label; ctx.fillText(label, lx + 4, ly + 10.5);
         }
       });
-      if ((anim || (!reduce && routes.length)) && !document.hidden) { clearTimeout(timer); timer = setTimeout(function () { raf = requestAnimationFrame(draw); }, 40); }
+      if (animOn && !document.hidden) { clearTimeout(timer); timer = setTimeout(function () { raf = requestAnimationFrame(draw); }, 40); }
     }
     function nodeAt(x, y) {
-      var best = null, bd = 14;
-      nodes.concat(hub && nodes.indexOf(hub) < 0 ? [hub] : []).forEach(function (n) { var q = proj(n.lon, n.lat), d = Math.hypot(q[0] - x, q[1] - y); if (d < bd) { bd = d; best = n; } });
+      var best = null, bd = 16;
+      clusters.forEach(function (cl) { var d = Math.hypot(cl.x - x, cl.y - y); if (d < bd) { bd = d; best = cl; } });
       return best;
+    }
+    function clusterTip(cl) {
+      if (cl.members.length === 1) return opts.tooltip ? opts.tooltip(cl.lead) : '';
+      var rows = cl.members.slice(0, 8).map(function (m) {
+        return '<div class="tip-row"><i class="dotst ' + (m === hub && !m.isHub ? 'hub' : m.status) + '"></i>' + String(m.name).replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }) + '</div>';
+      }).join('');
+      return '<b>' + cl.members.length + ' ' + (cl.threat ? 'threat origins' : 'sites') + '</b>' + (cl.down ? ' <span class="bad">\u00b7 ' + cl.down + ' down</span>' : '') + rows +
+        (cl.members.length > 8 ? '<div class="dim">+' + (cl.members.length - 8) + ' more</div>' : '') + '<div class="dim">Click to zoom in</div>';
     }
     function zoomAt(f, x, y) {
       var s0 = scale(), lon = V.cx + (x - W / 2) / s0, lat = V.cy - (y - H / 2) / s0;
@@ -265,8 +307,8 @@
       }
       var n = nodeAt(p[0], p[1]);
       if (n !== hover) { hover = n; cv.style.cursor = n ? 'pointer' : 'grab'; draw(); }
-      if (n && opts.tooltip) {
-        tip.innerHTML = opts.tooltip(n); tip.hidden = false;
+      if (n && (opts.tooltip || n.members.length > 1)) {
+        tip.innerHTML = clusterTip(n); tip.hidden = false;
         var tx = Math.min(p[0] + 14, W - tip.offsetWidth - 6), ty = p[1] + 14 + tip.offsetHeight > H ? p[1] - tip.offsetHeight - 10 : p[1] + 14;
         tip.style.left = Math.max(6, tx) + 'px'; tip.style.top = Math.max(6, ty) + 'px';
       } else tip.hidden = true;
@@ -275,7 +317,14 @@
       var p = ptrs[e.pointerId]; delete ptrs[e.pointerId];
       if (Object.keys(ptrs).length < 2) pinch = null;
       if (!Object.keys(ptrs).length) {
-        if (!moved && p && drag) { var n = nodeAt(p[0], p[1]); if (n && opts.onSelect) opts.onSelect(n); }
+        if (!moved && p && drag) {
+          var n = nodeAt(p[0], p[1]);
+          if (n && n.members.length > 1) {   // zoom into the group and centre it
+            var sc0 = scale(), lon = V.cx + (n.x - W / 2) / sc0, lat = V.cy - (n.y - H / 2) / sc0;
+            V.z *= 4; V.cx = lon; V.cy = lat; clamp(); dots = null; userMoved = true; tip.hidden = true; draw();
+          }
+          else if (n && opts.onSelect) opts.onSelect(n.lead);
+        }
         drag = null;
       }
     }
@@ -308,6 +357,7 @@
         if (!userMoved) fit(); else draw();
       },
       fit: fit, view: view, destroy: destroy,
+      setScope: function (sc) { scope = sc || 'auto'; fit(); },
       zoomBy: function (f) { zoomAt(f, W / 2, H / 2); },
       redraw: function () { dots = null; draw(); }
     };

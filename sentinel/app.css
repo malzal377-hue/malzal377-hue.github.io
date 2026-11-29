@@ -392,3 +392,8 @@ pre.code { margin: 10px 0 0; padding: 12px 14px; border: 1px solid var(--line2);
 .ev-ic.big { width: 46px; height: 46px; border-radius: 12px; }
 .ev-ic.big svg { width: 24px; height: 24px; }
 @media (max-width: 640px) { .pager { padding: 12px 14px; } .dlg-body dl > div { flex-direction: column; gap: 2px; } .dlg-body dd { text-align: left; } }
+
+/* map look closer to the prototype: soft glow + vignette, compact World/Region switch */
+.map-card .map-wrap { background-color: var(--map-bg); background-image: radial-gradient(ellipse at 45% 41%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 63%); }
+.map-card .map-wrap::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 40px 6px color-mix(in srgb, var(--map-bg) 70%, transparent); }
+.seg.sm button { padding: 4px 10px; font-size: 12.5px; }

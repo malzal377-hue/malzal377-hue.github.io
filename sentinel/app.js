@@ -757,7 +757,7 @@
     if (mapInst) { mapInst.destroy(); mapInst = null; }
     var sg = siteGroups();
     mapInst = SentinelMap.create(el, {
-      wheel: full, defaultView: CFG.mapView || 'world', label: 'Map of monitored sites', animate: S.settings.motion !== false,
+      wheel: full, defaultView: CFG.mapView || 'world', label: 'Map of monitored sites', animate: S.settings.motion !== false, scope: S.settings.mapScope || 'auto',
       tooltip: function (n) {
         if (n.hub) return '<b>' + esc(n.name) + '</b><div class="dim">Monitoring hub</div>';
         if (n.status === 'threat') return '<b>' + esc(n.name) + '</b><div class="dim">Threat origin · <span class="threat">' + n.threats.toLocaleString() + ' blocked</span></div>';
@@ -777,11 +777,24 @@
     return '<div class="card flush map-card' + (full ? ' full' : '') + '"><div class="card-head">' + ic('globe') + '<h2>' + (full ? 'Network activity' : 'Threat map') + '</h2><span class="spacer"></span><span class="live ' + ls.cls + '">' + ls.label + '</span></div>' +
       '<div class="map-wrap"><div class="map" id="mapEl"></div><div class="map-empty"' + (sg.sites.length ? ' hidden' : '') + '><b>No sites placed yet</b><span>Add <code>"site": "Kuala Lumpur"</code> (or any town, or <code>lat</code>/<code>lon</code>) to a monitor in <code>monitors.json</code>, or set a site on a browser monitor.</span></div></div>' +
       '<div class="card-foot"><span class="lg"><i class="dotst up"></i>Up</span><span class="lg"><i class="dotst slow"></i>Degraded</span><span class="lg"><i class="dotst down"></i>Down</span>' + (hubNode() ? '<span class="lg"><i class="dotst hub"></i>Hub</span>' : '') + (sg.routes.length ? '<span class="lg"><i class="dotst threat"></i>Threat origin</span>' : '') +
-      '<span class="spacer"></span>' + (full ? '<button class="icon-btn sq" id="mapOut" aria-label="Zoom out">' + ic('minus') + '</button><button class="icon-btn sq" id="mapIn" aria-label="Zoom in">' + ic('plus') + '</button><button class="icon-btn sq" id="mapFit" aria-label="Fit all sites">' + ic('target') + '</button>'
+      '<span class="spacer"></span>' + scopeSeg(sg) + (full ? '<button class="icon-btn sq" id="mapOut" aria-label="Zoom out">' + ic('minus') + '</button><button class="icon-btn sq" id="mapIn" aria-label="Zoom in">' + ic('plus') + '</button><button class="icon-btn sq" id="mapFit" aria-label="Fit all sites">' + ic('target') + '</button>'
         : '<a class="icon-btn sq" href="#/map" aria-label="Open full map">' + ic('expand') + '</a>') + '</div></div>';
+  }
+  function effScope(sg) { var sc = S.settings.mapScope || 'auto'; return sc === 'auto' ? (sg.routes.length || !sg.sites.length ? 'world' : 'region') : sc; }
+  function scopeSeg(sg) {
+    var e = effScope(sg);
+    return '<div class="seg sm" role="group" aria-label="Map area"><button data-scope="world" class="' + (e === 'world' ? 'on' : '') + '" aria-pressed="' + (e === 'world') + '">World</button>' +
+      '<button data-scope="region" class="' + (e === 'region' ? 'on' : '') + '" aria-pressed="' + (e === 'region') + '">Region</button></div>';
   }
   function bindMap(full) {
     mountMap($('#mapEl'), full);
+    app.querySelectorAll('[data-scope]').forEach(function (b) {
+      b.onclick = function () {
+        S.settings.mapScope = b.getAttribute('data-scope'); save();
+        if (mapInst) mapInst.setScope(S.settings.mapScope);
+        app.querySelectorAll('[data-scope]').forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+      };
+    });
     if (full) { $('#mapIn').onclick = function () { mapInst.zoomBy(1.6); }; $('#mapOut').onclick = function () { mapInst.zoomBy(1 / 1.6); }; $('#mapFit').onclick = function () { mapInst.fit(); }; }
   }
 
@@ -1678,6 +1691,9 @@
       var ov = app.querySelector('.map-empty'); if (ov) ov.hidden = sg.sites.length > 0;
     } else if (mapInst && !$('#mapEl')) { mapInst.destroy(); mapInst = null; }
     if (binders[r]) binders[r](keep);
+    if (keep) app.querySelectorAll('[data-scope]').forEach(function (b) {
+      b.onclick = function () { S.settings.mapScope = b.getAttribute('data-scope'); save(); if (mapInst) mapInst.setScope(S.settings.mapScope); render(true); };
+    });
     refreshChrome();
     if (r !== lastRoute) { window.scrollTo(0, 0); lastRoute = r; document.body.classList.remove('nav-open'); $('#bellPanel').hidden = true; app.focus({ preventScroll: true }); }
     else window.scrollTo(0, scrollY);
