@@ -143,3 +143,25 @@ GT.more(4, 'ek', {
 2: [{d: 'table', cap: 'Faktor penawaran', h: ['Faktor', 'Kesan jika meningkat'], r: [['Kos pengeluaran', 'S ke kiri'], ['Teknologi', 'S ke kanan'], ['Bilangan pengeluar', 'S ke kanan'], ['Cukai', 'S ke kiri'], ['Subsidi', 'S ke kanan']]}],
 5: [{d: 'bar', cap: 'Bilangan firma mengikut struktur pasaran (ilustrasi)', unit: '', data: [['Persaingan sempurna', 1000], ['Persaingan bermonopoli', 200], ['Oligopoli', 5], ['Monopoli', 1]]}]
 });
+// Soalan pengiraan SPM (dijana & disemak)
+GT.more(4, 'ek', {q: {"3":[["Qd = 46 − 2P dan Qs = 28 + 1P. Harga keseimbangan ialah",["RM6","RM34","RM7","RM25"],"Qd = Qs.",1],
+  ["Qd = 38 − 2P dan Qs = 10 + 2P. Harga keseimbangan ialah",["RM7","RM24","RM8","RM12"],"Qd = Qs.",1],
+  ["Qd = 35 − 2P dan Qs = 20 + 3P. Harga keseimbangan ialah",["RM3","RM29","RM4","RM11"],"Qd = Qs.",1],
+  ["Qd = 93 − 4P dan Qs = 21 + 4P. Harga keseimbangan ialah",["RM9","RM57","RM10","RM14"],"Qd = Qs.",1],
+  ["Qd = 35 − 2P dan Qs = 26 + 1P. Harga keseimbangan ialah",["RM3","RM29","RM4","RM20"],"Qd = Qs.",1],
+  ["Qd = 30 − 2P dan Qs = 5 + 3P. Harga keseimbangan ialah",["RM5","RM20","RM6","RM7"],"Qd = Qs.",1]],"4":[["Kos tetap RM400 dan kos berubah RM1 900 bagi 50 unit. Kos purata ialah",["RM46","RM38","RM8","RM2 300"],"KPP = (KT + KB) ÷ Q."],
+  ["Kos tetap RM600 dan kos berubah RM1 100 bagi 50 unit. Kos purata ialah",["RM34","RM22","RM12","RM1 700"],"KPP = (KT + KB) ÷ Q."],
+  ["Kos tetap RM1 000 dan kos berubah RM2 000 bagi 20 unit. Kos purata ialah",["RM150","RM100","RM50","RM3 000"],"KPP = (KT + KB) ÷ Q."],
+  ["Kos tetap RM700 dan kos berubah RM1 600 bagi 10 unit. Kos purata ialah",["RM230","RM160","RM70","RM2 300"],"KPP = (KT + KB) ÷ Q."],
+  ["Kos tetap RM400 dan kos berubah RM900 bagi 10 unit. Kos purata ialah",["RM130","RM90","RM40","RM1 300"],"KPP = (KT + KB) ÷ Q."],
+  ["Kos tetap RM800 dan kos berubah RM1 400 bagi 25 unit. Kos purata ialah",["RM88","RM56","RM32","RM2 200"],"KPP = (KT + KB) ÷ Q."]],"6":[["Harga naik 25% dan kuantiti diminta turun 25%. Keanjalan harga permintaan ialah",["1","6.25","0","2"],"Ed = %ΔQd ÷ %ΔP."],
+  ["Harga naik 10% dan kuantiti diminta turun 50%. Keanjalan harga permintaan ialah",["5","0.2","40","6"],"Ed = %ΔQd ÷ %ΔP."],
+  ["Harga naik 20% dan kuantiti diminta turun 25%. Keanjalan harga permintaan ialah",["1.25","0.8","5","2.25"],"Ed = %ΔQd ÷ %ΔP."],
+  ["Harga naik 25% dan kuantiti diminta turun 40%. Keanjalan harga permintaan ialah",["1.6","0.63","10","15"],"Ed = %ΔQd ÷ %ΔP."],
+  ["Harga naik 5% dan kuantiti diminta turun 50%. Keanjalan harga permintaan ialah",["10","0.1","2.5","45"],"Ed = %ΔQd ÷ %ΔP."],
+  ["Harga naik 10% dan kuantiti diminta turun 10%. Keanjalan harga permintaan ialah",["1","0","2","3"],"Ed = %ΔQd ÷ %ΔP."],
+  ["Harga naik 25% dan kuantiti diminta turun 10%. Keanjalan harga permintaan ialah",["0.4","2.5","−15","1.4"],"Ed = %ΔQd ÷ %ΔP."],
+  ["Harga naik 50% dan kuantiti diminta turun 25%. Keanjalan harga permintaan ialah",["0.5","2","12.5","−25"],"Ed = %ΔQd ÷ %ΔP."]],"7":[["Upah nominal naik 5% manakala inflasi 2%. Upah benar berubah lebih kurang",["+3%","7%","5%","−3%"],"Upah benar ≈ % upah − % inflasi.",1],
+  ["Upah nominal naik 4% manakala inflasi 5%. Upah benar berubah lebih kurang",["−1%","9%","4%","+1%"],"Upah benar ≈ % upah − % inflasi.",1],
+  ["Upah nominal naik 3% manakala inflasi 2%. Upah benar berubah lebih kurang",["+1%","5%","3%","−1%"],"Upah benar ≈ % upah − % inflasi.",1],
+  ["Upah nominal naik 6% manakala inflasi 7%. Upah benar berubah lebih kurang",["−1%","13%","6%","+1%"],"Upah benar ≈ % upah − % inflasi.",1]]}});

@@ -83,7 +83,7 @@ add: [
     'Talian bantuan: Talian Kasih 15999 untuk melaporkan penderaan.',
     '💡 Setiap hak datang bersama tanggungjawab.'
   ], [
-    ['Akta yang melindungi kanak-kanak di Malaysia ialah', ['Akta Kanak-kanak 2001', 'Akta Jalan Raya', 'Akta Pendidikan Tinggi', 'Akta Hak Cipta'], ''],
+    ['Hak kanak-kanak di bawah umur 18 tahun dilindungi secara khusus oleh', ['Akta Kanak-kanak 2001', 'Akta Jalan Raya', 'Akta Pendidikan Tinggi', 'Akta Hak Cipta'], ''],
     ['Hak untuk mendapat pendidikan termasuk hak', ['perkembangan', 'penyertaan', 'perlindungan', 'politik'], ''],
     ['Talian untuk melaporkan penderaan kanak-kanak ialah', ['Talian Kasih 15999', '999 sahaja untuk bomba', '1300 bank', '103 maklumat'], ''],
     ['Tanggungjawab yang seiring hak bersuara ialah', ['menghormati pendapat orang lain', 'memaksa orang bersetuju', 'menjerit', 'tidak bercakap'], ''],

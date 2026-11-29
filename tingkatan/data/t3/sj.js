@@ -129,7 +129,7 @@ GT.more(3, 'sj', {add: [
     {d: 'flow', cap: 'Kesan ekonomi kolonial', items: ['Permintaan dunia (tin, tayar)', 'Kemasukan buruh Cina & India', 'Pembinaan jalan kereta api', 'Bandar baharu (Ipoh, KL)', 'Ekonomi dualisme']},
     '💡 Jalan kereta api pertama (1885): Taiping – Port Weld untuk mengangkut bijih timah.'
   ], [
-    ['Jalan kereta api pertama di Tanah Melayu menghubungkan', ['Taiping dan Port Weld', 'KL dan Johor', 'Ipoh dan Penang', 'Melaka dan Seremban'], ''],
+    ['Landasan kereta api yang dibina pada 1885 untuk mengangkut bijih timah menghubungkan', ['Taiping dan Port Weld', 'KL dan Johor', 'Ipoh dan Penang', 'Melaka dan Seremban'], ''],
     ['Teknik torehan getah diperkenalkan oleh', ['H.N. Ridley', 'Francis Light', 'Stamford Raffles', 'J.W.W. Birch'], ''],
     ['Kapal korek diperkenalkan pada tahun', ['1912', '1800', '1957', '1874'], ''],
     ['Buruh lombong bijih timah kebanyakannya dari', ['China', 'India', 'Jawa', 'Eropah'], ''],

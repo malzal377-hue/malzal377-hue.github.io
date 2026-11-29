@@ -88,7 +88,7 @@ GT.more(5, 'psv', {add: [
   ], [
     ['Karya 3D berskala besar yang mengubah ruang dipanggil', ['seni instalasi', 'lukisan pensel', 'cetakan', 'fotografi'], ''],
     ['Mural ialah', ['catan pada dinding', 'arca kecil', 'logo', 'tembikar'], ''],
-    ['Mural terkenal di George Town dihasilkan oleh', ['Ernest Zacharevic', 'Latiff Mohidin', 'Datuk Lat', 'Syed Ahmad Jamal'], ''],
+    ['Siri mural "Anak-anak Berbasikal" di George Town (2012) dihasilkan oleh', ['Ernest Zacharevic', 'Latiff Mohidin', 'Datuk Lat', 'Syed Ahmad Jamal'], ''],
     ['Tugu Negara ialah contoh', ['arca awam', 'mural', 'instalasi digital', 'batik'], ''],
     ['Kaedah memindahkan lakaran kecil ke dinding besar ialah', ['kaedah grid', 'kaedah resis', 'kaedah capan', 'kaedah canting'], ''],
     ['Salutan pelindung pada mural berfungsi', ['melindungi daripada cuaca', 'menambah warna', 'memadam lakaran', 'menghilangkan dinding'], ''],

@@ -24,13 +24,15 @@ for (let f = 1; f <= 5; f++) {
         if (!got) return bad(`t${f}/${n}: GT.more sebelum GT.add`);
         for (const k of Object.keys(x)) {
           if (k === 'add') x.add.forEach(c => got.chs.push(c));
+          else if (k === 'q') Object.keys(x.q).forEach(i => { if (!got.chs[+i]) bad(`t${f}/${n}: GT.more q bab ${i} tiada`); else got.chs[+i][2] = (got.chs[+i][2] || []).concat(x.q[i]); });
           else if (!got.chs[+k]) bad(`t${f}/${n}: GT.more bab ${k} tiada`);
           else got.chs[+k][1] = got.chs[+k][1].concat(x[k]);
         }
       } }); } catch (e) { bad(`t${f}/${n}: ${e.message}`); continue; }
     const sid = n.replace(/\.js$/, '');
     if (!got || got.ff !== f || got.sid !== sid) { bad(`t${f}/${n}: GT.add mesti (${f}, '${sid}', ...)`); continue; }
-    let q = 0, k = 0;
+    let q = 0, k = 0; const seenQ = new Set();
+    got.chs.forEach(c => (c[2] || []).forEach(x => { const key = x[0] + '|' + x[1][0]; if (seenQ.has(key)) bad(`t${f}/${sid}: soalan berulang: ${x[0]}`); seenQ.add(key); }));
     got.chs.forEach(c => c[1].forEach(nt => { if (typeof nt === 'object') nviz++; }));
     got.chs.forEach((c, i) => {
       if (typeof c[0] !== 'string' || !Array.isArray(c[1]) || c[1].length < 4) bad(`t${f}/${sid} bab ${i + 1}: nota kurang`);

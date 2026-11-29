@@ -59,6 +59,7 @@
       var chs = DATA[f] && DATA[f][sid]; if (!chs) return;
       Object.keys(x).forEach(function (k) {
         if (k === 'add') x.add.forEach(function (c) { chs.push(c); });
+        else if (k === 'q') Object.keys(x.q).forEach(function (i) { if (chs[+i]) chs[+i][2] = (chs[+i][2] || []).concat(x.q[i]); });
         else if (chs[+k]) chs[+k][1] = chs[+k][1].concat(x[k]);
       });
     },
