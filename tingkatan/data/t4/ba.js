@@ -105,3 +105,30 @@ GT.more(4, 'ba', {
 2: ['## Rajah & data', {d: 'flow', cap: 'Strategi kefahaman', items: ['Baca soalan', 'Kenal pasti kata kunci', 'Cari dalam teks', 'Jawab dengan ayat lengkap']}, {d: 'table', cap: 'Kata tanya', h: ['Arab', 'Maksud'], r: [['مَنْ', 'siapa'], ['مَاذَا', 'apa (kata kerja)'], ['أَيْنَ', 'di mana'], ['مَتَى', 'bila'], ['لِمَاذَا', 'mengapa'], ['كَيْفَ', 'bagaimana'], ['كَمْ', 'berapa']]}, 'Jawapan mesti mengikut i\'rab yang betul.'],
 3: ['## Rajah & data', {d: 'flow', cap: 'Struktur karangan', items: ['Muqaddimah (pendahuluan)', 'Isi (3 perenggan)', 'Khatimah (penutup)']}, {d: 'table', cap: 'Penanda wacana', h: ['Arab', 'Maksud'], r: [['أَوَّلًا', 'pertama'], ['ثُمَّ', 'kemudian'], ['بِالْإِضَافَةِ إِلَى ذَلِكَ', 'selain itu'], ['وَأَخِيرًا', 'akhirnya']]}, 'Perbualan: gunakan salam, soalan, jawapan dan penutup yang sopan.']
 });
+// Soalan tambahan SPM
+GT.more(4, 'ba', {q: {
+0: [['Mubtada\' dalam jumlah ismiyyah berbaris', ['marfu\'', 'mansub', 'majrur', 'majzum'], ''],
+  ['Khabar bagi الْبَيْتُ ... ialah', ['كَبِيرٌ', 'كَبِيرًا', 'كَبِيرٍ', 'الْكَبِيرَ'], 'Khabar marfu\'.'],
+  ['Ayat "Guru itu rajin" ialah', ['الْمُعَلِّمُ مُجْتَهِدٌ', 'الْمُعَلِّمَ مُجْتَهِدًا', 'مُعَلِّمٌ الْمُجْتَهِدُ', 'الْمُعَلِّمُ مُجْتَهِدَةٌ'], ''],
+  ['Khabar muannath bagi الطَّالِبَةُ ... (rajin) ialah', ['مُجْتَهِدَةٌ', 'مُجْتَهِدٌ', 'مُجْتَهِدُونَ', 'مُجْتَهِدَاتٌ'], '', 1]],
+1: [['Fa\'il dalam jumlah fi\'liyyah berbaris', ['marfu\'', 'mansub', 'majrur', 'sukun'], ''],
+  ['Maf\'ul bih berbaris', ['mansub', 'marfu\'', 'majrur', 'majzum'], ''],
+  ['"Fatimah membaca buku" ialah', ['قَرَأَتْ فَاطِمَةُ الْكِتَابَ', 'قَرَأَ فَاطِمَةُ الْكِتَابُ', 'قَرَأَتْ فَاطِمَةَ الْكِتَابُ', 'قَرَأْتُ فَاطِمَةُ الْكِتَابَ'], ''],
+  ['Dalam ayat كَتَبَ الطَّالِبُ الدَّرْسَ, perkataan الدَّرْسَ ialah', ['maf\'ul bih', 'fa\'il', 'fi\'il', 'khabar'], '', 1]],
+2: [['لِمَاذَا bermaksud', ['mengapa', 'bila', 'di mana', 'siapa'], ''],
+  ['مَتَى bermaksud', ['bila', 'berapa', 'bagaimana', 'apa'], ''],
+  ['كَيْفَ bermaksud', ['bagaimana', 'mengapa', 'siapa', 'di mana'], ''],
+  ['Jawapan sesuai bagi أَيْنَ الْكِتَابُ؟ ialah', ['الْكِتَابُ عَلَى الْمَكْتَبِ', 'الْكِتَابُ جَدِيدٌ', 'نَعَمْ', 'السَّاعَةُ الثَّانِيَةُ'], '', 1]],
+3: [['Muqaddimah bermaksud', ['pendahuluan', 'penutup', 'isi', 'tajuk'], ''],
+  ['Khatimah bermaksud', ['penutup', 'pendahuluan', 'isi', 'tajuk'], ''],
+  ['أَوَّلًا bermaksud', ['pertama', 'akhirnya', 'kemudian', 'selain itu'], ''],
+  ['Penanda wacana untuk menambah isi ialah', ['بِالْإِضَافَةِ إِلَى ذَلِكَ', 'وَأَخِيرًا', 'أَوَّلًا', 'لِأَنَّ'], '', 1]],
+4: [['عَلَى bermaksud', ['di atas', 'di bawah', 'di dalam', 'ke'], ''],
+  ['تَحْتَ bermaksud', ['di bawah', 'di atas', 'di hadapan', 'di belakang'], ''],
+  ['أَمَامَ bermaksud', ['di hadapan', 'di belakang', 'di antara', 'di sebelah'], ''],
+  ['Ayat "Pena di dalam beg" ialah', ['الْقَلَمُ فِي الْحَقِيبَةِ', 'الْقَلَمُ فِي الْحَقِيبَةُ', 'الْقَلَمَ فِي الْحَقِيبَةَ', 'فِي الْقَلَمُ الْحَقِيبَةِ'], '', 1]],
+5: [['Mudaf ilaih berbaris', ['majrur', 'marfu\'', 'mansub', 'majzum'], ''],
+  ['"Pintu kelas" ialah', ['بَابُ الْفَصْلِ', 'الْبَابُ الْفَصْلُ', 'بَابٌ الْفَصْلِ', 'بَابَ فَصْلٌ'], ''],
+  ['Na\'at mengikut man\'ut dari segi', ['i\'rab, jantina, bilangan dan ma\'rifah/nakirah', 'warna sahaja', 'panjang sahaja', 'tiada'], ''],
+  ['"Rumah besar itu" ialah', ['الْبَيْتُ الْكَبِيرُ', 'بَيْتُ الْكَبِيرِ', 'الْبَيْتُ كَبِيرٌ', 'بَيْتٌ الْكَبِيرُ'], 'Na\'at ma\'rifah mengikut man\'ut.', 1]]
+}});

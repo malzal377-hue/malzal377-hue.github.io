@@ -102,3 +102,28 @@ GT.more(5, 'kmk', {
 2: [{d: 'icons', cap: 'Prosa tradisional', items: [['📜', 'Hikayat'], ['😂', 'Cerita jenaka'], ['🦌', 'Cerita binatang'], ['🏛️', 'Sejarah']]}],
 3: ['## Rajah & data', {d: 'flow', cap: 'Proses penulisan kreatif', items: ['Idea', 'Rangka', 'Draf', 'Semak', 'Suntingan akhir']}, {d: 'table', cap: 'Unsur cerpen baik', h: ['Unsur', 'Panduan'], r: [['Watak', '2–4 watak utama'], ['Konflik', 'jelas & menarik'], ['Latar', 'terperinci'], ['Pengakhiran', 'bermakna']]}, 'Tunjukkan, jangan beritahu: gambarkan tindakan dan perasaan watak.']
 });
+// Soalan tambahan SPM
+GT.more(5, 'kmk', {q: {
+0: [['Nada sajak yang sedih dipanggil', ['melankolik', 'romantik', 'patriotik', 'sinis'], ''],
+  ['Gaya bahasa pengulangan kata di awal baris ialah', ['anafora', 'epifora', 'simile', 'metafora'], ''],
+  ['Persoalan dalam sajak ialah', ['isu-isu sampingan yang dibangkitkan', 'nama penyair', 'tajuk', 'bilangan rangkap'], ''],
+  ['Baris "Bangunlah wahai pemuda bangsa" mempunyai nada', ['patriotik/menyeru', 'romantik', 'sedih', 'jenaka'], '', 1]],
+1: [['Konflik dalaman berlaku apabila', ['watak bergelut dengan perasaan atau fikirannya sendiri', 'dua watak bergaduh', 'watak melawan alam', 'tiada konflik'], ''],
+  ['Peleraian dalam plot bermaksud', ['penyelesaian konflik', 'permulaan cerita', 'kemuncak', 'pengenalan watak'], ''],
+  ['Latar tempat dalam cerpen merujuk kepada', ['lokasi berlakunya peristiwa', 'waktu peristiwa', 'masyarakat', 'nama pengarang'], ''],
+  ['Pengakhiran terbuka dalam cerpen bertujuan', ['memberi ruang pembaca membuat tafsiran sendiri', 'menamatkan semua konflik', 'mengelirukan', 'tiada tujuan'], '', 1]],
+2: [['Sulalatus Salatin dikarang oleh', ['Tun Sri Lanang', 'Raja Ali Haji', 'Hamzah Fansuri', 'Abdullah Munsyi'], ''],
+  ['Ciri prosa tradisional ialah', ['menggunakan bahasa klasik dan unsur mitos', 'bahasa moden', 'latar bandar moden', 'nama pengarang sentiasa diketahui'], ''],
+  ['Perkataan "hatta" dalam prosa klasik bermaksud', ['kemudian', 'oleh itu', 'akhirnya', 'pada mulanya'], ''],
+  ['Unsur mitos dalam hikayat bertujuan', ['meninggikan martabat raja dan keturunan', 'menceritakan fakta saintifik', 'menghiburkan kanak-kanak sahaja', 'tiada tujuan'], '', 1]],
+3: [['Penulisan kreatif bermula dengan', ['idea', 'suntingan akhir', 'penerbitan', 'jualan'], ''],
+  ['Teknik "tunjukkan, jangan beritahu" bermaksud', ['menggambarkan tindakan dan perasaan watak', 'menyatakan terus perasaan', 'menggunakan statistik', 'menulis ringkasan'], ''],
+  ['Langkah menyemak draf penulisan dipanggil', ['suntingan', 'penerbitan', 'jualan', 'rangka'], ''],
+  ['Pembukaan cerpen paling menarik dimulakan dengan', ['aksi atau dialog yang mendebarkan', 'biodata pengarang', 'kesimpulan', 'senarai watak'], '', 1]],
+4: [['Pendekatan feminisme mengkaji', ['kedudukan dan peranan wanita dalam karya', 'ekonomi negara', 'struktur ayat', 'biografi penulis'], ''],
+  ['Pendekatan moral menilai karya berdasarkan', ['nilai dan pengajaran', 'jumlah halaman', 'harga buku', 'reka bentuk kulit'], ''],
+  ['Esei kritikan yang baik mesti mengandungi', ['hujah disokong bukti petikan teks', 'pendapat tanpa bukti', 'ringkasan cerita sahaja', 'biodata panjang'], '', 1]],
+5: [['Arahan pentas dalam skrip drama ditulis dalam', ['kurungan', 'huruf besar sahaja', 'nota kaki', 'tajuk'], ''],
+  ['Bangsawan popular pada sekitar tahun', ['1920-an', '1500-an', '2010-an', '1800-an awal'], ''],
+  ['Pencahayaan malap dan muzik perlahan sesuai untuk babak', ['sedih', 'pesta', 'jenaka', 'perlawanan'], '', 1]]
+}});

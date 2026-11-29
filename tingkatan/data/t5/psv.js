@@ -104,3 +104,26 @@ GT.more(5, 'psv', {
 2: [{d: 'flow', cap: 'Isi folio', items: ['Tema', 'Kajian', 'Lakaran', 'Eksperimen', 'Karya akhir', 'Penulisan']}],
 3: [{d: 'table', cap: 'Kritikan lanjutan', h: ['Pendekatan', 'Fokus'], r: [['Formalistik', 'unsur & prinsip'], ['Kontekstual', 'sejarah & budaya'], ['Ekspresif', 'emosi pelukis']]}]
 });
+// Soalan tambahan SPM
+GT.more(5, 'psv', {q: {
+0: [['Pelukis Malaysia terkenal dengan siri "Pago-Pago" ialah', ['Latiff Mohidin', 'Syed Ahmad Jamal', 'Ibrahim Hussein', 'Datuk Lat'], ''],
+  ['Balai Seni Negara ditubuhkan pada tahun', ['1958', '1990', '1975', '2005'], ''],
+  ['Ibrahim Hussein terkenal dengan teknik', ['printage', 'batik', 'arca kayu', 'fotografi'], ''],
+  ['Seni kontemporari Malaysia sering mengangkat tema', ['identiti, budaya dan isu sosial', 'tiada tema', 'seni Barat sahaja', 'iklan komersial sahaja'], '', 1]],
+1: [['Reka bentuk industri menggabungkan', ['fungsi, estetik dan ergonomik', 'harga sahaja', 'warna sahaja', 'cukai'], ''],
+  ['Perisian reka bentuk 3D ialah', ['Blender', 'Excel', 'Word', 'Chrome'], ''],
+  ['Perisian untuk reka bentuk antara muka aplikasi ialah', ['Figma', 'Notepad', 'Calculator', 'Paint 3D sahaja'], ''],
+  ['Prototaip dibina sebelum pengeluaran besar-besaran untuk', ['menguji fungsi dan mendapatkan maklum balas', 'menambah kos tanpa sebab', 'menggantikan kajian', 'tiada tujuan'], '', 1]],
+2: [['Folio seni memerlukan', ['kajian, lakaran, eksperimen dan karya akhir', 'karya akhir sahaja', 'gambar dari Internet', 'tiada penulisan'], ''],
+  ['Lakaran kecil (thumbnail) digunakan untuk', ['menjana dan membandingkan idea dengan cepat', 'karya akhir', 'pameran', 'jualan'], ''],
+  ['Pernyataan artis dalam folio menerangkan', ['idea dan makna karya', 'harga karya', 'alamat pelukis', 'senarai bahan sahaja'], '', 1]],
+3: [['Pendekatan kritikan kontekstual mengkaji', ['sejarah dan budaya di sebalik karya', 'garisan sahaja', 'harga karya', 'saiz kanvas'], ''],
+  ['Pendekatan formalistik mengkaji', ['unsur dan prinsip seni', 'biografi pelukis', 'pasaran seni', 'politik'], ''],
+  ['Kritikan yang baik mesti', ['disokong bukti visual daripada karya', 'berdasarkan emosi semata-mata', 'tanpa melihat karya', 'mengejek pelukis'], '', 1]],
+4: [['UX menumpukan kepada', ['pengalaman dan kebolehgunaan pengguna', 'warna sahaja', 'logo', 'harga'], ''],
+  ['Wireframe ialah', ['lakaran susun atur skrin', 'kod akhir', 'logo', 'iklan'], ''],
+  ['Hukum Fitts menyatakan butang yang', ['besar dan dekat lebih mudah ditekan', 'kecil lebih mudah ditekan', 'jauh lebih mudah', 'tiada kaitan'], ''],
+  ['Ujian kebolehgunaan dijalankan dengan', ['memerhati pengguna sebenar menggunakan produk', 'pereka menguji sendiri sahaja', 'tidak perlu pengguna', 'membaca manual sahaja'], '', 1]],
+5: [['Seni instalasi melibatkan', ['ruang dan pengalaman penonton', 'kanvas kecil sahaja', 'pensel sahaja', 'tiada penonton'], ''],
+  ['Seni awam memberi manfaat kepada bandar kerana', ['membina identiti dan menarik pelancong', 'menambah pencemaran', 'menutup jalan', 'tiada manfaat'], '', 1]]
+}});

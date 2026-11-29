@@ -104,3 +104,28 @@ GT.more(5, 'ba', {
 2: ['## Rajah & data', {d: 'flow', cap: 'Strategi bacaan lanjutan', items: ['Kenal pasti tajuk', 'Cari kata kunci', 'Fahami struktur ayat', 'Teka makna dari konteks', 'Jawab']}, {d: 'table', cap: 'Kata penghubung', h: ['Arab', 'Maksud'], r: [['لَكِنَّ', 'tetapi'], ['لِأَنَّ', 'kerana'], ['حَتَّى', 'sehingga'], ['عِنْدَمَا', 'apabila']]}, 'Kenal pasti fi\'il dan fa\'il dahulu untuk memahami ayat panjang.'],
 3: ['## Rajah & data', {d: 'table', cap: 'Panduan terjemahan', h: ['Arab', 'Terjemahan harfiah', 'Terjemahan baik'], r: [['ذَهَبَ أَحْمَدُ إِلَى الْمَدْرَسَةِ', 'Pergi Ahmad ke sekolah', 'Ahmad pergi ke sekolah'], ['كِتَابُ الطَّالِبِ جَدِيدٌ', 'Buku pelajar baharu', 'Buku pelajar itu baharu']]}, {d: 'flow', cap: 'Langkah terjemahan', items: ['Faham maksud keseluruhan', 'Susun mengikut tatabahasa Melayu', 'Pilih perkataan tepat', 'Baca semula']}, 'Terjemahan yang baik mengekalkan makna, bukan susunan perkataan.']
 });
+// Soalan tambahan SPM
+GT.more(5, 'ba', {q: {
+0: [['Bilangan 3–10 bagi ma\'dud muzakkar ditulis dalam bentuk', ['muannath', 'muzakkar', 'jamak', 'mufrad'], ''],
+  ['"Empat pelajar (lelaki)" ialah', ['أَرْبَعَةُ طُلَّابٍ', 'أَرْبَعُ طُلَّابٍ', 'أَرْبَعَةُ طَالِبٍ', 'أَرْبَعُ طَالِبَاتٌ'], ''],
+  ['Ma\'dud bagi bilangan 3–10 berbentuk', ['jamak dan majrur', 'mufrad dan mansub', 'mufrad dan marfu\'', 'muthanna'], ''],
+  ['"Tujuh hari" ialah', ['سَبْعَةُ أَيَّامٍ', 'سَبْعُ أَيَّامٍ', 'سَبْعَةُ يَوْمٍ', 'سَبْعَ يَوْمًا'], 'يَوْمٌ muzakkar → bilangan muannath.', 1]],
+1: [['Masdar bagi دَرَسَ ialah', ['دِرَاسَةٌ', 'دَارِسٌ', 'مَدْرَسَةٌ', 'دُرُوسٌ'], ''],
+  ['Wazan أَفْعَلَ mempunyai masdar', ['إِفْعَالٌ', 'تَفْعِيلٌ', 'مُفَاعَلَةٌ', 'تَفَاعُلٌ'], ''],
+  ['Masdar bagi اِسْتَخْدَمَ ialah', ['اِسْتِخْدَامٌ', 'تَخْدِيمٌ', 'خِدْمَةٌ', 'مُخَادَمَةٌ'], ''],
+  ['Fi\'il mazid bermaksud kata kerja yang', ['mempunyai huruf tambahan pada kata dasar', 'tiga huruf asal sahaja', 'tidak boleh ditasrif', 'kata nama'], '', 1]],
+2: [['حَتَّى bermaksud', ['sehingga', 'tetapi', 'kerana', 'apabila'], ''],
+  ['عِنْدَمَا bermaksud', ['apabila', 'kerana', 'tetapi', 'atau'], ''],
+  ['لَكِنَّ bermaksud', ['tetapi', 'dan', 'kerana', 'sehingga'], ''],
+  ['Strategi memahami ayat Arab panjang ialah', ['kenal pasti fi\'il, fa\'il dan maf\'ul dahulu', 'membaca dari belakang', 'meneka semua perkataan', 'mengabaikan baris'], '', 1]],
+3: [['Terjemahan yang baik mengekalkan', ['makna asal', 'susunan perkataan Arab', 'bilangan perkataan', 'baris sahaja'], ''],
+  ['كِتَابُ الطَّالِبِ جَدِيدٌ diterjemahkan sebagai', ['Buku pelajar itu baharu', 'Pelajar buku baharu', 'Buku baharu pelajar', 'Baharu pelajar buku'], ''],
+  ['ذَهَبَ أَحْمَدُ إِلَى السُّوقِ diterjemahkan sebagai', ['Ahmad pergi ke pasar', 'Pergi pasar Ahmad', 'Pasar pergi Ahmad', 'Ahmad pasar pergi'], '', 1]],
+4: [['الْبَرِيدُ الْإِلِكْتُرُونِيُّ bermaksud', ['e-mel', 'laman web', 'telefon pintar', 'akhbar'], ''],
+  ['وَسَائِلُ التَّوَاصُلِ الْاِجْتِمَاعِيِّ bermaksud', ['media sosial', 'pengangkutan awam', 'alat tulis', 'perpustakaan'], ''],
+  ['"Saya menggunakan Internet untuk belajar" ialah', ['أَسْتَخْدِمُ الْإِنْتَرْنِتَ لِلدِّرَاسَةِ', 'أَسْتَخْدِمُ الْإِنْتَرْنِتُ لِلدِّرَاسَةُ', 'يَسْتَخْدِمُ الدِّرَاسَةَ الْإِنْتَرْنِتَ', 'الْإِنْتَرْنِتُ دِرَاسَةٌ'], '', 1]],
+5: [['عَزِيزَتِي digunakan untuk menulis kepada', ['kawan perempuan', 'kawan lelaki', 'guru lelaki', 'syarikat'], ''],
+  ['Penutup surat tidak rasmi ialah', ['وَالسَّلَامُ', 'بِسْمِ اللهِ', 'أَهْلًا وَسَهْلًا', 'صَبَاحُ الْخَيْرِ'], ''],
+  ['إِلَى اللِّقَاءِ bermaksud', ['jumpa lagi', 'selamat pagi', 'terima kasih', 'maaf'], ''],
+  ['Ali menulis kepada guru lelakinya. Panggilan yang sesuai ialah', ['أُسْتَاذِي الْفَاضِلُ', 'عَزِيزَتِي', 'صَدِيقِي', 'أُمِّي'], '', 1]]
+}});
