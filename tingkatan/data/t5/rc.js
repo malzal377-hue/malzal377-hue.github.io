@@ -107,3 +107,27 @@ GT.more(5, 'rc', {
 2: [{d: 'table', cap: 'Ujian produk', h: ['Ujian', 'Tujuan'], r: [['Fungsi', 'berfungsi?'], ['Ketahanan', 'tahan lama?'], ['Keselamatan', 'selamat?'], ['Pengguna', 'mudah guna?']]}],
 3: [{d: 'icons', cap: 'Sokongan pengkomersialan', items: [['🏛️', 'MyIPO'], ['💰', 'MTDC'], ['🚀', 'Cradle'], ['🏆', 'Pertandingan inovasi']]}]
 });
+// Soalan tambahan SPM
+GT.more(5, 'rc', {q: {
+0: [['Peringkat pertama pemikiran reka bentuk ialah', ['empati', 'prototaip', 'ujian', 'takrif'], ''],
+  ['Persona pengguna ialah', ['gambaran watak pengguna sasaran', 'logo syarikat', 'harga produk', 'nama pereka'], ''],
+  ['Pemikiran reka bentuk bersifat', ['berulang (iteratif)', 'sekali sahaja', 'tidak berstruktur', 'tanpa pengguna'], ''],
+  ['Mengapakah empati penting dalam reka cipta?', ['membantu memahami keperluan sebenar pengguna', 'untuk menaikkan harga', 'tidak penting', 'menggantikan ujian'], '', 1]],
+1: [['Komponen yang bertindak sebagai otak sistem pintar ialah', ['mikropengawal', 'bateri', 'wayar', 'sensor'], ''],
+  ['Sensor PIR mengesan', ['pergerakan', 'suhu', 'cahaya', 'kelembapan'], ''],
+  ['Sistem gelung tertutup mempunyai', ['suap balik', 'tiada sensor', 'tiada output', 'tiada input'], ''],
+  ['Penyiram automatik yang menyiram walaupun hujan perlu ditambah', ['sensor kelembapan tanah atau hujan', 'lampu', 'motor lebih besar', 'warna baharu'], '', 1]],
+2: [['Ujian ketahanan menentukan', ['berapa lama produk boleh bertahan', 'harga', 'warna', 'saiz pasaran'], ''],
+  ['Ujian pengguna melibatkan', ['pengguna sebenar menggunakan produk', 'pereka sahaja', 'mesin sahaja', 'tiada pengguna'], ''],
+  ['Maklum balas ujian digunakan untuk', ['menambah baik reka bentuk', 'menghentikan projek', 'menaikkan harga', 'mengabaikan masalah'], '', 1]],
+3: [['Agensi yang membantu pengkomersialan teknologi ialah', ['MTDC', 'JPJ', 'LHDN', 'SPR'], ''],
+  ['Langkah pengkomersialan selepas paten ialah', ['merancang perniagaan dan mencari pembiayaan', 'membuang prototaip', 'berhenti', 'mendedahkan semua rahsia'], ''],
+  ['Pelesenan bermaksud', ['memberi kebenaran pihak lain mengeluarkan reka cipta dengan bayaran royalti', 'menjual semua hak', 'membuang paten', 'tiada bayaran'], '', 1]],
+4: [['Ekonomi kitaran bertujuan', ['mengekalkan bahan dalam penggunaan selama mungkin', 'membuang selepas sekali guna', 'menambah sisa', 'mengurangkan kitar semula'], ''],
+  ['Penilaian kitar hayat mengukur kesan alam sekitar', ['dari bahan mentah hingga pelupusan', 'semasa jualan sahaja', 'semasa iklan', 'tiada'], ''],
+  ['Produk yang direka mudah dibaiki menyokong kelestarian kerana', ['jangka hayat lebih panjang dan sisa berkurang', 'lebih cepat rosak', 'perlu dibuang', 'lebih mahal sahaja'], '', 1]],
+5: [['Pitching yang baik bermula dengan', ['masalah yang dihadapi pengguna', 'harga', 'senarai rujukan', 'penutup'], ''],
+  ['Demo prototaip berfungsi membuktikan', ['reka cipta benar-benar berfungsi', 'harga murah', 'warna menarik', 'tiada masalah'], ''],
+  ['Slaid pembentangan yang baik ialah', ['ringkas dan visual', 'penuh teks kecil', 'tiada gambar', 'sangat panjang'], ''],
+  ['Juri bertanya soalan yang tidak dapat dijawab. Respons terbaik ialah', ['mengakui dan berjanji mendapatkan maklumat', 'mereka jawapan', 'mengabaikan', 'marah'], '', 1]]
+}});

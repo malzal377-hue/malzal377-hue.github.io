@@ -105,3 +105,27 @@ GT.more(5, 'pjk', {
 2: ['## Rajah & data', {d: 'icons', cap: 'Kesihatan komuniti', items: [['🏃', 'Larian amal'], ['🩺', 'Saringan kesihatan'], ['🧹', 'Gotong-royong'], ['🦟', 'Kempen anti-denggi']]}, {d: 'table', cap: 'Faedah rekreasi komuniti', h: ['Faedah', 'Contoh'], r: [['Fizikal', 'kecergasan'], ['Sosial', 'perpaduan'], ['Mental', 'kurang stres'], ['Ekonomi', 'pelancongan setempat']]}, 'Program KOSPEN menggalakkan gaya hidup sihat di peringkat komuniti.'],
 3: ['## Rajah & data', {d: 'table', cap: 'Penyakit tidak berjangkit', h: ['Penyakit', 'Faktor risiko'], r: [['Diabetes jenis 2', 'gula tinggi, kurang aktif'], ['Darah tinggi', 'garam tinggi, stres'], ['Penyakit jantung', 'merokok, lemak tepu'], ['Obesiti', 'kalori berlebihan']]}, {d: 'flow', cap: 'Keselamatan jalan raya', items: ['Pakai topi keledar / tali pinggang', 'Patuhi had laju', 'Jangan guna telefon', 'Rehat jika letih']}, 'Kemalangan jalan raya antara punca utama kematian remaja di Malaysia.']
 });
+// Soalan tambahan SPM
+GT.more(5, 'pjk', {q: {
+0: [['F dalam prinsip FITT bermaksud', ['frekuensi', 'fokus', 'fizikal', 'fasa'], ''],
+  ['Senaman aerobik yang disyorkan untuk remaja ialah sekurang-kurangnya', ['60 minit sehari', '5 minit seminggu', '10 minit sebulan', '3 jam sehari tanpa rehat'], ''],
+  ['Program kecergasan peribadi perlu dinilai semula untuk', ['memastikan matlamat dicapai dan program disesuaikan', 'menambah kecederaan', 'menghentikan senaman', 'mengurangkan motivasi'], '', 1]],
+1: [['Pegawai yang mengawal perlawanan bola sepak di padang ialah', ['pengadil', 'penjaga gol', 'jurulatih', 'pengurus'], ''],
+  ['Sistem pertandingan kalah mati untuk 16 pasukan memerlukan', ['15 perlawanan', '16 perlawanan', '8 perlawanan', '120 perlawanan'], ''],
+  ['Sistem liga bagi 6 pasukan (bertemu sekali) memerlukan', ['15 perlawanan', '6 perlawanan', '12 perlawanan', '30 perlawanan'], ''],
+  ['Kelebihan sistem liga berbanding kalah mati ialah', ['setiap pasukan bermain lebih banyak perlawanan', 'lebih cepat selesai', 'kurang perlawanan', 'satu kekalahan terus tersingkir'], '', 1]],
+2: [['Program KOSPEN bertujuan', ['menggalakkan gaya hidup sihat dalam komuniti', 'menjual ubat', 'membina stadium', 'menganjurkan konsert'], ''],
+  ['Larian amal memberi faedah', ['kesihatan dan kutipan dana kebajikan', 'pencemaran', 'kerugian', 'kesesakan sahaja'], ''],
+  ['Aktiviti rekreasi komuniti mengeratkan', ['perpaduan masyarakat', 'persaingan negatif', 'pengasingan', 'konflik'], '', 1]],
+3: [['Faktor risiko utama diabetes jenis 2 ialah', ['obesiti dan kurang aktif', 'terlalu banyak sayur', 'tidur cukup', 'minum air kosong'], ''],
+  ['Tekanan darah tinggi berkait dengan pengambilan berlebihan', ['garam', 'air', 'sayur', 'buah'], ''],
+  ['Langkah keselamatan semasa menunggang motosikal ialah', ['memakai topi keledar yang diikat', 'menggunakan telefon', 'memandu laju', 'menunggang bertiga'], ''],
+  ['Mengapakah penyakit tidak berjangkit semakin meningkat dalam kalangan remaja?', ['gaya hidup sedentari dan makanan tinggi gula', 'terlalu banyak bersenam', 'makan sayur', 'tidur awal'], '', 1]],
+4: [['Kemahiran asertif membantu remaja', ['menolak tekanan negatif dengan yakin', 'menurut semua permintaan', 'bergaduh', 'mengasingkan diri'], ''],
+  ['Ciri perhubungan tidak sihat ialah', ['mengawal dan mengugut', 'saling menghormati', 'jujur', 'menyokong'], ''],
+  ['Talian bantuan untuk melaporkan penderaan ialah', ['Talian Kasih 15999', '999 bomba sahaja', '1-300 bank', '103'], '', 1]],
+5: [['Latihan kekuatan maksimum menggunakan beban', ['80–90% 1RM dengan ulangan rendah', '20% 1RM dengan ulangan tinggi', 'tiada beban', '100% setiap hari'], ''],
+  ['Latihan daya tahan otot menggunakan', ['beban ringan dengan ulangan tinggi', 'beban maksimum', 'satu ulangan', 'tiada ulangan'], ''],
+  ['Rehat antara sesi latihan berat bagi kumpulan otot sama ialah lebih kurang', ['48 jam', '5 minit', '2 minggu', 'tiada rehat'], ''],
+  ['Teknik betul lebih penting daripada beban berat kerana', ['mengelakkan kecederaan dan memastikan otot sasaran dilatih', 'supaya cepat selesai', 'beban berat tidak berguna', 'tidak penting'], '', 1]]
+}});

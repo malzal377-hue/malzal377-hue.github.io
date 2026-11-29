@@ -100,3 +100,29 @@ GT.more(4, 'psv', {
 2: ['## Rajah & data', {d: 'table', cap: 'Media catan', h: ['Media', 'Ciri'], r: [['Cat minyak', 'lambat kering, kaya warna'], ['Akrilik', 'cepat kering, kalis air'], ['Cat air', 'lutsinar'], ['Gouache', 'legap']]}, {d: 'icons', cap: 'Teknik arca', items: [['➕', 'Aditif'], ['➖', 'Subtraktif'], ['🔩', 'Binaan'], ['🫗', 'Acuan']]}, 'Pelukis arca terkenal: Syed Ahmad Jamal (arca awam), Anthony Lau.'],
 3: ['## Rajah & data', {d: 'table', cap: 'Kraf tradisional Malaysia', h: ['Kraf', 'Negeri'], r: [['Songket', 'Terengganu'], ['Batik', 'Kelantan'], ['Labu sayong', 'Perak'], ['Pua kumbu', 'Sarawak'], ['Tekat', 'Perak']]}, {d: 'flow', cap: 'Kritikan seni', items: ['Huraian', 'Analisis', 'Interpretasi', 'Penilaian']}, 'Pua kumbu ialah tenunan Iban dengan motif simbolik.']
 });
+// Soalan tambahan SPM
+GT.more(4, 'psv', {q: {
+0: [['Aliran seni yang dipelopori Picasso ialah', ['Kubisme', 'Impresionisme', 'Surealisme', 'Pop Art'], ''],
+  ['Pelukis Impresionisme terkenal ialah', ['Claude Monet', 'Salvador Dalí', 'Andy Warhol', 'Picasso'], ''],
+  ['Pop Art banyak menggunakan imej', ['budaya popular dan iklan', 'alam semula jadi sahaja', 'agama', 'potret diraja'], ''],
+  ['Aliran Surealisme menekankan', ['alam mimpi dan bawah sedar', 'cahaya semula jadi', 'bentuk geometri', 'realisme fotografi'], '', 1]],
+1: [['Prinsip reka bentuk yang menarik perhatian kepada elemen utama ialah', ['penegasan', 'pengulangan', 'kesatuan', 'imbangan'], ''],
+  ['Fon serif sesuai untuk', ['teks formal dan bercetak', 'grafiti', 'kartun', 'tiada kegunaan'], ''],
+  ['Ruang negatif ialah', ['ruang kosong di sekeliling elemen', 'warna gelap', 'garisan tebal', 'bayang'], ''],
+  ['Reka letak majalah menggunakan grid untuk', ['menyusun elemen secara kemas dan konsisten', 'menambah kekeliruan', 'mengurangkan teks', 'tiada fungsi'], '', 1]],
+2: [['Teknik arca yang membuang bahan ialah', ['subtraktif', 'aditif', 'binaan', 'acuan'], ''],
+  ['Cat yang cepat kering dan kalis air apabila kering ialah', ['akrilik', 'cat minyak', 'cat air', 'gouache'], ''],
+  ['Arca yang boleh dilihat dari semua arah ialah arca', ['bulat', 'timbul', 'mural', 'relief'], ''],
+  ['Catan cat minyak sesuai untuk teknik impasto kerana', ['catnya tebal dan lambat kering', 'catnya lutsinar', 'cepat kering', 'tiada warna'], '', 1]],
+3: [['Songket terkenal di negeri', ['Terengganu', 'Perak', 'Sabah', 'Johor'], ''],
+  ['Pua kumbu ialah tenunan masyarakat', ['Iban', 'Kadazandusun', 'Melayu Kelantan', 'Cina'], ''],
+  ['Labu sayong diperbuat daripada', ['tanah liat', 'kayu', 'rotan', 'logam'], ''],
+  ['Peringkat interpretasi dalam kritikan seni bertujuan', ['mentafsir makna karya', 'menyenaraikan objek', 'memberi markah', 'menyalin karya'], '', 1]],
+4: [['Logo yang terdiri daripada huruf awal ialah', ['monogram', 'logotaip', 'emblem', 'maskot'], ''],
+  ['Format grafik yang tidak kabur apabila dibesarkan ialah', ['vektor', 'JPEG', 'BMP', 'GIF'], ''],
+  ['Warna biru dalam logo sering dikaitkan dengan', ['amanah dan profesional', 'bahaya', 'kemarahan', 'kegembiraan kanak-kanak'], ''],
+  ['Logo yang baik perlu', ['ringkas, mudah diingat dan berfungsi dalam hitam-putih', 'sangat terperinci', 'banyak warna', 'teks panjang'], '', 1]],
+5: [['Teknik basah atas basah menghasilkan kesan', ['lembut dan meresap', 'tepi tajam', 'jalinan kasar', 'warna legap'], ''],
+  ['Dalam cat air, warna putih biasanya diperoleh daripada', ['kertas yang dibiarkan kosong', 'cat putih tebal', 'kapur', 'pensel'], ''],
+  ['Pelukis cat air bekerja dari warna terang ke gelap kerana', ['cat air lutsinar dan sukar menutup warna gelap', 'cat air legap', 'warna gelap mudah dipadam', 'tiada sebab'], '', 1]]
+}});

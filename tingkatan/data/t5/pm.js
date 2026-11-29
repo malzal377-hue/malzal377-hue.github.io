@@ -100,3 +100,28 @@ GT.more(5, 'pm', {
 2: ['## Rajah & data', {d: 'table', cap: 'Peranan ahli keluarga', h: ['Ahli', 'Peranan'], r: [['Ibu bapa', 'menyara, mendidik'], ['Anak', 'taat, membantu'], ['Warga emas', 'menasihati']]}, {d: 'flow', cap: 'Keluarga sejahtera', items: ['Komunikasi', 'Kasih sayang', 'Tanggungjawab', 'Masa berkualiti']}, 'Warga emas perlu dihormati dan dijaga dengan penuh kasih sayang.'],
 3: ['## Rajah & data', {d: 'icons', cap: 'Peranan Malaysia sejagat', items: [['🪖', 'Misi pengaman PBB'], ['🩹', 'Bantuan bencana'], ['🤝', 'ASEAN'], ['🕊️', 'Diplomasi']]}, {d: 'table', cap: 'Badan kemanusiaan', h: ['Badan', 'Peranan'], r: [['Bulan Sabit Merah', 'bantuan kecemasan'], ['MERCY Malaysia', 'perubatan'], ['UNHCR', 'pelarian']]}, 'Malaysia menyertai misi pengaman PBB sejak 1960 (Congo).']
 });
+// Soalan tambahan SPM
+GT.more(5, 'pm', {q: {
+0: [['Tanggungjawab warganegara dalam demokrasi ialah', ['mengundi dalam pilihan raya', 'mengelak cukai', 'menyebar fitnah', 'merosakkan harta awam'], ''],
+  ['Prinsip Rukun Negara ketiga ialah', ['Keluhuran Perlembagaan', 'Kepercayaan kepada Tuhan', 'Kesetiaan kepada Raja dan Negara', 'Kesopanan dan Kesusilaan'], ''],
+  ['Pengundi yang memilih calon berdasarkan manifesto dan rekod menunjukkan', ['tanggungjawab dan pertimbangan rasional', 'emosi semata-mata', 'tidak peduli', 'kepentingan diri'], '', 1]],
+1: [['Etika kerja yang baik termasuk', ['menepati masa dan amanah', 'ponteng kerja', 'menipu tuntutan', 'malas'], ''],
+  ['Rasuah di tempat kerja boleh dilaporkan kepada', ['SPRM', 'JPJ', 'SPR', 'LHDN'], ''],
+  ['Kemahiran insaniah yang penting dalam kerjaya ialah', ['komunikasi dan kerja berpasukan', 'menyendiri', 'bercakap kasar', 'tidak menepati masa'], ''],
+  ['Pekerja yang menyiapkan tugas dengan teliti walaupun tanpa pengawasan menunjukkan nilai', ['amanah dan dedikasi', 'malas', 'pentingkan diri', 'tidak jujur'], '', 1]],
+2: [['Institusi yang menjadi asas pembentukan masyarakat ialah', ['keluarga', 'pasar', 'kilang', 'stadium'], ''],
+  ['Komunikasi berkesan dalam keluarga membantu', ['mengelakkan salah faham', 'menambah konflik', 'menjauhkan ahli keluarga', 'tidak membantu'], ''],
+  ['Tanggungjawab anak terhadap ibu bapa yang tua ialah', ['menjaga dan menghormati mereka', 'menghantar ke rumah orang tua tanpa sebab', 'mengabaikan', 'meminta harta'], ''],
+  ['Masa berkualiti bersama keluarga dapat diwujudkan dengan', ['makan bersama tanpa gajet', 'masing-masing dengan telefon', 'tidak bercakap', 'keluar seorang diri'], '', 1]],
+3: [['Malaysia mula menyertai misi pengaman PBB pada tahun', ['1960', '1957', '1990', '2005'], ''],
+  ['Badan kemanusiaan yang membantu pelarian ialah', ['UNHCR', 'WHO', 'UNESCO', 'IMF'], ''],
+  ['Bulan Sabit Merah memberi', ['bantuan kecemasan dan perubatan', 'pinjaman bank', 'pendidikan tinggi', 'senjata'], ''],
+  ['Menghulurkan bantuan kepada mangsa bencana tanpa mengira bangsa menunjukkan nilai', ['kemanusiaan', 'perkauman', 'pentingkan diri', 'tamak'], '', 1]],
+4: [['Elemen kewarganegaraan digital termasuk', ['etika, keselamatan dan literasi digital', 'membeli gajet mahal', 'bermain permainan sahaja', 'mengabaikan privasi'], ''],
+  ['Buli siber boleh menyebabkan mangsa', ['tertekan dan hilang keyakinan diri', 'lebih gembira', 'lebih popular', 'tiada kesan'], ''],
+  ['Sebelum berkongsi berita di media sosial, kita sepatutnya', ['menyemak kesahihan daripada sumber rasmi', 'terus berkongsi', 'menambah cerita', 'menjadikannya tular'], '', 1]],
+5: [['Amalan 3R bermaksud', ['kurangkan, guna semula, kitar semula', 'baca, tulis, kira', 'rehat, riadah, rekreasi', 'rancang, rekod, rumus'], ''],
+  ['Tong kitar semula berwarna biru untuk', ['kertas', 'kaca', 'plastik', 'sisa makanan'], ''],
+  ['Gaya hidup hijau termasuk', ['menjimatkan elektrik dan air', 'membazir makanan', 'membakar sampah', 'menggunakan plastik sekali guna'], ''],
+  ['Mengapakah kelestarian ialah tanggungjawab moral?', ['sumber alam perlu dikongsi dengan generasi akan datang', 'alam tidak terhad', 'hanya kerajaan bertanggungjawab', 'tidak penting'], '', 1]]
+}});

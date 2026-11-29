@@ -102,3 +102,29 @@ GT.more(4, 'pm', {
 2: ['## Rajah & data', {d: 'timeline', cap: 'Hak asasi', items: [['1948', 'Deklarasi Hak Asasi Manusia Sejagat (UDHR)'], ['1957', 'Perlembagaan Persekutuan — kebebasan asasi (Perkara 5–13)'], ['1999', 'SUHAKAM ditubuhkan']]}, {d: 'table', cap: 'Kebebasan asasi', h: ['Perkara', 'Hak'], r: [['5', 'nyawa & kebebasan diri'], ['8', 'kesamarataan'], ['10', 'bercakap, berhimpun, berpersatuan'], ['11', 'beragama'], ['12', 'pendidikan']]}, 'Hak asasi dihadkan oleh undang-undang demi keselamatan dan ketenteraman awam.'],
 3: [{d: 'icons', cap: 'SDG pilihan', items: [['🌍', 'Tindakan iklim'], ['🤝', 'Kerjasama global'], ['🕊️', 'Keamanan']]}]
 });
+// Soalan tambahan SPM
+GT.more(4, 'pm', {q: {
+0: [['Nilai yang diterima oleh semua masyarakat di dunia dipanggil nilai', ['universal', 'peribadi', 'tempatan', 'sementara'], ''],
+  ['Tiga dimensi moral ialah pemikiran, perasaan dan', ['tingkah laku moral', 'kekayaan', 'kuasa', 'kepandaian'], ''],
+  ['Keadilan bermaksud', ['memberi hak kepada yang berhak tanpa pilih kasih', 'memihak kepada kawan', 'mengikut emosi', 'menghukum tanpa bukti'], ''],
+  ['Contoh nilai baik hati ialah', ['membantu jiran yang sakit', 'mengejek rakan', 'merosakkan harta', 'berbohong'], ''],
+  ['Seseorang yang bertindak jujur walaupun tiada orang melihat menunjukkan', ['integriti', 'kepura-puraan', 'kepentingan diri', 'ketakutan'], '', 1]],
+1: [['Tekanan rakan sebaya yang positif ialah', ['dorongan rakan untuk belajar bersungguh-sungguh', 'ajakan ponteng', 'ajakan merokok', 'ajakan buli'], ''],
+  ['Ketagihan media sosial boleh menyebabkan', ['kurang tidur dan masalah emosi', 'prestasi meningkat', 'lebih sihat', 'tiada kesan'], ''],
+  ['Kemahiran asertif bermaksud', ['menyatakan pendirian dengan tegas tetapi hormat', 'agresif', 'berdiam diri', 'menurut semua'], ''],
+  ['Remaja yang menghadapi masalah emosi sebaiknya', ['berbincang dengan kaunselor atau orang dewasa dipercayai', 'memendam sendiri', 'menyalahkan orang lain', 'mengasingkan diri'], '', 1]],
+2: [['Deklarasi Hak Asasi Manusia Sejagat diterima pakai pada tahun', ['1948', '1957', '1963', '1999'], ''],
+  ['Suruhanjaya Hak Asasi Manusia Malaysia dikenali sebagai', ['SUHAKAM', 'SPRM', 'SPR', 'SUKMA'], ''],
+  ['Kebebasan bersuara dijamin oleh Perlembagaan tetapi', ['tertakluk kepada undang-undang demi ketenteraman awam', 'tiada had langsung', 'hanya untuk orang dewasa', 'tidak dijamin'], ''],
+  ['Menyebarkan fitnah atas nama kebebasan bersuara adalah salah kerana', ['menjejaskan hak dan maruah orang lain', 'semua kebebasan mutlak', 'undang-undang tidak berkaitan', 'fitnah dibenarkan'], '', 1]],
+3: [['Matlamat Pembangunan Lestari (SDG) dilancarkan oleh', ['PBB', 'ASEAN', 'OIC', 'Komanwel'], ''],
+  ['Jumlah SDG ialah', ['17', '10', '5', '25'], ''],
+  ['Keharmonian global dicapai melalui', ['hormat-menghormati antara negara dan budaya', 'peperangan', 'pengasingan', 'persaingan senjata'], ''],
+  ['Amalan pelajar yang menyumbang kepada SDG tindakan iklim ialah', ['mengurangkan penggunaan plastik dan menjimatkan tenaga', 'membakar sampah', 'membazir air', 'membeli pakaian setiap minggu'], '', 1]],
+4: [['Dilema moral ialah situasi apabila', ['seseorang perlu memilih antara dua nilai yang bertentangan', 'tiada pilihan', 'semua pilihan sama', 'tiada nilai terlibat'], ''],
+  ['Langkah pertama dalam penaakulan moral ialah', ['mengenal pasti fakta situasi', 'membuat keputusan segera', 'menghukum', 'mengabaikan'], '', 1]],
+5: [['Kecerdasan emosi dipopularkan oleh', ['Daniel Goleman', 'Isaac Newton', 'Charles Darwin', 'Albert Einstein'], ''],
+  ['Empati bermaksud', ['memahami perasaan orang lain', 'mementingkan diri', 'membenci', 'mengabaikan'], ''],
+  ['Strategi mengawal marah ialah', ['bernafas dalam dan beredar seketika', 'menjerit', 'memukul', 'menghantar mesej kasar'], ''],
+  ['Pelajar yang berjaya mengawal emosi semasa dikritik menunjukkan', ['kematangan dan pengawalan kendiri', 'kelemahan', 'ketakutan', 'kesombongan'], '', 1]]
+}});

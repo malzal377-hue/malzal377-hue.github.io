@@ -105,3 +105,29 @@ GT.more(4, 'pqs', {
 2: ['## Rajah & data', {d: 'table', cap: 'Kitab tafsir terkenal', h: ['Tafsir', 'Pengarang'], r: [['Jami\' al-Bayan', 'at-Tabari'], ['Tafsir Ibnu Kathir', 'Ibnu Kathir'], ['Tafsir al-Jalalain', 'al-Mahalli & as-Suyuti'], ['Tafsir Pimpinan ar-Rahman', 'JAKIM (bahasa Melayu)']]}, {d: 'venn', cap: 'Tafsir vs takwil', a: 'Tafsir', b: 'Takwil', ao: 'menjelaskan makna zahir', ab: 'memahami al-Quran', bo: 'memilih makna yang lebih tepat'}, 'Syarat mufassir: menguasai bahasa Arab, ulum al-Quran, hadis dan akidah yang sahih.'],
 3: ['## Rajah & data', {d: 'table', cap: 'Hadis & amalan', h: ['Hadis', 'Amalan'], r: [['Senyum ialah sedekah', 'bermuka manis'], ['Kebersihan sebahagian iman', 'jaga kebersihan'], ['Muslim saudara Muslim', 'membantu rakan']]}, {d: 'icons', cap: 'Kitab hadis', items: [['📕', 'Sahih al-Bukhari'], ['📗', 'Sahih Muslim'], ['📘', 'Sunan Abu Daud'], ['📙', 'Sunan at-Tirmizi']]}, 'Sahih al-Bukhari dianggap kitab paling sahih selepas al-Quran.']
 });
+// Soalan tambahan SPM
+GT.more(4, 'pqs', {q: {
+0: [['Al-Quran diturunkan dalam tempoh lebih kurang', ['23 tahun', '10 tahun', '40 tahun', '5 tahun'], ''],
+  ['Wahyu pertama ialah surah', ['al-\'Alaq ayat 1–5', 'al-Fatihah', 'al-Ikhlas', 'al-Baqarah'], ''],
+  ['Surah Makkiyah biasanya menekankan', ['akidah dan tauhid', 'hukum muamalat terperinci', 'hukum perang', 'pembahagian faraid'], ''],
+  ['Surah Madaniyah banyak membincangkan', ['hukum syariah dan pembinaan masyarakat', 'akidah sahaja', 'kisah nabi terdahulu sahaja', 'tiada hukum'], ''],
+  ['Al-Quran diturunkan secara beransur-ansur bertujuan', ['memudahkan hafalan, pemahaman dan pelaksanaan hukum', 'melambatkan dakwah', 'menyusahkan umat', 'tiada tujuan'], '', 1]],
+1: [['Hadis yang diriwayatkan oleh ramai perawi hingga mustahil berdusta ialah hadis', ['mutawatir', 'ahad', 'daif', 'maudhu\''], ''],
+  ['Hadis palsu dipanggil hadis', ['maudhu\'', 'sahih', 'hasan', 'mutawatir'], ''],
+  ['Imam al-Bukhari terkenal dengan kitab', ['Sahih al-Bukhari', 'al-Muwatta\'', 'Ihya\' Ulumiddin', 'al-Umm'], ''],
+  ['Mengapakah ulama mengkaji sanad hadis?', ['untuk memastikan kesahihan sesuatu hadis', 'untuk menambah hadis', 'untuk mengubah matan', 'tidak penting'], '', 1]],
+2: [['Tafsir bi al-ma\'thur ialah tafsir berdasarkan', ['al-Quran, hadis dan pendapat sahabat', 'akal semata-mata', 'mimpi', 'adat'], ''],
+  ['Pengarang Tafsir Ibnu Kathir ialah', ['Ibnu Kathir', 'at-Tabari', 'as-Suyuti', 'al-Qurtubi'], ''],
+  ['Syarat mufassir termasuk menguasai', ['bahasa Arab dan ulum al-Quran', 'bahasa Inggeris sahaja', 'sains komputer', 'muzik'], ''],
+  ['Mengapakah tafsiran al-Quran tidak boleh dibuat sesuka hati?', ['boleh menyesatkan makna sebenar wahyu', 'kerana tiada makna', 'semua orang mufassir', 'tidak penting'], '', 1]],
+3: [['Hadis "Senyum kepada saudaramu adalah sedekah" mengajar', ['bermuka manis kepada orang lain', 'berjimat wang', 'berpuasa', 'bersukan'], ''],
+  ['Hadis tentang kebersihan menyatakan kebersihan sebahagian daripada', ['iman', 'harta', 'kuasa', 'budaya'], ''],
+  ['Mengamalkan hadis tentang menuntut ilmu dalam kehidupan pelajar ialah', ['belajar bersungguh-sungguh dan menghormati guru', 'ponteng kelas', 'meniru', 'tidur di kelas'], '', 1]],
+4: [['Bilangan imam qiraat yang masyhur ialah', ['tujuh (qiraat sab\'ah)', 'dua', 'empat', 'dua belas'], ''],
+  ['Imam Asim berasal dari', ['Kufah', 'Madinah', 'Mekah', 'Basrah'], ''],
+  ['Rasm Uthmani penting kerana', ['menyatukan penulisan mushaf dan menampung pelbagai qiraat', 'menambah ayat', 'mengubah makna', 'tidak penting'], '', 1]],
+5: [['Sebelum membaca al-Quran disunatkan membaca', ['isti\'azah', 'doa makan', 'doa tidur', 'azan'], ''],
+  ['Murajaah bermaksud', ['mengulang hafazan', 'membaca terjemahan', 'menulis khat', 'belajar tajwid baharu'], ''],
+  ['Talaqqi bermaksud', ['belajar secara berhadapan dengan guru', 'belajar dalam talian sahaja', 'membaca sendiri', 'mendengar radio'], ''],
+  ['Strategi berkesan mengekalkan hafazan ialah', ['membaca hafazan dalam solat dan murajaah berjadual', 'menghafaz ayat baharu sahaja', 'berhenti mengulang', 'menghafaz sekali seminggu'], '', 1]]
+}});

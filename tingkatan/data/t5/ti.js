@@ -107,3 +107,25 @@ GT.more(5, 'ti', {
 2: [{d: 'flow', cap: 'Pembentukan keluarga', items: ['Pemilihan pasangan', 'Peminangan', 'Akad nikah', 'Hak & tanggungjawab']}],
 3: [{d: 'icons', cap: 'Cabaran semasa', items: [['🌐', 'Globalisasi'], ['📱', 'Media sosial'], ['⚠️', 'Ekstremisme'], ['💸', 'Materialisme']]}]
 });
+// Soalan tambahan SPM
+GT.more(5, 'ti', {q: {
+0: [['Piagam Madinah dianggap', ['perlembagaan bertulis terawal', 'perjanjian dagang', 'kitab fiqh', 'syair'], ''],
+  ['Prinsip keadilan dalam politik Islam bermaksud', ['memberi hak kepada semua tanpa diskriminasi', 'memihak kepada satu golongan', 'menghukum tanpa bicara', 'mengabaikan rakyat'], ''],
+  ['Pemilihan Khulafa\' al-Rasyidin menunjukkan amalan', ['syura dan baiah', 'warisan', 'paksaan', 'undian rahsia moden'], '', 1]],
+1: [['Lapan asnaf zakat termasuk', ['fakir, miskin dan amil', 'peniaga kaya', 'pelancong biasa', 'pegawai bank'], ''],
+  ['Institusi hisbah berperanan', ['mengawasi pasaran dan akhlak', 'mengutip cukai', 'menjaga sempadan', 'mendidik kanak-kanak'], ''],
+  ['Wakaf berbeza daripada sedekah biasa kerana', ['harta asal dikekalkan dan manfaatnya berterusan', 'harta dihabiskan serta-merta', 'tiada pahala', 'wajib setiap tahun'], ''],
+  ['Mengapakah ekonomi Islam menekankan keadilan sosial?', ['supaya kekayaan tidak terkumpul pada golongan tertentu sahaja', 'supaya semua miskin', 'supaya riba bertambah', 'tiada sebab'], '', 1]],
+2: [['Tujuan perkahwinan dalam Islam termasuk', ['membina keluarga dan memelihara keturunan', 'menambah harta sahaja', 'populariti', 'tiada tujuan'], ''],
+  ['Hak anak dalam Islam termasuk', ['mendapat nama yang baik dan pendidikan', 'bekerja sejak kecil', 'tidak dididik', 'tiada hak'], ''],
+  ['Silaturahim bermaksud', ['menghubungkan tali persaudaraan', 'memutuskan hubungan', 'bermusuhan', 'menjauhkan diri'], ''],
+  ['Kesan keruntuhan institusi keluarga kepada masyarakat ialah', ['meningkatnya masalah sosial', 'masyarakat lebih harmoni', 'tiada kesan', 'ekonomi meningkat'], '', 1]],
+3: [['Islamofobia bermaksud', ['ketakutan dan prasangka terhadap Islam', 'cinta kepada Islam', 'ilmu Islam', 'tamadun Islam'], ''],
+  ['Cara menangani ekstremisme ialah', ['menyebarkan kefahaman wasatiyyah', 'menyokong keganasan', 'mengabaikannya', 'menyebarkan kebencian'], ''],
+  ['Materialisme bermaksud', ['mengutamakan kebendaan melebihi nilai rohani', 'mengutamakan ilmu', 'bersederhana', 'bersedekah'], ''],
+  ['Remaja Muslim menghadapi cabaran media sosial dengan', ['menapis maklumat dan menjaga akhlak dalam talian', 'mempercayai semua berita', 'menyebar fitnah', 'menghabiskan masa sepanjang hari'], '', 1]],
+4: [['Contoh wasatiyyah dalam kehidupan ialah', ['seimbang antara ibadah, belajar dan rehat', 'beribadat tanpa bekerja', 'bekerja tanpa ibadah', 'berlebih-lebihan dalam semua perkara'], '', 1]],
+5: [['Perkataan algoritma berasal daripada nama', ['al-Khawarizmi', 'Ibnu Sina', 'al-Biruni', 'al-Ghazali'], ''],
+  ['Kitab perubatan al-Qanun fi al-Tibb dikarang oleh', ['Ibnu Sina', 'al-Zahrawi', 'al-Razi', 'Ibnu Rusyd'], ''],
+  ['Sikap Muslim terhadap teknologi kecerdasan buatan ialah', ['menggunakannya untuk manfaat dan mengelak mudarat', 'menolak sepenuhnya', 'menggunakannya untuk menipu', 'tidak peduli etika'], '', 1]]
+}});

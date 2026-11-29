@@ -105,3 +105,30 @@ GT.more(4, 'kmk', {
 2: [{d: 'timeline', cap: 'Perkembangan prosa', items: [['abad ke-15', 'Hikayat Hang Tuah'], ['1612', 'Sulalatus Salatin'], ['1849', 'Hikayat Abdullah'], ['1926', 'novel Hikayat Faridah Hanom'], ['1960-an', 'novel realisme']]}],
 3: ['## Rajah & data', {d: 'flow', cap: 'Struktur drama', items: ['Eksposisi', 'Konflik', 'Klimaks', 'Peleraian']}, {d: 'table', cap: 'Pendekatan kritikan', h: ['Pendekatan', 'Fokus'], r: [['Moral', 'nilai'], ['Sosiologi', 'masyarakat'], ['Psikologi', 'jiwa watak'], ['Formalistik', 'struktur & bahasa']]}, 'Kritikan yang baik disokong bukti daripada teks.']
 });
+// Soalan tambahan SPM
+GT.more(4, 'kmk', {q: {
+0: [['Kesusasteraan Melayu tradisional disampaikan secara', ['lisan dan tulisan tangan', 'cetakan moden sahaja', 'digital', 'filem'], ''],
+  ['Fungsi sastera sebagai alat pendidikan bermaksud', ['menyampaikan nilai dan pengajaran', 'menjual buku', 'hiburan sahaja', 'tiada fungsi'], ''],
+  ['Sasterawan Negara pertama ialah', ['Keris Mas', 'Usman Awang', 'A. Samad Said', 'Shahnon Ahmad'], ''],
+  ['Karya sastera mencerminkan masyarakat kerana', ['pengarang menggambarkan pemikiran dan budaya zamannya', 'semua karya rekaan semata-mata', 'tiada kaitan', 'ditulis oleh orang asing'], '', 1]],
+1: [['Rima akhir pantun ialah', ['a-b-a-b', 'a-a-a-a', 'a-a', 'bebas'], ''],
+  ['Baris pembayang pantun terdapat pada', ['dua baris pertama', 'dua baris akhir', 'baris ketiga sahaja', 'tiada'], ''],
+  ['Syair biasanya digunakan untuk', ['bercerita dan memberi nasihat', 'teka-teki', 'jenaka', 'mantera'], ''],
+  ['Sajak berbeza daripada pantun kerana', ['bentuknya bebas dan penyairnya dikenali', 'mempunyai pembayang', 'rima tetap a-b-a-b', 'empat baris serangkap wajib'], '', 1]],
+2: [['Hikayat Hang Tuah tergolong dalam genre', ['epik', 'cerita jenaka', 'cerita binatang', 'sajak'], ''],
+  ['Cerpen ialah', ['cerita pendek dengan satu plot utama', 'novel panjang', 'puisi', 'drama'], ''],
+  ['Watak Pak Pandir terdapat dalam', ['cerita jenaka', 'epik', 'sejarah', 'sajak'], ''],
+  ['Novel lebih kompleks daripada cerpen kerana', ['mempunyai banyak watak, subplot dan latar', 'lebih pendek', 'tiada watak', 'tiada konflik'], '', 1]],
+3: [['Bahagian drama yang dibahagikan mengikut peristiwa dipanggil', ['babak', 'rangkap', 'bait', 'bab novel'], ''],
+  ['Pendekatan kritikan yang mengkaji jiwa watak ialah', ['psikologi', 'sosiologi', 'formalistik', 'moral'], ''],
+  ['Pendekatan kritikan yang mengkaji hubungan karya dengan masyarakat ialah', ['sosiologi', 'psikologi', 'formalistik', 'stilistik'], ''],
+  ['Pengkritik yang menilai keindahan bahasa dan struktur karya menggunakan pendekatan', ['formalistik', 'moral', 'sosiologi', 'biografi'], '', 1]],
+4: [['Imbas muka bermaksud', ['gambaran peristiwa akan datang', 'mengingat peristiwa lalu', 'dialog', 'monolog'], ''],
+  ['Sudut pandangan orang pertama menggunakan kata ganti', ['aku atau saya', 'dia', 'mereka', 'kamu'], ''],
+  ['Teknik suspens bertujuan', ['menimbulkan rasa ingin tahu pembaca', 'menamatkan cerita', 'mengurangkan konflik', 'memperkenalkan watak'], ''],
+  ['Kelebihan sudut pandangan orang ketiga serba tahu ialah', ['pembaca mengetahui fikiran semua watak', 'hanya satu watak diketahui', 'cerita lebih pendek', 'tiada dialog'], '', 1]],
+5: [['Gurindam terdiri daripada', ['dua baris serangkap', 'empat baris serangkap', 'lapan baris', 'bebas'], ''],
+  ['Gurindam Dua Belas dikarang oleh', ['Raja Ali Haji', 'Hamzah Fansuri', 'Tun Sri Lanang', 'Abdullah Munsyi'], ''],
+  ['Seloka berfungsi untuk', ['menyindir dan berjenaka', 'memuji raja', 'berdoa', 'menyanyi lagu dodoi'], ''],
+  ['Teromba penting kepada masyarakat Adat Perpatih kerana', ['mengandungi peraturan adat yang diwarisi', 'hiburan sahaja', 'perubatan', 'tiada kepentingan'], '', 1]]
+}});

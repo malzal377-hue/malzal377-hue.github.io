@@ -126,3 +126,37 @@ GT.more(4, 'gg', {
 3: [{d: 'flow', cap: 'Aliran tenaga ekosistem', items: ['Matahari', 'Pengeluar', 'Pengguna primer', 'Pengguna sekunder', 'Pengurai']}],
 4: ['## Rajah & data', {d: 'fig', n: 'profil-sungai', cap: 'Profil sungai'}, {d: 'table', cap: 'Pengurusan sumber', h: ['Sumber', 'Isu', 'Pengurusan'], r: [['Hutan', 'pembalakan haram', 'hutan simpan kekal'], ['Air', 'pencemaran', 'Akta Kualiti Alam Sekeliling 1974'], ['Tanah', 'hakisan', 'teres, tanaman penutup'], ['Mineral', 'lombong tinggal', 'pemulihan tanah']]}, 'Pembangunan lestari mengimbangi ekonomi, sosial dan alam sekitar.']
 });
+// Soalan tambahan SPM
+GT.more(4, 'gg', {q: {
+0: [['Rujukan grid enam angka dibaca dengan', ['timuran dahulu, kemudian utaraan', 'utaraan dahulu', 'ketinggian dahulu', 'skala dahulu'], ''],
+  ['Pada skala 1 : 50 000, 4 cm di peta mewakili', ['2 km', '4 km', '20 km', '200 m'], ''],
+  ['Garis kontur yang rapat menunjukkan', ['cerun curam', 'cerun landai', 'tanah rata', 'sungai'], ''],
+  ['Selang kontur ialah', ['beza ketinggian antara dua garis kontur bersebelahan', 'jarak antara dua bandar', 'lebar sungai', 'saiz peta'], ''],
+  ['Kecerunan antara dua titik dengan beza tinggi 100 m dan jarak 1 km ialah', ['1 : 10', '1 : 100', '10 : 1', '1 : 1 000'], '', 1]],
+1: [['Proses pemecahan batuan secara fizikal atau kimia di tempatnya dipanggil', ['luluhawa', 'hakisan', 'pemendapan', 'pengangkutan'], ''],
+  ['Bentuk muka bumi hasil hakisan sungai di hulu ialah', ['lurah berbentuk V', 'delta', 'dataran banjir', 'tetambak'], ''],
+  ['Delta terbentuk di', ['muara sungai', 'hulu sungai', 'puncak gunung', 'tengah laut'], ''],
+  ['Gua batu kapur terbentuk akibat', ['larutan oleh air hujan berasid', 'letusan gunung berapi', 'angin', 'glasier'], ''],
+  ['Mengapakah tanah runtuh kerap berlaku di cerun yang ditarah?', ['tiada tumbuhan mencengkam tanah dan air hujan menyerap', 'cerun terlalu landai', 'hujan sedikit', 'tanah terlalu keras'], '', 1]],
+2: [['Lapisan atmosfera terendah yang mengandungi hampir semua wap air ialah', ['troposfera', 'stratosfera', 'mesosfera', 'termosfera'], ''],
+  ['Lapisan ozon terletak dalam', ['stratosfera', 'troposfera', 'mesosfera', 'eksosfera'], ''],
+  ['Hujan perolakan biasa berlaku di Malaysia pada', ['waktu petang', 'waktu pagi sahaja', 'tengah malam sahaja', 'musim sejuk'], ''],
+  ['Monsun Barat Daya bertiup antara', ['Mei hingga September', 'November hingga Mac', 'April sahaja', 'Disember sahaja'], ''],
+  ['Mengapakah suhu di Cameron Highlands lebih rendah daripada di Kuala Lumpur?', ['suhu menurun dengan ketinggian', 'lebih dekat khatulistiwa', 'lebih banyak bangunan', 'lebih dekat laut'], '', 1]],
+3: [['Komponen abiotik dalam ekosistem ialah', ['suhu, cahaya dan air', 'tumbuhan', 'haiwan', 'kulat'], ''],
+  ['Organisma yang menguraikan bahan mati ialah', ['pengurai', 'pengeluar', 'pengguna primer', 'pemangsa'], ''],
+  ['Hutan paya bakau penting kerana', ['menjadi tempat pembiakan ikan dan melindungi pantai', 'menghasilkan petroleum', 'menyebabkan hakisan', 'tiada kepentingan'], ''],
+  ['Kesan penebangan hutan hujan tropika terhadap biodiversiti ialah', ['kepupusan spesies akibat kehilangan habitat', 'spesies bertambah', 'tiada kesan', 'hujan bertambah'], '', 1]],
+4: [['Sumber tenaga tidak boleh diperbaharui ialah', ['petroleum', 'suria', 'angin', 'hidro'], ''],
+  ['Undang-undang utama yang digunakan Jabatan Alam Sekitar untuk mengawal pencemaran ialah', ['Akta Kualiti Alam Sekeliling 1974', 'Akta Pendidikan 1996', 'Akta Jalan Raya 1987', 'Akta Kanak-kanak 2001'], ''],
+  ['Hutan simpan kekal bertujuan', ['memelihara hutan untuk jangka panjang', 'membalak tanpa had', 'membina bandar', 'menanam sawit'], ''],
+  ['Langkah paling lestari mengurus sumber air ialah', ['memulihara kawasan tadahan dan mengurangkan pembaziran', 'membina lebih banyak kilang di tepi sungai', 'membuang sisa ke sungai', 'menebang hutan tadahan'], '', 1]],
+5: [['GPS bermaksud', ['Sistem Kedudukan Sejagat', 'Sistem Peta Geografi', 'Graf Penduduk Semasa', 'Garis Paksi Sfera'], ''],
+  ['Imej satelit diperoleh melalui teknologi', ['penderiaan jauh', 'tolok hujan', 'kompas', 'barometer'], ''],
+  ['GIS digunakan untuk', ['menganalisis dan memaparkan data ruangan', 'mengira gaji', 'menaip surat', 'merakam lagu'], ''],
+  ['Pihak berkuasa mahu menentukan lokasi sekolah baharu yang dekat dengan penduduk dan jalan. Teknologi paling sesuai ialah', ['GIS', 'kalkulator', 'radio', 'mesin taip'], '', 1]],
+6: [['Horizon tanih yang mengandungi humus ialah', ['horizon O', 'horizon C', 'horizon R', 'horizon B'], ''],
+  ['Kaedah membajak mengikut kontur bertujuan', ['mengurangkan hakisan tanih', 'menambah hakisan', 'mempercepat aliran air', 'mengeringkan tanah'], ''],
+  ['Tanih paling sesuai untuk pertanian ialah', ['lom', 'pasir', 'liat berat', 'batu'], ''],
+  ['Mengapakah tanih di kawasan hutan yang dibuka cepat hilang kesuburan?', ['humus dan nutrien hanyut oleh hujan lebat (larut resap)', 'tanih bertambah subur', 'tiada hujan', 'cacing bertambah'], '', 1]]
+}});

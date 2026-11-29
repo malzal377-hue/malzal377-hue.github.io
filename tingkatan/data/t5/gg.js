@@ -124,3 +124,36 @@ GT.more(5, 'gg', {
 2: [{d: 'icons', cap: 'Rangkaian komunikasi', items: [['📡', 'Satelit MEASAT'], ['🌐', 'Gentian optik'], ['📶', '5G'], ['🛳️', 'Kabel dasar laut']]}],
 4: ['## Rajah & data', {d: 'table', cap: 'Destinasi pelancongan', h: ['Destinasi', 'Tarikan'], r: [['Langkawi', 'Geopark UNESCO'], ['Kinabalu', 'Tapak Warisan Dunia'], ['Melaka & George Town', 'Warisan Dunia (2008)'], ['Gua Niah, Mulu', 'gua batu kapur']]}, {d: 'flow', cap: 'Pelancongan lestari', items: ['Hadkan pelawat', 'Libatkan komuniti', 'Kurangkan sisa', 'Pulihara budaya']}, 'Ekopelancongan memberi pendapatan sambil memulihara alam.']
 });
+// Soalan tambahan SPM
+GT.more(5, 'gg', {q: {
+0: [['Lapisan Bumi yang berbentuk cecair ialah', ['teras luar', 'teras dalam', 'kerak', 'litosfera'], ''],
+  ['Gempa bumi diukur menggunakan', ['seismograf', 'barometer', 'anemometer', 'higrometer'], ''],
+  ['Lingkaran Api Pasifik terkenal dengan', ['banyak gunung berapi dan gempa bumi', 'gurun', 'salji', 'paya bakau'], ''],
+  ['Mengapakah Malaysia jarang mengalami gempa bumi kuat?', ['terletak jauh dari sempadan plat utama', 'terletak di sempadan plat', 'tiada batuan', 'terlalu panas'], '', 1]],
+1: [['Tanaman komoditi utama Malaysia ialah', ['kelapa sawit', 'gandum', 'kapas', 'teh hijau'], ''],
+  ['Kawasan jelapang padi utama Malaysia ialah', ['MADA, Kedah', 'Cameron Highlands', 'Kuala Lumpur', 'Labuan'], ''],
+  ['Industri elektrik dan elektronik berkembang pesat di', ['Pulau Pinang', 'Kelantan', 'Perlis', 'Labuan'], ''],
+  ['Pertanian pintar menggunakan', ['sensor dan dron', 'kerbau sahaja', 'cangkul sahaja', 'tiada teknologi'], ''],
+  ['Kesan positif industri sawit kepada ekonomi negara ialah', ['menyumbang pendapatan eksport dan pekerjaan', 'mengurangkan eksport', 'tiada pekerjaan', 'menurunkan KDNK'], '', 1]],
+2: [['Lebuh raya utama yang menghubungkan utara dan selatan Semenanjung ialah', ['PLUS', 'Pan Borneo', 'Karak', 'LPT2'], ''],
+  ['Pelabuhan tersibuk di Malaysia ialah', ['Pelabuhan Klang', 'Pelabuhan Kuantan', 'Pelabuhan Bintulu', 'Pelabuhan Kemaman'], ''],
+  ['Projek lebuh raya utama di Borneo yang menghubungkan bandar-bandar di dua negeri ialah Lebuh Raya Pan Borneo yang merentasi', ['Sabah dan Sarawak', 'Johor dan Melaka', 'Kedah dan Perlis', 'Pahang dan Selangor'], ''],
+  ['Kelebihan pengangkutan rel berbanding jalan raya ialah', ['membawa muatan besar dengan kurang kesesakan', 'pintu ke pintu', 'lebih fleksibel laluannya', 'tidak memerlukan stesen'], '', 1]],
+3: [['Kesan rumah hijau dipertingkat disebabkan', ['peningkatan gas seperti CO₂ dan metana', 'pengurangan CO₂', 'lapisan ozon tebal', 'hujan lebat'], ''],
+  ['Jerebu di Malaysia sering berpunca daripada', ['pembakaran hutan dan tanah gambut', 'salji', 'gempa bumi', 'tsunami'], ''],
+  ['Tsunami 2004 yang melanda Pulau Pinang berpunca daripada', ['gempa bumi di dasar laut', 'ribut', 'gunung berapi di Malaysia', 'banjir sungai'], ''],
+  ['Langkah antarabangsa mengurangkan pemanasan global ialah', ['Perjanjian Paris', 'Perjanjian Pangkor', 'Perjanjian Bangkok', 'Deklarasi ASEAN'], ''],
+  ['Mengapakah kawasan tanah rendah di pantai paling terjejas oleh perubahan iklim?', ['paras laut meningkat menyebabkan banjir dan hakisan', 'suhu menurun', 'hujan berkurang', 'tiada kesan'], '', 1]],
+4: [['Tapak Warisan Dunia UNESCO di Malaysia termasuk', ['Melaka dan George Town', 'Putrajaya', 'Genting Highlands', 'Cyberjaya'], ''],
+  ['Ekopelancongan bermaksud', ['pelancongan yang memelihara alam dan menyokong komuniti setempat', 'pelancongan membeli-belah', 'pelancongan yang merosakkan hutan', 'pelancongan kasino'], ''],
+  ['Langkawi diiktiraf sebagai', ['Geopark Global UNESCO', 'Tapak Warisan Budaya', 'Taman Negara', 'Kawasan Perindustrian'], ''],
+  ['Kesan negatif pelancongan berlebihan ialah', ['pencemaran dan kerosakan habitat', 'ekonomi meningkat sahaja', 'tiada kesan', 'hutan bertambah'], '', 1]],
+5: [['Kadar kelahiran kasar dikira per', ['1 000 penduduk', '100 penduduk', '10 penduduk', '1 juta penduduk'], ''],
+  ['Negeri paling padat penduduk di Malaysia ialah', ['Kuala Lumpur (Wilayah Persekutuan)', 'Sarawak', 'Pahang', 'Sabah'], ''],
+  ['Faktor penarik penduduk ke bandar ialah', ['peluang pekerjaan', 'kesesakan', 'pencemaran', 'kos sara hidup tinggi'], ''],
+  ['Struktur penduduk Malaysia yang semakin tua memberi cabaran kepada', ['sistem kesihatan dan pencen', 'sekolah rendah sahaja', 'sektor pelancongan', 'tiada cabaran'], '', 1]],
+6: [['Pulau haba bandar menyebabkan', ['suhu bandar lebih tinggi daripada kawasan sekitar', 'suhu bandar lebih rendah', 'hujan salji', 'angin kencang'], ''],
+  ['Penyelesaian kesesakan di bandar besar ialah', ['pengangkutan awam seperti MRT dan LRT', 'menambah kereta peribadi', 'menutup jalan', 'menghapuskan bas'], ''],
+  ['Banjir kilat di bandar berpunca daripada', ['permukaan konkrit yang tidak menyerap air dan saliran tersumbat', 'hutan tebal', 'tanah berpasir', 'kemarau'], ''],
+  ['Konsep bandar lestari menggalakkan', ['taman hijau, pengangkutan awam dan pengurusan sisa', 'lebih banyak kereta', 'pembakaran sampah', 'penebangan pokok'], '', 1]]
+}});

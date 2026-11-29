@@ -102,3 +102,27 @@ GT.more(5, 'pqs', {
 2: ['## Rajah & data', {d: 'flow', cap: 'Kaedah tafsir tematik (maudhu\'i)', items: ['Pilih tema', 'Kumpul ayat', 'Susun mengikut turutan nuzul', 'Kaji asbab nuzul', 'Rumus']}, {d: 'table', cap: 'Contoh tema', h: ['Tema', 'Ayat'], r: [['Ilmu', 'al-Alaq 1–5, al-Mujadalah 11'], ['Keluarga', 'Luqman 12–19'], ['Alam sekitar', 'ar-Rum 41']]}, 'Tafsir tematik membantu memahami pandangan al-Quran secara menyeluruh.'],
 3: ['## Rajah & data', {d: 'table', cap: 'Sunnah & isu kontemporari', h: ['Isu', 'Panduan sunnah'], r: [['Kesihatan', 'makan secara sederhana'], ['Alam sekitar', 'jangan membazir air walau di sungai'], ['Media sosial', 'berkata baik atau diam'], ['Perniagaan', 'jujur dalam timbangan']]}, {d: 'icons', cap: 'Jenis sunnah', items: [['🗣️', 'Qauliyyah (kata)'], ['🤲', 'Fi\'liyyah (perbuatan)'], ['✅', 'Taqririyyah (pengakuan)']]}, 'Sunnah menjelaskan dan memperincikan hukum al-Quran.']
 });
+// Soalan tambahan SPM
+GT.more(5, 'pqs', {q: {
+0: [['I\'jaz al-Quran bermaksud', ['kemukjizatan al-Quran yang melemahkan penentang', 'terjemahan al-Quran', 'tajwid', 'hafazan'], ''],
+  ['Cabaran al-Quran kepada penentang ialah', ['mendatangkan satu surah yang setanding', 'menghafaz al-Quran', 'menulis kitab tafsir', 'membaca dengan laju'], ''],
+  ['Contoh i\'jaz saintifik ialah penerangan tentang', ['peringkat perkembangan embrio', 'harga barang', 'nama raja', 'cuaca esok'], ''],
+  ['Ramalan kemenangan Rom dalam surah ar-Rum yang menjadi kenyataan ialah contoh i\'jaz', ['perkhabaran ghaib', 'bahasa', 'saintifik', 'perundangan'], '', 1]],
+1: [['Riwayat bacaan yang digunakan di Malaysia ialah', ['Hafs daripada Asim', 'Warsy daripada Nafi\'', 'Qalun', 'ad-Duri'], ''],
+  ['Syarat qiraat sahih termasuk', ['sanad mutawatir', 'pendapat peribadi', 'mimpi', 'adat'], ''],
+  ['Perbezaan qiraat menunjukkan', ['kemudahan dan keluasan bacaan al-Quran', 'percanggahan', 'kesilapan', 'penambahan ayat'], '', 1]],
+2: [['Tafsir maudhu\'i bermaksud tafsir', ['tematik', 'ayat demi ayat mengikut susunan mushaf', 'bahasa sahaja', 'sejarah sahaja'], ''],
+  ['Langkah pertama tafsir tematik ialah', ['memilih tema', 'menghafaz', 'menulis khat', 'menterjemah'], ''],
+  ['Ayat tentang kerosakan di darat dan laut akibat perbuatan manusia terdapat dalam surah', ['ar-Rum 41', 'al-Fatihah', 'al-Kahfi 1', 'al-Ikhlas'], ''],
+  ['Kelebihan tafsir tematik ialah', ['memberi pandangan menyeluruh al-Quran tentang sesuatu isu', 'lebih pendek', 'tidak perlu ilmu', 'menggantikan hadis'], '', 1]],
+3: [['Sunnah taqririyyah ialah', ['pengakuan atau persetujuan Nabi', 'perkataan Nabi', 'perbuatan Nabi', 'sifat Nabi'], ''],
+  ['Sunnah berfungsi untuk', ['menjelaskan dan memperincikan al-Quran', 'menggantikan al-Quran', 'menolak al-Quran', 'tiada fungsi'], ''],
+  ['Contoh aplikasi sunnah dalam isu alam sekitar ialah', ['tidak membazir air walaupun di sungai yang mengalir', 'membuang sampah merata', 'menebang pokok', 'membazir'], '', 1]],
+4: [['Asbab an-nuzul membantu', ['memahami konteks dan maksud ayat dengan tepat', 'menambah ayat', 'mengubah hukum', 'tiada fungsi'], ''],
+  ['Pengharaman arak dilakukan secara', ['berperingkat', 'serta-merta sekali gus', 'tidak pernah', 'oleh pemerintah sahaja'], ''],
+  ['Surah Abasa turun berkaitan sahabat bernama', ['Abdullah bin Ummi Maktum', 'Abu Bakar', 'Umar', 'Bilal'], ''],
+  ['Hikmah pengharaman arak secara berperingkat ialah', ['memudahkan masyarakat meninggalkan tabiat yang sudah sebati', 'arak tidak berbahaya', 'menambah peminum', 'tiada hikmah'], '', 1]],
+5: [['Hadis "Sesungguhnya setiap amalan bergantung kepada niat" ialah hadis ke', ['1', '2', '13', '40'], ''],
+  ['Hadis "Berkata baik atau diam" mendidik', ['menjaga lidah', 'menjaga harta', 'menjaga makanan', 'menjaga pakaian'], ''],
+  ['Pengajaran Hadis 13 (mengasihi saudara seperti diri sendiri) dalam kehidupan ialah', ['membantu rakan dan tidak dengki', 'bersaing secara tidak sihat', 'menyimpan ilmu sendiri', 'mengejek'], '', 1]]
+}});

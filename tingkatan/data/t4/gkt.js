@@ -108,3 +108,29 @@ GT.more(4, 'gkt', {
 2: [{d: 'table', cap: 'Susun atur unjuran sudut pertama', h: ['Kedudukan', 'Pandangan'], r: [['Atas', 'pandangan hadapan'], ['Bawah pandangan hadapan', 'pelan'], ['Kanan pandangan hadapan', 'pandangan sisi kiri']]}],
 3: [{d: 'icons', cap: 'Lukisan bergambar', items: [['📦', 'Isometri'], ['📐', 'Oblik'], ['🏙️', 'Perspektif']]}]
 });
+// Soalan tambahan SPM
+GT.more(4, 'gkt', {q: {
+0: [['Garisan tersembunyi dilukis dengan garisan', ['putus-putus', 'penuh tebal', 'rantai', 'zigzag'], ''],
+  ['Garisan tengah dilukis dengan garisan', ['rantai nipis', 'penuh tebal', 'putus-putus', 'beralun'], ''],
+  ['Pensel yang sesuai untuk garisan binaan nipis ialah', ['2H', '2B', '6B', 'HB tebal'], ''],
+  ['Mengapakah piawaian garisan penting dalam lukisan teknikal?', ['supaya lukisan difahami secara seragam oleh semua pihak', 'supaya cantik sahaja', 'tidak penting', 'untuk menjimatkan pensel'], '', 1]],
+1: [['Jumlah sudut dalam heksagon sekata ialah', ['720°', '540°', '360°', '900°'], ''],
+  ['Sudut pusat pentagon sekata ialah', ['72°', '60°', '108°', '90°'], ''],
+  ['Tangen kepada bulatan berserenjang dengan', ['jejari pada titik sentuhan', 'diameter', 'perentas', 'lengkok'], ''],
+  ['Heksagon sekata boleh dibina dalam bulatan kerana', ['panjang sisinya sama dengan jejari bulatan', 'sudutnya 90°', 'ia mempunyai 8 sisi', 'tiada sebab'], '', 1]],
+2: [['Unjuran sudut pertama meletakkan pelan', ['di bawah pandangan hadapan', 'di atas pandangan hadapan', 'di sebelah kiri', 'tiada pelan'], ''],
+  ['Unjuran sudut ketiga meletakkan pelan', ['di atas pandangan hadapan', 'di bawah pandangan hadapan', 'di kanan', 'di belakang'], ''],
+  ['Bilangan pandangan utama dalam unjuran ortografik ialah', ['tiga', 'satu', 'lima', 'tujuh'], ''],
+  ['Pandangan yang menunjukkan bentuk paling jelas objek biasanya dipilih sebagai', ['pandangan hadapan', 'pelan', 'pandangan belakang', 'pandangan bawah'], '', 1]],
+3: [['Lukisan oblik melukis muka hadapan objek', ['dalam bentuk sebenar', 'secara condong 30°', 'secara perspektif', 'tidak dilukis'], ''],
+  ['Lukisan perspektif menggunakan', ['titik lenyap', 'paksi 30°', 'grid isometri', 'garisan tersembunyi'], ''],
+  ['Garisan arsir dalam lukisan keratan dilukis pada sudut', ['45°', '90°', '10°', '0°'], ''],
+  ['Lukisan perspektif paling sesuai untuk', ['menunjukkan rupa realistik kepada pelanggan', 'memberi dimensi pembuatan tepat', 'pelan tapak', 'senarai bahagian'], '', 1]],
+4: [['Simbol Ø dalam pendimensian bermaksud', ['diameter', 'jejari', 'sudut', 'panjang'], ''],
+  ['Simbol R dalam pendimensian bermaksud', ['jejari', 'diameter', 'rintangan', 'sudut'], ''],
+  ['Unit dimensi piawai lukisan kejuruteraan ialah', ['milimeter', 'meter', 'kaki', 'inci'], ''],
+  ['Pendimensian selari dari satu datum mengelakkan', ['ralat terkumpul', 'garisan tengah', 'garisan tersembunyi', 'skala'], '', 1]],
+5: [['Paksi lukisan isometri condong', ['30° dari garis ufuk', '45° dari garis ufuk', '60° dari garis ufuk', '90°'], ''],
+  ['Kaedah membina bulatan isometri ialah', ['kaedah empat pusat', 'kaedah satu titik', 'unjuran pertama', 'bentangan'], ''],
+  ['Garisan bukan isometri tidak boleh diukur terus kerana', ['ia tidak selari dengan paksi isometri', 'ia terlalu panjang', 'ia tersembunyi', 'ia putus-putus'], '', 1]]
+}});

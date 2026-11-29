@@ -94,7 +94,7 @@ add: [
     {d: 'flow', cap: 'Kesan OPR naik', items: ['OPR ↑', 'Kadar pinjaman bank ↑', 'Pinjaman & perbelanjaan ↓', 'Permintaan agregat ↓', 'Inflasi ↓']},
     '💡 Dasar kewangan dikendalikan BNM; dasar fiskal dikendalikan kerajaan (Kementerian Kewangan).'
   ], [
-    ['Bank pusat Malaysia ialah', ['Bank Negara Malaysia', 'Maybank', 'Bank Simpanan Nasional', 'Bank Islam'], ''],
+    ['Institusi yang menetapkan OPR di Malaysia ialah', ['Bank Negara Malaysia', 'Maybank', 'Bank Simpanan Nasional', 'Bank Islam'], ''],
     ['Untuk mengurangkan inflasi, BNM akan', ['menaikkan OPR', 'menurunkan OPR', 'mencetak lebih banyak wang', 'mengurangkan cukai'], ''],
     ['Dasar fiskal dikendalikan oleh', ['kerajaan melalui Kementerian Kewangan', 'BNM', 'bank perdagangan', 'syarikat swasta'], ''],
     ['KDNK = C + I + G + (X − M). "G" ialah', ['perbelanjaan kerajaan', 'pelaburan', 'import', 'eksport'], ''],
@@ -127,3 +127,47 @@ GT.more(5, 'ek', {
 1: [{d: 'flow', v: 1, cap: 'Institusi kewangan', items: [['Bank Negara Malaysia', 'bank pusat'], ['Bank perdagangan & Islam', 'deposit & pinjaman'], ['Institusi bukan bank', 'KWSP, Tabung Haji, insurans']]}],
 3: [{d: 'pie', cap: 'Sumber hasil kerajaan (anggaran)', data: [['Cukai langsung', 52], ['Cukai tidak langsung', 18], ['Hasil bukan cukai', 30]]}]
 });
+// Soalan pengiraan SPM (dijana & disemak)
+GT.more(5, 'ek', {q: {"0":[["C = RM447 bil, I = RM202 bil, G = RM84 bil, X = RM635 bil, M = RM481 bil. KDNK ialah",["RM887 bil","RM1 849 bil","RM733 bil","RM579 bil"],"KDNK = C + I + G + (X − M)."],
+  ["C = RM476 bil, I = RM187 bil, G = RM168 bil, X = RM541 bil, M = RM783 bil. KDNK ialah",["RM589 bil","RM2 155 bil","RM831 bil","RM1 073 bil"],"KDNK = C + I + G + (X − M)."],
+  ["C = RM496 bil, I = RM137 bil, G = RM83 bil, X = RM712 bil, M = RM753 bil. KDNK ialah",["RM675 bil","RM2 181 bil","RM716 bil","RM757 bil"],"KDNK = C + I + G + (X − M)."],
+  ["C = RM593 bil, I = RM202 bil, G = RM181 bil, X = RM696 bil, M = RM640 bil. KDNK ialah",["RM1 032 bil","RM2 312 bil","RM976 bil","RM920 bil"],"KDNK = C + I + G + (X − M)."],
+  ["C = RM573 bil, I = RM129 bil, G = RM136 bil, X = RM650 bil, M = RM740 bil. KDNK ialah",["RM748 bil","RM2 228 bil","RM838 bil","RM928 bil"],"KDNK = C + I + G + (X − M)."],
+  ["C = RM496 bil, I = RM116 bil, G = RM94 bil, X = RM835 bil, M = RM471 bil. KDNK ialah",["RM1 070 bil","RM2 012 bil","RM706 bil","RM342 bil"],"KDNK = C + I + G + (X − M)."],
+  ["C = RM590 bil, I = RM223 bil, G = RM122 bil, X = RM691 bil, M = RM516 bil. KDNK ialah",["RM1 110 bil","RM2 142 bil","RM935 bil","RM760 bil"],"KDNK = C + I + G + (X − M)."],
+  ["C = RM617 bil, I = RM100 bil, G = RM143 bil, X = RM676 bil, M = RM619 bil. KDNK ialah",["RM917 bil","RM2 155 bil","RM860 bil","RM803 bil"],"KDNK = C + I + G + (X − M)."]],"2":[["IHP naik dari 127 kepada 130.81. Kadar inflasi ialah lebih kurang",["3%","3.8%","3.9%","6%"],"(IHP baharu − lama) ÷ lama × 100%."],
+  ["IHP naik dari 106 kepada 109.18. Kadar inflasi ialah lebih kurang",["3%","3.2%","3.9%","6%"],"(IHP baharu − lama) ÷ lama × 100%."],
+  ["IHP naik dari 106 kepada 111.3. Kadar inflasi ialah lebih kurang",["5%","5.3%","5.8%","10%"],"(IHP baharu − lama) ÷ lama × 100%."],
+  ["IHP naik dari 117 kepada 120.51. Kadar inflasi ialah lebih kurang",["3%","3.5%","3.9%","6%"],"(IHP baharu − lama) ÷ lama × 100%."],
+  ["IHP naik dari 105 kepada 109.2. Kadar inflasi ialah lebih kurang",["4%","4.2%","4.8%","8%"],"(IHP baharu − lama) ÷ lama × 100%."],
+  ["IHP naik dari 104 kepada 108.16. Kadar inflasi ialah lebih kurang",["4%","4.2%","4.8%","8%"],"(IHP baharu − lama) ÷ lama × 100%."]],"6":[["KDNK benar naik dari RM1 700 bilion ke RM1 785 bilion. Kadar pertumbuhan ekonomi ialah",["5%","85%","10%","4.8%"],"(baharu − lama) ÷ lama × 100%."],
+  ["KDNK benar naik dari RM1 300 bilion ke RM1 352 bilion. Kadar pertumbuhan ekonomi ialah",["4%","52%","8%","3.8%"],"(baharu − lama) ÷ lama × 100%."],
+  ["KDNK benar naik dari RM1 200 bilion ke RM1 236 bilion. Kadar pertumbuhan ekonomi ialah",["3%","36%","6%","2.9%"],"(baharu − lama) ÷ lama × 100%."],
+  ["KDNK benar naik dari RM1 400 bilion ke RM1 470 bilion. Kadar pertumbuhan ekonomi ialah",["5%","70%","10%","4.8%"],"(baharu − lama) ÷ lama × 100%."],
+  ["KDNK benar naik dari RM1 300 bilion ke RM1 378 bilion. Kadar pertumbuhan ekonomi ialah",["6%","78%","12%","5.7%"],"(baharu − lama) ÷ lama × 100%."],
+  ["KDNK benar naik dari RM1 500 bilion ke RM1 575 bilion. Kadar pertumbuhan ekonomi ialah",["5%","75%","10%","4.8%"],"(baharu − lama) ÷ lama × 100%."]]}});
+// Soalan tambahan SPM
+GT.more(5, 'ek', {q: {
+1: [['Fungsi wang sebagai alat pertukaran mengatasi masalah', ['kehendak serentak dalam sistem barter', 'inflasi', 'cukai', 'pengangguran'], ''],
+  ['Institusi yang mengurus simpanan persaraan pekerja sektor swasta ialah', ['KWSP', 'Tabung Haji', 'BNM', 'LHDN'], ''],
+  ['Bank perdagangan mencipta kredit melalui', ['pemberian pinjaman daripada deposit', 'mencetak wang', 'mengutip cukai', 'menjual saham kerajaan'], ''],
+  ['Mengapakah wang perlu mempunyai ciri "diterima umum"?', ['supaya semua pihak bersedia menggunakannya dalam urus niaga', 'supaya cantik', 'supaya berat', 'tidak perlu'], '', 1]],
+2: [['Inflasi bermaksud', ['kenaikan paras harga umum secara berterusan', 'penurunan harga', 'kenaikan pendapatan', 'kekurangan wang'], ''],
+  ['Pengangguran akibat kemelesetan ekonomi ialah pengangguran', ['kitaran', 'geseran', 'bermusim', 'struktur'], ''],
+  ['Inflasi tarikan permintaan berlaku apabila', ['permintaan agregat melebihi penawaran agregat', 'kos pengeluaran naik', 'upah turun', 'import bertambah'], ''],
+  ['Golongan yang paling terjejas oleh inflasi ialah', ['penerima pendapatan tetap', 'peminjam', 'pengeluar', 'pemilik aset'], '', 1]],
+3: [['Belanjawan defisit bermaksud', ['perbelanjaan kerajaan melebihi hasil', 'hasil melebihi perbelanjaan', 'hasil sama perbelanjaan', 'tiada perbelanjaan'], ''],
+  ['Cukai pendapatan ialah contoh cukai', ['langsung', 'tidak langsung', 'eksport', 'import'], ''],
+  ['SST ialah contoh cukai', ['tidak langsung', 'langsung', 'pendapatan', 'harta'], ''],
+  ['Semasa kemelesetan, kerajaan biasanya melaksanakan', ['belanjawan defisit untuk merangsang ekonomi', 'belanjawan lebihan', 'menaikkan cukai', 'mengurangkan perbelanjaan'], '', 1]],
+4: [['Imbangan perdagangan ialah beza antara', ['eksport dan import barang', 'hasil dan belanja kerajaan', 'simpanan dan pelaburan', 'pendapatan dan cukai'], ''],
+  ['Kadar pertukaran ialah', ['harga satu mata wang dalam mata wang lain', 'kadar faedah', 'kadar cukai', 'kadar inflasi'], ''],
+  ['Tarif ialah', ['cukai ke atas barang import', 'subsidi eksport', 'had kuota', 'pinjaman antarabangsa'], ''],
+  ['Ringgit yang lemah memberi kelebihan kepada', ['pengeksport kerana barang Malaysia lebih murah di luar negara', 'pengimport', 'pelancong Malaysia ke luar negara', 'pelajar di luar negara'], '', 1]],
+5: [['OPR ditetapkan oleh', ['Bank Negara Malaysia', 'Kementerian Kewangan', 'bank perdagangan', 'LHDN'], ''],
+  ['Dasar kewangan mengecut bertujuan', ['mengawal inflasi', 'merangsang pinjaman', 'menambah wang beredar', 'mengurangkan simpanan'], ''],
+  ['Menurunkan keperluan rizab berkanun menyebabkan', ['bank boleh memberi lebih banyak pinjaman', 'pinjaman berkurang', 'inflasi menurun', 'tiada kesan'], '', 1]],
+6: [['KDNK per kapita dikira dengan', ['KDNK ÷ penduduk', 'KDNK × penduduk', 'eksport ÷ import', 'cukai ÷ penduduk'], ''],
+  ['Indeks Pembangunan Manusia mengukur', ['kesihatan, pendidikan dan taraf hidup', 'eksport', 'cukai', 'inflasi'], ''],
+  ['Pembangunan ekonomi berbeza daripada pertumbuhan kerana', ['mengambil kira kualiti hidup dan pengagihan', 'hanya mengukur KDNK', 'tidak boleh diukur', 'hanya untuk negara maju'], '', 1]]
+}});

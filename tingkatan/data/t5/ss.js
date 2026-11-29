@@ -106,3 +106,27 @@ GT.more(5, 'ss', {
 0: ['## Rajah & data', {d: 'table', cap: 'Kecederaan biasa', h: ['Kecederaan', 'Rawatan awal'], r: [['Terseliuh', 'PRICE'], ['Kekejangan', 'regang, hidrasi'], ['Luka', 'cuci, tekan'], ['Patah', 'belat, ke hospital']]}, {d: 'flow', cap: 'Pencegahan kecederaan', items: ['Memanaskan badan', 'Teknik betul', 'Peralatan sesuai', 'Rehat cukup', 'Menyejukkan badan']}, 'Memanaskan badan meningkatkan suhu otot dan mengurangkan risiko koyak.'],
 2: [{d: 'cycle', cap: 'Kitaran kejurulatihan', items: ['Analisis', 'Rancang', 'Laksana', 'Pantau', 'Nilai']}]
 });
+// Soalan tambahan SPM
+GT.more(5, 'ss', {q: {
+0: [['Kecederaan akibat gerakan berulang ialah kecederaan', ['kronik', 'akut', 'kongenital', 'genetik'], ''],
+  ['Tempoh tuaman ais yang disyorkan ialah', ['15–20 minit', '1 minit', '2 jam', 'semalaman'], ''],
+  ['Mengapakah haba tidak digunakan dalam 48–72 jam pertama kecederaan akut?', ['haba meningkatkan pengaliran darah dan bengkak', 'haba mengurangkan bengkak', 'haba menyembuhkan segera', 'tiada sebab'], '', 1]],
+1: [['Atlet maraton memerlukan diet tinggi', ['karbohidrat', 'lemak tepu', 'garam', 'gula ringkas sahaja'], ''],
+  ['Protein penting bagi atlet untuk', ['membaiki dan membina otot', 'tenaga utama', 'menyejukkan badan', 'menyimpan air'], ''],
+  ['Kehilangan berat badan pantas sebelum pertandingan boleh menyebabkan', ['dehidrasi dan prestasi menurun', 'prestasi meningkat', 'otot bertambah', 'tiada kesan'], ''],
+  ['Atlet tinju yang perlu menurunkan berat sebaiknya', ['merancang penurunan berat secara beransur dengan pakar pemakanan', 'berhenti minum air', 'berpuasa seminggu', 'memakai baju sauna sepanjang hari'], '', 1]],
+2: [['Kitaran kejurulatihan bermula dengan', ['analisis prestasi', 'pertandingan', 'rehat', 'penilaian akhir'], ''],
+  ['Gaya kejurulatihan yang melibatkan atlet dalam membuat keputusan ialah', ['demokratik', 'autokratik', 'laissez-faire', 'pasif'], ''],
+  ['Statistik perlawanan membantu jurulatih', ['mengenal pasti kekuatan dan kelemahan pasukan', 'menjual tiket', 'memilih warna jersi', 'tidak membantu'], '', 1]],
+3: [['Agensi antidoping antarabangsa ialah', ['WADA', 'FIFA', 'UNESCO', 'WHO'], ''],
+  ['Teknologi VAR digunakan dalam', ['bola sepak', 'renang', 'olahraga', 'catur'], ''],
+  ['Pengambilan steroid anabolik oleh atlet ialah contoh', ['doping', 'latihan', 'pemakanan seimbang', 'pemulihan'], ''],
+  ['Mengapakah doping dilarang dalam sukan?', ['tidak adil dan membahayakan kesihatan atlet', 'terlalu mahal', 'tidak berkesan', 'hanya untuk atlet profesional'], '', 1]],
+4: [['Kitaran latihan jangka panjang (setahun) dipanggil', ['kitaran makro', 'kitaran mikro', 'kitaran meso', 'kitaran harian'], ''],
+  ['Tapering dilakukan', ['sebelum pertandingan utama', 'pada awal musim', 'selepas musim', 'semasa rehat panjang'], ''],
+  ['Fasa peralihan dalam periodisasi bertujuan', ['memberi rehat aktif dan pemulihan', 'pertandingan utama', 'meningkatkan intensiti maksimum', 'ujian kecergasan'], '', 1]],
+5: [['Peluncur ais berpusing lebih laju apabila', ['menarik tangan rapat ke badan', 'melebarkan tangan', 'membengkokkan lutut', 'berhenti'], ''],
+  ['Menangkap bola sambil menarik tangan ke belakang mengurangkan', ['daya hentaman', 'momentum awal', 'jisim bola', 'kelajuan pemain'], ''],
+  ['Tapak sokongan yang luas meningkatkan', ['kestabilan', 'kelajuan', 'kelenturan', 'kuasa'], ''],
+  ['Penerjun mendarat dengan membengkokkan lutut supaya', ['masa hentaman bertambah dan daya berkurang', 'daya bertambah', 'lompatan lebih tinggi', 'momentum bertambah'], '', 1]]
+}});

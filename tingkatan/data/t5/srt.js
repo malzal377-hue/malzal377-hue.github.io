@@ -109,3 +109,25 @@ GT.more(5, 'srt', {
 2: [{d: 'icons', cap: 'Elemen fesyen', items: [['📏', 'Garisan'], ['🎨', 'Warna'], ['🧵', 'Tekstur'], ['👗', 'Siluet']]}],
 3: ['## Rajah & data', {d: 'pie', cap: 'Belanjawan 50/30/20', data: [['Keperluan', 50], ['Kehendak', 30], ['Simpanan', 20]]}, {d: 'table', cap: 'Simpanan & pelaburan keluarga', h: ['Jenis', 'Contoh'], r: [['Simpanan', 'akaun bank, ASB'], ['Persaraan', 'KWSP'], ['Pendidikan', 'SSPN'], ['Perlindungan', 'insurans/takaful']]}, 'Simpanan kecemasan: sekurang-kurangnya 3–6 bulan perbelanjaan.']
 });
+// Soalan tambahan SPM
+GT.more(5, 'srt', {q: {
+0: [['Ibu mengandung memerlukan asid folik untuk', ['mencegah kecacatan tiub saraf bayi', 'menambah berat', 'mengurangkan tenaga', 'menguatkan gigi sahaja'], ''],
+  ['Warga emas memerlukan diet tinggi serat untuk', ['mencegah sembelit', 'menambah lemak', 'membina otot cepat', 'menambah gula'], ''],
+  ['Makanan terbaik untuk bayi 0–6 bulan ialah', ['susu ibu', 'nasi', 'susu pekat manis', 'jus buah'], ''],
+  ['Remaja perempuan memerlukan lebih zat besi kerana', ['kehilangan darah semasa haid', 'mereka lebih tinggi', 'mereka kurang bersenam', 'tiada sebab'], '', 1]],
+1: [['Pensijilan keselamatan makanan untuk PKS di Malaysia ialah', ['MeSTI', 'ISO 14001', 'SIRIM sahaja untuk elektrik', 'SPM'], ''],
+  ['Label makanan wajib mengandungi', ['senarai ramuan dan tarikh luput', 'nama pereka', 'warna kegemaran', 'harga pesaing'], ''],
+  ['Nilai tambah produk pertanian contohnya', ['memproses cili menjadi sos', 'menjual cili segar sahaja', 'membuang cili', 'menyimpan cili'], '', 1]],
+2: [['Elemen reka bentuk fesyen termasuk', ['garisan, warna, tekstur dan siluet', 'harga dan cukai', 'kedai dan pelanggan', 'iklan sahaja'], ''],
+  ['Garisan menegak pada pakaian memberi ilusi', ['lebih tinggi dan langsing', 'lebih pendek', 'lebih lebar', 'tiada kesan'], ''],
+  ['Fesyen lestari menggalakkan', ['fabrik kitar semula dan pakaian tahan lama', 'pakai buang', 'membeli setiap minggu', 'membuang pakaian lama'], '', 1]],
+3: [['Skim simpanan pendidikan negara ialah', ['SSPN', 'KWSP', 'ASB', 'PERKESO'], ''],
+  ['Caruman persaraan pekerja swasta disimpan dalam', ['KWSP', 'SSPN', 'Tabung Haji', 'BSN'], ''],
+  ['Takaful ialah', ['perlindungan berasaskan syariah', 'pinjaman peribadi', 'cukai', 'akaun semasa'], '']],
+4: [['Rawatan awal melecur ialah', ['menyiram air paip mengalir 10–20 minit', 'menyapu ubat gigi', 'menyapu mentega', 'memecahkan lepuh'], ''],
+  ['Alat pemadam yang sesuai untuk kebakaran elektrik ialah', ['CO₂', 'air', 'pasir basah', 'tuala basah'], ''],
+  ['Teknik menggunakan alat pemadam api ialah', ['PASS', 'RICE', 'SMART', 'FITT'], ''],
+  ['Minyak di dalam kuali terbakar. Tindakan paling selamat ialah', ['menutup kuali dan mematikan api', 'menyiram air', 'mengangkat kuali keluar', 'meniup api'], '', 1]],
+5: [['Kontinjensi dalam bajet jamuan bertujuan', ['menampung kos tidak dijangka', 'menambah keuntungan', 'mengurangkan menu', 'membayar cukai'], ''],
+  ['Kos jamuan RM300 untuk 25 orang. Kos seorang ialah', ['RM12', 'RM15', 'RM10', 'RM25'], '', 1]]
+}});

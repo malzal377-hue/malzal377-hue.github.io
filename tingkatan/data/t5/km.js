@@ -137,3 +137,44 @@ GT.more(5, 'km', {
   {d: 'icons', cap: 'Ubat-ubatan', items: [['💊', 'Analgesik', 'parasetamol, aspirin'], ['🦠', 'Antibiotik', 'penisilin'], ['😌', 'Psikoterapeutik', 'antidepresan'], ['🌿', 'Tradisional', 'tongkat ali']]},
   'Antibiotik mesti dihabiskan mengikut preskripsi untuk mengelak bakteria tahan antibiotik.']
 });
+// Soalan pengiraan SPM (dijana & disemak)
+GT.more(5, 'km', {q: {"0":[["Nombor pengoksidaan Cl dalam NaCl ialah",["−1","+3","+5","−2"],"Jumlah nombor pengoksidaan dalam sebatian = 0."],
+  ["Nombor pengoksidaan O dalam H₂O₂ ialah",["−1","+3","+7","0"],"Jumlah nombor pengoksidaan dalam sebatian = 0."],
+  ["Nombor pengoksidaan S dalam H₂SO₄ ialah",["+6","+3","−1","0"],"Jumlah nombor pengoksidaan dalam sebatian = 0."],
+  ["Nombor pengoksidaan Cl dalam Cl₂ ialah",["0","+3","+6","−2"],"Jumlah nombor pengoksidaan dalam sebatian = 0."],
+  ["Nombor pengoksidaan Cr dalam K₂Cr₂O₇ ialah",["+6","+2","+5","0"],"Jumlah nombor pengoksidaan dalam sebatian = 0."],
+  ["Nombor pengoksidaan S dalam SO₂ ialah",["+4","+3","+6","0"],"Jumlah nombor pengoksidaan dalam sebatian = 0."],
+  ["Nombor pengoksidaan N dalam HNO₃ ialah",["+5","+2","+7","−3"],"Jumlah nombor pengoksidaan dalam sebatian = 0."]],"1":[["Formula molekul heptana ialah",["C7H16","C7H14","C7H12","C7H15OH"],"Alkana: CₙH₂ₙ₊₂."],
+  ["Formula molekul butana ialah",["C4H10","C4H8","C4H6","C4H9OH"],"Alkana: CₙH₂ₙ₊₂."],
+  ["Formula molekul pentana ialah",["C5H12","C5H10","C5H8","C5H11OH"],"Alkana: CₙH₂ₙ₊₂."],
+  ["Formula molekul heksana ialah",["C6H14","C6H12","C6H10","C6H13OH"],"Alkana: CₙH₂ₙ₊₂."],
+  ["Formula molekul oktana ialah",["C8H18","C8H16","C8H14","C8H17OH"],"Alkana: CₙH₂ₙ₊₂."],
+  ["Formula molekul propana ialah",["C3H8","C3H6","C3H4","C3H7OH"],"Alkana: CₙH₂ₙ₊₂."],
+  ["Jisim molekul relatif alkena dengan 5 atom karbon (C = 12, H = 1) ialah",["70","72","60","68"],"CₙH₂ₙ: 12n + 2n."],
+  ["Jisim molekul relatif alkena dengan 4 atom karbon (C = 12, H = 1) ialah",["56","58","48","54"],"CₙH₂ₙ: 12n + 2n."],
+  ["Jisim molekul relatif alkena dengan 6 atom karbon (C = 12, H = 1) ialah",["84","86","72","82"],"CₙH₂ₙ: 12n + 2n."],
+  ["Jisim molekul relatif alkena dengan 3 atom karbon (C = 12, H = 1) ialah",["42","44","36","40"],"CₙH₂ₙ: 12n + 2n."]],"2":[["Dalam eksperimen, suhu 50 cm³ larutan naik 3°C (c = 4.2 J g⁻¹ °C⁻¹). Haba dibebaskan ialah",["630 J","150 J","12.6 J","210 J"],"Q = mcθ."],
+  ["Dalam eksperimen, suhu 200 cm³ larutan naik 12°C (c = 4.2 J g⁻¹ °C⁻¹). Haba dibebaskan ialah",["10 080 J","2 400 J","50.4 J","840 J"],"Q = mcθ."],
+  ["Dalam eksperimen, suhu 100 cm³ larutan naik 8°C (c = 4.2 J g⁻¹ °C⁻¹). Haba dibebaskan ialah",["3 360 J","800 J","33.6 J","420 J"],"Q = mcθ."],
+  ["Dalam eksperimen, suhu 100 cm³ larutan naik 3°C (c = 4.2 J g⁻¹ °C⁻¹). Haba dibebaskan ialah",["1 260 J","300 J","12.6 J","420 J"],"Q = mcθ."],
+  ["Dalam eksperimen, suhu 200 cm³ larutan naik 11°C (c = 4.2 J g⁻¹ °C⁻¹). Haba dibebaskan ialah",["9 240 J","2 200 J","46.2 J","840 J"],"Q = mcθ."],
+  ["Dalam eksperimen, suhu 50 cm³ larutan naik 8°C (c = 4.2 J g⁻¹ °C⁻¹). Haba dibebaskan ialah",["1 680 J","400 J","33.6 J","210 J"],"Q = mcθ."],
+  ["Haba 2100 J dibebaskan apabila 0.05 mol air terbentuk dalam peneutralan. Haba peneutralan ialah",["−42 kJ/mol","+42 kJ/mol","−0.11 kJ/mol","−2.1 kJ/mol"],"ΔH = −Q/n.",1],
+  ["Haba 5712 J dibebaskan apabila 0.05 mol air terbentuk dalam peneutralan. Haba peneutralan ialah",["−114.24 kJ/mol","+114.24 kJ/mol","−0.29 kJ/mol","−5.71 kJ/mol"],"ΔH = −Q/n.",1],
+  ["Haba 2856 J dibebaskan apabila 0.1 mol air terbentuk dalam peneutralan. Haba peneutralan ialah",["−28.56 kJ/mol","+28.56 kJ/mol","−0.29 kJ/mol","−2.86 kJ/mol"],"ΔH = −Q/n.",1],
+  ["Haba 2100 J dibebaskan apabila 0.1 mol air terbentuk dalam peneutralan. Haba peneutralan ialah",["−21 kJ/mol","+21 kJ/mol","−0.21 kJ/mol","−2.1 kJ/mol"],"ΔH = −Q/n.",1]]}});
+// Soalan tambahan SPM
+GT.more(5, 'km', {q: {
+1: [['Ujian air bromin menunjukkan', ['alkena menyahwarnakan air bromin perang', 'alkana menyahwarnakan air bromin', 'alkohol bertukar biru', 'ester menghasilkan gas'], ''],
+  ['Ester berbau wangi terhasil daripada tindak balas', ['asid karboksilik dengan alkohol', 'alkana dengan oksigen', 'alkena dengan air', 'logam dengan asid'], ''],
+  ['Isomer ialah sebatian yang mempunyai', ['formula molekul sama tetapi formula struktur berbeza', 'formula molekul berbeza', 'jisim berbeza', 'warna sama sahaja'], '', 1]],
+3: [['Getah asli ialah polimer bagi', ['isoprena', 'etena', 'stirena', 'kloroetena'], ''],
+  ['Pempolimeran etena menghasilkan', ['polietena', 'PVC', 'nilon', 'getah'], ''],
+  ['Getah tervulkan lebih kenyal kerana', ['rangkai silang sulfur menghalang rantai polimer menggelongsor', 'getah menjadi cecair', 'tiada ikatan', 'sulfur menambah berat sahaja'], '', 1]],
+4: [['Sabun dihasilkan melalui proses', ['saponifikasi', 'pengesteran', 'penapaian', 'pempolimeran'], ''],
+  ['Bahagian hidrofobik ion sabun larut dalam', ['minyak dan gris', 'air', 'garam', 'asid'], ''],
+  ['Detergen lebih berkesan dalam air liat kerana', ['tidak membentuk kekat dengan ion Ca²⁺ dan Mg²⁺', 'lebih wangi', 'lebih murah', 'tiada bahagian hidrofobik'], '', 1]],
+6: [['Dalam elektrolisis larutan argentum nitrat, hasil di katod ialah', ['argentum', 'oksigen', 'hidrogen', 'nitrogen'], ''],
+  ['Elektrolit ialah bahan yang', ['mengkonduksikan elektrik dalam keadaan leburan atau akueus dan terurai', 'tidak mengkonduksikan elektrik', 'logam tulen', 'plastik'], ''],
+  ['Penulenan kuprum menggunakan', ['kuprum tak tulen sebagai anod', 'kuprum tulen sebagai anod', 'karbon sebagai anod', 'zink sebagai katod'], '', 1]]
+}});

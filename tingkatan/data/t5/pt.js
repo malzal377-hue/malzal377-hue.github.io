@@ -106,3 +106,27 @@ GT.more(5, 'pt', {
 2: [{d: 'icons', cap: 'Agroteknologi', items: [['🚁', 'Dron'], ['📡', 'Sensor IoT'], ['🧬', 'Baka unggul'], ['🌱', 'Kultur tisu']]}],
 3: ['## Rajah & data', {d: 'flow', cap: 'Rantaian agroperniagaan', items: ['Input', 'Ladang', 'Pemprosesan', 'Pemasaran', 'Pengguna']}, {d: 'table', cap: 'Contoh analisis untung (cili 1 ekar)', h: ['Perkara', 'RM'], r: [['Kos', '7 500'], ['Hasil', '16 000'], ['Untung', '8 500']]}, 'Nilai tambah (cili sos, kerepek) meningkatkan pendapatan petani.']
 });
+// Soalan tambahan SPM
+GT.more(5, 'pt', {q: {
+0: [['Analisis tanah membantu petani', ['menentukan jenis dan kadar baja yang sesuai', 'memilih warna pagar', 'menentukan harga jualan', 'tidak membantu'], ''],
+  ['Pengairan titisan menjimatkan', ['air', 'baja organik sahaja', 'tenaga manusia sahaja', 'benih'], ''],
+  ['Penuaian pada peringkat kematangan yang betul memastikan', ['kualiti hasil terbaik', 'hasil rosak', 'hasil berkurang', 'tiada kesan'], '', 1]],
+1: [['FCR yang rendah menunjukkan ternakan', ['lebih cekap menukar makanan kepada berat', 'kurang sihat', 'makan lebih banyak tanpa berat', 'tiada makna'], ''],
+  ['Ayam pedaging biasanya dipasarkan pada umur lebih kurang', ['5–6 minggu', '1 minggu', '1 tahun', '6 bulan'], ''],
+  ['Biosekuriti di ladang ternakan bertujuan', ['mencegah kemasukan penyakit', 'menambah pelawat', 'mengurangkan makanan', 'menjual ternakan'], ''],
+  ['Kandang ternakan perlu berventilasi baik kerana', ['mengurangkan haba, ammonia dan penyakit', 'menambah bau', 'menarik perosak', 'tiada sebab'], '', 1]],
+2: [['Kultur tisu menghasilkan', ['anak pokok seragam dalam jumlah besar', 'biji benih hibrid', 'baja organik', 'racun perosak'], ''],
+  ['Pertanian lestari mengutamakan', ['keseimbangan ekonomi, alam sekitar dan sosial', 'keuntungan sahaja', 'racun kimia berlebihan', 'penebangan hutan'], ''],
+  ['Baka unggul dihasilkan melalui', ['pembiakbakaan terpilih', 'kebetulan', 'pembakaran', 'pembajaan sahaja'], '', 1]],
+3: [['Agroperniagaan meliputi', ['input, pengeluaran, pemprosesan dan pemasaran', 'penanaman sahaja', 'jualan runcit sahaja', 'eksport sahaja'], ''],
+  ['Agensi yang menyediakan pembiayaan pertanian ialah', ['Agrobank', 'SPR', 'JPJ', 'SPRM'], ''],
+  ['Nilai tambah meningkatkan pendapatan dengan', ['memproses hasil menjadi produk baharu', 'menjual hasil mentah sahaja', 'membuang hasil', 'menyimpan hasil'], '', 1]],
+4: [['Agensi pemasaran hasil pertanian ialah', ['FAMA', 'MARDI', 'RISDA', 'FELDA'], ''],
+  ['Rantaian pemasaran yang panjang menyebabkan', ['harga pengguna tinggi dan untung petani rendah', 'harga rendah', 'untung petani tinggi', 'tiada kesan'], ''],
+  ['Nisbah faedah-kos lebih daripada 1 menunjukkan projek', ['menguntungkan', 'rugi', 'pulang modal', 'tidak boleh dinilai'], ''],
+  ['Pasar tani membantu petani kerana', ['petani boleh menjual terus kepada pengguna', 'menambah orang tengah', 'menurunkan harga petani', 'tiada manfaat'], '', 1]],
+5: [['Hidroponik ialah kaedah penanaman', ['tanpa tanah menggunakan larutan nutrien', 'di sawah', 'di tanah gambut', 'menggunakan pasir sahaja'], ''],
+  ['Akuaponik menggabungkan', ['ternakan ikan dan tanaman', 'ayam dan padi', 'lembu dan sawit', 'lebah dan bunga sahaja'], ''],
+  ['Julat pH larutan hidroponik yang sesuai ialah', ['5.5 – 6.5', '1 – 2', '9 – 10', '13 – 14'], ''],
+  ['Pertanian bandar menyumbang kepada keselamatan makanan kerana', ['mengurangkan kebergantungan kepada import', 'menambah import', 'meningkatkan harga', 'mengurangkan hasil'], '', 1]]
+}});

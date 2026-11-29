@@ -105,3 +105,30 @@ GT.more(4, 'psi', {
 2: [{d: 'icons', cap: 'Produk kewangan Islam', items: [['🏦', 'Akaun wadiah'], ['🏠', 'Musyarakah mutanaqisah'], ['🚗', 'Ijarah thumma al-bai\''], ['🛡️', 'Takaful']]}],
 3: ['## Rajah & data', {d: 'flow', cap: 'Rukun nikah', items: ['Suami', 'Isteri', 'Wali', 'Dua saksi', 'Ijab & qabul']}, {d: 'table', cap: 'Jenis hukuman jinayah', h: ['Jenis', 'Ciri'], r: [['Hudud', 'ditetapkan al-Quran & sunnah'], ['Qisas', 'balasan setimpal'], ['Takzir', 'ditentukan pemerintah']]}, 'Mahkamah Syariah di Malaysia mengendalikan kes keluarga Islam dan kesalahan jenayah syariah tertentu.']
 });
+// Soalan tambahan SPM
+GT.more(4, 'psi', {q: {
+0: [['Hukum taklifi yang jika dilakukan mendapat pahala dan ditinggalkan berdosa ialah', ['wajib', 'sunat', 'harus', 'makruh'], ''],
+  ['Hukum makan dengan tangan kiri tanpa uzur ialah', ['makruh', 'wajib', 'sunat', 'haram'], ''],
+  ['Ijmak bermaksud', ['kesepakatan para mujtahid tentang sesuatu hukum', 'pendapat seorang ulama', 'adat setempat', 'qiyas'], ''],
+  ['Mukallaf ialah', ['orang Islam yang baligh dan berakal', 'kanak-kanak', 'orang gila', 'bukan Islam'], ''],
+  ['Mengapakah hukum syarak tidak membebankan kanak-kanak yang belum baligh?', ['mereka belum mukallaf', 'mereka tidak penting', 'mereka sudah berdosa', 'tiada sebab'], '', 1]],
+1: [['Air yang suci tetapi tidak menyucikan ialah air', ['musta\'mal', 'mutlak', 'hujan', 'telaga'], ''],
+  ['Najis anjing dan babi tergolong dalam najis', ['mughallazah', 'mukhaffafah', 'mutawassitah', 'ma\'fu'], ''],
+  ['Tayamum dibenarkan apabila', ['tiada air atau tidak boleh menggunakan air', 'malas berwuduk', 'air sejuk', 'waktu sempit sahaja'], ''],
+  ['Sujud sahwi dilakukan kerana', ['terlupa dalam solat', 'membaca ayat sajdah', 'bersyukur', 'meminta hujan'], ''],
+  ['Solat jamak taqdim bermaksud', ['menghimpunkan dua solat dalam waktu solat pertama', 'menghimpunkan dalam waktu kedua', 'memendekkan rakaat', 'menggantikan solat'], '', 1]],
+2: [['Akaun pelaburan berasaskan perkongsian modal dan kepakaran menggunakan kontrak', ['mudharabah', 'wadiah', 'ijarah', 'rahn'], ''],
+  ['Sukuk ialah', ['sijil pelaburan patuh syariah', 'pinjaman berfaedah', 'saham judi', 'cukai'], ''],
+  ['Pembiayaan rumah berasaskan perkongsian pemilikan menurun dipanggil', ['musyarakah mutanaqisah', 'bai\' al-inah', 'tawarruq', 'qard hasan'], ''],
+  ['Kelebihan perbankan Islam kepada masyarakat ialah', ['bebas riba dan berasaskan perkongsian risiko yang adil', 'faedah lebih tinggi', 'tiada peraturan', 'menggalakkan spekulasi'], '', 1]],
+3: [['Saksi akad nikah mestilah sekurang-kurangnya', ['dua orang lelaki', 'seorang perempuan', 'tiga orang', 'tiada'], ''],
+  ['Talak tiga dipanggil talak', ['ba\'in kubra', 'raj\'i', 'sughra', 'ta\'liq'], ''],
+  ['Hukuman yang kadarnya ditentukan pemerintah dipanggil', ['takzir', 'hudud', 'qisas', 'diat'], ''],
+  ['Diat bermaksud', ['bayaran pampasan kepada waris mangsa', 'hukuman sebat', 'penjara', 'denda kepada negara'], ''],
+  ['Hikmah hukuman dalam Islam ialah', ['mencegah jenayah dan memelihara masyarakat', 'membalas dendam', 'menakutkan sahaja', 'menambah jenayah'], '', 1]],
+4: [['Memelihara akal menjadi asas larangan', ['arak dan dadah', 'riba', 'zina', 'mencuri'], ''],
+  ['Memelihara harta menjadi asas larangan', ['mencuri', 'arak', 'syirik', 'membunuh'], ''],
+  ['Tahap maslahah yang paling asas ialah', ['dharuriyyat', 'hajiyyat', 'tahsiniyyat', 'kamaliyyat'], ''],
+  ['Kewajipan memakai tali pinggang keledar selaras dengan maqasid', ['memelihara nyawa', 'memelihara harta', 'memelihara agama', 'memelihara keturunan'], '', 1]],
+5: [['Ibadah haji mengajar persamaan manusia kerana', ['semua jemaah memakai pakaian ihram yang sama', 'jemaah kaya didahulukan', 'hanya lelaki boleh', 'tiada persamaan'], '', 1]]
+}});

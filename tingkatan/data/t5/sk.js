@@ -125,3 +125,34 @@ GT.more(5, 'sk', {
 3: [{d: 'table', cap: 'Perintah SQL', h: ['Perintah', 'Fungsi'], r: [['SELECT', 'baca data'], ['INSERT', 'tambah rekod'], ['UPDATE', 'kemas kini'], ['DELETE', 'padam'], ['JOIN', 'gabung jadual']]}],
 4: [{d: 'flow', cap: 'Permintaan web', items: ['Pelayar hantar HTTP request', 'Pelayan proses (PHP/Python)', 'Pangkalan data', 'HTML dihantar balik', 'Pelayar papar']}]
 });
+// Soalan tambahan SPM
+GT.more(5, 'sk', {q: {
+0: [['Unit yang melaksanakan operasi aritmetik dan logik ialah', ['ALU', 'unit kawalan', 'RAM', 'cakera keras'], ''],
+  ['Ingatan yang hilang kandungan apabila kuasa dimatikan ialah', ['RAM', 'ROM', 'SSD', 'cakera keras'], ''],
+  ['Kitar mesin terdiri daripada', ['ambil, nyahkod, laksana', 'input, output, simpan', 'tambah, tolak, darab', 'buka, tutup, simpan'], ''],
+  ['Ingatan cache diletakkan antara CPU dan RAM kerana', ['mempercepat capaian data yang kerap digunakan', 'menyimpan data kekal', 'mengurangkan kelajuan', 'menggantikan cakera keras'], '', 1]],
+1: [['Get yang menghasilkan output 1 hanya jika semua input 1 ialah', ['AND', 'OR', 'NOT', 'XOR'], ''],
+  ['Get NOT dengan input 1 menghasilkan', ['0', '1', '2', 'tiada'], ''],
+  ['Get XOR menghasilkan 1 apabila', ['input berbeza', 'input sama', 'semua input 0', 'semua input 1'], ''],
+  ['Get NAND ialah gabungan get', ['AND dan NOT', 'OR dan NOT', 'XOR dan AND', 'OR dan AND'], ''],
+  ['Lampu kereta menyala jika pintu dibuka ATAU suis dihidupkan. Get yang sesuai ialah', ['OR', 'AND', 'NOT', 'NAND'], '', 1]],
+2: [['Menyalin kerja orang lain tanpa kredit dipanggil', ['plagiarisme', 'parafrasa', 'petikan', 'rujukan'], ''],
+  ['Perisian sumber terbuka bermaksud', ['kod sumber boleh dilihat dan diubah suai', 'perisian haram', 'perisian berbayar sahaja', 'perisian tanpa kod'], ''],
+  ['Akta yang melindungi data peribadi di Malaysia ialah', ['Akta Perlindungan Data Peribadi 2010', 'Akta Jalan Raya', 'Akta Kanak-kanak', 'Akta Pendidikan'], ''],
+  ['Memuat turun filem cetak rompak melanggar', ['Akta Hak Cipta 1987', 'Akta Kastam', 'Akta Imigresen', 'Akta Kerja'], '', 1]],
+3: [['Perintah SQL untuk menambah rekod ialah', ['INSERT', 'SELECT', 'DELETE', 'DROP'], ''],
+  ['Klausa untuk menapis rekod ialah', ['WHERE', 'FROM', 'ORDER BY', 'GROUP'], ''],
+  ['ORDER BY nama DESC mengisih', ['secara menurun', 'secara menaik', 'secara rawak', 'tidak mengisih'], ''],
+  ['Fungsi SQL untuk mengira bilangan rekod ialah', ['COUNT()', 'SUM()', 'MAX()', 'LEN()'], ''],
+  ['Perintah untuk menggabungkan data dua jadual berdasarkan kunci ialah', ['JOIN', 'UNION ALL sahaja', 'DROP', 'INSERT'], '', 1]],
+4: [['Bahasa untuk menggayakan laman web ialah', ['CSS', 'HTML', 'SQL', 'Python'], ''],
+  ['Skrip sebelah klien yang dijalankan dalam pelayar ialah', ['JavaScript', 'PHP', 'SQL', 'C'], ''],
+  ['Protokol selamat untuk laman web ialah', ['HTTPS', 'HTTP', 'FTP', 'SMTP'], ''],
+  ['Kaedah borang HTML yang menghantar data tanpa dipaparkan dalam URL ialah', ['POST', 'GET', 'PUT', 'LINK'], '', 1]],
+5: [['Serangan yang menyulitkan fail dan meminta wang tebusan ialah', ['ransomware', 'adware', 'spam', 'cookie'], ''],
+  ['Kriptografi asimetri menggunakan', ['kunci awam dan kunci persendirian', 'satu kunci sahaja', 'tiada kunci', 'kata laluan sahaja'], ''],
+  ['Pengesahan dua faktor meningkatkan keselamatan kerana', ['memerlukan dua bukti identiti', 'membuang kata laluan', 'mendedahkan data', 'mengurangkan keselamatan'], '', 1]],
+6: [['Struktur data LIFO ialah', ['tindanan', 'baris gilir', 'senarai isih', 'graf'], ''],
+  ['Operasi membuang item dari tindanan ialah', ['pop', 'push', 'enqueue', 'insert'], ''],
+  ['Baris gilir pencetak menggunakan prinsip', ['FIFO', 'LIFO', 'rawak', 'isih'], '', 1]]
+}});

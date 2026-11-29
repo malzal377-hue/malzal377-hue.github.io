@@ -105,3 +105,31 @@ GT.more(4, 'pjk', {
 2: ['## Rajah & data', {d: 'table', cap: 'Aktiviti rekreasi', h: ['Aktiviti', 'Kemahiran'], r: [['Perkhemahan', 'mendirikan khemah, memasak'], ['Mendaki', 'navigasi, stamina'], ['Kayak', 'mendayung, keselamatan air'], ['Orienteering', 'membaca peta & kompas']]}, {d: 'fig', n: 'kompas', cap: 'Kompas — alat navigasi'}, 'Pemimpin rekreasi merancang laluan, menyemak cuaca dan menyediakan pelan kecemasan.'],
 3: ['## Rajah & data', {d: 'table', cap: 'Isu kesihatan remaja', h: ['Isu', 'Pencegahan'], r: [['Obesiti', 'pemakanan seimbang, bersenam'], ['Stres', 'urus masa, berbincang'], ['Vape', 'kemahiran menolak'], ['Kurang tidur', 'jadual tidur tetap']]}, {d: 'bar', cap: 'Kadar obesiti remaja Malaysia (anggaran, %)', unit: '%', data: [['2012', 6], ['2017', 14], ['2022', 15]]}, 'Aktiviti fizikal 60 minit sehari disyorkan untuk remaja.']
 });
+// Soalan tambahan SPM
+GT.more(4, 'pjk', {q: {
+0: [['Prinsip latihan yang menambah beban secara beransur ialah', ['lebihan beban progresif', 'kebolehbalikan', 'kekhususan', 'individu'], ''],
+  ['Kadar nadi maksimum remaja berumur 16 tahun ialah lebih kurang', ['204 dpm', '160 dpm', '220 dpm', '180 dpm'], '220 − 16.'],
+  ['Kebolehbalikan bermaksud', ['kecergasan berkurang jika latihan dihentikan', 'kecergasan kekal selama-lamanya', 'latihan mesti khusus', 'beban dikurangkan'], ''],
+  ['Fasa yang mengurangkan kekejangan otot selepas latihan ialah', ['menyejukkan badan', 'memanaskan badan', 'latihan utama', 'rehat sebelum latihan'], ''],
+  ['Pelari jarak jauh perlu memberi fokus kepada latihan', ['daya tahan kardiovaskular', 'kekuatan maksimum sahaja', 'kelenturan sahaja', 'imbangan sahaja'], 'Prinsip kekhususan.', 1]],
+1: [['Tuas kelas ketiga dalam badan terdapat pada', ['sendi siku semasa mengangkat beban', 'kepala mengangguk', 'berjengket', 'gunting'], ''],
+  ['Hukum Newton ketiga dalam sukan dilihat apabila', ['perenang menolak dinding untuk meluncur', 'bola pegun', 'pemain berehat', 'penonton bersorak'], ''],
+  ['Pusat graviti yang rendah meningkatkan', ['kestabilan', 'kelajuan', 'kelenturan', 'kekuatan'], ''],
+  ['Pemain bola keranjang membengkokkan lutut sebelum melompat untuk', ['menghasilkan daya yang lebih besar', 'mengurangkan ketinggian lompatan', 'berehat', 'mengelak bola'], '', 1]],
+2: [['Aktiviti rekreasi luar yang menggunakan peta dan kompas ialah', ['orienteering', 'bola sepak', 'badminton', 'renang'], ''],
+  ['Perkara pertama sebelum aktiviti perkhemahan ialah', ['merancang dan mendapatkan kebenaran', 'terus bertolak', 'membawa makanan sahaja', 'tidak memberitahu sesiapa'], ''],
+  ['Prinsip "Tidak Meninggalkan Kesan" bermaksud', ['membawa pulang semua sampah dan tidak merosakkan alam', 'membakar sampah di hutan', 'menebang pokok', 'meninggalkan khemah'], ''],
+  ['Ketua kumpulan mendaki mendapati cuaca bertukar buruk. Keputusan terbaik ialah', ['menangguhkan pendakian dan berlindung di tempat selamat', 'meneruskan pendakian', 'berpecah kumpulan', 'berlari ke puncak'], '', 1]],
+3: [['Indeks jisim badan (BMI) normal ialah', ['18.5 – 24.9', '10 – 15', '30 – 40', '25 – 35'], ''],
+  ['Penyakit akibat kekurangan iodin ialah', ['goiter', 'anemia', 'riket', 'skurvi'], ''],
+  ['Kesan merokok kepada remaja ialah', ['ketagihan nikotin dan kerosakan paru-paru', 'stamina bertambah', 'otot bertambah', 'tiada kesan'], ''],
+  ['Remaja 60 kg dengan tinggi 1.6 m mempunyai BMI', ['23.4', '37.5', '19.0', '26.0'], '60 ÷ 2.56.', 1]],
+4: [['Matlamat SMART bermaksud spesifik, boleh diukur, boleh dicapai, realistik dan', ['bertempoh', 'mudah', 'murah', 'menarik'], ''],
+  ['Rakaman video digunakan dalam analisis prestasi untuk', ['menilai teknik pergerakan', 'menimbang atlet', 'mengukur suhu', 'menghias'], ''],
+  ['Ujian SEGAK naik turun bangku mengukur', ['daya tahan kardiovaskular', 'kelenturan', 'kekuatan genggaman', 'imbangan'], ''],
+  ['Mengapakah matlamat perlu boleh diukur?', ['supaya kemajuan dapat dipantau', 'supaya mudah dilupakan', 'supaya tiada tekanan', 'tidak perlu'], '', 1]],
+5: [['Sumber tenaga utama bagi atlet ketahanan ialah', ['karbohidrat', 'vitamin', 'mineral', 'serat'], ''],
+  ['Minuman isotonik membantu menggantikan', ['air dan elektrolit', 'protein', 'lemak', 'vitamin D'], ''],
+  ['Tanda awal dehidrasi ialah', ['dahaga dan air kencing gelap', 'kulit lembap', 'tenaga bertambah', 'nadi perlahan'], ''],
+  ['Makanan pemulihan selepas latihan sebaiknya diambil dalam tempoh', ['30 minit', '6 jam', '2 hari', 'tidak perlu'], '', 1]]
+}});

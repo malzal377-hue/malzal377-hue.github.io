@@ -103,3 +103,30 @@ GT.more(4, 'ti', {
 1: ['## Rajah & data', {d: 'table', cap: 'Pembahagian tauhid', h: ['Tauhid', 'Maksud'], r: [['Rububiyyah', 'Allah Pencipta & Pentadbir'], ['Uluhiyyah', 'hanya Allah disembah'], ['Asma\' wa sifat', 'beriman dengan nama & sifat Allah']]}, {d: 'flow', cap: 'Kesan akidah', items: ['Yakin', 'Ikhlas', 'Tenang', 'Berani', 'Bertanggungjawab']}, 'Akidah yang mantap menjadi asas ibadah dan akhlak.'],
 2: ['## Rajah & data', {d: 'table', cap: 'Sumber syariah', h: ['Sumber', 'Contoh'], r: [['Al-Quran', 'perintah solat'], ['Sunnah', 'cara solat'], ['Ijmak', 'pengumpulan al-Quran'], ['Qiyas', 'dadah diharamkan seperti arak']]}, {d: 'icons', cap: 'Bidang syariah', items: [['🕌', 'Ibadah'], ['💰', 'Muamalat'], ['👪', 'Munakahat'], ['⚖️', 'Jinayah']]}, 'Syariah bertujuan menjaga lima perkara asas: agama, nyawa, akal, keturunan, harta.']
 });
+// Soalan tambahan SPM
+GT.more(4, 'ti', {q: {
+0: [['Al-Din bermaksud', ['cara hidup yang lengkap', 'ritual sahaja', 'budaya tempatan', 'adat semata-mata'], ''],
+  ['Tiga asas Islam ialah akidah, syariah dan', ['akhlak', 'ekonomi', 'politik', 'sukan'], ''],
+  ['Islam sebagai al-Din menolak fahaman', ['sekularisme yang memisahkan agama daripada kehidupan', 'ilmu', 'akhlak', 'keadilan'], ''],
+  ['Contoh Islam sebagai cara hidup ialah', ['berniaga secara jujur mengikut syariah', 'beribadat di masjid sahaja', 'mengasingkan agama daripada kerja', 'tiada kaitan dengan ekonomi'], '', 1]],
+1: [['Tauhid rububiyyah ialah beriman bahawa Allah', ['Pencipta dan Pentadbir alam', 'sahaja yang disembah', 'mempunyai nama yang baik', 'tidak wujud'], ''],
+  ['Tauhid uluhiyyah bermaksud', ['hanya Allah yang berhak disembah', 'Allah mencipta alam', 'percaya kepada malaikat', 'percaya kepada kitab'], ''],
+  ['Perkara yang membatalkan iman ialah', ['syirik', 'solat sunat', 'sedekah', 'puasa sunat'], ''],
+  ['Akidah yang kukuh menghasilkan individu yang', ['berani, ikhlas dan bertanggungjawab', 'mudah terpengaruh', 'takut kepada makhluk', 'riak'], '', 1]],
+2: [['Sumber hukum Islam yang pertama ialah', ['al-Quran', 'ijmak', 'qiyas', 'uruf'], ''],
+  ['Qiyas bermaksud', ['menyamakan hukum perkara baharu dengan perkara yang ada nas', 'kesepakatan ulama', 'adat setempat', 'pendapat individu'], ''],
+  ['Hukum dadah diharamkan berdasarkan qiyas dengan', ['arak', 'riba', 'judi', 'babi'], ''],
+  ['Syariah menjaga lima perkara asas iaitu agama, nyawa, akal, keturunan dan', ['harta', 'kuasa', 'populariti', 'hiburan'], '', 1]],
+3: [['Pusat ilmu terkenal zaman Abbasiyah ialah', ['Baitul Hikmah', 'Universiti Oxford', 'Al-Azhar Mesir moden', 'Universiti Malaya'], ''],
+  ['Ibnu Sina terkenal dalam bidang', ['perubatan', 'astronomi sahaja', 'puisi', 'pertanian'], ''],
+  ['Akhlak mahmudah bermaksud', ['akhlak terpuji', 'akhlak keji', 'adat', 'undang-undang'], ''],
+  ['Kemajuan tamadun Islam dicapai kerana', ['menggabungkan ilmu wahyu dan ilmu akal', 'menolak ilmu', 'peperangan sahaja', 'kekayaan semata-mata'], '', 1]],
+4: [['Institusi yang mengurus harta umat Islam pada zaman awal ialah', ['Baitulmal', 'bank konvensional', 'pasar saham', 'LHDN'], ''],
+  ['Syura dalam pemerintahan bermaksud', ['bermesyuarat', 'diktator', 'warisan', 'paksaan'], ''],
+  ['Zakat berperanan dalam ekonomi Islam untuk', ['mengagihkan kekayaan kepada golongan memerlukan', 'menambah riba', 'menambah cukai kerajaan', 'mengurangkan sedekah'], ''],
+  ['Larangan riba dalam ekonomi Islam bertujuan', ['mencegah penindasan dan ketidakadilan', 'mengurangkan perniagaan', 'menambah hutang', 'tiada tujuan'], '', 1]],
+5: [['Pemimpin dalam Islam dianggap memegang', ['amanah', 'keistimewaan peribadi', 'warisan keluarga', 'harta sendiri'], ''],
+  ['Khalifah yang terkenal kerana kezuhudan dan keadilan hingga sukar mencari penerima zakat ialah', ['Umar bin Abdul Aziz', 'Muawiyah', 'Harun ar-Rasyid', 'Abdul Malik'], ''],
+  ['Ciri pemimpin fatanah ialah', ['bijaksana', 'pemarah', 'penakut', 'pendiam'], ''],
+  ['Pemimpin pelajar yang membuat keputusan selepas berbincang dengan ahli menunjukkan prinsip', ['syura', 'autokratik', 'nepotisme', 'paksaan'], '', 1]]
+}});
