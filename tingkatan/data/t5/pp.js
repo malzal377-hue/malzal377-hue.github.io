@@ -135,3 +135,11 @@ GT.more(5, 'pp', {add: [
     ['Mengapa susut nilai tidak dimasukkan dalam belanjawan tunai?', ['ia bukan aliran keluar tunai', 'ia terlalu kecil', 'ia hasil', 'ia aset semasa'], '', 1]
   ]]
 ]});
+GT.more(5, 'pp', {
+0: [{d: 'box', t: 'Contoh belanja terakru', b: ['Sewa RM1 200 sebulan, dibayar 11 bulan', 'Sewa terakru = RM1 200', 'Belanja sewa dalam PP = RM14 400']}],
+1: [{d: 'table', cap: 'Akaun Semasa pekongsi', h: ['Dt', 'Kt'], r: [['Ambilan', 'Gaji pekongsi'], ['Faedah atas ambilan', 'Faedah atas modal'], ['Baki h/b (kredit)', 'Bahagian untung']]}],
+2: ['## Rajah & data', {d: 'table', cap: 'Kelab vs perniagaan', h: ['Perniagaan', 'Kelab'], r: [['Untung bersih', 'Lebihan'], ['Rugi bersih', 'Kurangan'], ['Modal', 'Kumpulan wang terkumpul'], ['Penyata pendapatan', 'Akaun Pendapatan & Perbelanjaan']]}, {d: 'flow', cap: 'Penyata kelab', items: ['Akaun Penerimaan & Pembayaran (tunai)', 'Pelarasan', 'Akaun Pendapatan & Perbelanjaan', 'Kunci kira-kira']}, 'Yuran tertunggak ialah aset; yuran terdahulu ialah liabiliti.'],
+3: [{d: 'box', t: 'Penyata mengenal pasti untung', b: ['Modal akhir − modal awal', '+ ambilan − modal tambahan', '= untung bersih']}],
+4: [{d: 'flow', cap: 'Penyata penyesuaian bank', items: ['Baki Buku Tunai dikemas kini', 'Baki penyata bank', '+ deposit belum dikreditkan', '− cek belum dikemukakan', '= baki disesuaikan']}],
+5: ['## Rajah & data', {d: 'table', cap: 'Nisbah kewangan', h: ['Nisbah', 'Rumus'], r: [['Margin untung kasar', 'UK ÷ jualan × 100%'], ['Margin untung bersih', 'UB ÷ jualan × 100%'], ['Nisbah semasa', 'AS ÷ LS'], ['Nisbah cepat', '(AS − inventori) ÷ LS'], ['Pulangan atas modal', 'UB ÷ modal × 100%']]}, {d: 'bar', cap: 'Margin untung bersih 3 tahun', unit: '%', data: [['2023', 12], ['2024', 10], ['2025', 14]]}, 'Bandingkan nisbah antara tahun untuk melihat trend prestasi.']
+});

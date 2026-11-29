@@ -101,3 +101,9 @@ GT.more(5, 'ti', {add: [
     ['Hubungan ilmu agama dan sains dalam Islam ialah', ['saling melengkapi untuk mengenal Pencipta dan memakmurkan bumi', 'bertentangan', 'tiada kaitan', 'sains lebih penting daripada akhlak'], '', 1]
   ]]
 ]});
+GT.more(5, 'ti', {
+0: [{d: 'icons', cap: 'Prinsip politik Islam', items: [['🤝', 'Syura'], ['⚖️', 'Adil'], ['🧭', 'Amanah'], ['🕊️', 'Kebebasan']]}],
+1: ['## Rajah & data', {d: 'table', cap: 'Institusi ekonomi Islam', h: ['Institusi', 'Fungsi'], r: [['Baitulmal', 'perbendaharaan'], ['Zakat', 'agihan semula kekayaan'], ['Wakaf', 'harta untuk kebajikan'], ['Hisbah', 'pengawasan pasaran']]}, {d: 'flow', cap: 'Kitaran zakat', items: ['Pembayar zakat', 'Amil (pusat zakat)', '8 asnaf', 'Ekonomi asnaf meningkat', 'Lebih ramai pembayar']}, 'Ekonomi Islam menyeimbangkan keuntungan dengan keadilan sosial.'],
+2: [{d: 'flow', cap: 'Pembentukan keluarga', items: ['Pemilihan pasangan', 'Peminangan', 'Akad nikah', 'Hak & tanggungjawab']}],
+3: [{d: 'icons', cap: 'Cabaran semasa', items: [['🌐', 'Globalisasi'], ['📱', 'Media sosial'], ['⚠️', 'Ekstremisme'], ['💸', 'Materialisme']]}]
+});

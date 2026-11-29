@@ -118,3 +118,9 @@ GT.more(5, 'pi', {add: [
     ['Contoh mengamalkan ayat 19 di sekolah ialah', ['bercakap dengan nada sopan dan tidak menjerit', 'menjerit di perpustakaan', 'berlari di koridor', 'bercakap kasar'], '', 1]
   ]]
 ]});
+GT.more(5, 'pi', {
+0: [{d: 'table', cap: 'Jenis idgham', h: ['Idgham', 'Contoh'], r: [['Mutamathilain', 'huruf sama: اِضْرِبْ بِعَصَاكَ'], ['Mutajanisain', 'makhraj sama: قَدْ تَبَيَّنَ'], ['Mutaqaribain', 'makhraj hampir: قُلْ رَبِّ']]}],
+1: ['## Rajah & data', {d: 'venn', cap: 'Mukmin vs munafik', a: 'Mukmin', b: 'Munafik', ao: 'jujur, amanah, menepati janji', ab: 'mengaku Islam', bo: 'dusta, khianat, mungkir janji'}, {d: 'flow', cap: 'Iman & amal soleh', items: ['Iman di hati', 'Ikrar dengan lidah', 'Amal dengan anggota', 'Akhlak mulia']}, 'Tanda munafik: apabila bercakap berdusta, berjanji mungkir, diberi amanah khianat (riwayat al-Bukhari).'],
+3: [{d: 'timeline', cap: 'Tamadun Islam', items: [['661 M', 'Umayyah'], ['750 M', 'Abbasiyah'], ['909 M', 'Fatimiyah'], ['1299 M', 'Uthmaniyah'], ['1526 M', 'Mughal']]}],
+4: ['## Rajah & data', {d: 'icons', cap: 'Muslim cemerlang', items: [['🕌', 'Ibadah'], ['📚', 'Ilmu'], ['💼', 'Profesional'], ['🤝', 'Sosial'], ['💪', 'Sihat']]}, {d: 'flow', cap: 'Kecemerlangan', items: ['Niat ikhlas', 'Ilmu', 'Usaha', 'Doa', 'Tawakal']}, 'Islam menggalakkan ihsan — melakukan sesuatu dengan sebaik-baiknya.']
+});

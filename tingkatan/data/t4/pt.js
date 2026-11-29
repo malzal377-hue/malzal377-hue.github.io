@@ -105,6 +105,6 @@ GT.more(4, 'pt', {add: [
 ]});
 GT.more(4, 'pt', {
 1: [{d: 'table', cap: 'Kaedah pembiakan tumbuhan', h: ['Kaedah', 'Contoh'], r: [['Biji benih', 'padi, jagung'], ['Keratan', 'ubi kayu, bunga raya'], ['Cantuman', 'durian, rambutan'], ['Tut', 'jambu, limau'], ['Kultur tisu', 'pisang, orkid']]}],
-2: [{d: 'bar', cap: 'Pengeluaran ikan akuakultur Malaysia (ribu tan, anggaran)', unit: 'ribu tan', data: [['Tilapia', 40], ['Keli', 50], ['Udang', 60], ['Kerang', 30]]}],
+2: [{d: 'bar', cap: 'Contoh pengeluaran akuakultur mengikut spesies (ribu tan, ilustrasi)', unit: 'ribu tan', data: [['Tilapia', 40], ['Keli', 50], ['Udang', 60], ['Kerang', 30]]}],
 3: [{d: 'flow', cap: 'Rantaian nilai agroperniagaan', items: ['Input', 'Pengeluaran', 'Pemprosesan', 'Pembungkusan', 'Pemasaran', 'Pengguna']}]
 });

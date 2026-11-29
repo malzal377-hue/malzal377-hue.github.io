@@ -155,3 +155,10 @@ GT.more(5, 'sj', {add: [
     ['Mengapa kadar kemiskinan luar bandar kelihatan meningkat pada 2019?', ['garis pendapatan kemiskinan disemak semula dengan kriteria lebih tinggi', 'FELDA ditubuhkan', 'harga getah tinggi', 'tiada sebab'], '', 1]
   ]]
 ]});
+GT.more(5, 'sj', {
+0: ['## Rajah & data', {d: 'icons', cap: 'Ciri kedaulatan', items: [['🗺️', 'Wilayah'], ['👥', 'Rakyat'], ['🏛️', 'Kerajaan berdaulat'], ['🌐', 'Pengiktirafan antarabangsa']]}, {d: 'timeline', cap: 'Mempertahankan kedaulatan', items: [['1948–1960', 'Darurat'], ['1963–1966', 'Konfrontasi Indonesia'], ['2008', 'Pulau Batu Puteh (ICJ)'], ['2013', 'Pencerobohan Lahad Datu']]}, 'Kedaulatan dipertahankan oleh ATM, PDRM dan semangat patriotik rakyat.'],
+1: ['## Rajah & data', {d: 'flow', cap: 'Ciri perlembagaan', items: ['Undang-undang tertinggi', 'Pengasingan kuasa', 'Raja Berperlembagaan', 'Kebebasan asasi', 'Kedudukan istimewa']}, {d: 'table', cap: 'Pindaan perlembagaan', h: ['Jenis', 'Syarat'], r: [['Biasa', '2/3 ahli Parlimen'], ['Perkara sensitif', '2/3 + persetujuan Majlis Raja-Raja'], ['Hak Sabah & Sarawak', '2/3 + persetujuan Yang di-Pertua Negeri']]}, 'Perlembagaan menjamin hak semua rakyat sambil mengekalkan unsur tradisi.'],
+3: [{d: 'venn', cap: 'Kerajaan Persekutuan vs Negeri', a: 'Persekutuan', b: 'Negeri', ao: 'pertahanan, luar negeri, pendidikan', ab: 'senarai bersama: kebajikan, biasiswa', bo: 'tanah, agama Islam, hutan'}],
+4: ['## Rajah & data', {d: 'icons', cap: 'Asas pembinaan bangsa', items: [['🗣️', 'Bahasa kebangsaan'], ['🎓', 'Dasar Pendidikan Kebangsaan'], ['🎭', 'Dasar Kebudayaan Kebangsaan'], ['📜', 'Rukun Negara']]}, {d: 'timeline', cap: 'Dasar penting', items: [['1961', 'Akta Pelajaran'], ['1971', 'Dasar Kebudayaan Kebangsaan'], ['1991', 'Wawasan 2020'], ['2019', 'Wawasan Kemakmuran Bersama 2030']]}, 'Sekolah menjadi tempat utama memupuk perpaduan merentas kaum.'],
+6: [{d: 'table', cap: 'Fasa dasar luar', h: ['Era', 'Fokus'], r: [['Tunku', 'pro-Barat, anti-komunis'], ['Tun Razak', 'berkecuali, ZOPFAN 1971'], ['Tun Dr Mahathir', 'Dasar Pandang ke Timur, Selatan-Selatan'], ['Kini', 'ASEAN, diplomasi ekonomi']]}]
+});

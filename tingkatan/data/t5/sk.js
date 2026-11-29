@@ -120,3 +120,8 @@ GT.more(5, 'sk', {add: [
     ['Sistem nombor giliran di klinik sesuai menggunakan baris gilir kerana', ['pesakit yang datang dahulu dilayan dahulu', 'pesakit terakhir dilayan dahulu', 'rawak', 'mengikut umur sahaja'], '', 1]
   ]]
 ]});
+GT.more(5, 'sk', {
+2: ['## Rajah & data', {d: 'table', cap: 'Isu etika', h: ['Isu', 'Contoh'], r: [['Privasi', 'data peribadi dijual'], ['Hak cipta', 'cetak rompak'], ['Plagiarisme', 'menyalin tanpa kredit'], ['Jenayah siber', 'penipuan dalam talian']]}, {d: 'icons', cap: 'Akta berkaitan', items: [['💻', 'Akta Jenayah Komputer 1997'], ['📡', 'Akta Komunikasi & Multimedia 1998'], ['🔐', 'Akta PDP 2010']]}, 'Lesen perisian: proprietari, percuma (freeware), sumber terbuka (open source).'],
+3: [{d: 'table', cap: 'Perintah SQL', h: ['Perintah', 'Fungsi'], r: [['SELECT', 'baca data'], ['INSERT', 'tambah rekod'], ['UPDATE', 'kemas kini'], ['DELETE', 'padam'], ['JOIN', 'gabung jadual']]}],
+4: [{d: 'flow', cap: 'Permintaan web', items: ['Pelayar hantar HTTP request', 'Pelayan proses (PHP/Python)', 'Pangkalan data', 'HTML dihantar balik', 'Pelayar papar']}]
+});

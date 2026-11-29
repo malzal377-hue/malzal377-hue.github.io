@@ -100,3 +100,8 @@ GT.more(5, 'pjk', {add: [
     ['Pelari jarak jauh memerlukan latihan rintangan terutamanya untuk', ['daya tahan otot dan mencegah kecederaan', 'membesar badan maksimum', 'mengurangkan kelajuan', 'meningkatkan berat'], '', 1]
   ]]
 ]});
+GT.more(5, 'pjk', {
+0: [{d: 'table', cap: 'Contoh program FITT mingguan', h: ['Hari', 'Aktiviti', 'Tempoh'], r: [['Isnin', 'jogging', '30 min'], ['Rabu', 'latihan kekuatan', '40 min'], ['Jumaat', 'badminton', '45 min'], ['Ahad', 'regangan/yoga', '20 min']]}],
+2: ['## Rajah & data', {d: 'icons', cap: 'Kesihatan komuniti', items: [['🏃', 'Larian amal'], ['🩺', 'Saringan kesihatan'], ['🧹', 'Gotong-royong'], ['🦟', 'Kempen anti-denggi']]}, {d: 'table', cap: 'Faedah rekreasi komuniti', h: ['Faedah', 'Contoh'], r: [['Fizikal', 'kecergasan'], ['Sosial', 'perpaduan'], ['Mental', 'kurang stres'], ['Ekonomi', 'pelancongan setempat']]}, 'Program KOSPEN menggalakkan gaya hidup sihat di peringkat komuniti.'],
+3: ['## Rajah & data', {d: 'table', cap: 'Penyakit tidak berjangkit', h: ['Penyakit', 'Faktor risiko'], r: [['Diabetes jenis 2', 'gula tinggi, kurang aktif'], ['Darah tinggi', 'garam tinggi, stres'], ['Penyakit jantung', 'merokok, lemak tepu'], ['Obesiti', 'kalori berlebihan']]}, {d: 'flow', cap: 'Keselamatan jalan raya', items: ['Pakai topi keledar / tali pinggang', 'Patuhi had laju', 'Jangan guna telefon', 'Rehat jika letih']}, 'Kemalangan jalan raya antara punca utama kematian remaja di Malaysia.']
+});

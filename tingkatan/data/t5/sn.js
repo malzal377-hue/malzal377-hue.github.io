@@ -119,3 +119,10 @@ GT.more(5, 'sn', {add: [
     ['Lapisan ozon dan kesan rumah hijau berbeza kerana', ['ozon menapis UV, gas rumah hijau memerangkap haba', 'kedua-duanya sama', 'ozon memanaskan bumi', 'gas rumah hijau menapis UV'], '', 1]
   ]]
 ]});
+GT.more(5, 'sn', {
+1: [{d: 'fig', n: 'pencernaan', cap: 'Sistem pencernaan'}],
+2: ['## Rajah & data',
+  {d: 'table', cap: 'Bahan kimia industri', h: ['Bahan', 'Kegunaan'], r: [['Aloi', 'keluli (bangunan), loyang'], ['Polimer', 'plastik, getah'], ['Kaca & seramik', 'peralatan, penebat'], ['Bahan komposit', 'konkrit bertetulang, gentian kaca']]},
+  {d: 'flow', cap: 'Pengekstrakan besi (relau bagas)', items: ['Bijih besi + kok + batu kapur', 'Kok terbakar → CO', 'CO menurunkan Fe₂O₃', 'Besi lebur', 'Sanga dibuang']},
+  'Aluminium diekstrak melalui elektrolisis kerana lebih reaktif daripada karbon.']
+});

@@ -129,3 +129,11 @@ GT.more(5, 'km', {add: [
     ['Warna biru larutan CuSO₄ tidak berubah apabila menggunakan anod kuprum kerana', ['kadar Cu²⁺ terbentuk di anod sama dengan dinyahcas di katod', 'tiada tindak balas', 'larutan bertukar menjadi air', 'katod melarut'], '', 1]
   ]]
 ]});
+GT.more(5, 'km', {
+2: [{d: 'bar', cap: 'Haba pembakaran alkohol (kJ/mol)', unit: 'kJ/mol', data: [['Metanol', 726], ['Etanol', 1376], ['Propanol', 2021], ['Butanol', 2676]]}],
+4: ['## Rajah & data',
+  {d: 'table', cap: 'Sabun vs detergen', h: ['Ciri', 'Sabun', 'Detergen'], r: [['Asal', 'lemak/minyak + NaOH (saponifikasi)', 'petroleum'], ['Air liat', 'membentuk kekat', 'berkesan'], ['Biodegradasi', 'mudah', 'sesetengah sukar']]},
+  {d: 'table', cap: 'Bahan tambah makanan', h: ['Jenis', 'Contoh', 'Fungsi'], r: [['Pengawet', 'natrium benzoat', 'halang mikroorganisma'], ['Antioksida', 'asid askorbik', 'cegah pengoksidaan'], ['Perisa', 'MSG', 'menambah rasa'], ['Pewarna', 'tartrazina', 'warna menarik'], ['Penstabil', 'lesitin', 'campuran sekata']]},
+  {d: 'icons', cap: 'Ubat-ubatan', items: [['💊', 'Analgesik', 'parasetamol, aspirin'], ['🦠', 'Antibiotik', 'penisilin'], ['😌', 'Psikoterapeutik', 'antidepresan'], ['🌿', 'Tradisional', 'tongkat ali']]},
+  'Antibiotik mesti dihabiskan mengikut preskripsi untuk mengelak bakteria tahan antibiotik.']
+});

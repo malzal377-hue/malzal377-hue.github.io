@@ -97,3 +97,8 @@ GT.more(5, 'pqs', {add: [
     ['Hadis 18 "bertakwalah di mana sahaja kamu berada" relevan dengan dunia digital kerana', ['akhlak mesti dijaga walaupun tanpa diketahui orang', 'dunia digital bebas dosa', 'hanya di masjid perlu bertakwa', 'tiada kaitan'], '', 1]
   ]]
 ]});
+GT.more(5, 'pqs', {
+1: ['## Rajah & data', {d: 'table', cap: 'Qiraat 7', h: ['Imam', 'Kota'], r: [['Nafi\'', 'Madinah'], ['Ibnu Kathir', 'Mekah'], ['Abu Amr', 'Basrah'], ['Ibnu Amir', 'Syam'], ['Asim', 'Kufah'], ['Hamzah', 'Kufah'], ['al-Kisa\'i', 'Kufah']]}, {d: 'icons', cap: 'Syarat qiraat sahih', items: [['🔗', 'Sanad mutawatir'], ['📜', 'Sesuai rasm Uthmani'], ['🗣️', 'Sesuai bahasa Arab']]}, 'Bacaan di Malaysia mengikut riwayat Hafs daripada Asim.'],
+2: ['## Rajah & data', {d: 'flow', cap: 'Kaedah tafsir tematik (maudhu\'i)', items: ['Pilih tema', 'Kumpul ayat', 'Susun mengikut turutan nuzul', 'Kaji asbab nuzul', 'Rumus']}, {d: 'table', cap: 'Contoh tema', h: ['Tema', 'Ayat'], r: [['Ilmu', 'al-Alaq 1–5, al-Mujadalah 11'], ['Keluarga', 'Luqman 12–19'], ['Alam sekitar', 'ar-Rum 41']]}, 'Tafsir tematik membantu memahami pandangan al-Quran secara menyeluruh.'],
+3: ['## Rajah & data', {d: 'table', cap: 'Sunnah & isu kontemporari', h: ['Isu', 'Panduan sunnah'], r: [['Kesihatan', 'makan secara sederhana'], ['Alam sekitar', 'jangan membazir air walau di sungai'], ['Media sosial', 'berkata baik atau diam'], ['Perniagaan', 'jujur dalam timbangan']]}, {d: 'icons', cap: 'Jenis sunnah', items: [['🗣️', 'Qauliyyah (kata)'], ['🤲', 'Fi\'liyyah (perbuatan)'], ['✅', 'Taqririyyah (pengakuan)']]}, 'Sunnah menjelaskan dan memperincikan hukum al-Quran.']
+});

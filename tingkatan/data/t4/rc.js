@@ -100,7 +100,7 @@ GT.more(4, 'rc', {add: [
   ]]
 ]});
 GT.more(4, 'rc', {
-0: ['## Rajah & data', {d: 'timeline', cap: 'Reka cipta penting', items: [['1876', 'Telefon (Bell)'], ['1903', 'Kapal terbang (Wright)'], ['1928', 'Penisilin (Fleming)'], ['1983', 'Internet (TCP/IP)'], ['2007', 'Telefon pintar sentuh']]}, {d: 'icons', cap: 'Ciri reka cipta', items: [['🆕', 'Baharu'], ['💡', 'Inventif'], ['🏭', 'Boleh dihasilkan industri'], ['🎯', 'Menyelesaikan masalah']]}, 'Reka cipta Malaysia: pemadam api berasaskan tepung (Uni), lampu isyarat pejalan kaki pintar.'],
+0: ['## Rajah & data', {d: 'timeline', cap: 'Reka cipta penting', items: [['1876', 'Telefon (Bell)'], ['1903', 'Kapal terbang (Wright)'], ['1928', 'Penisilin (Fleming)'], ['1983', 'Internet (TCP/IP)'], ['2007', 'Telefon pintar sentuh']]}, {d: 'icons', cap: 'Ciri reka cipta', items: [['🆕', 'Baharu'], ['💡', 'Inventif'], ['🏭', 'Boleh dihasilkan industri'], ['🎯', 'Menyelesaikan masalah']]}, 'Pencapaian teknologi Malaysia: Proton Saga (kereta nasional pertama, 1985) dan satelit mikro TiungSAT-1 (2000).'],
 2: ['## Rajah & data', {d: 'table', cap: 'Mekanisme', h: ['Mekanisme', 'Fungsi'], r: [['Gear', 'ubah kelajuan/arah'], ['Takal', 'angkat beban'], ['Sesondol', 'putaran → linear'], ['Engkol', 'linear ↔ putaran'], ['Spring', 'simpan tenaga']]}, {d: 'fig', n: 'tuas', cap: 'Tuas'}, 'Elektronik dalam reka cipta: sensor, mikropengawal, penggerak.'],
 3: [{d: 'flow', cap: 'Mendaftar paten', items: ['Carian paten', 'Permohonan MyIPO', 'Pemeriksaan', 'Pemberian paten', 'Bayar fi tahunan']}]
 });

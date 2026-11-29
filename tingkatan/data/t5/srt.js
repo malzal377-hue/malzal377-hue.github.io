@@ -103,3 +103,9 @@ GT.more(5, 'srt', {add: [
     ['Jika tetamu bertambah dari 20 ke 30 orang dengan kos seorang sama, jumlah kos menjadi', ['RM360', 'RM240', 'RM300', 'RM320'], '30 × RM12.', 1]
   ]]
 ]});
+GT.more(5, 'srt', {
+0: [{d: 'table', cap: 'Keperluan nutrien mengikut peringkat', h: ['Peringkat', 'Fokus nutrien'], r: [['Bayi', 'susu ibu'], ['Kanak-kanak', 'protein, kalsium'], ['Remaja', 'zat besi, kalsium'], ['Ibu mengandung', 'asid folik, zat besi'], ['Warga emas', 'serat, kalsium']]}],
+1: [{d: 'flow', cap: 'Produk makanan baharu', items: ['Idea', 'Resipi', 'Uji rasa', 'Kos', 'Label & halal', 'Jual']}],
+2: [{d: 'icons', cap: 'Elemen fesyen', items: [['📏', 'Garisan'], ['🎨', 'Warna'], ['🧵', 'Tekstur'], ['👗', 'Siluet']]}],
+3: ['## Rajah & data', {d: 'pie', cap: 'Belanjawan 50/30/20', data: [['Keperluan', 50], ['Kehendak', 30], ['Simpanan', 20]]}, {d: 'table', cap: 'Simpanan & pelaburan keluarga', h: ['Jenis', 'Contoh'], r: [['Simpanan', 'akaun bank, ASB'], ['Persaraan', 'KWSP'], ['Pendidikan', 'SSPN'], ['Perlindungan', 'insurans/takaful']]}, 'Simpanan kecemasan: sekurang-kurangnya 3–6 bulan perbelanjaan.']
+});

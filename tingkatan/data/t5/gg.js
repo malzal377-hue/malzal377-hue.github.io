@@ -118,3 +118,9 @@ GT.more(5, 'gg', {add: [
     ['Langkah terbaik mengurangkan setinggan ialah', ['menyediakan perumahan mampu milik', 'merobohkan tanpa pampasan', 'mengabaikan', 'menambah kilang'], '', 1]
   ]]
 ]});
+GT.more(5, 'gg', {
+0: ['## Rajah & data', {d: 'fig', n: 'lapisan-bumi', cap: 'Struktur dalaman Bumi'}, {d: 'fig', n: 'gunung-berapi', cap: 'Gunung berapi'}, 'Gunung berapi aktif berhampiran Malaysia terdapat di Indonesia dan Filipina (Lingkaran Api Pasifik).'],
+1: [{d: 'bar', cap: 'Keluasan tanaman komoditi Malaysia (juta hektar, anggaran)', unit: 'juta ha', data: [['Kelapa sawit', 5.6], ['Getah', 1.1], ['Padi', 0.65], ['Koko', 0.006]]}],
+2: [{d: 'icons', cap: 'Rangkaian komunikasi', items: [['📡', 'Satelit MEASAT'], ['🌐', 'Gentian optik'], ['📶', '5G'], ['🛳️', 'Kabel dasar laut']]}],
+4: ['## Rajah & data', {d: 'table', cap: 'Destinasi pelancongan', h: ['Destinasi', 'Tarikan'], r: [['Langkawi', 'Geopark UNESCO'], ['Kinabalu', 'Tapak Warisan Dunia'], ['Melaka & George Town', 'Warisan Dunia (2008)'], ['Gua Niah, Mulu', 'gua batu kapur']]}, {d: 'flow', cap: 'Pelancongan lestari', items: ['Hadkan pelawat', 'Libatkan komuniti', 'Kurangkan sisa', 'Pulihara budaya']}, 'Ekopelancongan memberi pendapatan sambil memulihara alam.']
+});

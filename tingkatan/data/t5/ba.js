@@ -98,3 +98,9 @@ GT.more(5, 'ba', {add: [
     ['Susunan surat yang betul ialah', ['alamat → panggilan → salam → isi → penutup', 'isi → alamat → salam', 'penutup → isi → panggilan', 'salam → penutup → alamat'], '', 1]
   ]]
 ]});
+GT.more(5, 'ba', {
+0: [{d: 'table', cap: 'Bilangan 11–20', h: ['Angka', 'Muzakkar', 'Muannath'], r: [['11', 'أَحَدَ عَشَرَ', 'إِحْدَى عَشْرَةَ'], ['12', 'اِثْنَا عَشَرَ', 'اِثْنَتَا عَشْرَةَ'], ['15', 'خَمْسَةَ عَشَرَ', 'خَمْسَ عَشْرَةَ'], ['20', 'عِشْرُونَ', 'عِشْرُونَ']]}],
+1: [{d: 'table', cap: 'Contoh masdar', h: ['Fi\'il', 'Masdar', 'Maksud'], r: [['دَرَسَ', 'دِرَاسَةٌ', 'belajar'], ['عَلَّمَ', 'تَعْلِيمٌ', 'mengajar'], ['سَافَرَ', 'مُسَافَرَةٌ / سَفَرٌ', 'melancong'], ['اِسْتَقْبَلَ', 'اِسْتِقْبَالٌ', 'menyambut']]}],
+2: ['## Rajah & data', {d: 'flow', cap: 'Strategi bacaan lanjutan', items: ['Kenal pasti tajuk', 'Cari kata kunci', 'Fahami struktur ayat', 'Teka makna dari konteks', 'Jawab']}, {d: 'table', cap: 'Kata penghubung', h: ['Arab', 'Maksud'], r: [['لَكِنَّ', 'tetapi'], ['لِأَنَّ', 'kerana'], ['حَتَّى', 'sehingga'], ['عِنْدَمَا', 'apabila']]}, 'Kenal pasti fi\'il dan fa\'il dahulu untuk memahami ayat panjang.'],
+3: ['## Rajah & data', {d: 'table', cap: 'Panduan terjemahan', h: ['Arab', 'Terjemahan harfiah', 'Terjemahan baik'], r: [['ذَهَبَ أَحْمَدُ إِلَى الْمَدْرَسَةِ', 'Pergi Ahmad ke sekolah', 'Ahmad pergi ke sekolah'], ['كِتَابُ الطَّالِبِ جَدِيدٌ', 'Buku pelajar baharu', 'Buku pelajar itu baharu']]}, {d: 'flow', cap: 'Langkah terjemahan', items: ['Faham maksud keseluruhan', 'Susun mengikut tatabahasa Melayu', 'Pilih perkataan tepat', 'Baca semula']}, 'Terjemahan yang baik mengekalkan makna, bukan susunan perkataan.']
+});

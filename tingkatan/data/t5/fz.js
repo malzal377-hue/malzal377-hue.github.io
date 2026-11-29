@@ -164,3 +164,8 @@ GT.more(5, 'fz', {add: [
     ['Tali putus ketika batu diputar. Batu akan bergerak', ['mengikut tangen bulatan', 'terus ke pusat', 'dalam bulatan', 'ke belakang'], '', 1]
   ]]
 ]});
+GT.more(5, 'fz', {
+0: [{d: 'box', t: 'Keseimbangan daya', b: ['Daya paduan = 0 → pegun atau halaju malar', 'Segi tiga daya: tiga daya seimbang membentuk segi tiga tertutup', 'Cth: lampu digantung dua tali — leraikan tegangan T kos θ, T sin θ']}],
+3: [{d: 'fig', n: 'transformer', cap: 'Transformer'}],
+6: [{d: 'bar', cap: 'Tenaga foton (eV) mengikut warna', unit: 'eV', data: [['Merah 700 nm', 1.8], ['Hijau 530 nm', 2.3], ['Biru 450 nm', 2.8], ['UV 300 nm', 4.1]]}]
+});

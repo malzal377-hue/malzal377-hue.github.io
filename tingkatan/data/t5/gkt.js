@@ -101,3 +101,8 @@ GT.more(5, 'gkt', {add: [
     ['Mengapa lukisan keratan mengurangkan garis tersembunyi?', ['bahagian dalam dilihat terus sebagai garisan nampak', 'garisan dipadam sahaja', 'objek dibuang', 'warna menggantikan garisan'], '', 1]
   ]]
 ]});
+GT.more(5, 'gkt', {
+0: ['## Rajah & data', {d: 'table', cap: 'Senarai bahagian (contoh: pengapit G)', h: ['No.', 'Nama', 'Bahan', 'Kuantiti'], r: [['1', 'Rangka', 'besi tuang', '1'], ['2', 'Skru', 'keluli', '1'], ['3', 'Pemegang', 'keluli lembut', '1'], ['4', 'Pad', 'keluli', '1']]}, {d: 'flow', cap: 'Lukisan kerja', items: ['Lukisan butiran setiap komponen', 'Lukisan pemasangan', 'Senarai bahagian', 'Petak tajuk']}, 'Nombor bahagian ditunjukkan dengan garisan petunjuk dan bulatan.'],
+1: [{d: 'table', cap: 'Bentangan', h: ['Objek', 'Bentuk bentangan'], r: [['Silinder', 'segi empat tepat + 2 bulatan'], ['Kon', 'sektor bulatan'], ['Prisma heksagon', '6 segi empat tepat bersambung'], ['Piramid', 'segi tiga mengelilingi tapak']]}],
+3: [{d: 'table', cap: 'Arahan CAD', h: ['Arahan', 'Fungsi'], r: [['LINE', 'garisan'], ['CIRCLE', 'bulatan'], ['TRIM', 'potong'], ['FILLET', 'bucu bulat'], ['HATCH', 'arsir'], ['DIM', 'dimensi']]}]
+});

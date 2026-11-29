@@ -102,3 +102,7 @@ GT.more(5, 'ss', {add: [
     ['Ahli gusti merendahkan badan dan melebarkan kaki untuk', ['meningkatkan kestabilan', 'berlari laju', 'melompat', 'mengurangkan kekuatan'], '', 1]
   ]]
 ]});
+GT.more(5, 'ss', {
+0: ['## Rajah & data', {d: 'table', cap: 'Kecederaan biasa', h: ['Kecederaan', 'Rawatan awal'], r: [['Terseliuh', 'PRICE'], ['Kekejangan', 'regang, hidrasi'], ['Luka', 'cuci, tekan'], ['Patah', 'belat, ke hospital']]}, {d: 'flow', cap: 'Pencegahan kecederaan', items: ['Memanaskan badan', 'Teknik betul', 'Peralatan sesuai', 'Rehat cukup', 'Menyejukkan badan']}, 'Memanaskan badan meningkatkan suhu otot dan mengurangkan risiko koyak.'],
+2: [{d: 'cycle', cap: 'Kitaran kejurulatihan', items: ['Analisis', 'Rancang', 'Laksana', 'Pantau', 'Nilai']}]
+});

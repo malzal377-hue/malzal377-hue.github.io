@@ -101,3 +101,9 @@ GT.more(5, 'psi', {add: [
     ['Kepentingan pensijilan halal kepada industri ialah', ['memberi keyakinan pengguna dan membuka pasaran global', 'menaikkan harga sahaja', 'tiada kepentingan', 'mengurangkan pembeli'], '', 1]
   ]]
 ]});
+GT.more(5, 'psi', {
+0: [{d: 'table', cap: 'Kaedah fiqh tambahan', h: ['Kaedah', 'Contoh'], r: [['Darurat mengharuskan yang dilarang', 'makan haram ketika terdesak'], ['Darurat diukur mengikut kadarnya', 'sekadar menyelamatkan nyawa']]}],
+1: [{d: 'icons', cap: 'Muamalat kontemporari', items: [['💳', 'E-dompet patuh syariah'], ['📈', 'Saham patuh syariah'], ['🏠', 'Pembiayaan rumah-i'], ['🪙', 'Sukuk']]}],
+2: ['## Rajah & data', {d: 'flow', v: 1, cap: 'Sistem kehakiman syariah', items: [['Mahkamah Rayuan Syariah', 'tertinggi negeri'], ['Mahkamah Tinggi Syariah', 'kes besar'], ['Mahkamah Rendah Syariah', 'kes kecil']]}, {d: 'table', cap: 'Syarat hakim (qadi)', h: ['Syarat'], r: [['Islam, baligh, berakal'], ['Adil'], ['Berilmu syariah'], ['Sihat pancaindera']]}, 'Keadilan ialah asas kehakiman Islam (an-Nisa\' 58).'],
+3: ['## Rajah & data', {d: 'icons', cap: 'Prinsip siyasah syar\'iyyah', items: [['🤝', 'Syura'], ['⚖️', 'Keadilan'], ['🕊️', 'Keamanan'], ['📜', 'Menepati perjanjian']]}, {d: 'table', cap: 'Hubungan antarabangsa', h: ['Prinsip', 'Contoh'], r: [['Perdamaian', 'Perjanjian Hudaibiyah'], ['Diplomasi', 'surat Nabi kepada raja-raja'], ['Kerjasama', 'OIC']]}, 'Perjanjian Hudaibiyah menunjukkan kebijaksanaan diplomasi Rasulullah SAW.']
+});

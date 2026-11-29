@@ -123,3 +123,7 @@ GT.more(5, 'ek', {add: [
     ['Langkah kerajaan yang paling meningkatkan IPM ialah', ['melabur dalam pendidikan dan kesihatan', 'mengurangkan sekolah', 'menaikkan harga ubat', 'menutup hospital'], '', 1]
   ]]
 ]});
+GT.more(5, 'ek', {
+1: [{d: 'flow', v: 1, cap: 'Institusi kewangan', items: [['Bank Negara Malaysia', 'bank pusat'], ['Bank perdagangan & Islam', 'deposit & pinjaman'], ['Institusi bukan bank', 'KWSP, Tabung Haji, insurans']]}],
+3: [{d: 'pie', cap: 'Sumber hasil kerajaan (anggaran)', data: [['Cukai langsung', 52], ['Cukai tidak langsung', 18], ['Hasil bukan cukai', 30]]}]
+});

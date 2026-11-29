@@ -98,3 +98,9 @@ GT.more(5, 'psv', {add: [
     ['Langkah yang mesti dibuat sebelum mengecat mural di dinding sekolah ialah', ['mendapat kelulusan pihak sekolah', 'terus mengecat', 'membeli kanvas', 'mengadakan pameran'], '', 1]
   ]]
 ]});
+GT.more(5, 'psv', {
+0: [{d: 'table', cap: 'Pelukis kontemporari Malaysia', h: ['Pelukis', 'Gaya'], r: [['Latiff Mohidin', 'abstrak ekspresionis'], ['Jalaini Abu Hassan', 'figuratif'], ['Yusof Ghani', 'siri Tari'], ['Ahmad Zakii Anwar', 'realisme']]}],
+1: ['## Rajah & data', {d: 'flow', cap: 'Reka bentuk industri', items: ['Kajian pengguna', 'Lakaran', 'Model 3D (CAD)', 'Prototaip', 'Ujian', 'Pengeluaran']}, {d: 'table', cap: 'Reka bentuk digital', h: ['Bidang', 'Perisian'], r: [['Grafik', 'Illustrator, Canva'], ['Foto', 'Photoshop'], ['3D', 'Blender, SketchUp'], ['UI', 'Figma']]}, 'Reka bentuk industri menggabungkan fungsi, estetik dan ergonomik.'],
+2: [{d: 'flow', cap: 'Isi folio', items: ['Tema', 'Kajian', 'Lakaran', 'Eksperimen', 'Karya akhir', 'Penulisan']}],
+3: [{d: 'table', cap: 'Kritikan lanjutan', h: ['Pendekatan', 'Fokus'], r: [['Formalistik', 'unsur & prinsip'], ['Kontekstual', 'sejarah & budaya'], ['Ekspresif', 'emosi pelukis']]}]
+});

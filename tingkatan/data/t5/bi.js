@@ -116,3 +116,10 @@ GT.more(5, 'bi', {add: [
     ['Which is the best title for a text about how mangroves protect coastlines and provide fish nurseries?', ['The Hidden Value of Mangroves', 'Fishing Boats', 'How to Swim', 'Holiday at the Beach'], '', 1]
   ]]
 ]});
+GT.more(5, 'bi', {
+0: [{d: 'table', cap: 'Formal register', h: ['Informal', 'Formal'], r: [['get', 'obtain'], ['ask for', 'request'], ['help', 'assist'], ['buy', 'purchase'], ['find out', 'discover']]}],
+1: [{d: 'table', cap: 'Mixed conditionals', h: ['Type', 'Example'], r: [['Past → present', 'If I had studied, I would be at university now.'], ['Present → past', 'If I were braver, I would have spoken up.']]}],
+2: ['## Charts & tips', {d: 'table', cap: 'Phrasal verbs (SPM favourites)', h: ['Phrasal verb', 'Meaning'], r: [['look into', 'investigate'], ['bring up', 'raise a topic / raise a child'], ['turn down', 'refuse'], ['put up with', 'tolerate'], ['come up with', 'think of an idea']]}, {d: 'table', cap: 'Word formation', h: ['Verb', 'Noun', 'Adjective'], r: [['decide', 'decision', 'decisive'], ['achieve', 'achievement', 'achievable'], ['pollute', 'pollution', 'polluted']]}, 'Learn phrasal verbs in example sentences, not as lists.'],
+3: ['## Charts & tips', {d: 'table', cap: 'Literature questions', h: ['Type', 'Approach'], r: [['Theme', 'state + explain with event'], ['Character', 'trait + evidence'], ['Message', 'lesson + real-life link'], ['Language', 'device + effect']]}, {d: 'flow', cap: 'PEEL answer', items: ['Point', 'Evidence', 'Explain', 'Link']}, 'Quote briefly — 3 to 8 words is enough.'],
+4: ['## Charts & tips', {d: 'table', cap: 'Exam day checklist', h: ['Paper', 'Tip'], r: [['Reading', 'read questions first, manage time'], ['Writing', 'plan, cover all points, check'], ['Listening', 'predict answers before audio'], ['Speaking', 'extend answers with reasons']]}, {d: 'bar', cap: 'Suggested Writing time (minutes)', unit: 'min', data: [['Plan', 5], ['Part 1', 20], ['Part 2', 30], ['Check', 5]]}, 'Sleep well before the exam — memory consolidation happens during sleep.']
+});
