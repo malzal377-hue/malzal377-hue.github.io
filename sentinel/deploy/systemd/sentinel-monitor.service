@@ -1,0 +1,48 @@
+[Unit]
+Description=Sentinel 24/7 security monitor
+Documentation=file:///opt/sentinel/DEPLOY.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sentinel
+Group=sentinel
+Environment=SENTINEL_INTERVAL=300
+EnvironmentFile=-/etc/sentinel/sentinel.env
+ExecStart=/usr/bin/python3 /opt/sentinel/bin/check.py --loop --interval ${SENTINEL_INTERVAL} --config /etc/sentinel/monitors.json --out /var/lib/sentinel/status.json
+Restart=always
+RestartSec=10
+
+# status.json must be readable by nginx
+StateDirectory=sentinel
+StateDirectoryMode=0755
+LogsDirectory=sentinel
+LogsDirectoryMode=0750
+UMask=0022
+
+# Hardening: the monitor only needs outbound network access and its own state/log directories.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadOnlyPaths=/etc/sentinel
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

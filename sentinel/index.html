@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Sentinel Security Monitor</title>
-<meta name="description" content="Website uptime monitoring, device security audit, password breach check, URL phishing scanner, file integrity monitoring and a security event log. Runs entirely in your browser.">
+<meta name="description" content="Website uptime monitoring, device security audit, end-to-end file and message encryption, password and URL checks, file integrity monitoring and a security event log. Works fully offline on a private network.">
 <meta name="theme-color" content="#0b1220">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -32,11 +32,13 @@
   <a href="#/password">Password</a>
   <a href="#/url">URL scan</a>
   <a href="#/integrity">File integrity</a>
+  <a href="#/encrypt">Encrypt</a>
   <a href="#/log">Event log</a>
   <a href="#/settings">Settings</a>
 </nav>
 <main id="app" tabindex="-1"><p class="dim">Loading…</p></main>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="crypto.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -1,8 +1,10 @@
 # Sentinel Security Monitor
 
-A static, installable (PWA) cybersecurity monitoring app. Everything runs in the browser; data stays in `localStorage` on the device.
+A cybersecurity monitoring and encryption app. It is an installable web app (PWA), and everything runs in the browser; data stays on the device.
 
-Live at `/sentinel/` on this site.
+Sentinel runs in two ways:
+- **Public demo**: `/sentinel/` on this site, with 24/7 checks run by GitHub Actions.
+- **Self-hosted on a private network**: fully offline, with a monitoring service on your own server. Build the deployment bundle with `sh sentinel/deploy/make-bundle.sh`, then follow [`deploy/DEPLOY.md`](deploy/DEPLOY.md).
 
 ## Features
 - **Dashboard**: threat level, device score, monitor status with response-time sparklines, alert counts, and recent events.
@@ -10,6 +12,9 @@ Live at `/sentinel/` on this site.
 - **Device audit**: checks HTTPS/secure context, tracking opt-out (GPC/DNT), passkey support, browser engine, site permissions (camera, mic, location…), WebRTC exposure and storage persistence, and combines them into a score.
 - **Password lab**: entropy and crack-time estimate, weak-pattern detection, a breach check through the Have I Been Pwned k-anonymity API (only 5 hash characters leave the device), and a passphrase generator.
 - **URL scanner**: phishing heuristics that never open the link, covering IP hosts, punycode, `@` tricks, risky TLDs, shorteners, brand impersonation (including Malaysian banks and agencies) and executable downloads.
+- **Encryption**: end-to-end encryption of messages and files in the browser.
+  - Passphrase mode: AES-256-GCM, with the key derived by PBKDF2-SHA-256 (600k iterations).
+  - Public-key mode: ECDH P-384 and HKDF, with fingerprints to verify contacts' keys and private keys stored only in encrypted form.
 - **File integrity**: SHA-256 baselines, with tamper detection when a file is re-checked and verification of downloads against published checksums.
 - **Event log**: filterable and searchable, with CSV/JSON export.
 - **Settings**: notifications, slow-response threshold, theme, and backup/restore/erase.
@@ -51,3 +56,14 @@ Without the secrets, the workflow still runs and records status but sends no ema
 - Browser monitors only run while the app is open. Use the 24/7 cloud monitor for round-the-clock checks.
 - Cross-origin responses are opaque to browsers. "UP" means the host answered; HTTP status codes and certificate details can't be read.
 - An `https` page can't check plain `http://` targets (mixed content), so those show DOWN.
+
+## Project layout
+| Path | Contents |
+|---|---|
+| `index.html`, `app.js`, `crypto.js`, `app.css`, `sw.js` | The web app. `crypto.js` is the encryption engine (Web Crypto only) |
+| `config.json` | Deployment settings for the public demo. A self-hosted server uses `/etc/sentinel/config.json` instead |
+| `cloud/check.py` | The 24/7 monitor, using only Python's standard library. Used by GitHub Actions and by the self-hosted service |
+| `monitors.json` | Targets for the public demo's GitHub Actions monitor |
+| `deploy/` | Self-hosted kit: installer, nginx and systemd configs, Docker option, bundle builder and `DEPLOY.md` |
+
+Keep organisation-specific settings, such as internal hostnames, IP addresses and recipients, only on the server in `/etc/sentinel`, never in this public repository.

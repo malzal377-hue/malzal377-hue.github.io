@@ -71,10 +71,10 @@ main > * + .card, main > * + .grid { margin-top: 14px; }
 .spacer { flex: 1; }
 
 label.f { display: block; font-size: 13px; color: var(--dim); margin-bottom: 10px; }
-input[type=text], input[type=url], input[type=password], input[type=number], select {
+input[type=text], input[type=url], input[type=password], input[type=number], select, textarea {
   display: block; width: 100%; margin-top: 4px; font: inherit; color: var(--text); background: var(--panel2);
   border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; }
-input:focus, select:focus, .btn:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+input:focus, select:focus, textarea:focus, .btn:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .form-grid { display: grid; gap: 0 12px; grid-template-columns: 2fr 3fr 1fr; align-items: end; }
 @media (max-width: 680px) { .form-grid { grid-template-columns: 1fr; } }
 
@@ -120,3 +120,4 @@ td.url { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-spac
 .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); max-width: calc(100% - 32px); background: var(--panel2); color: var(--text);
   border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; box-shadow: 0 8px 30px rgba(0,0,0,.35); z-index: 20; }
 svg.spark { display: block; width: 120px; height: 28px; }
+textarea { resize: vertical; font-family: var(--mono); font-size: 13px; line-height: 1.45; }

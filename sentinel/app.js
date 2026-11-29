@@ -10,6 +10,15 @@
     return { monitors: [], events: [], baselines: [], settings: { notify: false, theme: 'auto', slowMs: 2000 } };
   }
   var S = load();
+  // Deployment config: config.json next to the app (on a self-hosted server it is served from /etc/sentinel/config.json).
+  var CFG = {
+    mode: 'github',               // 'github' (public demo) or 'selfhosted' (private network)
+    statusUrl: '',                // 24/7 monitor results; e.g. 'data/status.json' when self-hosted
+    serverMonitorLabel: '24/7 cloud monitors',
+    breachCheckUrl: 'https://api.pwnedpasswords.com/range/', // '' disables (offline); or an internal mirror
+    orgName: '',
+    brands: {}                    // extra impersonation watch-list: { "keyword": ["allowed-registrable-label", ...] }
+  };
   S.settings = Object.assign({ notify: false, theme: 'auto', slowMs: 2000 }, S.settings);
   var saveTimer = null;
   function save() {
@@ -35,7 +44,7 @@
   }
   function download(name, text, type) {
     var a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([text], { type: type }));
+    a.href = URL.createObjectURL(new Blob([text], { type: type || 'application/octet-stream' }));
     a.download = name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
@@ -120,6 +129,7 @@
   var cloud = { data: null, err: '', loaded: 0 };
   function cloudUrl() {
     if (S.settings.cloudUrl) return S.settings.cloudUrl;
+    if (CFG.statusUrl) return new URL(CFG.statusUrl, location.href).href;
     var h = location.hostname;
     if (!/\.github\.io$/i.test(h)) return '';
     var owner = h.split('.')[0], seg = location.pathname.split('/')[1] || '';
@@ -129,7 +139,8 @@
   function loadCloud() {
     var url = cloudUrl();
     if (!url) { cloud.err = 'not-configured'; return Promise.resolve(); }
-    return fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 't=' + Math.floor(Date.now() / 60000), { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' })
+    var same = new URL(url, location.href).origin === location.origin;
+    return fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 't=' + Math.floor(Date.now() / 60000), { cache: 'no-store', credentials: same ? 'same-origin' : 'omit', referrerPolicy: 'no-referrer' })
       .then(function (r) { if (r.status === 404) throw new Error('no-data'); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) {
         var prev = cloud.data ? cloud.data.monitors.reduce(function (o, m) { o[m.id] = m.status; return o; }, {}) : null;
@@ -238,7 +249,7 @@
     // k-anonymity: only the first 5 hex chars of the SHA-1 hash leave this device.
     return crypto.subtle.digest('SHA-1', new TextEncoder().encode(pw)).then(function (b) {
       var h = hex(b).toUpperCase(), pre = h.slice(0, 5), suf = h.slice(5);
-      return fetch('https://api.pwnedpasswords.com/range/' + pre, { headers: { 'Add-Padding': 'true' }, referrerPolicy: 'no-referrer', credentials: 'omit' })
+      return fetch(CFG.breachCheckUrl + pre, { headers: { 'Add-Padding': 'true' }, referrerPolicy: 'no-referrer', credentials: 'omit' })
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
         .then(function (t) {
           var line = t.split('\n').filter(function (l) { return l.slice(0, 35) === suf; })[0];
@@ -278,8 +289,8 @@
     // registrable label, handling second-level ccTLDs such as .com.my / .co.uk / .gov.my
     var cc = tld.length === 2 && parts.length >= 3 && ['com', 'co', 'gov', 'org', 'net', 'edu', 'ac'].indexOf(parts[parts.length - 2]) >= 0;
     var reg = parts[parts.length - (cc ? 3 : 2)] || '', regDomain = parts.slice(cc ? -3 : -2).join('.');
-    BRANDS.forEach(function (b) {
-      var allowed = BRAND_DOMAINS[b] || [b];
+    BRANDS.concat(Object.keys(CFG.brands || {})).forEach(function (b) {
+      var allowed = (CFG.brands || {})[b] || BRAND_DOMAINS[b] || [b];
       if (host.replace(/[-.]/g, '').indexOf(b) >= 0 && allowed.indexOf(reg) < 0) {
         f(30, 'bad', 'Mentions “' + b + '” but the registered domain is “' + regDomain + '” — likely impersonation.');
       }
@@ -327,7 +338,7 @@
           '<div class="stat"><div class="k">Threat level</div><div class="v ' + threat[0] + '" style="font-size:22px">' + threat[1] + '</div><a href="#/audit" class="s">Open device audit →</a></div></div></div>' +
         '<div class="card stat"><div class="k">Monitors</div><div class="v">' + mons.length + '</div><div class="s">' +
           (mons.length ? '<span class="ok">' + mons.filter(function (m) { return m.status === 'up'; }).length + ' up</span> · <span class="warn">' + slow + ' slow</span> · <span class="bad">' + down + ' down</span>' : '<a href="#/monitors">Add your first monitor →</a>') + '</div></div>' +
-        '<div class="card stat"><div class="k">24/7 cloud</div><div class="v ' + (cDown ? 'bad' : cm.length ? 'ok' : '') + '">' + (cm.length ? (cm.length - cDown) + '/' + cm.length : '—') + '</div><div class="s">' +
+        '<div class="card stat"><div class="k">' + (CFG.mode === 'selfhosted' ? '24/7 server' : '24/7 cloud') + '</div><div class="v ' + (cDown ? 'bad' : cm.length ? 'ok' : '') + '">' + (cm.length ? (cm.length - cDown) + '/' + cm.length : '—') + '</div><div class="s">' +
           (cloud.data ? (cDown ? '<span class="bad">' + cDown + ' down</span> · ' : 'all up · ') + 'run ' + ago(cloud.data.generated * 1000) + (cloudStale() ? ' <span class="warn">(stale)</span>' : '') : '<a href="#/monitors">Set up 24/7 monitoring →</a>') + '</div></div>' +
         '<div class="card stat"><div class="k">Average uptime</div><div class="v">' + avgUp + '</div><div class="s">Across recorded checks</div></div>' +
         '<div class="card stat"><div class="k">Alerts · 24h</div><div class="v ' + (crit ? 'bad' : warn ? 'warn' : 'ok') + '">' + (crit + warn) + '</div><div class="s">' + crit + ' critical · ' + warn + ' warning</div></div>' +
@@ -369,12 +380,13 @@
         }).join('') + '</tbody></table></div>' : '<p class="empty">Nothing monitored yet. Add a website above.</p>') + '</div>';
   };
   function cloudCard() {
-    var head = '<div class="card"><div class="row"><h2 style="margin:0">24/7 cloud monitors</h2><span class="pill ' + (cloud.data ? (cloudStale() ? 'warn' : 'ok') : 'idle') + '">' +
+    var head = '<div class="card"><div class="row"><h2 style="margin:0">' + esc(CFG.serverMonitorLabel) + '</h2><span class="pill ' + (cloud.data ? (cloudStale() ? 'warn' : 'ok') : 'idle') + '">' +
       (cloud.data ? (cloudStale() ? 'STALE' : 'ACTIVE') : 'NOT SET UP') + '</span><span class="spacer"></span>' + (cloud.data ? '<span class="dim" style="font-size:13px">last run ' + ago(cloud.data.generated * 1000) + '</span>' : '') +
       '<button class="btn sm ghost" id="cloudRefresh">Refresh</button></div>';
     if (!cloud.data) {
-      return head + '<p class="dim">' + (cloud.err === 'not-configured' ? 'Set the cloud status URL in Settings.' : cloud.err === 'no-data' || !cloud.err ? 'No results yet.' : 'Could not load results (' + esc(cloud.err) + ').') +
-        ' The 24/7 monitor runs on GitHub Actions every 5 minutes — even when your devices are off — and emails you when a site goes down. Edit <code>sentinel/monitors.json</code> in the repository to choose sites, and add the SMTP secrets described in <code>sentinel/README.md</code>.</p></div>';
+      return head + '<p class="dim">' + (cloud.err === 'not-configured' ? 'Set the status URL in Settings.' : cloud.err === 'no-data' || !cloud.err ? 'No results yet.' : 'Could not load results (' + esc(cloud.err) + ').') +
+        (CFG.mode === 'selfhosted' ? ' The server monitor (sentinel-monitor service) checks your hosts every few minutes and emails alerts. Check that the service is running and that its monitors are set in <code>/etc/sentinel/monitors.json</code>.'
+          : ' The 24/7 monitor runs on GitHub Actions every 5 minutes — even when your devices are off — and emails you when a site goes down. Edit <code>sentinel/monitors.json</code> in the repository to choose sites, and add the SMTP secrets described in <code>sentinel/README.md</code>.') + '</p></div>';
     }
     var d = cloud.data;
     var rows = d.monitors.map(function (m) {
@@ -393,7 +405,7 @@
     return head + (d.email === 'failed' ? '<p class="bad" style="font-size:13px"><b>Alert email failed to send on the last run.</b> Check the SMTP secrets and the workflow log on GitHub.</p>' : '') +
       '<div class="tbl-wrap"><table><thead><tr><th>Status</th><th>Name</th><th>URL</th><th>HTTP</th><th>Response</th><th>Uptime 24h</th><th>SSL</th><th>Trend</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
       (inc ? '<h2 style="margin-top:16px;font-size:14px">Incidents</h2><ul class="log">' + inc + '</ul>' : '') +
-      '<p class="note">Checked from GitHub’s servers every ~5 minutes, around the clock. Email alerts go out when a site fails 2 checks in a row, recovers, stays down (reminder every 6 h) or its SSL certificate is about to expire. Change sites in <code>sentinel/monitors.json</code>.</p></div>';
+      '<p class="note">Checked ' + (CFG.mode === 'selfhosted' ? 'by the Sentinel server' : 'from GitHub’s servers') + ' every ~' + (d.interval_min || 5) + ' minutes, around the clock. Email alerts go out when a target fails 2 checks in a row, recovers, stays down (reminder every 6 h) or its SSL certificate is about to expire. Targets are set in <code>' + (CFG.mode === 'selfhosted' ? '/etc/sentinel/monitors.json' : 'sentinel/monitors.json') + '</code>.</p></div>';
   }
   function bindMonitors() {
     var cr = $('#cloudRefresh'); if (cr) cr.onclick = function () { cr.disabled = true; loadCloud().then(function () { toast(cloud.data ? 'Cloud results updated' : 'No cloud results'); render(); }); };
@@ -448,9 +460,9 @@
   views.password = function () {
     return '<h1>Password lab</h1><p class="lead">Estimate how hard a password is to crack and check if it has appeared in known data breaches.</p>' +
       '<div class="card"><label class="f">Password<input type="password" id="pw" autocomplete="off" spellcheck="false" placeholder="Type a password to test"></label>' +
-      '<div class="row"><label class="dim" style="font-size:13px"><input type="checkbox" id="pwShow"> Show</label><span class="spacer"></span><button class="btn" id="pwBreach" disabled>Check breaches</button></div>' +
+      '<div class="row"><label class="dim" style="font-size:13px"><input type="checkbox" id="pwShow"> Show</label><span class="spacer"></span>' + (CFG.breachCheckUrl ? '<button class="btn" id="pwBreach" disabled>Check breaches</button>' : '') + '</div>' +
       '<div id="pwOut" style="margin-top:14px"></div>' +
-      '<p class="note">Your password never leaves this device. The breach check uses Have I Been Pwned’s k-anonymity API: only the first 5 characters of its SHA-1 hash are sent, and matching is done locally. Nothing is saved or logged.</p></div>' +
+      '<p class="note">Your password never leaves this device. ' + (CFG.breachCheckUrl ? 'The breach check uses a k-anonymity range API (' + esc(new URL(CFG.breachCheckUrl, location.href).host) + '): only the first 5 characters of the password’s SHA-1 hash are sent, and matching is done locally. ' : 'Offline mode: the online breach check is disabled on this deployment. ') + 'Nothing is saved or logged.</p></div>' +
       '<div class="card"><h2>Generate a strong passphrase</h2><div class="row"><code id="gen" class="mono" style="font-size:16px;flex:1;min-width:0;overflow-wrap:anywhere"></code><button class="btn ghost" id="genBtn">New</button><button class="btn ghost" id="genCopy">Copy</button></div></div>';
   };
   var WORDS = 'amber anchor apple arrow atlas autumn badge bamboo banner basil beacon berry bison blaze bloom bolt border breeze brick bridge bronze cabin cactus canyon carbon cedar chalk cherry cinder citrus clover cobalt comet coral cosmic crane crystal dagger delta desert dune eagle echo ember falcon fern fjord flint forest fossil galaxy garnet glacier granite harbor hazel helix heron horizon indigo island ivory jade jasmine jungle kayak kernel lagoon lantern lemon lily lotus lunar magma maple marble meadow mint mosaic nebula nectar nimbus oasis ocean olive onyx orbit orchid otter pebble pepper pilot pixel planet plume prism quartz quill radar raven reef ripple river rocket saffron sapphire shadow sierra silver solar spruce storm summit tango thunder tiger topaz tulip tundra velvet violet vortex walnut willow zenith'.split(' ');
@@ -461,7 +473,7 @@
     return w.join('-') + '-' + (r[4] % 90 + 10);
   }
   function bindPassword() {
-    var pw = $('#pw'), out = $('#pwOut'), btn = $('#pwBreach');
+    var pw = $('#pw'), out = $('#pwOut'), btn = $('#pwBreach') || document.createElement('button');
     var labels = [['Very weak', 'var(--bad)'], ['Weak', 'var(--bad)'], ['Fair', 'var(--warn)'], ['Strong', 'var(--ok)'], ['Very strong', 'var(--ok)']];
     pw.oninput = function () {
       btn.disabled = !pw.value;
@@ -586,7 +598,7 @@
       '<p class="dim" style="font-size:13px">Browser permission: ' + perm + '</p>' +
       '<label class="f" style="max-width:260px">Mark a response as slow above (ms)<input type="number" id="slow" min="200" max="10000" step="100" value="' + S.settings.slowMs + '"></label>' +
       '<button class="btn sm ghost" id="testN">Send test alert</button></div>' +
-      '<div class="card"><h2>24/7 cloud monitor</h2><label class="f">Status file URL (leave empty to detect automatically)<input type="url" id="cloudUrl" placeholder="' + esc(cloudUrl() || 'https://raw.githubusercontent.com/OWNER/REPO/sentinel-data/status.json') + '" value="' + esc(S.settings.cloudUrl || '') + '"></label></div>' +
+      '<div class="card"><h2>' + esc(CFG.serverMonitorLabel) + '</h2><label class="f">Status file URL (leave empty to detect automatically)<input type="url" id="cloudUrl" placeholder="' + esc(cloudUrl() || 'https://raw.githubusercontent.com/OWNER/REPO/sentinel-data/status.json') + '" value="' + esc(S.settings.cloudUrl || '') + '"></label></div>' +
       '<div class="card"><h2>Appearance</h2><select id="theme" style="max-width:260px">' + [['auto', 'Follow system'], ['dark', 'Dark'], ['light', 'Light']].map(function (o) { return '<option value="' + o[0] + '"' + (S.settings.theme === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
       '<div class="card"><h2>Data</h2><p class="dim">All data stays in this browser. Back it up or move it to another device.</p><div class="row"><button class="btn ghost" id="bk">Export backup</button><button class="btn ghost" id="rs">Import backup</button><input type="file" id="rsIn" accept="application/json" hidden><button class="btn danger" id="wipe">Erase everything</button></div></div>';
   };
@@ -608,7 +620,7 @@
       f.text().then(function (t) {
         var d = JSON.parse(t);
         if (!d || !Array.isArray(d.monitors) || !Array.isArray(d.events)) throw new Error('not a Sentinel backup');
-        S = { monitors: d.monitors, events: d.events, baselines: Array.isArray(d.baselines) ? d.baselines : [], settings: Object.assign({}, S.settings, d.settings) };
+        S = { monitors: d.monitors, events: d.events, baselines: Array.isArray(d.baselines) ? d.baselines : [], keys: d.keys || S.keys, settings: Object.assign({}, S.settings, d.settings) };
         save(); applyTheme(); logEvent('info', 'System', 'Backup imported'); toast('Backup imported'); render();
       }).catch(function (e) { toast('Import failed: ' + e.message); });
     };
@@ -619,7 +631,176 @@
     };
   }
 
-  var binders = { monitors: bindMonitors, audit: bindAudit, password: bindPassword, url: bindUrl, integrity: bindIntegrity, log: bindLog, settings: bindSettings };
+  // ---------- encryption ----------
+  var SC = window.SentinelCrypto;
+  var unlocked = null, lockTimer = null; // decrypted private CryptoKey kept in memory only, auto-locks
+  function keys() { if (!S.keys) S.keys = { me: null, contacts: [] }; return S.keys; }
+  function lockKey() { unlocked = null; clearTimeout(lockTimer); }
+  function setUnlocked(k) { unlocked = k; clearTimeout(lockTimer); lockTimer = setTimeout(function () { lockKey(); if (route() === 'encrypt') render(); toast('Key pair locked (idle 10 min)'); }, 600000); }
+  var MAX_FILE = 512 * 1024 * 1024;
+
+  views.encrypt = function () {
+    if (!SC || !SC.available()) {
+      return '<h1>Encryption</h1><div class="card"><p class="bad"><b>Encryption is unavailable on this connection.</b></p><p class="dim">Browsers only allow cryptography on secure pages. Open Sentinel over <b>HTTPS</b> (or on localhost). On a private network, install a TLS certificate from your internal CA on the Sentinel server.</p></div>';
+    }
+    var K = keys(), me = K.me;
+    var opts = '<option value="pass">Passphrase (shared secret)</option>' + K.contacts.map(function (c, i) { return '<option value="c' + i + '">Public key: ' + esc(c.name) + '</option>'; }).join('') +
+      (me ? '<option value="me">Public key: myself (' + esc(me.name) + ')</option>' : '');
+    return '<h1>Encryption</h1><p class="lead">Encrypt messages and files end-to-end in your browser. Nothing is uploaded; keys never leave this device unencrypted.</p>' +
+      '<div class="card"><h2>Encrypt / decrypt</h2>' +
+        '<div class="grid two" style="gap:12px"><label class="f">Encrypt for<select id="encTo">' + opts + '</select></label>' +
+        '<label class="f"><span id="passLbl">Passphrase</span><input type="password" id="encPass" autocomplete="new-password" spellcheck="false"></label></div>' +
+        '<label class="f">Text<textarea id="encText" rows="7" spellcheck="false" placeholder="Type a message to encrypt, or paste a -----BEGIN SENTINEL MESSAGE----- block to decrypt"></textarea></label>' +
+        '<div class="row"><button class="btn" id="encTextBtn">Encrypt text</button><button class="btn ghost" id="decTextBtn">Decrypt text</button><span class="spacer"></span><button class="btn sm ghost" id="encCopy">Copy</button><button class="btn sm ghost" id="encClear">Clear</button></div>' +
+        '<div class="drop" id="encDrop" tabindex="0" role="button" style="margin-top:14px">Drop a file to <b>encrypt</b>, or a <code>.sntl</code> file to <b>decrypt</b> — or <u>choose a file</u><input type="file" id="encFile" hidden></div>' +
+        '<div id="encOut" style="margin-top:10px"></div>' +
+        '<p class="note">AES-256-GCM authenticated encryption. Passphrase mode derives the key with PBKDF2-SHA-256 (' + SC.PBKDF2_ITERATIONS.toLocaleString() + ' iterations) — share the passphrase over a different channel than the message. Public-key mode uses ECDH ' + SC.CURVE + ' + HKDF; only the holder of the matching private key can decrypt. Any tampering is detected.</p></div>' +
+      '<div class="grid two">' +
+        '<div class="card"><h2>My key pair</h2>' + (me ?
+          '<p><b>' + esc(me.name) + '</b> <span class="pill ' + (unlocked ? 'ok' : 'idle') + '">' + (unlocked ? 'UNLOCKED' : 'LOCKED') + '</span></p>' +
+          '<p class="dim" style="font-size:13px">Fingerprint</p><p class="mono" style="margin-top:0">' + esc(me.fingerprint) + '</p>' +
+          '<div class="row">' + (unlocked ? '<button class="btn sm ghost" id="kLock">Lock</button>' : '<button class="btn sm" id="kUnlock">Unlock</button>') +
+          '<button class="btn sm ghost" id="kCopy">Copy public key</button><button class="btn sm ghost" id="kDl">Download public key</button><button class="btn sm danger" id="kDel">Delete</button></div>' +
+          '<p class="note">Give your <b>public key</b> to colleagues so they can encrypt to you. Read the fingerprint to them by phone or in person so they can confirm it is really yours. Your private key is stored encrypted with your key passphrase; export a backup from Settings → Data.</p>'
+          : '<p class="dim">Create a key pair to receive encrypted messages and files from colleagues.</p>' +
+            '<label class="f">Your name / call-sign<input type="text" id="kName" maxlength="60"></label>' +
+            '<label class="f">Key passphrase (min. 12 characters)<input type="password" id="kPass" autocomplete="new-password"></label>' +
+            '<label class="f">Repeat passphrase<input type="password" id="kPass2" autocomplete="new-password"></label>' +
+            '<button class="btn" id="kGen">Create key pair</button>') + '</div>' +
+        '<div class="card"><h2>Contacts’ public keys</h2>' +
+          (K.contacts.length ? '<ul class="checks">' + K.contacts.map(function (c, i) {
+            return '<li><span class="ic info">🔑</span><div><b>' + esc(c.name) + '</b><span class="d mono">' + esc(c.fingerprint) + '</span></div><button class="btn sm danger" data-cdel="' + i + '" aria-label="Remove ' + esc(c.name) + '">✕</button></li>';
+          }).join('') + '</ul>' : '<p class="empty">No contacts yet.</p>') +
+          '<label class="f">Add a contact — paste their public key block<textarea id="cCard" rows="4" spellcheck="false" placeholder="-----BEGIN SENTINEL PUBLIC KEY-----"></textarea></label>' +
+          '<label class="f">Name (optional, overrides the name in the key)<input type="text" id="cName" maxlength="60"></label>' +
+          '<button class="btn ghost" id="cAdd">Verify &amp; add contact</button></div>' +
+      '</div>';
+  };
+  function bindEncrypt() {
+    if (!SC || !SC.available()) return;
+    var K = keys(), out = $('#encOut'), sel = $('#encTo'), pass = $('#encPass'), ta = $('#encText');
+    function syncLabel() { $('#passLbl').textContent = sel.value === 'pass' ? 'Passphrase' : 'Passphrase (only needed to decrypt with your key)'; }
+    sel.onchange = syncLabel; syncLabel();
+    function recipient() {
+      if (sel.value === 'pass') return null;
+      if (sel.value === 'me') return K.me;
+      return K.contacts[+sel.value.slice(1)];
+    }
+    function encOpts() {
+      var r = recipient();
+      if (r) return Promise.resolve({ recipientSpki: r.spki });
+      var p = pass.value;
+      if (!p) return Promise.reject(new Error('Enter a passphrase.'));
+      if (analyzePassword(p).level < 2 && !confirm('This passphrase is weak and could be guessed. Encrypt anyway?')) return Promise.reject(new Error('Cancelled.'));
+      return Promise.resolve({ passphrase: p });
+    }
+    function decOpts(info) {
+      if (info.type === 'passphrase') return Promise.resolve({ passphrase: pass.value });
+      if (!K.me) return Promise.reject(new Error('This was encrypted to a public key, but you have no key pair on this device.'));
+      if (info.keyId !== K.me.id) return Promise.reject(new Error('This was encrypted for someone else’s key, not yours.'));
+      if (unlocked) return Promise.resolve({ privateKey: unlocked, myKeyId: SC.unb64(K.me.id) });
+      if (!pass.value) return Promise.reject(new Error('Enter your key passphrase to unlock your private key.'));
+      return SC.unlockPrivateKey(K.me, pass.value).then(function (k) { setUnlocked(k); return { privateKey: k, myKeyId: SC.unb64(K.me.id) }; });
+    }
+    function busy(on, msg) { app.querySelectorAll('#encTextBtn,#decTextBtn').forEach(function (b) { b.disabled = on; }); if (on) out.innerHTML = '<p class="dim">' + esc(msg) + '</p>'; }
+    function err(e) { busy(false); out.innerHTML = '<p class="bad">' + esc(e.message || String(e)) + '</p>'; }
+    function who() { var r = recipient(); return r ? 'public key of ' + r.name : 'passphrase'; }
+    $('#encTextBtn').onclick = function () {
+      if (!ta.value) return toast('Type a message first');
+      if (/-----BEGIN SENTINEL MESSAGE-----/.test(ta.value)) return toast('That is already encrypted — use Decrypt');
+      busy(true, 'Encrypting…');
+      encOpts().then(function (o) { return SC.encryptText(ta.value, o); }).then(function (armored) {
+        ta.value = armored; busy(false);
+        out.innerHTML = '<p class="ok">✓ Encrypted with ' + esc(who()) + '. Copy the block above and send it.</p>';
+        logEvent('info', 'Encryption', 'Text encrypted (' + who() + ')');
+      }).catch(err);
+    };
+    $('#decTextBtn').onclick = function () {
+      var info; try { info = SC.inspect(ta.value); } catch (e) { return err(e); }
+      busy(true, 'Decrypting…');
+      decOpts(info).then(function (o) { return SC.decryptText(ta.value, o); }).then(function (r) {
+        busy(false);
+        if (r.kind === 'file') { download(r.name || 'decrypted.bin', r.data, 'application/octet-stream'); out.innerHTML = '<p class="ok">✓ Decrypted file “' + esc(r.name) + '” — downloaded.</p>'; }
+        else { ta.value = r.text; out.innerHTML = '<p class="ok">✓ Decrypted and verified — the message was not altered.</p>'; }
+        logEvent('ok', 'Encryption', 'Message decrypted and verified');
+      }).catch(function (e) { err(e); logEvent('warning', 'Encryption', 'Decryption failed: ' + (e.message || e)); });
+    };
+    $('#encCopy').onclick = function () { navigator.clipboard.writeText(ta.value).then(function () { toast('Copied'); }, function () { toast('Copy failed'); }); };
+    $('#encClear').onclick = function () { ta.value = ''; pass.value = ''; out.innerHTML = ''; };
+    var drop = $('#encDrop'), fin = $('#encFile');
+    drop.onclick = function () { fin.click(); };
+    drop.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fin.click(); } };
+    drop.ondragover = function (e) { e.preventDefault(); drop.classList.add('over'); };
+    drop.ondragleave = function () { drop.classList.remove('over'); };
+    drop.ondrop = function (e) { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); };
+    fin.onchange = function () { if (fin.files[0]) handleFile(fin.files[0]); fin.value = ''; };
+    function handleFile(f) {
+      if (f.size > MAX_FILE) return err(new Error('Files up to 512 MB are supported in the browser.'));
+      busy(true, 'Reading ' + f.name + '…');
+      f.arrayBuffer().then(function (buf) {
+        var bytes = new Uint8Array(buf), info = null;
+        try { info = SC.inspect(bytes); } catch (e) { /* not encrypted -> encrypt it */ }
+        if (info) {
+          busy(true, 'Decrypting…');
+          return decOpts(info).then(function (o) { return SC.decryptBytes(bytes, o); }).then(function (r) {
+            var name = r.name || f.name.replace(/\.sntl$/i, '') || 'decrypted.bin';
+            download(name, r.kind === 'text' ? new TextDecoder().decode(r.data) : r.data, 'application/octet-stream');
+            busy(false); out.innerHTML = '<p class="ok">✓ Decrypted and verified “' + esc(name) + '” — downloaded.</p>';
+            logEvent('ok', 'Encryption', 'File decrypted and verified: ' + name);
+          });
+        }
+        busy(true, 'Encrypting…');
+        return encOpts().then(function (o) { return SC.encryptFile(f.name, bytes, o); }).then(function (ct) {
+          download(f.name + '.sntl', ct, 'application/octet-stream');
+          busy(false); out.innerHTML = '<p class="ok">✓ Encrypted “' + esc(f.name) + '” with ' + esc(who()) + ' → downloaded <b>' + esc(f.name) + '.sntl</b>. The original file is unchanged; delete it if it should not stay on this device.</p>';
+          logEvent('info', 'Encryption', 'File encrypted: ' + f.name + ' (' + who() + ')');
+        });
+      }).catch(function (e) { err(e); if (/decrypt|key|passphrase/i.test(e.message || '')) logEvent('warning', 'Encryption', 'File decryption failed: ' + e.message); });
+    }
+    // key pair
+    if (K.me) {
+      if ($('#kUnlock')) $('#kUnlock').onclick = function () {
+        var p = pass.value || prompt('Key passphrase');
+        if (!p) return;
+        SC.unlockPrivateKey(K.me, p).then(function (k) { setUnlocked(k); toast('Key pair unlocked for 10 minutes'); render(); }, function (e) { toast(e.message); logEvent('warning', 'Encryption', 'Failed attempt to unlock key pair'); });
+      };
+      if ($('#kLock')) $('#kLock').onclick = function () { lockKey(); render(); };
+      $('#kCopy').onclick = function () { navigator.clipboard.writeText(SC.publicCard(K.me)).then(function () { toast('Public key copied'); }, function () { toast('Copy failed'); }); };
+      $('#kDl').onclick = function () { download(K.me.name.replace(/[^\w.-]+/g, '_') + '.sentinel-pub.txt', SC.publicCard(K.me), 'text/plain'); };
+      $('#kDel').onclick = function () {
+        if (prompt('Deleting your key pair means anything encrypted to it can NEVER be decrypted again (unless you have a backup).\nType DELETE to confirm.') === 'DELETE') {
+          K.me = null; lockKey(); save(); logEvent('warning', 'Encryption', 'Key pair deleted'); render();
+        }
+      };
+    } else {
+      $('#kGen').onclick = function () {
+        var n = $('#kName').value.trim(), p = $('#kPass').value, p2 = $('#kPass2').value;
+        if (!n) return toast('Enter a name');
+        if (p.length < 12) return toast('Passphrase must be at least 12 characters');
+        if (p !== p2) return toast('Passphrases do not match');
+        if (analyzePassword(p).level < 3 && !confirm('This passphrase is not very strong. Use it anyway?')) return;
+        this.disabled = true; this.textContent = 'Creating…';
+        SC.generateKeyPair(n, p).then(function (me) {
+          K.me = me; save(); logEvent('ok', 'Encryption', 'Key pair created (' + me.fingerprint + ')');
+          return SC.unlockPrivateKey(me, p);
+        }).then(function (k) { setUnlocked(k); render(); toast('Key pair created'); }).catch(function (e) { toast(e.message); render(); });
+      };
+    }
+    $('#cAdd').onclick = function () {
+      SC.parseCard($('#cCard').value).then(function (c) {
+        c.name = $('#cName').value.trim() || c.name || 'Contact';
+        if (K.me && c.id === K.me.id) throw new Error('That is your own public key.');
+        if (K.contacts.some(function (x) { return x.id === c.id; })) throw new Error('This key is already in your contacts.');
+        if (!confirm('Add “' + c.name + '”?\n\nFingerprint:\n' + c.fingerprint + '\n\nOnly continue if this matches the fingerprint the owner gave you in person or by phone.')) return;
+        K.contacts.push(c); save(); logEvent('info', 'Encryption', 'Contact key added: ' + c.name + ' (' + c.fingerprint + ')'); render();
+      }).catch(function (e) { toast(e.message); });
+    };
+    app.querySelectorAll('[data-cdel]').forEach(function (b) {
+      b.onclick = function () { var i = +b.getAttribute('data-cdel'), c = K.contacts[i]; if (c && confirm('Remove ' + c.name + '’s public key?')) { K.contacts.splice(i, 1); save(); render(); } };
+    });
+  }
+
+  var binders = { monitors: bindMonitors, audit: bindAudit, password: bindPassword, url: bindUrl, integrity: bindIntegrity, encrypt: bindEncrypt, log: bindLog, settings: bindSettings };
 
   // ---------- render ----------
   var lastRoute = null;
@@ -650,6 +831,7 @@
   // ---------- boot ----------
   applyTheme();
   window.addEventListener('hashchange', render);
+  window.addEventListener('pagehide', function () { unlocked = null; });
   window.addEventListener('online', function () { logEvent('ok', 'Network', 'Connection restored' + connInfo(), true); updateTop(); S.monitors.forEach(function (m) { m.last = 0; }); });
   window.addEventListener('offline', function () { logEvent('warning', 'Network', 'Device went offline', true); updateTop(); });
   if (navigator.connection && navigator.connection.addEventListener) {
@@ -658,10 +840,16 @@
   if (!S.events.length) logEvent('info', 'System', 'Sentinel started for the first time on this device');
   else logEvent('info', 'System', 'Session started');
   runAudit().then(function () { if (route() === '' || route() === 'audit') render(); });
+  fetch('config.json', { cache: 'no-store', credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+    .then(function (c) {
+      Object.keys(c || {}).forEach(function (k) { if (k in CFG) CFG[k] = c[k]; });
+      if (CFG.orgName) document.title = 'Sentinel · ' + CFG.orgName;
+      render(); loadCloud();
+    });
   render(); updateTop(); tick();
   setInterval(function () { tick(); updateTop(); }, 1000);
   setInterval(function () { if (route() === '' || route() === 'monitors') render(); }, 15000);
-  loadCloud(); setInterval(loadCloud, 120000);
+  setInterval(loadCloud, 120000);
 
   var deferred = null;
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; $('#installBtn').hidden = false; });
