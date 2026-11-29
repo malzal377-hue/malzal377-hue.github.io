@@ -6,6 +6,8 @@ const root = path.join(__dirname, '..'), dataDir = path.join(root, 'data');
 const ORDER = ['bm','bi','mt','sn','sj','gg','pi','pm','fz','km','bio','mtt','pp','ek','pn','sk','rbt','ask','psv','pjk','mz','ba','ti','pqs','psi','kmk','ss','gkt','rc','pt','srt'];
 const index = {}, files = [];
 let nviz = 0;
+const W = {}; new Function('window', fs.readFileSync(path.join(root, 'viz.js'), 'utf8'))(W);
+const FIGS = W.GTViz.figs;
 let problems = 0, tot = { s: 0, c: 0, q: 0, k: 0 };
 function bad(msg) { problems++; console.error('MASALAH:', msg); }
 for (let f = 1; f <= 5; f++) {
@@ -32,7 +34,7 @@ for (let f = 1; f <= 5; f++) {
     got.chs.forEach(c => c[1].forEach(nt => { if (typeof nt === 'object') nviz++; }));
     got.chs.forEach((c, i) => {
       if (typeof c[0] !== 'string' || !Array.isArray(c[1]) || c[1].length < 4) bad(`t${f}/${sid} bab ${i + 1}: nota kurang`);
-      c[1].forEach(nt => { if (typeof nt === 'object' && !VIZ.includes(nt.d)) bad(`t${f}/${sid} bab ${i + 1}: rajah tidak dikenali ${nt.d}`); else if (typeof nt !== 'string' && typeof nt !== 'object') bad(`t${f}/${sid}: nota rosak`); });
+      c[1].forEach(nt => { if (typeof nt === 'object' && !VIZ.includes(nt.d)) bad(`t${f}/${sid} bab ${i + 1}: rajah tidak dikenali ${nt.d}`); else if (typeof nt === 'object' && nt.d === 'fig' && !FIGS.includes(nt.n)) bad(`t${f}/${sid} bab ${i + 1}: gambar tidak dikenali ${nt.n}`); else if (typeof nt !== 'string' && typeof nt !== 'object') bad(`t${f}/${sid}: nota rosak`); });
       if ((c[2] || []).length < 4) bad(`t${f}/${sid} bab ${i + 1}: soalan kurang daripada 4`);
       (c[2] || []).forEach(x => {
         q++; if (x[3]) k++;
