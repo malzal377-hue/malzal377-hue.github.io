@@ -88,9 +88,15 @@
   function loadFormAll(f) { return loadIndex().then(function () { return Promise.all(INDEX[f].map(function (s) { return loadSubject(f, s.id); })); }); }
 
   // ---------- Storage ----------
+  var PROFILES = [
+    { id: 'anya', name: 'Anya', icon: '🌸', color: '#f8a5c2' },
+    { id: 'damia', name: 'Damia', icon: '🦋', color: '#b6a1ff' },
+    { id: 'dania', name: 'Dania', icon: '🌟', color: '#ffd77a' }
+  ];
+  function prof(name) { return PROFILES.filter(function (x) { return x.name === name || x.id === name; })[0]; }
   var KEY = 'genius-tingkatan:v1';
-  var store = { read: {}, best: {}, hist: [] };
-  try { var raw = localStorage.getItem(KEY); if (raw) { var p = JSON.parse(raw); store.read = p.read || {}; store.best = p.best || {}; store.hist = p.hist || []; } } catch (e) {}
+  var store = { read: {}, best: {}, hist: [], bestU: {}, cur: null };
+  try { var raw = localStorage.getItem(KEY); if (raw) { var p = JSON.parse(raw); store.read = p.read || {}; store.best = p.best || {}; store.hist = p.hist || []; store.bestU = p.bestU || {}; store.cur = p.cur || null; } } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
 
   // ---------- Helpers ----------
@@ -139,6 +145,7 @@
       h += '<div class="stats"><div class="stat"><b>' + Object.keys(store.read).length + '</b><span>Bab dibaca</span></div>' +
         '<div class="stat"><b>' + store.hist.length + '</b><span>Ujian diambil</span></div>' +
         '<div class="stat"><b>' + Object.keys(store.best).length + '</b><span>Ujian berbeza</span></div></div>';
+      h += '<div class="sec-title"><h2>Statistik anak</h2><a class="badge" href="#/statistik">Lihat semua ›</a></div><div class="prof-grid mini">' + PROFILES.map(function (P) { var x = statsOf(P.name); return '<a class="card prof-card" href="#/statistik/' + P.id + '" style="--pc:' + P.color + '"><div class="prof-ava">' + P.icon + '</div><h3>' + esc(P.name) + '</h3><span class="tiny">' + (x.n ? x.n + ' ujian · ' + x.avg + '%' : 'Belum mula') + '</span></a>'; }).join('') + '</div>';
       h += '<div class="sec-title"><h2>Tingkatan</h2><span class="badge">KSSM</span></div><div class="grid">';
       [1, 2, 3, 4, 5].forEach(function (f) {
         var F = FORMS[f], pct = formPct(f);
@@ -182,7 +189,19 @@
     }, fail);
   }
 
-  function testTag(f, sid, t) { var b = store.best[f + '/' + sid + '/' + t]; return b != null ? '<span class="score-tag">' + b + '% · ' + grade(b) + '</span>' : '<span class="tiny">Belum</span>'; }
+  function bestFor(k) { return store.cur ? (store.bestU[store.cur] || {})[k] : store.best[k]; }
+  function testTag(f, sid, t) { var b = bestFor(f + '/' + sid + '/' + t), P = prof(store.cur); return b != null ? '<span class="score-tag">' + (P ? P.icon + ' ' : '') + b + '% · ' + grade(b) + '</span>' : '<span class="tiny">Belum</span>'; }
+  function whoChip() { var P = prof(store.cur); return P ? '<span class="who" style="background:' + P.color + '">' + P.icon + ' ' + esc(P.name) + '</span> ' : ''; }
+  // ---------- Pilih nama sebelum ujian ----------
+  function pickProfile(next, backHash) {
+    var h = '<div class="panel picker"><div class="q-label">SEBELUM MULA</div><h2>Siapa yang menjawab?</h2><p class="tiny">Pilih nama — keputusan akan disimpan dalam statistik masing-masing.</p><div class="pick-grid">' +
+      PROFILES.map(function (P) { return '<button class="pick' + (store.cur === P.name ? ' last' : '') + '" data-n="' + esc(P.name) + '" style="--pc:' + P.color + '"><span class="pick-ico">' + P.icon + '</span><b>' + esc(P.name) + '</b>' + (store.cur === P.name ? '<span class="tiny">terakhir dipilih</span>' : '') + '</button>'; }).join('') +
+      '</div><a class="btn ghost" href="' + (backHash || '#/') + '">‹ Kembali</a></div>';
+    render(h);
+    Array.prototype.forEach.call(app.querySelectorAll('.pick'), function (b) {
+      b.addEventListener('click', function () { store.cur = b.getAttribute('data-n'); save(); next(); });
+    });
+  }
 
   function viewSubject(f, sid, tab) {
     loadSubject(f, sid).then(function (chs) {
@@ -286,7 +305,7 @@
   function mmss(s) { s = Math.max(0, s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
   function runExam(st) {
     var q = st.qs[st.i], n = st.qs.length, done = st.picks.filter(function (x) { return x != null; }).length;
-    var h = '<div class="q-top"><a class="crumb" style="margin:0" href="' + backHref(st) + '">‹ Keluar</a><span class="q-title">' + esc(st.title) + '</span><span class="timer" id="timer">⏱ ' + mmss(st.limit - Math.round((Date.now() - st.t0) / 1000)) + '</span></div>' +
+    var h = '<div class="q-top"><a class="crumb" style="margin:0" href="' + backHref(st) + '">‹ Keluar</a><span class="q-title">' + whoChip() + esc(st.title) + '</span><span class="timer" id="timer">⏱ ' + mmss(st.limit - Math.round((Date.now() - st.t0) / 1000)) + '</span></div>' +
       '<div class="q-top"><span>Soalan ' + (st.i + 1) + ' / ' + n + '</span><span>Dijawab ' + done + ' / ' + n + '</span></div>' +
       '<div class="bar" style="margin-bottom:14px"><i style="width:' + Math.round(done * 100 / n) + '%"></i></div>' +
       '<div class="q-card"><div class="q-label">' + (q.kbat ? '<span class="kbat-tag">🧠 KBAT</span> ' : '') + (q.tag ? esc(q.tag) + ' · ' : '') + 'MOD PEPERIKSAAN</div><h2 class="q-text">' + fmt(q.text) + '</h2>' +
@@ -328,7 +347,7 @@
   function runQuiz(st) {
     if (st.exam) return runExam(st);
     var q = st.qs[st.i], n = st.qs.length, pct = Math.round(st.i * 100 / n);
-    var h = '<div class="q-top"><a class="crumb" style="margin:0" href="' + backHref(st) + '">‹ Keluar</a><span class="q-title">' + esc(st.title) + '</span><span>⭐ ' + st.score + '</span></div>' +
+    var h = '<div class="q-top"><a class="crumb" style="margin:0" href="' + backHref(st) + '">‹ Keluar</a><span class="q-title">' + whoChip() + esc(st.title) + '</span><span>⭐ ' + st.score + '</span></div>' +
       '<div class="q-top"><span>Soalan ' + (st.i + 1) + ' / ' + n + '</span><span>' + pct + '%</span></div>' +
       '<div class="bar" style="margin-bottom:14px"><i style="width:' + pct + '%"></i></div>' +
       '<div class="q-card">' + (st.mixed ? '<div class="q-subj">' + SUBJECTS[q.sid].icon + ' ' + esc(SUBJECTS[q.sid].name) + '</div>' : '') +
@@ -355,12 +374,14 @@
   function finishQuiz(st) {
     var n = st.qs.length, p = Math.round(st.score * 100 / n), k = st.f + '/' + st.sid + '/' + st.test;
     var secs = Math.round((Date.now() - st.t0) / 1000);
-    store.hist.unshift({ k: k, s: st.score, n: n, p: p, t: Date.now() });
-    store.hist = store.hist.slice(0, 300);
+    var u = store.cur || null;
+    store.hist.unshift({ k: k, s: st.score, n: n, p: p, t: Date.now(), u: u, d: secs });
+    if (u) { var bu = store.bestU[u] = store.bestU[u] || {}; if (bu[k] == null || p > bu[k]) bu[k] = p; }
+    store.hist = store.hist.slice(0, 1500);
     if (store.best[k] == null || p > store.best[k]) store.best[k] = p;
     save();
     var wrong = st.answers.filter(function (a) { return !a.ok; });
-    var h = '<div class="panel result"><div class="q-label">KEPUTUSAN</div><h2>' + esc(st.title) + '</h2>' +
+    var h = '<div class="panel result"><div class="q-label">KEPUTUSAN</div>' + (prof(u) ? '<div class="who big" style="background:' + prof(u).color + '">' + prof(u).icon + ' ' + esc(prof(u).name) + '</div>' : '') + '<h2>' + esc(st.title) + '</h2>' +
       '<div class="ring" style="--p:' + p + '"><div>' + p + '%</div></div>' +
       '<div class="grade">' + (st.spm ? 'Gred SPM ' : 'Gred ') + grade(p) + '</div><p><b>' + st.score + ' / ' + n + '</b> betul · ' + Math.floor(secs / 60) + ' min ' + (secs % 60) + ' saat</p><p>' + praise(p) + '</p>' +
       '<div class="btn-row"><a class="btn ghost" href="' + backHref(st) + '">' + (st.spm ? '🎯 Senarai kertas' : st.mixed ? 'Tingkatan ' + st.f : '📋 Senarai ujian') + '</a><button class="btn" id="again">🔁 Cuba lagi</button></div>';
@@ -406,6 +427,83 @@
     }, fail);
   }
 
+  // ---------- Statistik setiap anak ----------
+  function statsOf(name) {
+    var H = store.hist.filter(function (r) { return r.u === name; });
+    var o = { H: H, n: H.length, avg: 0, best: 0, q: 0, ok: 0, secs: 0, last: H.length ? H[0].t : null };
+    H.forEach(function (r) { o.avg += r.p; o.best = Math.max(o.best, r.p); o.q += r.n; o.ok += r.s; o.secs += r.d || 0; });
+    o.avg = H.length ? Math.round(o.avg / H.length) : 0;
+    return o;
+  }
+  function subjOf(k) { var p = k.split('/'); return p[1]; }
+  function viz(o) { return window.GTViz ? GTViz.render(o) : ''; }
+  function fmtDur(s) { var m = Math.round(s / 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' j ' + (m % 60) + ' min'; }
+  function viewStats(id) {
+    loadIndex().then(function () {
+      var P = prof(id);
+      var h = crumb(P ? '#/statistik' : '#/', P ? 'Semua' : 'Utama');
+      if (!P) {
+        h += '<div class="page-head"><div class="ico" style="background:#e8ecff">📊</div><div><h1>Statistik</h1><p>Pencapaian Anya, Damia dan Dania</p></div></div><div class="prof-grid">';
+        var all = PROFILES.map(function (Q) { return { P: Q, s: statsOf(Q.name) }; });
+        all.forEach(function (x) {
+          h += '<a class="card prof-card" href="#/statistik/' + x.P.id + '" style="--pc:' + x.P.color + '"><div class="prof-ava">' + x.P.icon + '</div><h3>' + esc(x.P.name) + '</h3>' +
+            '<div class="prof-nums"><span><b>' + x.s.n + '</b>ujian</span><span><b>' + (x.s.n ? x.s.avg + '%' : '–') + '</b>purata</span><span><b>' + (x.s.n ? x.s.best + '%' : '–') + '</b>terbaik</span></div>' +
+            '<span class="tiny">' + (x.s.last ? 'Terakhir: ' + new Date(x.s.last).toLocaleDateString('ms-MY') : 'Belum mula') + '</span></a>';
+        });
+        h += '</div>';
+        if (all.some(function (x) { return x.s.n; })) {
+          h += viz({ d: 'bar', cap: 'Purata markah (%)', unit: '%', data: all.map(function (x) { return [x.P.icon + ' ' + x.P.name, x.s.avg]; }) });
+          h += viz({ d: 'bar', cap: 'Bilangan ujian diambil', unit: 'ujian', data: all.map(function (x) { return [x.P.icon + ' ' + x.P.name, x.s.n]; }) });
+          h += viz({ d: 'bar', cap: 'Jumlah soalan dijawab betul', unit: 'soalan', data: all.map(function (x) { return [x.P.icon + ' ' + x.P.name, x.s.ok]; }) });
+          h += viz({ d: 'table', cap: 'Perbandingan', h: ['', 'Ujian', 'Purata', 'Terbaik', 'Masa belajar'], r: all.map(function (x) { return [x.P.icon + ' ' + x.P.name, String(x.s.n), x.s.n ? x.s.avg + '%' : '–', x.s.n ? x.s.best + '%' : '–', fmtDur(x.s.secs)]; }) });
+        } else h += '<div class="panel empty">Belum ada ujian diambil. Setiap kali mula ujian, pilih nama — statistik akan muncul di sini. 🚀</div>';
+        return render(h);
+      }
+      var S = statsOf(P.name);
+      h += '<div class="page-head"><div class="ico" style="background:' + P.color + '">' + P.icon + '</div><div><h1>' + esc(P.name) + '</h1><p>' + S.n + ' ujian · purata ' + S.avg + '% · gred ' + (S.n ? grade(S.avg) : '–') + '</p></div></div>';
+      h += '<div class="prof-switch">' + PROFILES.map(function (Q) { return '<a class="chip-btn' + (Q.id === P.id ? ' on' : '') + '" href="#/statistik/' + Q.id + '">' + Q.icon + ' ' + esc(Q.name) + '</a>'; }).join('') + '</div>';
+      if (!S.n) { h += '<div class="panel empty">' + esc(P.name) + ' belum mengambil sebarang ujian. Pilih nama ' + esc(P.name) + ' sebelum mula ujian. 🚀</div>'; return render(h); }
+      h += '<div class="stats"><div class="stat"><b>' + S.n + '</b><span>Ujian</span></div><div class="stat"><b>' + S.avg + '%</b><span>Purata</span></div><div class="stat"><b>' + S.best + '%</b><span>Terbaik</span></div></div>' +
+        '<div class="stats"><div class="stat"><b>' + S.ok + '/' + S.q + '</b><span>Soalan betul</span></div><div class="stat"><b>' + Math.round(S.ok * 100 / Math.max(1, S.q)) + '%</b><span>Ketepatan</span></div><div class="stat"><b>' + fmtDur(S.secs) + '</b><span>Masa menjawab</span></div></div>';
+      // trend
+      var last = S.H.slice(0, 15).reverse();
+      if (last.length > 1) h += viz({ d: 'line', cap: 'Trend markah (' + last.length + ' ujian terkini)', xl: 'Ujian ke-', yl: '%', xr: [1, last.length], yr: [0, 100], yticks: [0, 25, 50, 75, 100], xticks: last.map(function (r, i) { return i + 1; }).filter(function (v, i, arr) { return arr.length <= 8 || i % 2 === 0 || i === arr.length - 1; }), series: [{ n: P.name, p: last.map(function (r, i) { return [i + 1, r.p]; }) }] });
+      // per subject
+      var by = {}; S.H.forEach(function (r) { var sid = subjOf(r.k); if (!SUBJECTS[sid]) return; (by[sid] = by[sid] || []).push(r.p); });
+      var subj = Object.keys(by).map(function (sid) { var a = by[sid]; return { sid: sid, n: a.length, avg: Math.round(a.reduce(function (x, y) { return x + y; }, 0) / a.length) }; }).sort(function (a, b) { return b.avg - a.avg; });
+      if (subj.length) h += viz({ d: 'bar', cap: 'Purata markah mengikut subjek', unit: '%', data: subj.slice(0, 12).map(function (x) { return [SUBJECTS[x.sid].icon + ' ' + SUBJECTS[x.sid].name, x.avg]; }) });
+      if (subj.length) {
+        var strong = subj.filter(function (x) { return x.avg >= 60; }).slice(0, 3);
+        var weak = subj.filter(function (x) { return x.avg < 60 && strong.indexOf(x) < 0; }).sort(function (a, b) { return a.avg - b.avg; }).slice(0, 3);
+        var lst = function (L) { return L.map(function (x) { return SUBJECTS[x.sid].icon + ' ' + esc(SUBJECTS[x.sid].name) + ' (' + x.avg + '%)'; }).join(' · '); };
+        h += '<div class="panel"><h3>💪 Paling kuat</h3><p>' + (strong.length ? lst(strong) : 'Belum ada subjek dengan purata 60% ke atas — teruskan usaha!') + '</p>' +
+          '<h3>📖 Perlu ulang kaji</h3><p>' + (weak.length ? lst(weak) + '<br><span class="tiny">Baca semula nota bab dan cuba ujian bab sekali lagi.</span>' : 'Tiada — semua subjek 60% ke atas. Hebat! 🎉') + '</p></div>';
+      }
+      // grade spread
+      var g = { 'A (80–100)': 0, 'B (60–79)': 0, 'C (50–59)': 0, 'D/E (40–49)': 0, 'G (< 40)': 0 };
+      S.H.forEach(function (r) { var p = r.p; g[p >= 80 ? 'A (80–100)' : p >= 60 ? 'B (60–79)' : p >= 50 ? 'C (50–59)' : p >= 40 ? 'D/E (40–49)' : 'G (< 40)']++; });
+      h += viz({ d: 'pie', cap: 'Taburan gred semua ujian', data: Object.keys(g).filter(function (k) { return g[k]; }).map(function (k) { return [k, g[k]]; }) });
+      // per form
+      var fm = {}; S.H.forEach(function (r) { var f = r.k.split('/')[0]; (fm[f] = fm[f] || []).push(r.p); });
+      var fr = Object.keys(fm).sort().map(function (f) { var a = fm[f]; return [f === 'spm' ? '🎯 SPM' : 'Tingkatan ' + f, String(a.length), Math.round(a.reduce(function (x, y) { return x + y; }, 0) / a.length) + '%']; });
+      h += viz({ d: 'table', cap: 'Mengikut tingkatan', h: ['', 'Ujian', 'Purata'], r: fr });
+      // SPM papers
+      var bu = store.bestU[P.name] || {}, spmRows = [];
+      Object.keys(bu).filter(function (k) { return k.indexOf('spm/') === 0; }).sort().forEach(function (k) { var sid = k.split('/')[1]; spmRows.push([SUBJECTS[sid].icon + ' ' + SUBJECTS[sid].name, 'Kertas ' + k.split('/')[2].slice(1), bu[k] + '%', grade(bu[k])]); });
+      if (spmRows.length) h += viz({ d: 'table', cap: '🎯 Kertas Percubaan SPM (markah terbaik)', h: ['Subjek', 'Kertas', 'Markah', 'Gred'], r: spmRows });
+      // recent
+      h += '<div class="panel"><h3>Ujian terkini</h3><table class="rec">' + S.H.slice(0, 12).map(function (r) {
+        var parts = r.k.split('/'), nm = parts[1] === 'campuran' ? 'Campuran' : (SUBJECTS[parts[1]] || {}).name;
+        return '<tr><td>' + (parts[0] === 'spm' ? 'SPM' : 'T' + parts[0]) + ' · ' + esc(nm) + ' · ' + esc(testName(r.k)) + '<br><span class="tiny">' + new Date(r.t).toLocaleString('ms-MY') + (r.d ? ' · ' + fmtDur(r.d) : '') + '</span></td><td>' + r.s + '/' + r.n + ' · ' + r.p + '% · ' + grade(r.p) + '</td></tr>';
+      }).join('') + '</table><button class="btn ghost" id="resetU" style="margin-top:12px">Padam rekod ' + esc(P.name) + '</button></div>';
+      render(h);
+      document.getElementById('resetU').addEventListener('click', function () {
+        if (!confirm('Padam semua rekod ujian ' + P.name + '?')) return;
+        store.hist = store.hist.filter(function (r) { return r.u !== P.name; }); delete store.bestU[P.name]; save(); viewStats(P.id);
+      });
+    }, fail);
+  }
+
   // ---------- Records ----------
   function viewRecords() {
     loadIndex().then(function () {
@@ -424,13 +522,13 @@
       else {
         h += '<div class="panel"><h3>Sejarah ujian</h3><table class="rec">' + store.hist.slice(0, 30).map(function (r) {
           var parts = r.k.split('/'), nm = parts[1] === 'campuran' ? 'Campuran' : (SUBJECTS[parts[1]] || {}).name;
-          return '<tr><td>' + (parts[0] === 'spm' ? 'SPM' : 'T' + parts[0]) + ' · ' + esc(nm) + ' · ' + esc(testName(r.k)) + '<br><span class="tiny">' + new Date(r.t).toLocaleString('ms-MY') + '</span></td><td>' + r.s + '/' + r.n + ' (' + r.p + '%)</td></tr>';
+          return '<tr><td>' + (prof(r.u) ? prof(r.u).icon + ' <b>' + esc(prof(r.u).name) + '</b> · ' : '') + (parts[0] === 'spm' ? 'SPM' : 'T' + parts[0]) + ' · ' + esc(nm) + ' · ' + esc(testName(r.k)) + '<br><span class="tiny">' + new Date(r.t).toLocaleString('ms-MY') + '</span></td><td>' + r.s + '/' + r.n + ' (' + r.p + '%)</td></tr>';
         }).join('') + '</table><button class="btn ghost" id="reset" style="margin-top:12px">Padam semua rekod</button></div>';
       }
       render(h);
       var rs = document.getElementById('reset');
       if (rs) rs.addEventListener('click', function () {
-        if (confirm('Padam semua rekod ujian dan tanda bacaan?')) { store = { read: {}, best: {}, hist: [] }; save(); viewRecords(); }
+        if (confirm('Padam semua rekod ujian dan tanda bacaan?')) { store = { read: {}, best: {}, hist: [], bestU: {}, cur: store.cur }; save(); viewRecords(); }
       });
     }, fail);
   }
@@ -454,17 +552,18 @@
     var parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     stopTimer();
     if (parts[0] === 'rekod') return viewRecords();
+    if (parts[0] === 'statistik') return viewStats(parts[1]);
     if (parts[0] === 'spm') {
       if (!parts[1] || !SUBJECTS[parts[1]]) return viewSpm();
-      if (/^k[1-9]$/.test(parts[2] || '') && +parts[2].slice(1) <= SPM_PAPERS) return startSpm(parts[1], +parts[2].slice(1));
+      if (/^k[1-9]$/.test(parts[2] || '') && +parts[2].slice(1) <= SPM_PAPERS) { var sp = parts[1], kn = +parts[2].slice(1); return pickProfile(function () { startSpm(sp, kn); }, '#/spm/' + sp); }
       return viewSpmSubject(parts[1]);
     }
     if (parts[0] === 't' && FORMS[parts[1]]) {
       var f = +parts[1];
       if (!parts[2]) return viewForm(f);
-      if (parts[2] === 'campuran') return startQuiz(f, 'campuran');
+      if (parts[2] === 'campuran') return pickProfile(function () { startQuiz(f, 'campuran'); }, '#/t/' + f);
       if (!SUBJECTS[parts[2]]) return viewForm(f);
-      if (parts[3] === 'mula') return startQuiz(f, parts[2], parts[4] || 'penuh');
+      if (parts[3] === 'mula') { var sd = parts[2], ts = parts[4] || 'penuh'; return pickProfile(function () { startQuiz(f, sd, ts); }, '#/t/' + f + '/' + sd + '/ujian'); }
       return viewSubject(f, parts[2], parts[3] === 'ujian' ? 'ujian' : 'nota');
     }
     viewHome();
