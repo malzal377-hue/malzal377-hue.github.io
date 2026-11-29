@@ -1,0 +1,53 @@
+# Sentinel Security Monitor
+
+A static, installable (PWA) cybersecurity monitoring app. Everything runs in the browser; data stays in `localStorage` on the device.
+
+Live at `/sentinel/` on this site.
+
+## Features
+- **Dashboard**: threat level, device score, monitor status with response-time sparklines, alert counts, and recent events.
+- **Uptime monitors**: probe websites every 30 s to 15 min, and mark each one UP, SLOW or DOWN. A change of state raises an alert and, optionally, a system notification.
+- **Device audit**: checks HTTPS/secure context, tracking opt-out (GPC/DNT), passkey support, browser engine, site permissions (camera, mic, location…), WebRTC exposure and storage persistence, and combines them into a score.
+- **Password lab**: entropy and crack-time estimate, weak-pattern detection, a breach check through the Have I Been Pwned k-anonymity API (only 5 hash characters leave the device), and a passphrase generator.
+- **URL scanner**: phishing heuristics that never open the link, covering IP hosts, punycode, `@` tricks, risky TLDs, shorteners, brand impersonation (including Malaysian banks and agencies) and executable downloads.
+- **File integrity**: SHA-256 baselines, with tamper detection when a file is re-checked and verification of downloads against published checksums.
+- **Event log**: filterable and searchable, with CSV/JSON export.
+- **Settings**: notifications, slow-response threshold, theme, and backup/restore/erase.
+
+## 24/7 monitoring with email alerts
+
+`.github/workflows/sentinel-monitor.yml` runs `sentinel/cloud/check.py` on GitHub Actions every ~5 minutes, around the clock, even when your devices are off. The checker reads real HTTP status codes, response time, an optional keyword on the page and SSL certificate expiry. It publishes `status.json` to the `sentinel-data` branch, which the app shows under **Monitors → 24/7 cloud monitors**. It also emails you when:
+- a site fails 2 checks in a row (DOWN)
+- a site comes back (RECOVERED, with how long it was down)
+- a site is still down (a reminder every 6 hours)
+- an SSL certificate expires within 14 days
+
+### Setup
+1. Merge into `main`. GitHub only runs scheduled workflows from the default branch.
+2. **Create an email password.** For Gmail, turn on 2-Step Verification, then create an *App password* at <https://myaccount.google.com/apppasswords>. Your normal Gmail password won't work.
+3. **Add repository secrets** under *Settings → Secrets and variables → Actions → New repository secret*:
+
+   | Secret | Value |
+   |---|---|
+   | `SMTP_USERNAME` | the Gmail address that sends the alerts |
+   | `SMTP_PASSWORD` | the 16-character app password |
+   | `ALERT_EMAIL_TO` | where alerts go (comma-separate several addresses) |
+   | `SMTP_SERVER` | optional; defaults to `smtp.gmail.com` (Outlook: `smtp.office365.com`) |
+   | `SMTP_PORT` | optional; defaults to `465` (use `587` for STARTTLS, e.g. Outlook) |
+
+4. **Test it:** go to *Actions → Sentinel 24/7 monitor → Run workflow*, tick **Send a test email**, and run.
+5. **Choose your sites** by editing `sentinel/monitors.json`:
+   ```json
+   { "name": "My shop", "url": "https://example.com/", "keyword": "Add to cart",
+     "expect_status": 200, "timeout": 15, "slow_ms": 3000, "confirm_failures": 2, "enabled": true }
+   ```
+   Only `url` is required. `keyword` raises an alert if that text disappears from the page, which can reveal defacement or a broken deploy. `defaults` at the top applies to every monitor.
+
+Without the secrets, the workflow still runs and records status but sends no email (dry-run). If sending an email fails, the run is marked failed (GitHub emails the repository owner about failed runs), and the alert is retried on the next run.
+
+**Notes:** GitHub can delay scheduled runs by a few minutes when it is busy. On public repositories, GitHub pauses scheduled workflows after 60 days without repository activity, and emails you first; re-enable them from the Actions tab. `status.json` is public, like the rest of the repository.
+
+## Limitations
+- Browser monitors only run while the app is open. Use the 24/7 cloud monitor for round-the-clock checks.
+- Cross-origin responses are opaque to browsers. "UP" means the host answered; HTTP status codes and certificate details can't be read.
+- An `https` page can't check plain `http://` targets (mixed content), so those show DOWN.

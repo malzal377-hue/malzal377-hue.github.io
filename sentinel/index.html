@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Sentinel Security Monitor</title>
+<meta name="description" content="Website uptime monitoring, device security audit, password breach check, URL phishing scanner, file integrity monitoring and a security event log. Runs entirely in your browser.">
+<meta name="theme-color" content="#0b1220">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/">
+    <img src="icons/icon.svg" alt="" width="32" height="32">
+    <span><b>SENTINEL</b><small>SECURITY MONITOR</small></span>
+  </a>
+  <div class="top-status">
+    <span id="netPill" class="pill">…</span>
+    <span id="clock" class="mono dim"></span>
+    <button id="installBtn" class="btn sm" hidden>Install</button>
+  </div>
+</header>
+<nav class="tabs" id="tabs" aria-label="Sections">
+  <a href="#/">Dashboard</a>
+  <a href="#/monitors">Monitors</a>
+  <a href="#/audit">Device audit</a>
+  <a href="#/password">Password</a>
+  <a href="#/url">URL scan</a>
+  <a href="#/integrity">File integrity</a>
+  <a href="#/log">Event log</a>
+  <a href="#/settings">Settings</a>
+</nav>
+<main id="app" tabindex="-1"><p class="dim">Loading…</p></main>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

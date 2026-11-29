@@ -1,0 +1,14 @@
+{
+  "defaults": {
+    "timeout": 15,
+    "slow_ms": 3000,
+    "confirm_failures": 2,
+    "remind_hours": 6,
+    "cert_warn_days": 14
+  },
+  "monitors": [
+    { "name": "Main site", "url": "https://malzal377-hue.github.io/" },
+    { "name": "Genius Tingkatan", "url": "https://malzal377-hue.github.io/tingkatan/", "keyword": "Genius Tingkatan" },
+    { "name": "Sentinel app", "url": "https://malzal377-hue.github.io/sentinel/", "keyword": "Sentinel" }
+  ]
+}
