@@ -364,6 +364,8 @@
     up: ['M3 17l6-6 4 4 8-8', 'M15 7h6v6'],
     down: ['M3 7l6 6 4-4 8 8', 'M15 17h6v-6'],
     chevron: ['M6 9l6 6 6-6'],
+    sun: ['c12,12,4', 'M12 2v2', 'M12 20v2', 'M4.9 4.9l1.4 1.4', 'M17.7 17.7l1.4 1.4', 'M2 12h2', 'M20 12h2', 'M4.9 19.1l1.4-1.4', 'M17.7 6.3l1.4-1.4'],
+    moon: ['M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z'],
     pulse: ['M3 12h4l2-5 3 10 2-5h7'],
     sliders: ['M4 7h10', 'M18 7h2', 'c16,7,2', 'M4 17h4', 'M12 17h8', 'c10,17,2'],
     mail: ['M3 5h18v14H3z', 'M3 6l9 7 9-7'],
@@ -974,6 +976,11 @@
     $('#menuBtn').onclick = function () { document.body.classList.toggle(matchMedia('(min-width: 1024px)').matches ? 'nav-hidden' : 'nav-open'); };
     $('#scrim').onclick = function () { document.body.classList.remove('nav-open'); };
     $('#searchBtn').onclick = openPalette;
+    $('#themeBtn').onclick = function () {
+      S.settings.theme = isDark() ? 'light' : 'dark'; save(); applyTheme();
+      var sel = $('#theme'); if (sel) sel.value = S.settings.theme;
+    };
+    if (window.matchMedia) { var mq = matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', applyTheme); }
     $('#bellBtn').onclick = function (e) { e.stopPropagation(); openBell(); };
     document.addEventListener('click', function (e) { var p = $('#bellPanel'); if (!p.hidden && !p.contains(e.target)) p.hidden = true; });
     $('#palQ').oninput = function () { palIdx = 0; drawPalette(); };
@@ -1136,7 +1143,7 @@
       '<div class="card"><h2>' + esc(CFG.serverMonitorLabel) + '</h2><label class="f">Status file URL (leave empty to detect automatically)<input type="url" id="cloudUrl" placeholder="' + esc(cloudUrl() || 'https://raw.githubusercontent.com/OWNER/REPO/sentinel-data/status.json') + '" value="' + esc(S.settings.cloudUrl || '') + '"></label></div>' +
       '<div class="card"><h2>Operator</h2><div class="grid two" style="gap:12px"><label class="f">Name shown in the sidebar<input type="text" id="opName" maxlength="40" value="' + esc(S.settings.operator || '') + '" placeholder="Operator"></label>' +
         '<label class="f">Role<input type="text" id="opRole" maxlength="40" value="' + esc(S.settings.role || '') + '" placeholder="e.g. SOC analyst"></label></div><p class="dim small">Used when you acknowledge or resolve alerts on this device.</p></div>' +
-      '<div class="card"><h2>Appearance</h2><select id="theme" style="max-width:260px">' + [['auto', 'Follow system'], ['dark', 'Dark'], ['light', 'Light']].map(function (o) { return '<option value="' + o[0] + '"' + (S.settings.theme === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
+      '<div class="card"><h2>Appearance</h2><select id="theme" style="max-width:260px">' + [['auto', 'Follow device setting'], ['dark', 'Dark mode'], ['light', 'Light (normal) mode']].map(function (o) { return '<option value="' + o[0] + '"' + (S.settings.theme === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
       '<div class="card"><h2>Data</h2><p class="dim">All data stays in this browser. Back it up or move it to another device.</p><div class="row"><button class="btn ghost" id="bk">Export backup</button><button class="btn ghost" id="rs">Import backup</button><input type="file" id="rsIn" accept="application/json" hidden><button class="btn danger" id="wipe">Erase everything</button></div></div>';
   };
   function bindSettings() {
@@ -1373,9 +1380,13 @@
     if (r !== lastRoute) { window.scrollTo(0, 0); lastRoute = r; document.body.classList.remove('nav-open'); $('#bellPanel').hidden = true; app.focus({ preventScroll: true }); }
     else window.scrollTo(0, scrollY);
   }
+  function isDark() { return S.settings.theme === 'dark' || (S.settings.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches); }
   function applyTheme() {
     if (S.settings.theme === 'auto') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', S.settings.theme);
+    var b = $('#themeBtn'), dark = isDark();
+    if (b) { b.innerHTML = ic(dark ? 'sun' : 'moon'); b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'); b.title = dark ? 'Light mode' : 'Dark mode'; }
+    var tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = dark ? '#0a0e0d' : '#f3f6f5';
     if (mapInst) mapInst.redraw();
   }
   function updateTop() {
@@ -1384,8 +1395,8 @@
   }
 
   // ---------- boot ----------
-  applyTheme();
   initShell();
+  applyTheme();
   window.addEventListener('hashchange', function () { render(true); });
   window.addEventListener('pagehide', function () { unlocked = null; });
   window.addEventListener('online', function () { logEvent('ok', 'Network', 'Connection restored' + connInfo(), true); updateTop(); S.monitors.forEach(function (m) { m.last = 0; }); });
