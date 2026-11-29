@@ -203,34 +203,51 @@
     });
   }
 
+  // Keep stored chapter IDs stable while displaying Form 5 Sejarah in KSSM order.
+  var SEJARAH_T5 = [0, 1, 2, 3, 9, 10, 11, 12, 6, 13];
+  function sejarahT5(f, sid) { return +f === 5 && sid === 'sj'; }
+  function chapterNumber(f, sid, i) {
+    return sejarahT5(f, sid) ? SEJARAH_T5.indexOf(i) + 1 : i + 1;
+  }
+  function chapterLabel(f, sid, i) {
+    var n = chapterNumber(f, sid, i);
+    return n ? 'Bab ' + n : 'Topik Tambahan';
+  }
+  function chapterOrder(f, sid, chs) {
+    var ids = chs.map(function (_, i) { return i; });
+    return sejarahT5(f, sid) ? SEJARAH_T5.filter(function (i) { return i < chs.length; }).concat(ids.filter(function (i) { return SEJARAH_T5.indexOf(i) < 0; })) : ids;
+  }
+  function midyearChapters(f, sid, chs) {
+    return sejarahT5(f, sid) ? SEJARAH_T5.slice(0, 5).filter(function (i) { return i < chs.length; }).map(function (i) { return chs[i]; }) : chs.slice(0, Math.ceil(chs.length / 2));
+  }
   function viewSubject(f, sid, tab) {
     loadSubject(f, sid).then(function (chs) {
       var S = SUBJECTS[sid], nq = sum(chs, function (c) { return (c[2] || []).length; });
       var nk = sum(chs, function (c) { return (c[2] || []).filter(function (q) { return q[3]; }).length; });
       var h = crumb('#/t/' + f, 'Tingkatan ' + f) +
-        '<div class="page-head"><div class="ico" style="background:' + S.color + '">' + S.icon + '</div><div><h1>' + esc(S.name) + '</h1><p>Tingkatan ' + f + ' · ' + chs.length + ' bab · ' + nq + ' soalan · ' + nk + ' KBAT</p></div></div>' +
+        '<div class="page-head"><div class="ico" style="background:' + S.color + '">' + S.icon + '</div><div><h1>' + esc(S.name) + '</h1><p>Tingkatan ' + f + ' · ' + (sejarahT5(f, sid) ? SEJARAH_T5.length + ' bab KSSM + ' + (chs.length - SEJARAH_T5.length) + ' topik tambahan' : chs.length + ' bab') + ' · ' + nq + ' soalan · ' + nk + ' KBAT</p></div></div>' +
         '<div class="tabs" role="tablist"><button role="tab" data-tab="nota" aria-selected="' + (tab !== 'ujian') + '">📘 Nota</button><button role="tab" data-tab="ujian" aria-selected="' + (tab === 'ujian') + '">✏️ Ujian (' + (chs.length + 4) + ')</button></div>';
       if (tab !== 'ujian') {
         h += '<p class="sec-sub">Ketik bab untuk membaca nota. Tandakan apabila selesai, kemudian uji kefahaman anda.</p>';
-        chs.forEach(function (c, i) {
-          var key = f + '/' + sid + '/' + i, done = !!store.read[key];
-          h += '<details class="chapter' + (done ? ' done' : '') + '"><summary><span class="chap-no">' + (done ? '✓' : i + 1) + '</span><span class="chap-title">' + fmt(c[0]) + '</span><span class="chev">›</span></summary>' +
+        chapterOrder(f, sid, chs).forEach(function (i) {
+          var c = chs[i], key = f + '/' + sid + '/' + i, done = !!store.read[key];
+          h += '<details class="chapter' + (done ? ' done' : '') + '"><summary><span class="chap-no">' + (done ? '✓' : (chapterNumber(f, sid, i) || '+')) + '</span><span class="chap-title">' + fmt(c[0]) + '</span><span class="chev">›</span></summary>' +
             '<ul class="notes">' + c[1].map(noteHtml).join('') + '</ul>' +
             '<div class="chap-foot"><label class="mark"><input type="checkbox" data-key="' + key + '"' + (done ? ' checked' : '') + '> Saya sudah faham bab ini</label>' +
-            ((c[2] || []).length ? '<a class="mini-btn" href="#/t/' + f + '/' + sid + '/mula/b' + i + '">✏️ Ujian Bab ' + (i + 1) + '</a>' : '') + '</div></details>';
+            ((c[2] || []).length ? '<a class="mini-btn" href="#/t/' + f + '/' + sid + '/mula/b' + i + '">✏️ Ujian ' + chapterLabel(f, sid, i) + '</a>' : '') + '</div></details>';
         });
       } else {
         h += '<div class="test-list">';
         if (f >= 4) h += '<a class="test spm" href="#/spm/' + sid + '"><span class="t-ico">🎯</span><span class="t-body"><b>Kertas Percubaan SPM</b><span class="tiny">' + SPM_PAPERS + ' kertas · ' + SPM_LEN + ' soalan · Tingkatan 4 + 5 · bermasa</span></span><span class="tiny">›</span></a>';
         ['pt', 'at'].forEach(function (x) {
-          var E = EXAMS[x], nn = Math.min(EXAM_LEN, x === 'pt' ? sum(chs.slice(0, Math.ceil(chs.length / 2)), function (c) { return (c[2] || []).length; }) : nq);
+          var E = EXAMS[x], nn = Math.min(EXAM_LEN, x === 'pt' ? sum(midyearChapters(f, sid, chs), function (c) { return (c[2] || []).length; }) : nq);
           h += '<a class="test ex" href="#/t/' + f + '/' + sid + '/mula/' + x + '"><span class="t-ico">' + E.icon + '</span><span class="t-body"><b>' + E.name + '</b><span class="tiny">' + nn + ' soalan · ' + E.desc + ' · ' + Math.round(nn * MIN_PER_Q) + ' minit</span></span>' + testTag(f, sid, x) + '</a>';
         });
         h += '<a class="test hl" href="#/t/' + f + '/' + sid + '/mula/penuh"><span class="t-ico">🏁</span><span class="t-body"><b>Ujian Penuh</b><span class="tiny">' + Math.min(FULL_LEN, nq) + ' soalan rawak dari semua bab</span></span>' + testTag(f, sid, 'penuh') + '</a>';
         if (nk) h += '<a class="test kb" href="#/t/' + f + '/' + sid + '/mula/kbat"><span class="t-ico">🧠</span><span class="t-body"><b>Ujian KBAT</b><span class="tiny">' + Math.min(KBAT_LEN, nk) + ' soalan kemahiran berfikir aras tinggi</span></span>' + testTag(f, sid, 'kbat') + '</a>';
-        chs.forEach(function (c, i) {
-          var n = (c[2] || []).length; if (!n) return;
-          h += '<a class="test" href="#/t/' + f + '/' + sid + '/mula/b' + i + '"><span class="t-ico">' + (i + 1) + '</span><span class="t-body"><b>' + fmt(c[0]) + '</b><span class="tiny">Ujian Bab ' + (i + 1) + ' · ' + n + ' soalan</span></span>' + testTag(f, sid, 'b' + i) + '</a>';
+        chapterOrder(f, sid, chs).forEach(function (i) {
+          var c = chs[i], n = (c[2] || []).length; if (!n) return;
+          h += '<a class="test" href="#/t/' + f + '/' + sid + '/mula/b' + i + '"><span class="t-ico">' + (chapterNumber(f, sid, i) || '+') + '</span><span class="t-body"><b>' + fmt(c[0]) + '</b><span class="tiny">Ujian ' + chapterLabel(f, sid, i) + ' · ' + n + ' soalan</span></span>' + testTag(f, sid, 'b' + i) + '</a>';
         });
         h += '</div>';
         var hist = store.hist.filter(function (r) { return r.k.indexOf(f + '/' + sid + '/') === 0; }).slice(0, 5);
@@ -247,19 +264,19 @@
           save();
           var det = cb.closest('details');
           det.classList.toggle('done', cb.checked);
-          det.querySelector('.chap-no').textContent = cb.checked ? '✓' : (+k.split('/')[2] + 1);
+          det.querySelector('.chap-no').textContent = cb.checked ? '✓' : (chapterNumber(f, sid, +k.split('/')[2]) || '+');
         });
       });
     }, fail);
   }
 
   function testName(k, chs) {
-    var t = k.split('/')[2];
+    var parts = k.split('/'), t = parts[2];
     if (t === 'penuh') return 'Ujian Penuh';
     if (t === 'kbat') return 'Ujian KBAT';
     if (EXAMS[t]) return EXAMS[t].name;
     if (/^k\d$/.test(t)) return 'Kertas Percubaan SPM ' + t.slice(1);
-    if (t && t[0] === 'b') { var i = +t.slice(1); return 'Ujian Bab ' + (i + 1) + (chs && chs[i] ? ': ' + chs[i][0] : ''); }
+    if (t && t[0] === 'b') { var i = +t.slice(1); return 'Ujian ' + chapterLabel(parts[0], parts[1], i) + (chs && chs[i] ? ': ' + chs[i][0] : ''); }
     return 'Ujian';
   }
 
@@ -280,12 +297,12 @@
       var pool = [], title = SUBJECTS[sid].name + ' T' + f, n = FULL_LEN;
       if (test === 'kbat') { chs.forEach(function (c) { (c[2] || []).forEach(function (q) { if (q[3]) pool.push(q); }); }); n = KBAT_LEN; title = 'KBAT · ' + title; }
       else if (EXAMS[test]) {
-        var part = test === 'pt' ? chs.slice(0, Math.ceil(chs.length / 2)) : chs;
+        var part = test === 'pt' ? midyearChapters(f, sid, chs) : chs;
         part.forEach(function (c) { pool = pool.concat(c[2] || []); });
         var qs = shuffle(pool).slice(0, EXAM_LEN).map(function (q) { return mkQ(q, sid); });
         return runQuiz({ f: f, sid: sid, test: test, exam: true, title: EXAMS[test].name + ' · ' + title, qs: qs, picks: [], i: 0, score: 0, answers: [], t0: Date.now(), limit: Math.round(qs.length * MIN_PER_Q * 60), chs: chs });
       }
-      else if (/^b\d+$/.test(test) && chs[+test.slice(1)]) { pool = chs[+test.slice(1)][2] || []; n = pool.length; title = 'Bab ' + (+test.slice(1) + 1) + ' · ' + title; }
+      else if (/^b\d+$/.test(test) && chs[+test.slice(1)]) { pool = chs[+test.slice(1)][2] || []; n = pool.length; title = chapterLabel(f, sid, +test.slice(1)) + ' · ' + title; }
       else { test = 'penuh'; chs.forEach(function (c) { pool = pool.concat(c[2] || []); }); }
       if (!pool.length) return fail(new Error('Tiada soalan untuk ujian ini.'));
       runQuiz({ f: f, sid: sid, test: test, title: title, qs: shuffle(pool).slice(0, n).map(function (q) { return mkQ(q, sid); }), i: 0, score: 0, answers: [], t0: Date.now(), chs: chs });
@@ -295,7 +312,7 @@
   function startSpm(sid, n) {
     Promise.all([loadSubject(4, sid), loadSubject(5, sid)]).then(function (r) {
       var pool = [];
-      [4, 5].forEach(function (f, j) { r[j].forEach(function (c, ci) { (c[2] || []).forEach(function (q) { pool.push({ q: q, tag: 'T' + f + ' · Bab ' + (ci + 1) }); }); }); });
+      [4, 5].forEach(function (f, j) { r[j].forEach(function (c, ci) { (c[2] || []).forEach(function (q) { pool.push({ q: q, tag: 'T' + f + ' · ' + chapterLabel(f, sid, ci) }); }); }); });
       var qs = paperFrom(pool, 'spm/' + sid, n, SPM_LEN).map(function (x) { var m = mkQ(x.q, sid); m.tag = x.tag; return m; });
       runQuiz({ f: 'spm', sid: sid, test: 'k' + n, exam: true, spm: true, title: 'Kertas Percubaan SPM ' + n + ' · ' + SUBJECTS[sid].name, qs: qs, picks: [], i: 0, score: 0, answers: [], t0: Date.now(), limit: Math.round(qs.length * MIN_PER_Q * 60) });
     }, fail);

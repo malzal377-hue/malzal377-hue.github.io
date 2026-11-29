@@ -207,3 +207,568 @@ GT.more(5, 'sj', {q: {
   ['Koridor Wilayah Ekonomi Pantai Timur dikenali sebagai', ['ECER', 'NCER', 'SCORE', 'SDC'], ''],
   ['Pembangunan luar bandar mengurangkan penghijrahan ke bandar kerana', ['peluang pekerjaan dan kemudahan diwujudkan di kampung', 'kampung ditutup', 'bandar dilarang', 'tiada pekerjaan di bandar'], '', 1]]
 }});
+
+// Bab KSSM tambahan. Indeks kuiz baharu ditambah di hujung supaya ID rekod lama kekal.
+GT.more(5, 'sj', {add: [
+  [
+    "Pembentukan Malaysia",
+    [
+      "## 5.1 · Apakah gagasan Malaysia?",
+      "Gagasan ini menyatukan Persekutuan Tanah Melayu dengan beberapa wilayah di bawah satu persekutuan. Brunei dibincangkan dalam rancangan awal tetapi tidak menyertai persekutuan yang diisytiharkan pada 1963.",
+      "## 5.2 · Mengapa gagasan ini dikemukakan?",
+      "Pada 27 Mei 1961, Tunku Abdul Rahman mengemukakan cadangan kerjasama yang lebih rapat antara wilayah kepada wartawan di Singapura. Idea penggabungan sudah muncul lebih awal dalam kalangan pegawai British dan tokoh tempatan.",
+      "Dari sudut keselamatan, kerjasama serantau membantu menangani ancaman komunis. Dari sudut politik dan ekonomi, gabungan membuka jalan kepada kemerdekaan wilayah yang masih ditadbir British dan memperluas peluang pembangunan. Komposisi penduduk turut menjadi pertimbangan.",
+      "## 5.3 · Reaksi berbeza",
+      "Sokongan di Sabah dan Sarawak tidak seragam; sebahagian pemimpin mahu jaminan kuasa dan kepentingan tempatan. Di Singapura, PAP menyokong penggabungan manakala Barisan Sosialis menentang cadangan itu. Di luar, Indonesia melaksanakan Konfrontasi dan Filipina membangkitkan tuntutan terhadap Sabah.",
+      "## 5.4 · Daripada cadangan kepada persetujuan",
+      "Jawatankuasa Setia Kawan Malaysia menerangkan cadangan dan membuka ruang perbincangan. Suruhanjaya Cobbold pula meninjau pandangan penduduk Sabah dan Sarawak. Jawatankuasa Antara Kerajaan (JAK) merangka jaminan dan aturan perlembagaan. Referendum Singapura ialah proses yang berasingan.",
+      "## 5.5 · Perjanjian dan pengisytiharan",
+      "Perjanjian Malaysia (MA63) ditandatangani di London pada 9 Julai 1963. Jaminan meliputi perkara seperti imigresen serta kepentingan tempatan di Sabah dan Sarawak. Misi PBB menilai kehendak penduduk sebelum Malaysia diisytiharkan pada 16 September 1963.",
+      "## 5.6 · Menangani Konfrontasi",
+      "Malaysia mempertahankan keselamatannya sambil mencari penyelesaian diplomatik. Rundingan dengan Indonesia membuka jalan kepada persetujuan pada 1966; pertahanan dan diplomasi memainkan peranan yang berbeza tetapi saling melengkapi.",
+      {
+        "d": "table",
+        "cap": "Bezakan badan dan dokumen",
+        "h": [
+          "Istilah",
+          "Fungsi"
+        ],
+        "r": [
+          [
+            "Cobbold",
+            "Meninjau pandangan penduduk"
+          ],
+          [
+            "JAK",
+            "Merangka jaminan dan aturan"
+          ],
+          [
+            "MA63",
+            "Memeterai persetujuan perjanjian"
+          ]
+        ]
+      },
+      {
+        "d": "table",
+        "cap": "Tiga tarikh yang tidak boleh ditukar",
+        "h": [
+          "Tarikh",
+          "Peristiwa"
+        ],
+        "r": [
+          [
+            "27 Mei 1961",
+            "Cadangan Tunku diketengahkan"
+          ],
+          [
+            "9 Julai 1963",
+            "MA63 ditandatangani"
+          ],
+          [
+            "16 September 1963",
+            "Malaysia diisytiharkan"
+          ]
+        ]
+      },
+      "💡 KBAT: Terangkan bagaimana rundingan membantu pembentukan negara. Contoh: JAK memberi ruang membincangkan kuasa imigresen, sekali gus membina keyakinan bahawa kepentingan wilayah akan dipertimbangkan."
+    ],
+    [
+      [
+        "Apakah peranan utama Suruhanjaya Cobbold?",
+        [
+          "Meninjau pandangan penduduk Sabah dan Sarawak",
+          "Menetapkan dasar ekonomi Singapura",
+          "Mengisytiharkan Malaysia",
+          "Menyelesaikan Konfrontasi"
+        ],
+        "Tinjauan pandangan mendahului perumusan jaminan oleh JAK.",
+        false
+      ],
+      [
+        "Apakah beza 9 Julai dengan 16 September 1963?",
+        [
+          "MA63 ditandatangani dahulu, Malaysia diisytiharkan kemudian",
+          "Pengisytiharan mendahului tandatangan",
+          "Kedua-duanya tarikh referendum",
+          "Kedua-duanya tarikh pemisahan Singapura"
+        ],
+        "Bezakan dokumen perjanjian daripada peristiwa pengisytiharan.",
+        false
+      ],
+      [
+        "Apakah wilayah yang tidak menyertai Malaysia pada 1963?",
+        [
+          "Brunei",
+          "Sarawak",
+          "Sabah",
+          "Singapura"
+        ],
+        "Brunei dipertimbangkan dalam rancangan awal tetapi tidak menyertai.",
+        false
+      ],
+      [
+        "Mengapakah jaminan perlembagaan dibincangkan dengan wakil tempatan?",
+        [
+          "Supaya kepentingan wilayah diambil kira dalam aturan persekutuan",
+          "Supaya pandangan penduduk tidak diperlukan",
+          "Supaya rundingan dapat diganti dengan arahan",
+          "Supaya semua kuasa tempatan terhapus"
+        ],
+        "Persekutuan lebih mudah diterima jika kepentingan tempatan dipertimbangkan.",
+        true
+      ]
+    ]
+  ],
+  [
+    "Cabaran Selepas Pembentukan Malaysia",
+    [
+      "## 6.1 · Cabaran dalaman",
+      "Petempatan yang berjauhan di Sabah dan Sarawak menyukarkan pembinaan jalan, penyediaan sekolah dan penyampaian perkhidmatan. Mempelbagaikan sumber pendapatan dan memperbaik pengangkutan membantu masyarakat luar bandar mendapat akses kepada pasaran.",
+      "## 6.2 · Mengapa Singapura berpisah?",
+      "Perbezaan pendirian politik, pertikaian ekonomi seperti pelaksanaan pasaran bersama dan ketegangan hubungan kaum saling memperburuk keadaan. Pada 9 Ogos 1965, Singapura berpisah daripada Persekutuan Malaysia.",
+      "## 6.3 · Menangani ancaman komunis",
+      "Sarawak menghadapi kegiatan bersenjata dan pengaruh komunis, termasuk di kawasan sempadan. Tindakan keselamatan berjalan bersama usaha memenangi kepercayaan penduduk. Di Semenanjung, kerjasama sempadan Malaysia–Thailand membantu mengehadkan pergerakan kumpulan bersenjata.",
+      "## 6.4 · Rancangan Malaysia Pertama",
+      "Rancangan Malaysia Pertama (1966–1970) berusaha mengurangkan jurang pembangunan dan mempelbagaikan kegiatan ekonomi. Jalan, pembangunan tanah dan perkhidmatan asas ialah contoh pelaburan yang boleh membuka peluang pekerjaan dan pasaran.",
+      "## 6.5 · Mengendalikan ketegangan 13 Mei 1969",
+      "Keganasan antara kaum tercetus selepas pilihan raya umum 1969 dalam suasana ketegangan politik dan sosial. Darurat diisytiharkan dan Majlis Gerakan Negara (MAGERAN) membantu memulihkan ketenteraman. Untuk menjawab soalan sejarah, huraikan berbilang faktor dan elakkan menyalahkan keseluruhan mana-mana komuniti.",
+      {
+        "d": "table",
+        "cap": "Padankan cabaran dan respons",
+        "h": [
+          "Cabaran",
+          "Contoh respons"
+        ],
+        "r": [
+          [
+            "Akses perkhidmatan terhad",
+            "Baiki jalan, sekolah dan kemudahan asas"
+          ],
+          [
+            "Ancaman komunis",
+            "Keselamatan, sokongan penduduk, koordinasi sempadan"
+          ],
+          [
+            "Ketegangan kaum",
+            "Pulihkan ketenteraman dan kukuhkan perpaduan"
+          ]
+        ]
+      },
+      {
+        "d": "table",
+        "cap": "Susunan peristiwa",
+        "h": [
+          "Tahun",
+          "Peristiwa"
+        ],
+        "r": [
+          [
+            "1963",
+            "Malaysia dibentuk"
+          ],
+          [
+            "1965",
+            "Singapura berpisah"
+          ],
+          [
+            "1966",
+            "Rancangan Malaysia Pertama bermula"
+          ],
+          [
+            "1969",
+            "Peristiwa 13 Mei"
+          ]
+        ]
+      },
+      "💡 KBAT: Bezakan tindakan segera dengan penyelesaian jangka panjang. Memulihkan ketenteraman mengawal krisis; pendidikan dan peluang ekonomi yang lebih adil membantu mengurangkan jurang yang mempengaruhi hubungan masyarakat."
+    ],
+    [
+      [
+        "Bilakah Singapura berpisah daripada Malaysia?",
+        [
+          "9 Ogos 1965",
+          "16 September 1963",
+          "31 Ogos 1957",
+          "13 Mei 1969"
+        ],
+        "Pemisahan berlaku hampir dua tahun selepas pembentukan Malaysia.",
+        false
+      ],
+      [
+        "Apakah tujuan pembinaan jalan di kawasan yang sukar dihubungi?",
+        [
+          "Menghubungkan penduduk dengan sekolah, perkhidmatan dan pasaran",
+          "Menghapuskan semua hasil pertanian",
+          "Menamatkan hubungan dengan bandar",
+          "Mengurangkan akses kepada perkhidmatan"
+        ],
+        "Pengangkutan mengurangkan halangan jarak.",
+        true
+      ],
+      [
+        "Apakah peranan MAGERAN selepas peristiwa 13 Mei?",
+        [
+          "Membantu mentadbir dan memulihkan ketenteraman ketika darurat",
+          "Menganjurkan referendum Singapura",
+          "Menggubal MA63",
+          "Menubuhkan ASEAN"
+        ],
+        "MAGERAN dibentuk untuk mengurus keadaan darurat.",
+        false
+      ],
+      [
+        "Apakah rancangan pembangunan bagi tempoh 1966 hingga 1970?",
+        [
+          "Rancangan Malaysia Pertama",
+          "Dasar Pembangunan Nasional",
+          "Dasar Ekonomi Baru",
+          "Rancangan Malaysia Kelima"
+        ],
+        "RMK Pertama merangkumi tempoh 1966 hingga 1970.",
+        false
+      ]
+    ]
+  ],
+  [
+    "Membina Kesejahteraan Negara",
+    [
+      "## 7.1 · Perpaduan dan integrasi",
+      "Perpaduan ialah hubungan harmoni dalam masyarakat. Integrasi nasional mengeratkan hubungan antara masyarakat pelbagai wilayah dan latar tanpa menuntut semua orang meninggalkan budaya masing-masing. Pengasingan penempatan, pekerjaan dan persekolahan pada zaman penjajah mengehadkan interaksi.",
+      "## 7.2 · Pendidikan kebangsaan",
+      "Penyata Razak 1956 dan Laporan Rahman Talib 1960 membantu membentuk sistem pendidikan kebangsaan. Sukatan bersama dan bahasa pengantar kebangsaan menyediakan pengalaman pembelajaran yang dapat dikongsi. Falsafah Pendidikan Kebangsaan menekankan perkembangan insan yang seimbang, bukan peperiksaan semata-mata.",
+      "## 7.3 · Bahasa Melayu",
+      "Bahasa Melayu berfungsi sebagai bahasa kebangsaan dan wahana komunikasi merentas komuniti. Dewan Bahasa dan Pustaka mengembangkan istilah dan penerbitan; UKM memperluas penggunaan bahasa Melayu dalam pengajian tinggi.",
+      "## 7.4 · Kebudayaan",
+      "Dasar Kebudayaan Kebangsaan 1971 berteraskan kebudayaan rakyat asal rantau ini, menerima unsur budaya lain yang sesuai dan meletakkan Islam sebagai unsur penting. Contohnya, persembahan kebudayaan bersama memberi peluang untuk mengenali tradisi yang berbeza.",
+      "## 7.5 · Sukan",
+      "SUKMA menyatukan atlet dari negeri yang berbeza. Latihan dan pertandingan memerlukan kerjasama, disiplin dan rasa hormat. Sokongan terhadap pasukan negara memberi pengalaman bersama merentas identiti.",
+      "## 7.6 · Rukun Negara",
+      "Rukun Negara diisytiharkan pada 31 Ogos 1970. Lima prinsipnya ialah Kepercayaan kepada Tuhan, Kesetiaan kepada Raja dan Negara, Keluhuran Perlembagaan, Kedaulatan Undang-undang serta Kesopanan dan Kesusilaan.",
+      {
+        "d": "table",
+        "cap": "Perpaduan dalam tindakan",
+        "h": [
+          "Saluran",
+          "Contoh"
+        ],
+        "r": [
+          [
+            "Bahasa",
+            "Komunikasi bersama"
+          ],
+          [
+            "Pendidikan",
+            "Pengalaman pembelajaran bersama"
+          ],
+          [
+            "Sukan",
+            "Kerjasama merentas negeri"
+          ]
+        ]
+      },
+      {
+        "d": "table",
+        "cap": "Bezakan dua prinsip",
+        "h": [
+          "Prinsip",
+          "Maksud ringkas"
+        ],
+        "r": [
+          [
+            "Keluhuran Perlembagaan",
+            "Perlembagaan menjadi rujukan tertinggi"
+          ],
+          [
+            "Kedaulatan Undang-undang",
+            "Tindakan tertakluk kepada undang-undang"
+          ]
+        ]
+      },
+      "💡 KBAT: Cadangkan satu aktiviti sekolah, siapa yang terlibat dan bagaimana interaksi berulang membina kepercayaan."
+    ],
+    [
+      [
+        "Bagaimana program sukan antara negeri menyokong integrasi?",
+        [
+          "Atlet berlainan latar bekerjasama mengejar matlamat bersama",
+          "Negeri membatalkan semua pertandingan",
+          "Murid dipisahkan mengikut latar",
+          "Pergaulan antara negeri dihentikan"
+        ],
+        "Aktiviti bersama memberi peluang memahami dan bekerjasama.",
+        true
+      ],
+      [
+        "Apakah sumbangan Dewan Bahasa dan Pustaka?",
+        [
+          "Mengembangkan istilah dan penerbitan bahasa Melayu",
+          "Menjalankan pilihan raya",
+          "Menyelaras bantuan bencana antarabangsa",
+          "Membentuk Suruhanjaya Cobbold"
+        ],
+        "DBP membantu perkembangan bahasa dan kesusasteraan.",
+        false
+      ],
+      [
+        "Bilakah Rukun Negara diisytiharkan?",
+        [
+          "31 Ogos 1970",
+          "31 Ogos 1957",
+          "16 September 1963",
+          "9 Ogos 1965"
+        ],
+        "Rukun Negara diisytiharkan selepas peristiwa 13 Mei 1969.",
+        false
+      ],
+      [
+        "Prinsip manakah menekankan kedudukan tertinggi Perlembagaan?",
+        [
+          "Keluhuran Perlembagaan",
+          "Kesopanan dan Kesusilaan",
+          "Kesetiaan kepada Raja dan Negara",
+          "Kepercayaan kepada Tuhan"
+        ],
+        "Prinsip ini menegaskan penghormatan terhadap Perlembagaan.",
+        false
+      ]
+    ]
+  ],
+  [
+    "Membina Kemakmuran Negara",
+    [
+      "## 8.1 · Mengapa DEB dibentuk?",
+      "Dasar Ekonomi Baru (DEB, 1971–1990) menangani kemiskinan dan ketidakseimbangan ekonomi dengan matlamat perpaduan. Dua sasaran perlu dibezakan: membasmi kemiskinan tanpa mengira kaum, dan menyusun semula masyarakat supaya pekerjaan tidak dikenal pasti mengikut kaum.",
+      "## 8.2 · Bagaimana DEB dilaksanakan?",
+      "Pembukaan tanah membantu menyediakan sumber pendapatan; latihan kemahiran membuka laluan ke pekerjaan baharu. Kemudahan pendidikan dan program untuk usahawan turut membantu meluaskan penyertaan dalam sektor ekonomi yang berbeza.",
+      "## 8.3 · Peralihan kepada DPN",
+      "Dasar Pembangunan Nasional (DPN, 1991–2000) meneruskan usaha DEB. DPN memberi perhatian kepada pembangunan seimbang, termasuk penyertaan ekonomi yang lebih luas dan pengurangan jurang antara wilayah.",
+      "## 8.4 · Pelaksanaan pembangunan seimbang",
+      "Pelaburan dalam pendidikan dan latihan membentuk tenaga mahir. Pembangunan kawasan luar bandar serta penyertaan sektor swasta membantu mewujudkan peluang pekerjaan. Tumpuan kepada kemiskinan tegar memerlukan bantuan atau program yang sampai kepada kumpulan sasaran.",
+      "## 8.5 · Cara menilai pencapaian",
+      "Jangan guna pertumbuhan ekonomi sebagai satu-satunya ukuran. Bandingkan kadar kemiskinan, peluang pekerjaan, akses pendidikan dan jurang bandar–luar bandar. Penurunan kadar kemiskinan tidak bermaksud semua jurang telah hilang.",
+      {
+        "d": "table",
+        "cap": "DEB dan DPN",
+        "h": [
+          "Dasar",
+          "Tempoh",
+          "Fokus ulang kaji"
+        ],
+        "r": [
+          [
+            "DEB",
+            "1971–1990",
+            "Kemiskinan dan penyusunan semula"
+          ],
+          [
+            "DPN",
+            "1991–2000",
+            "Kesinambungan dan pembangunan seimbang"
+          ]
+        ]
+      },
+      {
+        "d": "table",
+        "cap": "Langkah, kesan dan bukti",
+        "h": [
+          "Langkah",
+          "Kesan dijangka",
+          "Bukti"
+        ],
+        "r": [
+          [
+            "Latihan",
+            "Lebih peluang kerja mahir",
+            "Penempatan pekerjaan"
+          ],
+          [
+            "Kemudahan luar bandar",
+            "Akses lebih baik",
+            "Perjalanan ke sekolah atau klinik lebih mudah"
+          ]
+        ]
+      },
+      "💡 KBAT: Untuk menilai kejayaan program latihan, gunakan kadar peserta mendapat pekerjaan dan perubahan pendapatan, bukan bilangan peserta semata-mata."
+    ],
+    [
+      [
+        "Apakah dua strategi utama DEB?",
+        [
+          "Membasmi kemiskinan dan menyusun semula masyarakat",
+          "Mengehadkan pendidikan dan menutup pasaran",
+          "Meningkatkan import dan menghentikan latihan",
+          "Menyekat pelaburan dan memansuhkan pembangunan wilayah"
+        ],
+        "Kedua-duanya menyokong matlamat perpaduan.",
+        false
+      ],
+      [
+        "Apakah tempoh pelaksanaan DPN?",
+        [
+          "1991 hingga 2000",
+          "1966 hingga 1970",
+          "1971 hingga 1990",
+          "2001 hingga 2010"
+        ],
+        "DPN menyusuli tamatnya tempoh DEB.",
+        false
+      ],
+      [
+        "Ukuran manakah sesuai untuk menilai program pengurangan kemiskinan?",
+        [
+          "Perubahan kadar kemiskinan isi rumah",
+          "Bilangan poster program sahaja",
+          "Bilangan perasmian sahaja",
+          "Jumlah bangunan kerajaan tanpa data pendapatan"
+        ],
+        "Ukuran mesti menjawab matlamat program.",
+        true
+      ],
+      [
+        "Bagaimanakah latihan kemahiran membantu penyusunan semula masyarakat?",
+        [
+          "Membuka peluang menyertai pekerjaan dalam pelbagai sektor",
+          "Mengehadkan pekerjaan kepada sektor asal",
+          "Menghapuskan semua bentuk perniagaan",
+          "Menutup akses kepada pendidikan"
+        ],
+        "Latihan mengurangkan halangan untuk memasuki bidang baharu.",
+        false
+      ]
+    ]
+  ],
+  [
+    "Kecemerlangan Malaysia di Persada Dunia",
+    [
+      "## 10.1 · Menangani isu merentas sempadan",
+      "Penyalahgunaan dadah, pemerdagangan manusia dan penyakit berjangkit memerlukan perkongsian maklumat serta tindakan antara negara. Bagi pertindihan wilayah, rundingan atau penyelesaian menurut undang-undang antarabangsa ialah pendekatan yang berbeza daripada penggunaan kekerasan. Kempen terhadap minyak sawit pula memerlukan penjelasan berasaskan bukti serta amalan pengeluaran yang bertanggungjawab.",
+      "## 10.2 · Hubungan ekonomi antarabangsa",
+      "Malaysia memperluas pasaran melalui perdagangan dan kerjasama serantau. IMT-GT menghubungkan Indonesia, Malaysia dan Thailand untuk memajukan kawasan berdekatan sempadan. Ketika krisis kewangan Asia, tindakan menstabilkan ekonomi membantu mengurus tekanan terhadap ringgit; kewangan Islam pula membuka ruang kerjasama melalui instrumen seperti sukuk.",
+      "## 10.3 · Rakyat dan kemanusiaan",
+      "Rakyat, badan sukarela dan NGO boleh mengumpul dana atau menyalurkan bantuan perubatan dan bekalan asas. Contohnya ialah bantuan untuk mangsa konflik di Palestin dan Syria serta mangsa tsunami di Aceh dan Sri Lanka. Fokusnya ialah keperluan manusia, bukan memihak kepada keganasan.",
+      "## 10.4 · Kelestarian global",
+      "Deklarasi Langkawi 1989 mengangkat isu alam sekitar dalam Komanwel. Sidang Kemuncak Bumi di Rio de Janeiro pada 1992 mengaitkan alam sekitar dengan pembangunan. Usaha melindungi Antartika menekankan tanggungjawab antarabangsa terhadap kawasan yang bernilai saintifik dan alam sekitar.",
+      "## 10.5 · Kerjasama masa hadapan",
+      "Komuniti ASEAN menggalakkan kerjasama serantau. Antara cabaran ialah menjamin bekalan makanan, menjaga alam sekitar, menyokong rantau bebas senjata nuklear dan menangani isu kemanusiaan secara teratur. Keselamatan makanan bukan sekadar jumlah pengeluaran: bekalan juga mesti mampu diperoleh ketika gangguan.",
+      {
+        "d": "table",
+        "cap": "Tiga bentuk sumbangan",
+        "h": [
+          "Bidang",
+          "Contoh tindakan"
+        ],
+        "r": [
+          [
+            "Ekonomi",
+            "IMT-GT dan kerjasama pasaran"
+          ],
+          [
+            "Kemanusiaan",
+            "Perubatan dan bekalan kecemasan"
+          ],
+          [
+            "Alam sekitar",
+            "Deklarasi Langkawi dan kerjasama iklim"
+          ]
+        ]
+      },
+      {
+        "d": "table",
+        "cap": "Struktur jawapan KBAT",
+        "h": [
+          "Langkah",
+          "Contoh"
+        ],
+        "r": [
+          [
+            "Isu",
+            "Penyakit melintasi sempadan"
+          ],
+          [
+            "Tindakan",
+            "Kongsi data awal dan selaraskan respons"
+          ],
+          [
+            "Kesan",
+            "Pengesanan lebih cepat dan kurang penularan"
+          ]
+        ]
+      },
+      "💡 Elak tertukar: Bab 9 menumpukan asas dasar luar dan peranan dalam pertubuhan; Bab 10 menilai tindakan terhadap isu dunia dan cabaran masa hadapan."
+    ],
+    [
+      [
+        "Negara manakah terlibat dalam IMT-GT?",
+        [
+          "Indonesia, Malaysia dan Thailand",
+          "India, Malaysia dan Thailand",
+          "Indonesia, Myanmar dan Thailand",
+          "Indonesia, Malaysia dan Timor-Leste"
+        ],
+        "Nama IMT-GT merujuk ketiga-tiga negara.",
+        false
+      ],
+      [
+        "Apakah isu utama Deklarasi Langkawi 1989?",
+        [
+          "Perlindungan alam sekitar",
+          "Pemisahan Singapura",
+          "Penubuhan MAGERAN",
+          "Penyusunan semula masyarakat"
+        ],
+        "Deklarasi ini membawa isu alam sekitar ke agenda Komanwel.",
+        false
+      ],
+      [
+        "Bagaimanakah kerjasama serantau membantu menangani penyakit berjangkit?",
+        [
+          "Perkongsian data membolehkan tindakan awal di beberapa negara",
+          "Setiap negara menyembunyikan maklumat wabak",
+          "Negara berhenti menyelaras respons kesihatan",
+          "Kerjasama hanya bermula selepas wabak tamat"
+        ],
+        "Tindakan awal mengurangkan kelewatan mengesan dan mengawal penularan.",
+        true
+      ],
+      [
+        "Apakah contoh pelibatan rakyat dalam isu kemanusiaan?",
+        [
+          "Menghantar pasukan perubatan dan bekalan kepada mangsa bencana",
+          "Memutuskan tuntutan sempadan melalui pungutan undi sekolah",
+          "Menandatangani perjanjian perdagangan bagi pihak kerajaan",
+          "Mengubah dasar mata wang negara penerima"
+        ],
+        "Bantuan sukarelawan memberi respons langsung kepada keperluan mangsa.",
+        false
+      ]
+    ]
+  ]
+]});
+
+GT.more(5, 'sj', {
+  "0": [
+    "## Ulang kaji: empat bentuk kedaulatan",
+    "Tradisional menekankan kuasa raja; moden berkait dengan negara bangsa dan pemerintahan berperlembagaan; undang-undang menuntut semua pihak tertakluk pada peraturan; antarabangsa berkait dengan pengiktirafan dan hubungan sesama negara.",
+    "💡 Dalam jawapan, kaitkan satu ciri dengan kesan. Contoh: sempadan yang jelas menentukan kawasan pentadbiran dan membantu kerajaan melindungi penduduk."
+  ],
+  "1": [
+    "## Ulang kaji: beza peruntukan dengan fungsi",
+    "Perlembagaan menetapkan kuasa institusi serta tanggungjawabnya; undang-undang biasa digunakan untuk melaksanakan dasar dalam batas Perlembagaan.",
+    "💡 Jika soalan tentang pindaan, jangan anggap semua peruntukan menggunakan prosedur yang sama. Kenal pasti peruntukan dan persetujuan tambahan yang diperlukan jika berkenaan."
+  ],
+  "2": [
+    "## Ulang kaji: demokrasi dan semak imbang",
+    "Dewan Rakyat terdiri daripada wakil yang dipilih. Ahli Dewan Negara ada yang dipilih oleh Dewan Undangan Negeri, manakala yang lain dilantik. Rakyat tidak memilih senator secara langsung dalam pilihan raya umum.",
+    "💡 Contoh semak imbang: Parlimen membahaskan rang undang-undang, kerajaan mentadbir selepas undang-undang berkuat kuasa, dan mahkamah menyelesaikan pertikaian mengikut undang-undang."
+  ],
+  "3": [
+    "## Ulang kaji: peranan Persekutuan, negeri dan bersama",
+    "Pertahanan ialah contoh bidang Persekutuan; tanah ialah contoh bidang negeri; kebajikan masyarakat ialah contoh bidang bersama. Isu sebenar seperti banjir biasanya melibatkan lebih daripada satu peringkat kerajaan.",
+    "💡 Untuk huraian KBAT, nyatakan siapa melakukan apa. Contoh: maklumat jalan terputus daripada pihak tempatan boleh membantu agensi Persekutuan menyelaras bantuan."
+  ],
+  "6": [
+    "## Ulang kaji: pilih pertubuhan mengikut tujuan",
+    "ASEAN ialah wadah kerjasama serantau. PBB menangani isu global termasuk keamanan. NAM memberi ruang kepada negara yang tidak mahu terikat dengan blok kuasa besar, manakala OIC ialah platform kerjasama antara negara anggota dalam isu berkepentingan bersama.",
+    "💡 Bezakan kepentingan nasional daripada bentuk tindakan. Contoh: kestabilan serantau ialah kepentingan; dialog ASEAN ialah salah satu kaedah untuk mencapainya."
+  ]
+});
