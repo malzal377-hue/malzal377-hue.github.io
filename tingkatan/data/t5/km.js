@@ -163,3 +163,18 @@ GT.more(5, 'km', {q: {"0":[["Nombor pengoksidaan Cl dalam NaCl ialah",["−1","+
   ["Haba 5712 J dibebaskan apabila 0.05 mol air terbentuk dalam peneutralan. Haba peneutralan ialah",["−114.24 kJ/mol","+114.24 kJ/mol","−0.29 kJ/mol","−5.71 kJ/mol"],"ΔH = −Q/n.",1],
   ["Haba 2856 J dibebaskan apabila 0.1 mol air terbentuk dalam peneutralan. Haba peneutralan ialah",["−28.56 kJ/mol","+28.56 kJ/mol","−0.29 kJ/mol","−2.86 kJ/mol"],"ΔH = −Q/n.",1],
   ["Haba 2100 J dibebaskan apabila 0.1 mol air terbentuk dalam peneutralan. Haba peneutralan ialah",["−21 kJ/mol","+21 kJ/mol","−0.21 kJ/mol","−2.1 kJ/mol"],"ΔH = −Q/n.",1]]}});
+// Soalan tambahan SPM
+GT.more(5, 'km', {q: {
+1: [['Ujian air bromin menunjukkan', ['alkena menyahwarnakan air bromin perang', 'alkana menyahwarnakan air bromin', 'alkohol bertukar biru', 'ester menghasilkan gas'], ''],
+  ['Ester berbau wangi terhasil daripada tindak balas', ['asid karboksilik dengan alkohol', 'alkana dengan oksigen', 'alkena dengan air', 'logam dengan asid'], ''],
+  ['Isomer ialah sebatian yang mempunyai', ['formula molekul sama tetapi formula struktur berbeza', 'formula molekul berbeza', 'jisim berbeza', 'warna sama sahaja'], '', 1]],
+3: [['Getah asli ialah polimer bagi', ['isoprena', 'etena', 'stirena', 'kloroetena'], ''],
+  ['Pempolimeran etena menghasilkan', ['polietena', 'PVC', 'nilon', 'getah'], ''],
+  ['Getah tervulkan lebih kenyal kerana', ['rangkai silang sulfur menghalang rantai polimer menggelongsor', 'getah menjadi cecair', 'tiada ikatan', 'sulfur menambah berat sahaja'], '', 1]],
+4: [['Sabun dihasilkan melalui proses', ['saponifikasi', 'pengesteran', 'penapaian', 'pempolimeran'], ''],
+  ['Bahagian hidrofobik ion sabun larut dalam', ['minyak dan gris', 'air', 'garam', 'asid'], ''],
+  ['Detergen lebih berkesan dalam air liat kerana', ['tidak membentuk kekat dengan ion Ca²⁺ dan Mg²⁺', 'lebih wangi', 'lebih murah', 'tiada bahagian hidrofobik'], '', 1]],
+6: [['Dalam elektrolisis larutan argentum nitrat, hasil di katod ialah', ['argentum', 'oksigen', 'hidrogen', 'nitrogen'], ''],
+  ['Elektrolit ialah bahan yang', ['mengkonduksikan elektrik dalam keadaan leburan atau akueus dan terurai', 'tidak mengkonduksikan elektrik', 'logam tulen', 'plastik'], ''],
+  ['Penulenan kuprum menggunakan', ['kuprum tak tulen sebagai anod', 'kuprum tulen sebagai anod', 'karbon sebagai anod', 'zink sebagai katod'], '', 1]]
+}});

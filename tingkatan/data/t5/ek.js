@@ -146,3 +146,28 @@ GT.more(5, 'ek', {q: {"0":[["C = RM447 bil, I = RM202 bil, G = RM84 bil, X = RM6
   ["KDNK benar naik dari RM1 400 bilion ke RM1 470 bilion. Kadar pertumbuhan ekonomi ialah",["5%","70%","10%","4.8%"],"(baharu − lama) ÷ lama × 100%."],
   ["KDNK benar naik dari RM1 300 bilion ke RM1 378 bilion. Kadar pertumbuhan ekonomi ialah",["6%","78%","12%","5.7%"],"(baharu − lama) ÷ lama × 100%."],
   ["KDNK benar naik dari RM1 500 bilion ke RM1 575 bilion. Kadar pertumbuhan ekonomi ialah",["5%","75%","10%","4.8%"],"(baharu − lama) ÷ lama × 100%."]]}});
+// Soalan tambahan SPM
+GT.more(5, 'ek', {q: {
+1: [['Fungsi wang sebagai alat pertukaran mengatasi masalah', ['kehendak serentak dalam sistem barter', 'inflasi', 'cukai', 'pengangguran'], ''],
+  ['Institusi yang mengurus simpanan persaraan pekerja sektor swasta ialah', ['KWSP', 'Tabung Haji', 'BNM', 'LHDN'], ''],
+  ['Bank perdagangan mencipta kredit melalui', ['pemberian pinjaman daripada deposit', 'mencetak wang', 'mengutip cukai', 'menjual saham kerajaan'], ''],
+  ['Mengapakah wang perlu mempunyai ciri "diterima umum"?', ['supaya semua pihak bersedia menggunakannya dalam urus niaga', 'supaya cantik', 'supaya berat', 'tidak perlu'], '', 1]],
+2: [['Inflasi bermaksud', ['kenaikan paras harga umum secara berterusan', 'penurunan harga', 'kenaikan pendapatan', 'kekurangan wang'], ''],
+  ['Pengangguran akibat kemelesetan ekonomi ialah pengangguran', ['kitaran', 'geseran', 'bermusim', 'struktur'], ''],
+  ['Inflasi tarikan permintaan berlaku apabila', ['permintaan agregat melebihi penawaran agregat', 'kos pengeluaran naik', 'upah turun', 'import bertambah'], ''],
+  ['Golongan yang paling terjejas oleh inflasi ialah', ['penerima pendapatan tetap', 'peminjam', 'pengeluar', 'pemilik aset'], '', 1]],
+3: [['Belanjawan defisit bermaksud', ['perbelanjaan kerajaan melebihi hasil', 'hasil melebihi perbelanjaan', 'hasil sama perbelanjaan', 'tiada perbelanjaan'], ''],
+  ['Cukai pendapatan ialah contoh cukai', ['langsung', 'tidak langsung', 'eksport', 'import'], ''],
+  ['SST ialah contoh cukai', ['tidak langsung', 'langsung', 'pendapatan', 'harta'], ''],
+  ['Semasa kemelesetan, kerajaan biasanya melaksanakan', ['belanjawan defisit untuk merangsang ekonomi', 'belanjawan lebihan', 'menaikkan cukai', 'mengurangkan perbelanjaan'], '', 1]],
+4: [['Imbangan perdagangan ialah beza antara', ['eksport dan import barang', 'hasil dan belanja kerajaan', 'simpanan dan pelaburan', 'pendapatan dan cukai'], ''],
+  ['Kadar pertukaran ialah', ['harga satu mata wang dalam mata wang lain', 'kadar faedah', 'kadar cukai', 'kadar inflasi'], ''],
+  ['Tarif ialah', ['cukai ke atas barang import', 'subsidi eksport', 'had kuota', 'pinjaman antarabangsa'], ''],
+  ['Ringgit yang lemah memberi kelebihan kepada', ['pengeksport kerana barang Malaysia lebih murah di luar negara', 'pengimport', 'pelancong Malaysia ke luar negara', 'pelajar di luar negara'], '', 1]],
+5: [['OPR ditetapkan oleh', ['Bank Negara Malaysia', 'Kementerian Kewangan', 'bank perdagangan', 'LHDN'], ''],
+  ['Dasar kewangan mengecut bertujuan', ['mengawal inflasi', 'merangsang pinjaman', 'menambah wang beredar', 'mengurangkan simpanan'], ''],
+  ['Menurunkan keperluan rizab berkanun menyebabkan', ['bank boleh memberi lebih banyak pinjaman', 'pinjaman berkurang', 'inflasi menurun', 'tiada kesan'], '', 1]],
+6: [['KDNK per kapita dikira dengan', ['KDNK ÷ penduduk', 'KDNK × penduduk', 'eksport ÷ import', 'cukai ÷ penduduk'], ''],
+  ['Indeks Pembangunan Manusia mengukur', ['kesihatan, pendidikan dan taraf hidup', 'eksport', 'cukai', 'inflasi'], ''],
+  ['Pembangunan ekonomi berbeza daripada pertumbuhan kerana', ['mengambil kira kualiti hidup dan pengagihan', 'hanya mengukur KDNK', 'tidak boleh diukur', 'hanya untuk negara maju'], '', 1]]
+}});

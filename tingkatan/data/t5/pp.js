@@ -186,3 +186,19 @@ GT.more(5, 'pp', {q: {"0":[["Sewa bulanan RM1 700. Sepanjang tahun hanya 10 bula
   ["Baki awal tunai RM2 000, terimaan RM5 000, bayaran RM12 000. Baki akhir dalam belanjawan tunai ialah",["RM−5 000","RM−7 000","RM19 000","RM9 000"],"Baki awal + terimaan − bayaran."],
   ["Baki awal tunai RM5 000, terimaan RM5 000, bayaran RM9 000. Baki akhir dalam belanjawan tunai ialah",["RM1 000","RM−4 000","RM19 000","RM9 000"],"Baki awal + terimaan − bayaran."],
   ["Baki awal tunai RM3 000, terimaan RM10 000, bayaran RM7 000. Baki akhir dalam belanjawan tunai ialah",["RM6 000","RM3 000","RM20 000","RM0"],"Baki awal + terimaan − bayaran."]]}});
+// Soalan tambahan SPM
+GT.more(5, 'pp', {q: {
+2: [['Lebihan dalam kelab bermaksud', ['pendapatan melebihi perbelanjaan', 'untung kasar', 'modal saham', 'ambilan'], ''],
+  ['Akaun Penerimaan dan Pembayaran kelab ialah ringkasan', ['buku tunai', 'jualan', 'aset', 'liabiliti'], ''],
+  ['Yuran tertunggak kelab dilaporkan sebagai', ['aset semasa', 'liabiliti semasa', 'pendapatan tertunda', 'modal'], ''],
+  ['Kumpulan wang terkumpul kelab menyamai', ['modal dalam perniagaan', 'jualan', 'belian', 'ambilan'], ''],
+  ['Yuran diterima RM5 000 termasuk RM400 yuran tahun hadapan. Pendapatan yuran tahun semasa ialah', ['RM4 600', 'RM5 400', 'RM5 000', 'RM400'], '', 1]],
+4: [['Cek tak layan menyebabkan baki Buku Tunai', ['berkurang', 'bertambah', 'tidak berubah', 'menjadi sifar'], ''],
+  ['Caj bank yang belum direkod mesti', ['dikreditkan dalam Buku Tunai', 'didebitkan dalam Buku Tunai', 'diabaikan', 'dicatat dalam jurnal jualan'], ''],
+  ['Pengasingan tugas dalam kawalan dalaman bertujuan', ['mencegah penipuan dan kesilapan', 'menambah kos', 'mempercepat jualan', 'mengurangkan pekerja'], ''],
+  ['Mengapakah penyata penyesuaian bank disediakan setiap bulan?', ['untuk mengesan perbezaan dan kesilapan antara Buku Tunai dan Penyata Bank', 'untuk mengira cukai', 'untuk membayar gaji', 'untuk mengira untung kasar'], '', 1]],
+6: [['Modal syarikat berhad dibahagikan kepada unit yang dipanggil', ['saham', 'debentur', 'dividen', 'ambilan'], ''],
+  ['Dividen ialah', ['agihan untung kepada pemegang saham', 'pinjaman bank', 'cukai syarikat', 'gaji pengarah'], ''],
+  ['Bonus naungan koperasi diberikan berdasarkan', ['jumlah pembelian ahli', 'jumlah saham', 'umur ahli', 'jawatan'], ''],
+  ['Kelebihan liabiliti terhad kepada pemegang saham ialah', ['harta peribadi tidak terjejas jika syarikat rugi', 'untung dijamin', 'tiada cukai', 'boleh mengambil aset syarikat'], '', 1]]
+}});
