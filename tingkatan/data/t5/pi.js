@@ -124,3 +124,35 @@ GT.more(5, 'pi', {
 3: [{d: 'timeline', cap: 'Tamadun Islam', items: [['661 M', 'Umayyah'], ['750 M', 'Abbasiyah'], ['909 M', 'Fatimiyah'], ['1299 M', 'Uthmaniyah'], ['1526 M', 'Mughal']]}],
 4: ['## Rajah & data', {d: 'icons', cap: 'Muslim cemerlang', items: [['🕌', 'Ibadah'], ['📚', 'Ilmu'], ['💼', 'Profesional'], ['🤝', 'Sosial'], ['💪', 'Sihat']]}, {d: 'flow', cap: 'Kecemerlangan', items: ['Niat ikhlas', 'Ilmu', 'Usaha', 'Doa', 'Tawakal']}, 'Islam menggalakkan ihsan — melakukan sesuatu dengan sebaik-baiknya.']
 });
+// Soalan tambahan SPM
+GT.more(5, 'pi', {q: {
+0: [['Tanda waqaf لا bermaksud', ['tidak boleh berhenti', 'wajib berhenti', 'harus berhenti', 'lebih baik berhenti'], ''],
+  ['Idgham mutamathilain berlaku apabila bertemu dua huruf', ['yang sama', 'berbeza makhraj', 'vokal', 'bertanwin'], ''],
+  ['Waqaf lazim ditandakan dengan', ['م', 'لا', 'ج', 'صلى'], ''],
+  ['Mengapakah tanda waqaf penting semasa membaca al-Quran?', ['supaya makna ayat tidak berubah atau rosak', 'supaya bacaan cepat', 'untuk berehat sahaja', 'tidak penting'], '', 1]],
+1: [['Tanda orang munafik apabila berjanji ialah', ['mungkir janji', 'menepati janji', 'bersedekah', 'bertaubat'], ''],
+  ['Amal soleh bermaksud', ['perbuatan baik yang ikhlas kerana Allah dan menepati syariat', 'perbuatan untuk dipuji', 'perbuatan sia-sia', 'perbuatan haram'], ''],
+  ['Menurut Ahli Sunnah wal Jamaah, iman seseorang boleh meningkat melalui', ['ketaatan', 'maksiat', 'kelalaian', 'riak'], ''],
+  ['Sifat nifaq berbahaya kepada masyarakat kerana', ['merosakkan kepercayaan dan perpaduan dari dalam', 'menambah perpaduan', 'meningkatkan ilmu', 'tidak berbahaya'], '', 1]],
+2: [['Wali mujbir bagi anak perempuan ialah', ['bapa atau datuk', 'abang', 'bapa saudara', 'sepupu'], ''],
+  ['Mahar bermaksud', ['pemberian wajib suami kepada isteri', 'hadiah tetamu', 'belanja kenduri', 'harta pusaka'], ''],
+  ['Talak yang boleh dirujuk dalam tempoh iddah ialah', ['talak raj\'i', 'talak ba\'in kubra', 'fasakh', 'khuluk'], ''],
+  ['Nafkah isteri menjadi tanggungjawab', ['suami', 'bapa isteri', 'anak', 'negara'], ''],
+  ['Kursus pra-perkahwinan diwajibkan di Malaysia bertujuan', ['menyediakan pasangan dengan ilmu rumah tangga', 'menambah kos', 'melambatkan perkahwinan', 'menggantikan akad nikah'], '', 1]],
+3: [['Salahuddin al-Ayyubi membebaskan Baitulmaqdis pada tahun', ['1187 M', '1453 M', '622 M', '1258 M'], ''],
+  ['Muhammad al-Fatih membuka Konstantinopel pada tahun', ['1453 M', '1187 M', '1299 M', '711 M'], ''],
+  ['Pengarang Ihya\' Ulumiddin ialah', ['Imam al-Ghazali', 'Imam asy-Syafie', 'Ibnu Sina', 'Ibnu Khaldun'], ''],
+  ['Pengasas mazhab yang diamalkan di Malaysia ialah', ['Imam asy-Syafie', 'Imam Malik', 'Imam Abu Hanifah', 'Imam Ahmad'], ''],
+  ['Kejayaan tamadun Islam silam berpunca daripada', ['budaya ilmu dan kepimpinan berasaskan syariat', 'kekayaan semata-mata', 'peperangan semata-mata', 'pengasingan diri'], '', 1]],
+4: [['Ihsan dalam pekerjaan bermaksud', ['melakukan kerja dengan sebaik-baiknya', 'bekerja sambil lewa', 'bekerja untuk pujian', 'tidak bekerja'], ''],
+  ['Muslim cemerlang menyeimbangkan', ['tuntutan dunia dan akhirat', 'dunia sahaja', 'akhirat sahaja dengan meninggalkan kerja', 'hiburan sahaja'], ''],
+  ['Tawakal yang betul ialah', ['berusaha bersungguh-sungguh kemudian berserah kepada Allah', 'berserah tanpa usaha', 'berusaha tanpa doa', 'berputus asa'], ''],
+  ['Pelajar yang gagal ujian tetapi terus berusaha menunjukkan sifat', ['sabar dan tidak berputus asa', 'malas', 'sombong', 'dengki'], '', 1]],
+5: [['Surah al-Asr menyatakan manusia dalam kerugian kecuali yang', ['beriman, beramal soleh, berpesan kebenaran dan kesabaran', 'kaya', 'berkuasa', 'terkenal'], ''],
+  ['Masa yang paling berkat untuk belajar menurut tradisi ialah', ['selepas Subuh', 'tengah malam', 'selepas makan berat', 'semasa azan'], ''],
+  ['Kerja yang penting tetapi tidak segera sebaiknya', ['dirancang dan dijadualkan', 'diabaikan', 'dibuat sambil lewa', 'diserahkan kepada orang lain'], '', 1]],
+6: [['Wasiat Luqman yang pertama kepada anaknya ialah', ['jangan mensyirikkan Allah', 'dirikan solat', 'rendahkan suara', 'berbuat baik kepada jiran'], ''],
+  ['Luqman menasihati anaknya supaya bersabar atas', ['apa yang menimpa', 'kejayaan', 'kekayaan', 'hiburan'], ''],
+  ['Larangan berjalan dengan sombong terdapat dalam surah Luqman ayat', ['18', '13', '14', '16'], ''],
+  ['Kaedah pendidikan Luqman yang relevan untuk ibu bapa moden ialah', ['mendidik dengan kasih sayang dan nasihat yang jelas', 'memaksa tanpa penjelasan', 'mengabaikan anak', 'menghukum setiap masa'], '', 1]]
+}});
