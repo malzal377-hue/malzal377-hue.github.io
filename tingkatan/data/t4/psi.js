@@ -100,3 +100,8 @@ GT.more(4, 'psi', {add: [
     ['Kepentingan menyimpan di Tabung Haji ialah', ['membantu perancangan kewangan haji secara patuh syariah', 'mengelak haji', 'membayar cukai', 'membeli kereta'], '', 1]
   ]]
 ]});
+GT.more(4, 'psi', {
+1: ['## Rajah & data', {d: 'table', cap: 'Jenis air', h: ['Jenis', 'Hukum'], r: [['Mutlak', 'suci & menyucikan'], ['Musyammas', 'makruh (air panas matahari dalam bekas logam)'], ['Musta\'mal', 'suci tetapi tidak menyucikan'], ['Mutanajjis', 'bernajis']]}, {d: 'table', cap: 'Solat sunat', h: ['Solat', 'Rakaat'], r: [['Dhuha', '2–8'], ['Tahajud', '2 ke atas'], ['Witir', '1–11 (ganjil)'], ['Tarawih', '8 atau 20']]}, 'Air dua kolah (≈ 216 liter) tidak menjadi najis kecuali berubah sifatnya.'],
+2: [{d: 'icons', cap: 'Produk kewangan Islam', items: [['🏦', 'Akaun wadiah'], ['🏠', 'Musyarakah mutanaqisah'], ['🚗', 'Ijarah thumma al-bai\''], ['🛡️', 'Takaful']]}],
+3: ['## Rajah & data', {d: 'flow', cap: 'Rukun nikah', items: ['Suami', 'Isteri', 'Wali', 'Dua saksi', 'Ijab & qabul']}, {d: 'table', cap: 'Jenis hukuman jinayah', h: ['Jenis', 'Ciri'], r: [['Hudud', 'ditetapkan al-Quran & sunnah'], ['Qisas', 'balasan setimpal'], ['Takzir', 'ditentukan pemerintah']]}, 'Mahkamah Syariah di Malaysia mengendalikan kes keluarga Islam dan kesalahan jenayah syariah tertentu.']
+});

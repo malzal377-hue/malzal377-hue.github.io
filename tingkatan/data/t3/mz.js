@@ -100,3 +100,9 @@ GT.more(3, 'mz', {add: [
     ['Murid baharu mahu improvisasi tanpa bunyi sumbang di atas kord C. Nasihat terbaik ialah', ['gunakan skala pentatonik C', 'tekan semua kekunci hitam', 'main not rawak', 'jangan dengar iringan'], '', 1]
   ]]
 ]});
+GT.more(3, 'mz', {
+0: [{d: 'table', cap: 'Meter muzik', h: ['Meter', 'Detik sebar', 'Contoh lagu'], r: [['2/4', '2 krocet', 'kawad'], ['3/4', '3 krocet', 'waltz'], ['4/4', '4 krocet', 'kebanyakan lagu pop'], ['6/8', '2 krocet bertitik', 'lagu dodoi']]}],
+1: ['## Rajah & data', {d: 'flow', cap: 'Langkah menggubah melodi', items: ['Pilih meter & kunci', 'Cipta motif 2 bar', 'Ulang & ubah (sekuens)', 'Frasa soalan-jawapan', 'Akhiri pada tonik']}, {d: 'table', cap: 'Teknik pengembangan motif', h: ['Teknik', 'Maksud'], r: [['Ulangan', 'motif diulang sama'], ['Sekuens', 'motif diulang pada pic berbeza'], ['Inversi', 'arah melodi diterbalikkan'], ['Augmentasi', 'nilai not dipanjangkan']]}, 'Melodi yang baik bergerak secara langkah (step) dengan sedikit lompatan (leap).'],
+2: [{d: 'table', cap: 'Muzik dunia', h: ['Muzik', 'Negara', 'Alat'], r: [['Gamelan', 'Indonesia', 'saron, bonang'], ['Samba', 'Brazil', 'surdo, tamborim'], ['Mariachi', 'Mexico', 'trumpet, gitar'], ['Taiko', 'Jepun', 'gendang']]}],
+3: ['## Rajah & data', {d: 'flow', cap: 'Persediaan persembahan', items: ['Pilih lagu', 'Latihan bahagian', 'Latihan penuh', 'Raptai', 'Persembahan', 'Refleksi']}, {d: 'table', cap: 'Kriteria apresiasi', h: ['Aspek', 'Soalan'], r: [['Ketepatan', 'Pic & irama tepat?'], ['Ekspresi', 'Dinamik & tempo sesuai?'], ['Imbangan', 'Bahagian seimbang?'], ['Penampilan', 'Yakin & berdisiplin?']]}, 'Etika penonton: diam semasa persembahan, tepuk tangan di akhir lagu.']
+});

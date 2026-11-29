@@ -298,6 +298,156 @@
       '<path d="M270,60 L300,40 M270,60 L300,60 M270,60 L300,80" class="f-fil"/><path d="M90,92 L250,92" class="arw" marker-end="url(#ah)"/>' +
       t(50, 105, 'Badan sel', 'middle', 'ts') + t(170, 44, 'Akson + salut mielin', 'middle', 'ts') + t(300, 100, 'Terminal', 'middle', 'ts') + t(170, 112, 'Arah impuls', 'middle', 'ts'));
   };
+  // ---------- Rajah bernama tambahan ----------
+  function fp(d, fill, stroke, sw) { return '<path d="' + d + '" fill="' + fill + '" stroke="' + (stroke || 'none') + '" stroke-width="' + (sw || 1.5) + '"/>'; }
+  function fc(x, y, r, fill, stroke, sw) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + fill + '" stroke="' + (stroke || 'none') + '" stroke-width="' + (sw || 1.5) + '"/>'; }
+  function fr(x, y, w, h, fill, stroke, rx) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx || 0) + '" fill="' + fill + '" stroke="' + (stroke || 'none') + '" stroke-width="1.5"/>'; }
+  function fl(x1, y1, x2, y2, c, w, dash) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + c + '" stroke-width="' + (w || 2) + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>'; }
+  F.pencernaan = function () {
+    return svg(340, 250,
+      fp('M70,18 C70,8 110,8 110,18 L104,30 L76,30 Z', '#f8c9b6', '#c26a4a') +                        // mulut
+      fp('M86,30 L94,30 L94,92 L86,92 Z', '#f4a582', '#c26a4a') +                                      // esofagus
+      fp('M40,95 C40,80 90,80 92,95 L90,110 L40,118 Z', '#8d5a3b', '#5d3a25') +                         // hati
+      fp('M94,92 C135,85 150,105 140,128 C130,148 104,140 100,126 C96,114 92,106 94,92 Z', '#f28b82', '#b3423a') + // perut
+      fp('M60,140 L150,140 L150,215 L56,215 Z', 'none', '#e6a23c', 9) +                                 // usus besar
+      fp('M72,150 C120,150 132,160 80,168 C130,172 132,182 80,188 C128,192 128,204 76,204', 'none', '#f6c177', 7) + // usus kecil
+      fp('M56,215 L56,236', 'none', '#e6a23c', 8) +
+      lbl(110, 18, 200, 16, 'Mulut', 'start') + lbl(94, 60, 200, 44, 'Esofagus', 'start') + lbl(48, 100, 36, 74, 'Hati', 'end') +
+      lbl(135, 110, 200, 84, 'Perut', 'start') + lbl(120, 168, 200, 150, 'Usus kecil (serap nutrien)', 'start') +
+      lbl(150, 200, 200, 190, 'Usus besar (serap air)', 'start') + lbl(56, 230, 200, 230, 'Rektum → dubur', 'start'));
+  };
+  F.pernafasan = function () {
+    return svg(340, 230,
+      fr(112, 14, 16, 70, '#e0e0e0', '#9e9e9e', 6) +
+      fp('M120,84 L82,110 M120,84 L158,110', 'none', '#9e9e9e', 6) +
+      fp('M74,98 C30,100 24,190 40,200 C60,210 96,200 104,190 L104,118 Z', '#f8a5c2', '#c2185b') +
+      fp('M166,98 C210,100 216,190 200,200 C180,210 144,200 136,190 L136,118 Z', '#f8a5c2', '#c2185b') +
+      fp('M24,210 C80,186 160,186 216,210', 'none', '#8d6e63', 4) +
+      fc(286, 70, 26, '#fde2ec', '#c2185b') + fc(278, 64, 8, '#f8a5c2', '#c2185b', 1) + fc(294, 74, 8, '#f8a5c2', '#c2185b', 1) + fc(282, 82, 7, '#f8a5c2', '#c2185b', 1) +
+      fp('M260,70 C250,95 250,110 256,130', 'none', '#e5534b', 2) + fp('M312,70 C322,95 322,110 316,130', 'none', '#5b8def', 2) +
+      t(286, 112, 'Alveolus', 'middle', 't b') + t(286, 145, 'O₂ → darah', 'middle', 'ts') + t(286, 158, 'CO₂ → keluar', 'middle', 'ts') +
+      lbl(128, 40, 170, 30, 'Trakea', 'start') + lbl(150, 104, 190, 80, 'Bronkus', 'start') + lbl(60, 112, 14, 92, 'Peparu', 'start') +
+      lbl(120, 193, 120, 222, 'Diafragma', 'middle'));
+  };
+  F.ginjal = function () {
+    return svg(340, 230,
+      fl(170, 10, 170, 200, '#e5534b', 6) + fl(186, 10, 186, 200, '#5b8def', 6) +
+      fp('M100,50 C60,40 50,110 90,120 C110,124 116,104 108,90 C102,80 116,62 100,50 Z', '#a1554e', '#6d2e28') +
+      fp('M256,50 C296,40 306,110 266,120 C246,124 240,104 248,90 C254,80 240,62 256,50 Z', '#a1554e', '#6d2e28') +
+      fp('M106,98 C130,130 150,150 160,172 M250,98 C226,130 206,150 196,172', 'none', '#f2c94c', 4) +
+      fp('M150,170 C150,160 206,160 206,170 L200,200 C190,210 166,210 156,200 Z', '#ffe082', '#c79a00') +
+      fl(178, 208, 178, 226, '#c79a00', 4) +
+      lbl(276, 112, 330, 140, 'Ginjal', 'end') + lbl(170, 30, 120, 16, 'Aorta (darah masuk)', 'end') + lbl(186, 30, 236, 16, 'Vena kava', 'start') +
+      lbl(130, 130, 40, 150, 'Ureter', 'end') + lbl(206, 186, 250, 186, 'Pundi kencing', 'start') + lbl(178, 220, 230, 222, 'Uretra', 'start'));
+  };
+  F.telinga = function () {
+    return svg(340, 210,
+      fp('M40,40 C10,60 10,150 50,170 C70,178 76,150 64,140 C54,130 70,120 72,104 L72,80 C70,60 60,36 40,40 Z', '#f8c9b6', '#c26a4a') +
+      fr(72, 92, 70, 16, '#fbe3d6', '#c26a4a', 4) +
+      fp('M142,84 L148,84 L148,116 L142,116 Z', '#bdbdbd', '#616161') +
+      fp('M150,98 L162,92 L174,100 L184,94', 'none', '#795548', 4) +
+      fp('M200,100 m-22,0 a22,22 0 1,0 44,0 a16,16 0 1,0 -32,0 a10,10 0 1,0 20,0', 'none', '#7c5cff', 4) +
+      fp('M196,70 C205,40 230,40 230,62', 'none', '#2bb3a3', 4) + fp('M206,70 C214,52 226,52 222,66', 'none', '#2bb3a3', 4) +
+      fp('M240,110 L300,110', 'none', '#f2c94c', 4) + fp('M168,110 C170,150 180,170 200,190', 'none', '#bdbdbd', 6) +
+      lbl(30, 70, 16, 20, 'Cuping', 'start') + lbl(100, 92, 100, 66, 'Salur telinga', 'middle') + lbl(145, 116, 130, 150, 'Gegendang', 'end') +
+      lbl(174, 96, 160, 30, 'Osikel', 'middle') + lbl(225, 58, 336, 24, 'Salur separuh bulat', 'end') +
+      lbl(210, 112, 250, 140, 'Koklea', 'start') + lbl(300, 110, 300, 92, 'Saraf auditori', 'end') + lbl(190, 180, 250, 190, 'Tiub Eustachio', 'start'));
+  };
+  F.dna = function () {
+    var b = '', i, y, x1, x2, cols = [['#e5534b', '#2d9cdb', 'A', 'T'], ['#27ae60', '#f2c94c', 'G', 'C']];
+    for (i = 0; i <= 12; i++) {
+      y = 20 + i * 15; x1 = 80 + 44 * Math.sin(i * 0.55); x2 = 80 - 44 * Math.sin(i * 0.55);
+      var c = cols[i % 2], mid = (x1 + x2) / 2;
+      b += fl(x1, y, mid, y, c[0], 5) + fl(mid, y, x2, y, c[1], 5);
+    }
+    var s1 = '', s2 = '';
+    for (i = 0; i <= 48; i++) { y = 20 + i * 3.75; s1 += (i ? 'L' : 'M') + (80 + 44 * Math.sin(i * 0.1375)).toFixed(1) + ',' + y; s2 += (i ? 'L' : 'M') + (80 - 44 * Math.sin(i * 0.1375)).toFixed(1) + ',' + y; }
+    b += fp(s1, 'none', '#6d4ae0', 4) + fp(s2, 'none', '#9b51e0', 4);
+    return svg(340, 220, b + fr(150, 40, 14, 10, '#e5534b') + t(170, 49, 'Adenina (A) — Timina (T)', 'start', 'ts') + fr(150, 62, 14, 10, '#27ae60') + t(170, 71, 'Guanina (G) — Sitosina (C)', 'start', 'ts') +
+      fl(150, 92, 164, 92, '#6d4ae0', 4) + t(170, 96, 'Tulang belakang', 'start', 'ts') + t(170, 108, 'gula–fosfat', 'start', 'ts') +
+      t(150, 140, 'Heliks ganda dua', 'start', 't b') + t(150, 154, '(Watson & Crick, 1953)', 'start', 'ts') + t(150, 176, 'Gen = segmen DNA', 'start', 'ts'));
+  };
+  F.mitosis = function () {
+    function cell(cx, body, name) { return fc(cx, 70, 34, '#f3f7d9', '#93a85b') + body + t(cx, 122, name, 'middle', 't b'); }
+    function chrom(x, y, rot) { return '<g transform="translate(' + x + ',' + y + ') rotate(' + rot + ')">' + fl(-6, -8, 6, 8, '#6d4ae0', 4) + fl(6, -8, -6, 8, '#9b51e0', 4) + '</g>'; }
+    var p = cell(45, chrom(35, 60, 0) + chrom(55, 78, 30) + chrom(50, 55, 60), 'Profasa');
+    var m = cell(125, fl(125, 38, 125, 102, '#bdbdbd', 1, '3 3') + chrom(125, 55, 90) + chrom(125, 70, 90) + chrom(125, 85, 90), 'Metafasa');
+    var a = cell(205, fl(180, 70, 230, 70, '#bdbdbd', 1, '3 3') + fl(184, 56, 196, 56, '#6d4ae0', 4) + fl(184, 70, 196, 70, '#6d4ae0', 4) + fl(184, 84, 196, 84, '#6d4ae0', 4) +
+      fl(214, 56, 226, 56, '#9b51e0', 4) + fl(214, 70, 226, 70, '#9b51e0', 4) + fl(214, 84, 226, 84, '#9b51e0', 4), 'Anafasa');
+    var tl = fp('M255,70 C255,40 285,36 285,50 C285,36 315,40 315,70 C315,100 285,104 285,90 C285,104 255,100 255,70 Z', '#f3f7d9', '#93a85b') + fc(270, 70, 10, '#d9c8ff', '#6d4ae0') + fc(300, 70, 10, '#d9c8ff', '#6d4ae0') + t(285, 122, 'Telofasa', 'middle', 't b');
+    return svg(340, 160, p + m + a + tl + t(170, 142, 'Kromosom memendek → berbaris di tengah', 'middle', 'ts') + t(170, 155, '→ terpisah ke kutub → dua nukleus baharu', 'middle', 'ts'));
+  };
+  F['lapisan-bumi'] = function () {
+    return svg(340, 210, fp('M20,190 A150,150 0 0,1 320,190 Z', '#8d6e63') + fp('M34,190 A136,136 0 0,1 306,190 Z', '#ef6c00') +
+      fp('M100,190 A70,70 0 0,1 240,190 Z', '#fbc02d') + fp('M138,190 A32,32 0 0,1 202,190 Z', '#fff59d', '#f9a825') +
+      lbl(60, 70, 14, 30, 'Kerak (5–70 km)', 'start') + lbl(80, 120, 14, 60, 'Mantel (≈ 2 900 km)', 'start') +
+      lbl(228, 150, 336, 30, 'Teras luar (cecair)', 'end') + lbl(186, 178, 336, 52, 'Teras dalam (pepejal)', 'end') +
+      t(170, 205, 'Suhu teras dalam ≈ 5 400°C · tekanan meningkat ke pusat', 'middle', 'ts'));
+  };
+  F['gunung-berapi'] = function () {
+    return svg(340, 220, fr(0, 190, 340, 30, '#a1887f') + fp('M60,190 L150,60 L190,60 L280,190 Z', '#8d6e63', '#5d4037') +
+      fp('M160,190 L165,64 L175,64 L180,190 Z', '#e64a19') + fp('M130,215 C140,195 200,195 210,215 Z', '#ff7043', '#bf360c') +
+      fp('M150,62 C130,90 120,120 110,150', 'none', '#ff7043', 6) + fp('M190,62 C215,100 226,130 236,160', 'none', '#ff7043', 6) +
+      fc(150, 36, 16, '#9e9e9e') + fc(172, 26, 20, '#9e9e9e') + fc(196, 36, 16, '#9e9e9e') +
+      lbl(198, 30, 260, 20, 'Awan abu', 'start') + lbl(170, 62, 260, 52, 'Kawah', 'start') + lbl(176, 120, 260, 104, 'Lohong (vent)', 'start') +
+      lbl(228, 150, 260, 140, 'Aliran lava', 'start') + lbl(200, 206, 260, 205, 'Kebuk magma', 'start'));
+  };
+  F.tuas = function () {
+    function row(y, fx, lx, ex, name, ex2) {
+      return fl(30, y, 230, y, '#6d4c41', 5) + fp('M' + fx + ',' + (y + 3) + ' l-9,16 l18,0 z', '#7c5cff') + fr(lx - 10, y - 20, 20, 18, '#f2994a', '#c96f1e', 2) +
+        '<path d="M' + ex + ',' + (y - 34) + ' L' + ex + ',' + (y - 4) + '" class="arw" marker-end="url(#ah)"/>' + t(240, y - 2, name, 'start', 't b') + t(240, y + 12, ex2, 'start', 'ts');
+    }
+    return svg(340, 230, ARROW + row(50, 130, 50, 215, 'Kelas 1', 'gunting') + row(120, 40, 130, 220, 'Kelas 2', 'kereta sorong') + row(190, 40, 215, 120, 'Kelas 3', 'penyepit, lengan') +
+      fp('M20,214 l-6,10 l12,0 z', '#7c5cff') + t(32, 222, 'Fulkrum', 'start', 'ts') + fr(90, 214, 12, 10, '#f2994a') + t(106, 222, 'Beban', 'start', 'ts') + '<path d="M160,226 L160,212" class="arw" marker-end="url(#ah)"/>' + t(166, 222, 'Daya', 'start', 'ts'));
+  };
+  F.transformer = function () {
+    var b = fr(90, 30, 160, 140, 'none', '#616161', 4) + '<rect x="90" y="30" width="160" height="140" rx="4" fill="none" stroke="#9e9e9e" stroke-width="18"/>';
+    for (var i = 0; i < 5; i++) b += '<ellipse cx="90" cy="' + (60 + i * 20) + '" rx="16" ry="6" fill="none" stroke="#e08a1e" stroke-width="3"/>';
+    for (i = 0; i < 9; i++) b += '<ellipse cx="250" cy="' + (52 + i * 12) + '" rx="16" ry="5" fill="none" stroke="#2d9cdb" stroke-width="3"/>';
+    return svg(340, 210, b + fl(20, 60, 74, 60, '#e08a1e', 2) + fl(20, 140, 74, 140, '#e08a1e', 2) + fl(266, 52, 320, 52, '#2d9cdb', 2) + fl(266, 148, 320, 148, '#2d9cdb', 2) +
+      t(30, 104, 'Vp', 'start', 't b') + t(300, 104, 'Vs', 'end', 't b') + t(90, 186, 'Gegelung primer (Np)', 'middle', 'ts') + t(250, 186, 'Gegelung sekunder (Ns)', 'middle', 'ts') +
+      t(170, 104, 'Teras besi berlamina', 'middle', 'ts') + t(170, 204, 'Vs/Vp = Ns/Np · Ns > Np → injak naik', 'middle', 't b'));
+  };
+  F['profil-sungai'] = function () {
+    return svg(340, 220, fp('M10,30 C60,40 90,110 160,130 C220,148 280,152 330,154', 'none', '#2d9cdb', 4) + fl(10, 160, 330, 160, '#bdbdbd', 1, '4 4') +
+      t(40, 20, 'Hulu', 'middle', 't b') + t(160, 116, 'Tengah', 'middle', 't b') + t(300, 144, 'Hilir', 'middle', 't b') +
+      fp('M20,200 L45,175 L70,200', 'none', '#6d4c41', 3) + t(45, 214, 'Lurah V curam', 'middle', 'ts') +
+      fp('M130,195 C140,178 180,178 190,195', 'none', '#6d4c41', 3) + t(160, 214, 'Lurah lebar, liku', 'middle', 'ts') +
+      fp('M240,192 C250,186 310,186 320,192', 'none', '#6d4c41', 3) + t(280, 214, 'Dataran banjir, delta', 'middle', 'ts') +
+      t(62, 66, 'hakisan menegak', 'start', 'ts') + t(160, 150, 'hakisan sisi', 'middle', 'ts') + t(290, 176, 'pemendapan', 'middle', 'ts'));
+  };
+  F['kitar-air'] = function () {
+    return svg(340, 220, ARROW + fc(40, 40, 20, '#f2c94c', '#e0a800') + fr(0, 170, 140, 50, '#5b8def') + fp('M140,220 L200,120 L260,170 L300,140 L340,220 Z', '#81c784', '#2e7d32') +
+      fc(170, 40, 18, '#e0e0e0') + fc(195, 34, 22, '#e0e0e0') + fc(222, 42, 16, '#e0e0e0') +
+      fl(185, 64, 180, 86, '#2d9cdb', 2, '3 4') + fl(200, 66, 195, 92, '#2d9cdb', 2, '3 4') + fl(215, 62, 210, 88, '#2d9cdb', 2, '3 4') +
+      '<path d="M70,165 C80,120 110,80 150,55" class="arw" marker-end="url(#ah)"/><path d="M250,170 C220,190 180,200 140,195" class="arw" marker-end="url(#ah)"/>' +
+      t(70, 110, 'Sejatan', 'middle', 't b') + t(200, 20, 'Kondensasi', 'middle', 't b') + t(250, 100, 'Kerpasan', 'middle', 't b') + t(205, 212, 'Air larian', 'middle', 'tw') + t(60, 198, 'Laut', 'middle', 'tw') +
+      t(310, 120, 'Transpirasi', 'end', 'ts'));
+  };
+  F.elektromagnet = function () {
+    var b = fr(80, 92, 180, 20, '#9e9e9e', '#616161', 3);
+    for (var i = 0; i < 10; i++) b += '<ellipse cx="' + (98 + i * 16) + '" cy="102" rx="6" ry="16" fill="none" stroke="#e08a1e" stroke-width="3"/>';
+    return svg(340, 200, b + fl(98, 118, 98, 170, '#e08a1e', 2) + fl(242, 118, 242, 170, '#e08a1e', 2) + fl(98, 170, 150, 170, '#e08a1e', 2) + fl(190, 170, 242, 170, '#e08a1e', 2) +
+      fl(150, 158, 150, 182, '#333', 3) + fl(160, 164, 160, 176, '#333', 5) + fl(180, 158, 180, 182, '#333', 3) + fl(190, 164, 190, 176, '#333', 5) +
+      t(70, 106, 'U', 'end', 't b') + t(270, 106, 'S', 'start', 't b') + fc(300, 102, 4, '#757575') + fc(310, 96, 4, '#757575') + fc(306, 110, 4, '#757575') +
+      t(170, 80, 'Teras besi lembut', 'middle', 'ts') + t(170, 196, 'Bateri', 'middle', 'ts') + t(305, 130, 'klip ditarik', 'middle', 'ts') +
+      t(170, 30, 'Kekuatan ↑: tambah lilitan, tambah arus, guna teras besi', 'middle', 't b'));
+  };
+  F.musim = function () {
+    var b = fc(170, 110, 26, '#f2c94c', '#e0a800') + '<ellipse cx="170" cy="110" rx="140" ry="70" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 5"/>';
+    [[30, 110, '21 Jun'], [170, 40, '23 Sept'], [310, 110, '22 Dis'], [170, 180, '21 Mac']].forEach(function (p) {
+      b += fc(p[0], p[1], 14, '#5b8def', '#2d6cdf') + '<line x1="' + (p[0] - 6) + '" y1="' + (p[1] - 18) + '" x2="' + (p[0] + 6) + '" y2="' + (p[1] + 18) + '" stroke="#333" stroke-width="1.5"/>' + t(p[0], p[1] + (p[1] > 150 ? -22 : 30), p[2], 'middle', 't b');
+    });
+    return svg(340, 220, b + t(170, 114, 'Matahari', 'middle', 'tw sm') + t(170, 214, 'Paksi Bumi condong 23½° — punca musim', 'middle', 'ts'));
+  };
+  F['rumah-melayu'] = function () {
+    return svg(340, 220, fr(0, 196, 340, 24, '#c5e1a5') + fp('M70,90 L170,20 L270,90 Z', '#8d6e63', '#5d4037') + fp('M140,46 L170,26 L200,46', 'none', '#ffcc80', 3) +
+      fr(80, 90, 180, 62, '#d7a86e', '#8d5a3b') + fr(105, 105, 30, 30, '#5d4037') + fr(205, 105, 30, 30, '#5d4037') + fr(155, 105, 30, 47, '#6d4c41') +
+      fl(90, 152, 90, 196, '#6d4c41', 6) + fl(130, 152, 130, 196, '#6d4c41', 6) + fl(210, 152, 210, 196, '#6d4c41', 6) + fl(250, 152, 250, 196, '#6d4c41', 6) +
+      fp('M150,152 L144,196 M190,152 L196,196 M147,166 L193,166 M145,180 L195,180', 'none', '#8d5a3b', 3) +
+      lbl(240, 70, 338, 40, 'Bumbung curam', 'end') + lbl(235, 120, 338, 100, 'Tingkap banyak', 'end') + lbl(250, 180, 338, 166, 'Tiang tinggi', 'end') +
+      lbl(170, 172, 100, 214, 'Tangga', 'middle'));
+  };
   R.fig = function (o) { var f = F[o.n]; return f ? wrap(o, f(), 'fig') : ''; };
 
   window.GTViz = { render: function (o) { try { return (R[o.d] || function () { return ''; })(o); } catch (e) { return ''; } }, figs: Object.keys(F), types: Object.keys(R) };

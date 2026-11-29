@@ -103,3 +103,8 @@ GT.more(4, 'gkt', {add: [
     ['Kertas grid isometri membantu pelajar kerana', ['garisannya telah berada pada sudut 30° dan menegak', 'berwarna', 'lebih tebal', 'tiada grid'], '', 1]
   ]]
 ]});
+GT.more(4, 'gkt', {
+1: ['## Rajah & data', {d: 'table', cap: 'Pembinaan geometri satah', h: ['Pembinaan', 'Alat'], r: [['Pembahagi dua sama garis', 'jangka lukis'], ['Pembahagi dua sama sudut', 'jangka lukis'], ['Poligon sekata', 'jangka & protraktor'], ['Tangen kepada bulatan', 'sesiku'], ['Elips (kaedah empat pusat)', 'jangka']]}, {d: 'box', t: 'Sudut poligon sekata', b: ['Sudut pusat = 360° ÷ n', 'Heksagon: 60° — bina dengan jejari = sisi']}, 'Garisan binaan dilukis nipis dan tidak dipadam.'],
+2: [{d: 'table', cap: 'Susun atur unjuran sudut pertama', h: ['Kedudukan', 'Pandangan'], r: [['Atas', 'pandangan hadapan'], ['Bawah pandangan hadapan', 'pelan'], ['Kanan pandangan hadapan', 'pandangan sisi kiri']]}],
+3: [{d: 'icons', cap: 'Lukisan bergambar', items: [['📦', 'Isometri'], ['📐', 'Oblik'], ['🏙️', 'Perspektif']]}]
+});

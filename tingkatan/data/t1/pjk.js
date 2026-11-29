@@ -121,3 +121,18 @@ GT.more(1, 'pjk', {add: [
     ['Penularan penyakit seperti cirit-birit di kantin dapat dikurangkan dengan', ['membasuh tangan dengan sabun sebelum makan', 'makan cepat', 'berkongsi sudu', 'minum air sejuk'], '', 1]
   ]]
 ]});
+GT.more(1, 'pjk', {
+1: ['## Rajah & data',
+  {d: 'table', cap: 'Kategori permainan', h: ['Kategori', 'Contoh', 'Kemahiran utama'], r: [['Serangan', 'bola sepak, bola jaring', 'menghantar, menjaring, mengelecek'], ['Jaring', 'badminton, bola tampar', 'servis, pukulan'], ['Memukul & memadang', 'sofbol, kriket', 'memukul, membaling'], ['Sasaran', 'boling padang', 'tepat sasaran']]},
+  {d: 'flow', cap: 'Hantaran dada bola jaring', items: ['Pegang bola bentuk W', 'Siku dibengkokkan', 'Langkah ke hadapan', 'Tolak bola, jari mengikut', 'Ikut lajak']},
+  'Komunikasi dan ruang (bergerak ke ruang kosong) ialah kunci taktik serangan.'],
+2: ['## Rajah & data',
+  {d: 'table', cap: 'Acara olahraga', h: ['Kategori', 'Acara'], r: [['Balapan', '100 m, 200 m, 400 m, berganti-ganti'], ['Lompat', 'lompat jauh, lompat tinggi'], ['Lontar', 'lontar peluru, rejam lembing']]},
+  {d: 'flow', cap: 'Fasa lompat jauh', items: ['Lari landas', 'Lonjakan (papan)', 'Layangan', 'Mendarat (kaki dahulu)']},
+  {d: 'icons', cap: 'Gimnastik asas', items: [['🤸', 'Guling depan'], ['🔄', 'Guling belakang'], ['🙃', 'Dirian tangan'], ['⭐', 'Hambur bintang']]},
+  'Dalam lontar peluru, peluru mesti ditolak dari bahu — bukan dibaling.'],
+4: ['## Rajah & data',
+  {d: 'icons', cap: 'Keselamatan diri', items: [['🚸', 'Melintas di lintasan'], ['🌐', 'Jaga data peribadi'], ['🙅', 'Tolak sentuhan tidak selamat'], ['📞', 'Hubungi 999']]},
+  {d: 'table', cap: 'Bahan berbahaya', h: ['Bahan', 'Kesan'], r: [['Rokok & vape', 'ketagihan nikotin, penyakit paru-paru'], ['Inhalan (gam)', 'kerosakan otak'], ['Alkohol', 'kerosakan hati, kemalangan'], ['Dadah', 'ketagihan, halusinasi']]},
+  'Kemahiran menolak: katakan "TIDAK" dengan tegas, beri alasan, beredar dan maklumkan orang dewasa.']
+});

@@ -117,3 +117,10 @@ GT.more(4, 'pi', {add: [
     ['Dua rakan bergaduh kerana salah faham. Tindakan selaras ayat 10 ialah', ['menjadi orang tengah untuk mendamaikan mereka', 'memihak kepada salah seorang', 'menyebarkan cerita', 'mengabaikan'], '', 1]
   ]]
 ]});
+GT.more(4, 'pi', {
+0: ['## Rajah & data', {d: 'flow', cap: 'Tilawah → tadabbur → amal', items: ['Baca dengan tajwid', 'Fahami makna', 'Renungi pengajaran', 'Amalkan']}, {d: 'table', cap: 'Surah hafazan T4 (contoh)', h: ['Surah', 'Tema'], r: [['al-Mulk', 'kekuasaan Allah'], ['al-Insyirah', 'kesukaran & kemudahan'], ['al-Asr', 'nilai masa']]}, 'Membaca surah al-Mulk setiap malam menjadi pelindung daripada azab kubur (riwayat at-Tirmizi).'],
+1: [{d: 'table', cap: 'Jenis syirik', h: ['Jenis', 'Contoh'], r: [['Syirik jali (nyata)', 'menyembah berhala'], ['Syirik khafi (tersembunyi)', 'riak dalam ibadah']]}],
+2: ['## Rajah & data', {d: 'table', cap: 'Kontrak muamalat', h: ['Kontrak', 'Maksud'], r: [['Al-Bai\'', 'jual beli'], ['Al-Ijarah', 'sewa'], ['Al-Qard', 'pinjaman tanpa faedah'], ['Ar-Rahn', 'gadaian (Ar-Rahnu)'], ['Al-Wadiah', 'simpanan amanah']]}, {d: 'icons', cap: 'Larangan muamalat', items: [['💸', 'Riba'], ['🎲', 'Maisir (judi)'], ['❓', 'Gharar (tidak pasti)'], ['🤥', 'Penipuan']]}, 'Ar-Rahnu ialah pajak gadai Islam tanpa faedah — upah simpan sahaja dikenakan.'],
+3: [{d: 'icons', cap: 'Sumbangan Khulafa\'', items: [['📖', 'Abu Bakar — kumpul al-Quran'], ['📅', 'Umar — kalendar Hijrah'], ['📚', 'Uthman — mushaf Uthmani'], ['⚖️', 'Ali — kehakiman']]}],
+4: ['## Rajah & data', {d: 'flow', cap: 'Pengurusan diri Muslim', items: ['Niat', 'Rancang (matlamat)', 'Laksana', 'Muhasabah', 'Tawakal']}, {d: 'table', cap: 'Sifat pemimpin', h: ['Sifat', 'Maksud'], r: [['Siddiq', 'benar'], ['Amanah', 'dipercayai'], ['Tabligh', 'menyampaikan'], ['Fatanah', 'bijaksana']]}, 'Muhasabah setiap malam membantu memperbaiki diri.']
+});

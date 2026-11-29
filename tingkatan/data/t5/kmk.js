@@ -96,3 +96,9 @@ GT.more(5, 'kmk', {add: [
     ['Pencahayaan malap dan muzik perlahan paling sesuai untuk babak', ['kesedihan atau kematian', 'pesta', 'perlawanan', 'jenaka'], '', 1]
   ]]
 ]});
+GT.more(5, 'kmk', {
+0: [{d: 'table', cap: 'Analisis sajak', h: ['Aspek', 'Contoh'], r: [['Tema', 'kemanusiaan'], ['Nada', 'melankolik'], ['Gaya', 'personifikasi, repetisi'], ['Nilai', 'kasih sayang']]}],
+1: ['## Rajah & data', {d: 'flow', cap: 'Plot cerpen', items: ['Permulaan', 'Perkembangan', 'Konflik', 'Klimaks', 'Peleraian']}, {d: 'table', cap: 'Teknik penceritaan', h: ['Teknik', 'Kesan'], r: [['Imbas kembali', 'latar belakang watak'], ['Monolog', 'fikiran watak'], ['Suspens', 'debar'], ['Kejutan', 'pengakhiran tidak dijangka']]}, 'Novel lebih panjang dengan banyak watak dan subplot berbanding cerpen.'],
+2: [{d: 'icons', cap: 'Prosa tradisional', items: [['📜', 'Hikayat'], ['😂', 'Cerita jenaka'], ['🦌', 'Cerita binatang'], ['🏛️', 'Sejarah']]}],
+3: ['## Rajah & data', {d: 'flow', cap: 'Proses penulisan kreatif', items: ['Idea', 'Rangka', 'Draf', 'Semak', 'Suntingan akhir']}, {d: 'table', cap: 'Unsur cerpen baik', h: ['Unsur', 'Panduan'], r: [['Watak', '2–4 watak utama'], ['Konflik', 'jelas & menarik'], ['Latar', 'terperinci'], ['Pengakhiran', 'bermakna']]}, 'Tunjukkan, jangan beritahu: gambarkan tindakan dan perasaan watak.']
+});

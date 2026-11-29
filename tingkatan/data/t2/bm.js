@@ -139,3 +139,14 @@ GT.more(2, 'bm', {add: [
     ['Penutup terbaik untuk karangan "Kesan pencemaran sungai" ialah', ['Semua pihak perlu berganding bahu memulihara sungai demi generasi akan datang.', 'Sungai ada ikan.', 'Tamat sudah.', 'Saya suka mandi sungai.'], '', 1]
   ]]
 ]});
+GT.more(2, 'bm', {
+1: ['## Rajah & data',
+  {d: 'table', cap: 'Kata majmuk: ejaan', h: ['Jenis', 'Contoh'], r: [['Dieja terpisah', 'alat tulis, ibu jari, kereta api'], ['Dieja rapat (mantap)', 'antarabangsa, matahari, olahraga, kakitangan'], ['Imbuhan apitan → rapat', 'menyebarluaskan, dipertanggungjawabkan']]},
+  {d: 'table', cap: 'Penggandaan', h: ['Asal', 'Ganda'], r: [['kapal terbang', 'kapal-kapal terbang'], ['bom tangan', 'bom-bom tangan'], ['olahraga (mantap)', 'olahraga-olahraga']]},
+  'Kata majmuk mantap digandakan keseluruhan; kata majmuk lain hanya unsur pertama.'],
+4: [{d: 'flow', v: 1, cap: 'Format laporan', items: ['Tajuk (huruf besar)', 'Pendahuluan: tarikh, masa, tempat', 'Isi: aktiviti bernombor', 'Penutup: kesan & cadangan', 'Disediakan oleh: nama, jawatan, tarikh']}],
+5: ['## Rajah & data',
+  {d: 'table', cap: 'Analisis novel KOMSAS', h: ['Aspek', 'Contoh jawapan'], r: [['Tema', 'kegigihan remaja mengatasi kesusahan'], ['Persoalan', 'kasih sayang keluarga, persahabatan'], ['Watak utama', 'tabah, berani, bertanggungjawab'], ['Latar masa', 'zaman pendudukan Jepun / masa kini'], ['Nilai', 'keberanian, kerajinan']]},
+  {d: 'flow', cap: 'Teknik menjawab soalan KOMSAS', items: ['Kenal pasti aspek', 'Nyatakan', 'Huraikan', 'Bukti/contoh dari teks']},
+  'Puisi: kenal pasti tema, persoalan, gaya bahasa dan nilai — sertakan baris sebagai bukti.']
+});

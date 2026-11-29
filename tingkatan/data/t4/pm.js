@@ -96,3 +96,9 @@ GT.more(4, 'pm', {add: [
     ['Contoh empati ialah', ['menemani rakan yang kehilangan ahli keluarga dan mendengar luahannya', 'mengatakan "itu biasa sahaja"', 'menukar topik', 'mengetawakan'], '', 1]
   ]]
 ]});
+GT.more(4, 'pm', {
+0: [{d: 'icons', cap: 'Pemikiran moral', items: [['🧠', 'Rasional'], ['❤️', 'Empati'], ['⚖️', 'Prinsip sejagat'], ['🎯', 'Akibat']]}],
+1: ['## Rajah & data', {d: 'table', cap: 'Cabaran remaja', h: ['Cabaran', 'Strategi'], r: [['Tekanan rakan sebaya', 'kemahiran asertif'], ['Media sosial', 'had masa, etika digital'], ['Identiti diri', 'kenali minat & nilai'], ['Pelajaran', 'urus masa']]}, {d: 'flow', cap: 'Menghadapi tekanan rakan', items: ['Kenal situasi', 'Fikir akibat', 'Tolak dengan tegas', 'Cadang alternatif', 'Beredar']}, 'Rakan yang baik menyokong pilihan positif.'],
+2: ['## Rajah & data', {d: 'timeline', cap: 'Hak asasi', items: [['1948', 'Deklarasi Hak Asasi Manusia Sejagat (UDHR)'], ['1957', 'Perlembagaan Persekutuan — kebebasan asasi (Perkara 5–13)'], ['1999', 'SUHAKAM ditubuhkan']]}, {d: 'table', cap: 'Kebebasan asasi', h: ['Perkara', 'Hak'], r: [['5', 'nyawa & kebebasan diri'], ['8', 'kesamarataan'], ['10', 'bercakap, berhimpun, berpersatuan'], ['11', 'beragama'], ['12', 'pendidikan']]}, 'Hak asasi dihadkan oleh undang-undang demi keselamatan dan ketenteraman awam.'],
+3: [{d: 'icons', cap: 'SDG pilihan', items: [['🌍', 'Tindakan iklim'], ['🤝', 'Kerjasama global'], ['🕊️', 'Keamanan']]}]
+});

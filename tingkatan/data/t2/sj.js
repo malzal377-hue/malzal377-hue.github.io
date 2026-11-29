@@ -127,3 +127,15 @@ GT.more(2, 'sj', {add: [
     ['Langkah terbaik memelihara warisan seperti silat dan mak yong ialah', ['mempelajari dan mempersembahkannya dalam aktiviti sekolah', 'mengabaikannya', 'melarang persembahan', 'menggantikannya dengan budaya asing'], '', 1]
   ]]
 ]});
+GT.more(2, 'sj', {
+0: ['## Rajah & data',
+  {d: 'timeline', cap: 'Kerajaan Alam Melayu awal', items: [['abad ke-1', 'Funan'], ['abad ke-2', 'Langkasuka'], ['abad ke-5', 'Kedah Tua (Lembah Bujang)'], ['abad ke-7', 'Srivijaya'], ['abad ke-13', 'Majapahit'], ['1400', 'Melaka']]},
+  {d: 'venn', cap: 'Kerajaan maritim vs agraria', a: 'Maritim', b: 'Agraria', ao: 'perdagangan laut; Srivijaya, Melaka', ab: 'Kerajaan Alam Melayu', bo: 'pertanian padi; Angkor, Majapahit'},
+  {d: 'table', cap: 'Sumber bukti', h: ['Kerajaan', 'Bukti'], r: [['Kedah Tua', 'candi di Lembah Bujang'], ['Srivijaya', 'Batu Bersurat Kedukan Bukit (683 M)'], ['Angkor', 'Angkor Wat'], ['Majapahit', 'Nagarakretagama']]},
+  'Kedudukan di antara India dan China menjadikan Alam Melayu pusat perdagangan sejak awal Masihi.'],
+3: [{d: 'table', cap: 'Kerajaan Melayu lain', h: ['Kerajaan', 'Keistimewaan'], r: [['Johor-Riau', 'pewaris Melaka, pelabuhan Riau'], ['Pahang', 'emas, hasil hutan'], ['Perak', 'bijih timah, pewaris Melaka'], ['Kedah', 'kerajaan tertua, padi'], ['Sulu & Brunei', 'kuasa maritim di Borneo']]}],
+4: ['## Rajah & data',
+  {d: 'icons', cap: 'Warisan kerajaan Alam Melayu', items: [['🏛️', 'Sistem pemerintahan beraja'], ['🗣️', 'Bahasa Melayu'], ['⚖️', 'Undang-undang (Hukum Kanun)'], ['🎨', 'Seni & budaya'], ['🕌', 'Agama Islam']]},
+  {d: 'table', cap: 'Warisan dalam Malaysia moden', h: ['Warisan', 'Kini'], r: [['Raja-raja Melayu', 'Raja Berperlembagaan, Majlis Raja-Raja'], ['Bahasa Melayu', 'bahasa kebangsaan (Perkara 152)'], ['Islam', 'agama Persekutuan (Perkara 3)'], ['Adat istiadat', 'pertabalan, persandingan']]},
+  'Warisan ini menjadi unsur tradisi dalam Perlembagaan Persekutuan.']
+});

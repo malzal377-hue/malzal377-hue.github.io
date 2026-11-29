@@ -156,3 +156,13 @@ GT.more(1, 'gg', {add: [
     ['Hutan disebut "paru-paru dunia" kerana', ['menyerap CO₂ dan membebaskan O₂', 'menghasilkan asap', 'menyerap O₂ sahaja', 'tidak berkaitan udara'], '', 1]
   ]]
 ]});
+GT.more(1, 'gg', {
+1: [{d: 'table', cap: 'Jenis skala', h: ['Jenis', 'Contoh', 'Maksud'], r: [['Pecahan wakilan', '1 : 50 000', '1 cm = 50 000 cm = 0.5 km'], ['Penyataan', '1 cm mewakili 2 km', 'terus'], ['Lurus (garisan)', '├─┼─┼─┤ 0 1 2 km', 'ukur dengan pembaris']]},
+  {d: 'box', t: 'Mengukur jarak berliku', b: ['Gunakan benang ikut lengkok jalan', 'Luruskan benang pada skala lurus', 'Cth: 6 cm × 0.5 km = 3 km']}],
+2: ['## Rajah & data',
+  {d: 'icons', cap: 'Simbol peta lakar', items: [['🏫', 'Sekolah'], ['🕌', 'Masjid'], ['🏥', 'Hospital'], ['🌳', 'Hutan'], ['〰️', 'Sungai (biru)'], ['🛣️', 'Jalan raya (merah/hitam)']]},
+  {d: 'table', cap: 'Elemen peta (BOTAKS)', h: ['Elemen', 'Fungsi'], r: [['Bingkai', 'had kawasan'], ['Orientasi (arah utara)', 'menunjuk arah'], ['Tajuk', 'kawasan yang dipetakan'], ['Arah', 'mata angin'], ['Kekunci', 'maksud simbol'], ['Skala', 'jarak sebenar']]},
+  {d: 'fig', n: 'kompas', cap: 'Mata angin'}],
+5: [{d: 'pie', cap: 'Komposisi penduduk Malaysia mengikut umur (anggaran 2024)', data: [['0–14 tahun', 22], ['15–64 tahun', 70], ['65 tahun ke atas', 8]]},
+  {d: 'table', cap: 'Sumber alam Malaysia', h: ['Sumber', 'Contoh', 'Kawasan'], r: [['Hutan', 'kayu balak', 'Sarawak, Pahang'], ['Mineral', 'bijih timah, petroleum, gas asli', 'Perak, Terengganu, Sabah, Sarawak'], ['Tanah', 'kelapa sawit, getah, padi', 'seluruh negara'], ['Air', 'hidroelektrik', 'Kenyir, Bakun']]}]
+});

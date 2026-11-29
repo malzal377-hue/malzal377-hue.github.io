@@ -99,3 +99,14 @@ GT.more(2, 'mz', {add: [
     ['Persembahan koir kurang jelas liriknya. Pembaikan terbaik ialah', ['menekankan sebutan konsonan yang jelas', 'menyanyi lebih perlahan sahaja', 'menambah alat muzik', 'menutup mulut'], '', 1]
   ]]
 ]});
+GT.more(2, 'mz', {
+1: [{d: 'table', cap: 'Jenis ensembel', h: ['Ensembel', 'Alat'], r: [['Rekoder', 'soprano, alto, tenor'], ['Perkusi', 'dram, simbal, kayu tik-tok'], ['Caklempong', 'gong kecil berpencu'], ['Brass band', 'trumpet, trombon, tuba']]}],
+2: ['## Rajah & data',
+  {d: 'table', cap: 'Muzik tradisional & etnik', h: ['Muzik', 'Asal', 'Ciri'], r: [['Dikir barat', 'Kelantan', 'tukang karut, awok-awok'], ['Ghazal', 'Johor', 'gambus, harmonium, tabla'], ['Keroncong', 'Melaka', 'biola, cuk, cak'], ['Sape', 'Sarawak (Orang Ulu)', 'alat petik kayu'], ['Sumazau', 'Sabah', 'tarian & gong']]},
+  {d: 'icons', cap: 'Fungsi muzik tradisional', items: [['🎉', 'Majlis perkahwinan'], ['🌾', 'Upacara menuai'], ['🕌', 'Keagamaan'], ['🎭', 'Hiburan']]},
+  'Caklempong berasal dari Minangkabau dan popular di Negeri Sembilan.'],
+3: ['## Rajah & data',
+  {d: 'table', cap: 'Perisian muzik', h: ['Perisian', 'Fungsi'], r: [['Notasi (MuseScore)', 'tulis skor'], ['DAW (GarageBand, BandLab)', 'rakam & susun lagu'], ['Penala aplikasi', 'tala alat'], ['Metronom aplikasi', 'tempo tetap']]},
+  {d: 'flow', cap: 'Rakaman lagu ringkas', items: ['Rakam trek dram', 'Tambah bes', 'Tambah melodi', 'Rakam vokal', 'Campur (mix)', 'Eksport MP3']},
+  'MIDI menyimpan arahan not (bukan bunyi sebenar) — mudah diubah tempo dan alat.']
+});

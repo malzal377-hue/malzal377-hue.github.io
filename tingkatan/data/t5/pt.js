@@ -101,3 +101,8 @@ GT.more(5, 'pt', {add: [
     ['Pertanian bandar menyumbang kepada keselamatan makanan kerana', ['mengurangkan kebergantungan import dan jarak pengangkutan', 'menambah import', 'meningkatkan harga', 'mengurangkan hasil'], '', 1]
   ]]
 ]});
+GT.more(5, 'pt', {
+0: [{d: 'table', cap: 'Pengurusan tanaman', h: ['Aspek', 'Amalan'], r: [['Pembajaan', 'ikut analisis tanah'], ['Pengairan', 'titisan'], ['Kawalan perosak', 'IPM'], ['Penuaian', 'ikut kematangan']]}],
+2: [{d: 'icons', cap: 'Agroteknologi', items: [['🚁', 'Dron'], ['📡', 'Sensor IoT'], ['🧬', 'Baka unggul'], ['🌱', 'Kultur tisu']]}],
+3: ['## Rajah & data', {d: 'flow', cap: 'Rantaian agroperniagaan', items: ['Input', 'Ladang', 'Pemprosesan', 'Pemasaran', 'Pengguna']}, {d: 'table', cap: 'Contoh analisis untung (cili 1 ekar)', h: ['Perkara', 'RM'], r: [['Kos', '7 500'], ['Hasil', '16 000'], ['Untung', '8 500']]}, 'Nilai tambah (cili sos, kerepek) meningkatkan pendapatan petani.']
+});

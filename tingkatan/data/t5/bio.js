@@ -176,3 +176,14 @@ GT.more(5, 'bio', {add: [
     ['Kelebihan sistem nama binomial ialah', ['nama seragam di seluruh dunia dan mengelak kekeliruan', 'nama lebih panjang', 'mengikut bahasa tempatan', 'boleh ditukar sesuka hati'], '', 1]
   ]]
 ]});
+GT.more(5, 'bio', {
+1: [{d: 'fig', n: 'daun', cap: 'Keratan rentas daun'}],
+2: ['## Rajah & data',
+  {d: 'table', cap: 'Pengangkutan dalam tumbuhan', h: ['Proses', 'Tisu', 'Daya'], r: [['Pengangkutan air', 'xilem', 'tarikan transpirasi, tekanan akar, kapilari'], ['Translokasi', 'floem', 'tekanan (sukrosa) dari sumber ke penerima']]},
+  {d: 'table', cap: 'Tropisme', h: ['Jenis', 'Rangsangan', 'Contoh'], r: [['Fototropisme', 'cahaya', 'pucuk ke arah cahaya'], ['Geotropisme', 'graviti', 'akar ke bawah'], ['Hidrotropisme', 'air', 'akar ke arah air'], ['Tigmotropisme', 'sentuhan', 'sulur paut membelit']]},
+  'Auksin terkumpul di bahagian redup menyebabkan sel memanjang dan pucuk membengkok ke arah cahaya.'],
+5: ['## Rajah & data',
+  {d: 'fig', n: 'kitar-air', cap: 'Kitar air dan pencemaran'},
+  {d: 'table', cap: 'Pencemaran & kawalan', h: ['Pencemaran', 'Punca', 'Kawalan'], r: [['Udara', 'kenderaan, kilang', 'penapis, pengangkutan awam'], ['Air', 'sisa industri, baja', 'rawatan sisa'], ['Tanah', 'sisa pepejal, racun', 'kitar semula'], ['Termal', 'air penyejuk kilang', 'kolam penyejuk']]},
+  'Teknologi hijau: tenaga suria, biogas, bangunan hijau dan pengurusan sisa lestari.']
+});

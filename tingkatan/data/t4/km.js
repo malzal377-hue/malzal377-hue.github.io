@@ -181,3 +181,12 @@ GT.more(4, 'km', {add: [
     ['Bekas kaca biasa retak apabila air panas dituang tetapi pyrex tidak. Sebabnya ialah', ['borosilikat mempunyai pekali pengembangan haba rendah', 'pyrex lebih tebal sahaja', 'pyrex plastik', 'air panas tiada kesan'], '', 1]
   ]]
 ]});
+GT.more(4, 'km', {
+0: ['## Rajah & data',
+  {d: 'flow', cap: 'Kaedah saintifik', items: ['Pemerhatian', 'Pernyataan masalah', 'Hipotesis', 'Kawal pemboleh ubah', 'Eksperimen', 'Data & analisis', 'Kesimpulan']},
+  {d: 'icons', cap: 'Kerjaya kimia', items: [['🧪', 'Ahli kimia'], ['💊', 'Ahli farmasi'], ['🏭', 'Jurutera kimia'], ['🔬', 'Saintis forensik'], ['🍽️', 'Teknologis makanan']]},
+  {d: 'table', cap: 'Simbol bahaya', h: ['Simbol', 'Maksud'], r: [['🔥', 'mudah terbakar'], ['☠️', 'toksik'], ['🧪', 'mengakis'], ['⚠️', 'merengsa'], ['💥', 'mudah meletup']]},
+  'Kimia dalam kehidupan: sabun, ubat, baja, plastik, pengawet makanan.'],
+4: [{d: 'table', cap: 'Contoh ikatan', h: ['Sebatian', 'Ikatan', 'Takat lebur'], r: [['NaCl', 'ion', '801°C'], ['MgO', 'ion', '2852°C'], ['H₂O', 'kovalen', '0°C'], ['CO₂', 'kovalen', '−78°C (menyublim)'], ['Intan (C)', 'kovalen raksasa', '≈ 3550°C']]}],
+7: [{d: 'pie', cap: 'Komposisi keluli nirkarat (anggaran)', data: [['Besi', 74], ['Kromium', 18], ['Nikel', 8]]}]
+});

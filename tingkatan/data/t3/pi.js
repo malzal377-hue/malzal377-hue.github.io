@@ -121,3 +121,8 @@ GT.more(3, 'pi', {add: [
     ['Pakaian sukan yang menepati syariat bagi muslimah ialah', ['longgar, menutup aurat dan tidak jarang', 'ketat dan pendek', 'jarang', 'menyerupai lelaki'], '', 1]
   ]]
 ]});
+GT.more(3, 'pi', {
+1: ['## Rajah & data', {d: 'flow', cap: 'Peristiwa hari akhirat', items: ['Kiamat', 'Alam barzakh', 'Kebangkitan', 'Mahsyar', 'Hisab & mizan', 'Titian sirat', 'Syurga / neraka']}, {d: 'venn', cap: 'Qada\' dan qadar', a: 'Qada\'', b: 'Qadar', ao: 'ketetapan Allah sejak azali', ab: 'Rukun Iman ke-6', bo: 'pelaksanaan ketetapan mengikut ukuran'}, 'Beriman kepada qada\' dan qadar menjadikan kita tenang, berusaha dan bertawakal.'],
+3: [{d: 'table', cap: 'Kandungan Piagam Madinah', h: ['Aspek', 'Isi'], r: [['Kedudukan', 'Nabi sebagai ketua'], ['Masyarakat', 'Muslim & bukan Muslim hidup bersama'], ['Pertahanan', 'bersama mempertahankan Madinah'], ['Keadilan', 'hak & tanggungjawab setiap kaum']]}],
+4: ['## Rajah & data', {d: 'icons', cap: 'Ciri remaja Muslim cemerlang', items: [['🕌', 'Taat beribadah'], ['📚', 'Cintakan ilmu'], ['🤝', 'Berakhlak mulia'], ['💪', 'Sihat & produktif']]}, {d: 'table', cap: 'Cabaran & penyelesaian', h: ['Cabaran', 'Penyelesaian'], r: [['Ketagihan gajet', 'jadual masa skrin'], ['Rakan negatif', 'pilih sahabat soleh'], ['Tekanan belajar', 'urus masa, berdoa'], ['Gejala sosial', 'aktiviti masjid & kokurikulum']]}, 'Contoh remaja hebat: Usamah bin Zaid memimpin tentera pada usia ≈ 18 tahun.']
+});

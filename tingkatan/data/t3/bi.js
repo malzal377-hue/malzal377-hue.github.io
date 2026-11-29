@@ -134,3 +134,17 @@ GT.more(3, 'bi', {add: [
     ['A good ending for a story about honesty should', ['show what the character learned', 'introduce a new problem', 'stop mid-sentence', 'repeat the opening exactly'], '', 1]
   ]]
 ]});
+GT.more(3, 'bi', {
+0: [{d: 'flow', cap: 'Active → passive', items: ['Find the object', 'Make it the subject', 'be + past participle', 'Add "by + agent" (optional)']}],
+1: [{d: 'table', cap: 'Reported questions & commands', h: ['Direct', 'Reported'], r: [['"Where do you live?"', 'She asked where I lived.'], ['"Are you tired?"', 'He asked if I was tired.'], ['"Close the door."', 'She told me to close the door.'], ['"Don\'t run."', 'He told us not to run.']]}],
+2: [{d: 'table', cap: 'Wishes', h: ['Wish about', 'Form', 'Example'], r: [['present', 'wish + past simple', 'I wish I had a bike.'], ['past', 'wish + past perfect', 'I wish I had studied harder.'], ['future / annoyance', 'wish + would', 'I wish it would stop raining.']]}],
+3: [{d: 'venn', cap: 'Defining vs non-defining clauses', a: 'Defining', b: 'Non-defining', ao: 'essential info; no commas; "that" allowed', ab: 'who / which / whose', bo: 'extra info; commas; no "that"'}],
+4: ['## Charts & tips',
+  {d: 'table', cap: 'Text types', h: ['Type', 'Key features'], r: [['Article', 'catchy title, hook, subheadings, conclusion'], ['Review', 'summary, strengths, weaknesses, rating, recommendation'], ['Email (formal)', 'purpose, polite language, Yours sincerely']]},
+  {d: 'bar', cap: 'Example review rating', unit: '/5', data: [['Plot', 4], ['Characters', 5], ['Setting', 3], ['Ending', 4]]},
+  'Use a range of vocabulary: gripping, heart-warming, predictable, thought-provoking.'],
+5: ['## Charts & tips',
+  {d: 'table', cap: 'Literary elements', h: ['Element', 'Question'], r: [['Theme', 'What is the main message?'], ['Character', 'What are they like? How do they change?'], ['Setting', 'Where and when?'], ['Tone / mood', 'How does the writer feel? How does the reader feel?'], ['Poetic devices', 'simile, metaphor, personification, rhyme']]},
+  {d: 'flow', cap: 'PEE paragraph', items: ['Point', 'Evidence (quote)', 'Explanation']},
+  'Always support your answer with a short quotation from the text.']
+});

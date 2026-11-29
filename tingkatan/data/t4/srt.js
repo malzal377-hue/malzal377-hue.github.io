@@ -101,3 +101,7 @@ GT.more(4, 'srt', {add: [
     ['Kaedah mesra alam untuk membasuh ialah', ['basuh muatan penuh dengan air sejuk dan jemur di bawah matahari', 'basuh sehelai demi sehelai dengan air panas', 'guna peluntur berlebihan', 'pengering mesin setiap kali'], '', 1]
   ]]
 ]});
+GT.more(4, 'srt', {
+2: [{d: 'table', cap: 'Peralatan jahitan', h: ['Alat', 'Kegunaan'], r: [['Pita ukur', 'mengukur badan'], ['Kapur jahit', 'menanda'], ['Gunting fabrik', 'memotong kain'], ['Mesin jahit', 'jahitan kekal'], ['Bidal', 'lindungi jari']]}],
+3: ['## Rajah & data', {d: 'pie', cap: 'Contoh belanjawan isi rumah', data: [['Makanan', 30], ['Rumah', 30], ['Pengangkutan', 15], ['Simpanan', 15], ['Lain-lain', 10]]}, {d: 'flow', cap: 'Pengurusan rumah', items: ['Rancang tugas', 'Bahagi tugas', 'Laksana', 'Nilai']}, 'Rumah selamat: alat pengesan asap, pemadam api dan peti pertolongan cemas.']
+});

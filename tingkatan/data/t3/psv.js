@@ -102,3 +102,8 @@ GT.more(3, 'psv', {add: [
     ['Langkah "Action" dalam poster kempen kitar semula ialah', ['"Asingkan sampah anda hari ini di tong biru!"', 'gambar bumi', 'tajuk besar', 'logo sekolah'], '', 1]
   ]]
 ]});
+GT.more(3, 'psv', {
+0: [{d: 'table', cap: 'Bentuk komunikasi visual', h: ['Bentuk', 'Contoh'], r: [['Simbol', 'tanda jalan'], ['Ikon', 'ikon aplikasi'], ['Infografik', 'data bergambar'], ['Logo', 'identiti jenama']]}],
+2: [{d: 'fig', n: 'rumah-melayu', cap: 'Seni bina tradisional Melayu'}],
+3: ['## Rajah & data', {d: 'flow', cap: 'Kritikan seni Feldman', items: ['Huraian', 'Analisis', 'Interpretasi', 'Penilaian']}, {d: 'table', cap: 'Contoh kritikan', h: ['Peringkat', 'Contoh'], r: [['Huraian', 'Catan menunjukkan sawah dan petani'], ['Analisis', 'warna hijau dominan, garisan mengufuk'], ['Interpretasi', 'menggambarkan ketenangan desa'], ['Penilaian', 'berjaya menyampaikan suasana damai']]}, 'Kritikan membina menggunakan bukti visual daripada karya.']
+});

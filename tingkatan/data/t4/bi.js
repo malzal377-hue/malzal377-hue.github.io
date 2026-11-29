@@ -132,3 +132,20 @@ GT.more(4, 'bi', {add: [
     ['A proposal to the principal should end with', ['a polite request for approval', 'a story ending', 'a list of complaints only', 'a riddle'], '', 1]
   ]]
 ]});
+GT.more(4, 'bi', {
+0: [{d: 'pie', cap: 'SPM English marks weighting (approx.)', data: [['Reading', 25], ['Writing', 25], ['Listening', 25], ['Speaking', 25]]}],
+1: [{d: 'table', cap: 'Tense timeline summary', h: ['Tense', 'Signal words'], r: [['Present perfect continuous', 'for, since (ongoing)'], ['Past perfect', 'before, already (earlier past)'], ['Future continuous', 'this time tomorrow'], ['Future perfect', 'by next week']]}],
+2: [{d: 'table', cap: 'Verb + gerund / infinitive', h: ['+ gerund (-ing)', '+ to-infinitive'], r: [['enjoy, avoid, finish', 'want, decide, hope'], ['mind, suggest, keep', 'plan, promise, refuse'], ['admit, deny', 'agree, afford']]}],
+3: ['## Charts & tips',
+  {d: 'flow', cap: 'Essay structure', items: ['Introduction + thesis', 'Body 1 (point + example)', 'Body 2', 'Body 3', 'Conclusion']},
+  {d: 'table', cap: 'Writing marking focus', h: ['Criterion', 'What examiners look for'], r: [['Content', 'all task points covered, relevant'], ['Communicative achievement', 'right tone & format'], ['Organisation', 'paragraphs, linkers'], ['Language', 'range & accuracy']]},
+  'Plan for 5 minutes before writing; check grammar for 5 minutes at the end.'],
+4: ['## Charts & tips',
+  {d: 'table', cap: 'Paper 1 parts (approx.)', h: ['Part', 'Task'], r: [['1', 'short texts — notices, messages'], ['2', 'gapped text / matching'], ['3', 'longer text — MCQ'], ['4', 'gapped sentences'], ['5', 'long text — open responses']]},
+  {d: 'icons', cap: 'Strategies', items: [['⏱️', 'Manage time per part'], ['🔍', 'Underline key words'], ['🔁', 'Look for paraphrase'], ['✔️', 'Eliminate wrong options']]},
+  'Answers often use synonyms, not the same words as the question.'],
+5: ['## Charts & tips',
+  {d: 'table', cap: 'SPM speaking parts', h: ['Part', 'Task'], r: [['1', 'interview — personal questions'], ['2', 'long turn — talk about a topic'], ['3', 'discussion — with a partner']]},
+  {d: 'flow', cap: 'Long turn structure', items: ['Introduce topic', 'Point 1 + reason', 'Point 2 + example', 'Personal opinion', 'Conclude']},
+  'Use fillers naturally: "That\'s an interesting question...", "Let me think..."']
+});

@@ -170,3 +170,24 @@ GT.more(1, 'bi', {add: [
     ['The best word to complete: "Thank you for your ___ advice."', ['helpful', 'helpless', 'helping', 'helper'], '', 1]
   ]]
 ]});
+GT.more(1, 'bi', {
+0: [{d: 'table', cap: 'Articles a / an / the', h: ['Article', 'Use', 'Example'], r: [['a', 'singular, consonant sound', 'a book, a university'], ['an', 'singular, vowel sound', 'an apple, an hour'], ['the', 'specific / already mentioned', 'the sun, the book I bought'], ['no article', 'general plural / uncountable', 'Cats are cute. Water is vital.']]},
+  {d: 'table', cap: 'Pronouns', h: ['Subject', 'Object', 'Possessive adj.', 'Possessive pron.'], r: [['I', 'me', 'my', 'mine'], ['you', 'you', 'your', 'yours'], ['he', 'him', 'his', 'his'], ['she', 'her', 'her', 'hers'], ['we', 'us', 'our', 'ours'], ['they', 'them', 'their', 'theirs']]}],
+1: [{d: 'venn', cap: 'Present simple vs present continuous', a: 'Simple', b: 'Continuous', ao: 'habits, facts; every day, usually', ab: 'present time', bo: 'now, temporary; am/is/are + -ing'},
+  {d: 'table', cap: 'Third person -s', h: ['Verb ending', 'Rule', 'Example'], r: [['most verbs', '+s', 'plays, reads'], ['-s, -sh, -ch, -x, -o', '+es', 'watches, goes'], ['consonant + y', 'y → ies', 'studies'], ['have', 'irregular', 'has']]}],
+2: [{d: 'table', cap: 'Common irregular verbs', h: ['Base', 'Past', 'Base', 'Past'], r: [['go', 'went', 'eat', 'ate'], ['see', 'saw', 'take', 'took'], ['buy', 'bought', 'write', 'wrote'], ['come', 'came', 'teach', 'taught']]},
+  {d: 'numline', cap: 'Past continuous interrupted by past simple: "I was reading when the phone rang."', from: 0, to: 10, seg: 5, marks: [{v: 2, dir: 'r'}, {v: 6}]}],
+3: [{d: 'table', cap: 'Order of adjectives (OSASCOMP)', h: ['Opinion', 'Size', 'Age', 'Shape', 'Colour', 'Origin', 'Material', 'Noun'], r: [['beautiful', 'small', 'old', 'round', 'brown', 'Malaysian', 'wooden', 'table']]},
+  {d: 'table', cap: 'Adjective → adverb', h: ['Adjective', 'Adverb'], r: [['quick', 'quickly'], ['happy', 'happily'], ['careful', 'carefully'], ['good', 'well'], ['fast', 'fast']]}],
+4: [{d: 'table', cap: 'Prepositions of time', h: ['Preposition', 'Use', 'Example'], r: [['at', 'clock time', 'at 7 a.m.'], ['on', 'days, dates', 'on Monday, on 31 August'], ['in', 'months, years, parts of day', 'in May, in 2026, in the morning']]},
+  {d: 'icons', cap: 'FANBOYS conjunctions', items: [['F', 'for'], ['A', 'and'], ['N', 'nor'], ['B', 'but'], ['O', 'or'], ['Y', 'yet'], ['S', 'so']]}],
+5: ['## Charts & tips',
+  {d: 'flow', cap: 'Reading strategy', items: ['Read the title & pictures', 'Skim for gist', 'Read the questions', 'Scan for answers', 'Check with evidence']},
+  {d: 'table', cap: 'Question words', h: ['Word', 'Asks about'], r: [['Who', 'person'], ['What', 'thing / action'], ['Where', 'place'], ['When', 'time'], ['Why', 'reason'], ['How', 'manner / way']]},
+  'Underline key words in each question, then find matching or similar words (synonyms) in the text.'],
+6: ['## Charts & tips',
+  {d: 'table', cap: 'Informal email', h: ['Part', 'Example'], r: [['Subject', 'Holiday plans'], ['Greeting', 'Hi Sara,'], ['Opening', 'How are you? I hope you are well.'], ['Body', 'I want to tell you about...'], ['Closing', 'Write back soon!'], ['Sign-off', 'Love, Aina']]},
+  {d: 'flow', cap: 'Story plan', items: ['Who & where', 'What happened first', 'Problem', 'How it was solved', 'Ending / feeling']},
+  'Use time connectors: first, then, after that, suddenly, finally.'],
+7: [{d: 'table', cap: 'Yes/No vs Wh- questions', h: ['Type', 'Example', 'Answer'], r: [['Yes/No (do/does)', 'Do you like durian?', 'Yes, I do.'], ['Yes/No (be)', 'Is she a teacher?', 'No, she isn\'t.'], ['Wh-', 'Where do you live?', 'I live in Ipoh.'], ['How many', 'How many brothers do you have?', 'Two.']]}]
+});

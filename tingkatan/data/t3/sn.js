@@ -216,3 +216,10 @@ GT.more(3, 'sn', {add: [
     ['Pesakit kegagalan ginjal memerlukan dialisis kerana', ['urea dan sisa tidak dapat disingkirkan dari darah', 'jantung lemah', 'paru-paru rosak', 'kulit tidak berpeluh'], '', 1]
   ]]
 ]});
+GT.more(3, 'sn', {
+1: [{d: 'fig', n: 'pernafasan', cap: 'Sistem respirasi manusia'}, {d: 'table', cap: 'Mekanisme pernafasan', h: ['Langkah', 'Tarik nafas', 'Hembus nafas'], r: [['Otot interkosta luar', 'mengecut', 'mengendur'], ['Sangkar rusuk', 'naik & keluar', 'turun & ke dalam'], ['Diafragma', 'mengecut, mendatar', 'mengendur, melengkung'], ['Isi padu toraks', 'bertambah', 'berkurang'], ['Tekanan toraks', 'berkurang → udara masuk', 'bertambah → udara keluar']]}],
+4: [{d: 'line', cap: 'Profil tenaga tindak balas eksotermik', xl: 'Arah tindak balas', yl: 'Tenaga', xr: [0, 10], yr: [0, 10], series: [{n: 'Tenaga', p: [[0, 6], [2, 6], [5, 9], [8, 2], [10, 2]]}]}],
+5: [{d: 'fig', n: 'transformer', cap: 'Transformer injak naik'}, {d: 'fig', n: 'elektromagnet', cap: 'Elektromagnet ringkas'}],
+8: [{d: 'table', cap: 'Kesan cuaca angkasa', h: ['Fenomena', 'Kesan di Bumi'], r: [['Nyalaan suria', 'gangguan radio & GPS'], ['Lontaran jisim korona (CME)', 'ribut geomagnet, kerosakan grid elektrik'], ['Angin suria', 'aurora di kutub'], ['Sinaran kosmik', 'risiko kepada angkasawan']]}],
+9: [{d: 'table', cap: 'Teknologi angkasa & kegunaan', h: ['Teknologi', 'Kegunaan harian'], r: [['Satelit GPS', 'navigasi Waze'], ['Satelit cuaca', 'ramalan hujan'], ['Satelit komunikasi (MEASAT)', 'siaran TV, Internet'], ['Penderiaan jauh', 'pantau hutan & banjir']]}]
+});

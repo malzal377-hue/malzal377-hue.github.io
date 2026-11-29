@@ -172,3 +172,17 @@ GT.more(5, 'mt', {add: [
     ['Songsang bagi (2 1; 5 3) ialah', ['(3 −1; −5 2)', '(2 −1; −5 3)', '(3 1; 5 2)', '(−3 1; 5 −2)'], 'det = 1.', 1]
   ]]
 ]});
+GT.more(5, 'mt', {
+1: [{d: 'box', t: 'Pendaraban matriks', b: ['(1 2; 3 4)(5; 6) = (1×5 + 2×6; 3×5 + 4×6)', '= (17; 39)']}],
+2: ['## Rajah & data',
+  {d: 'table', cap: 'Jenis insurans', h: ['Jenis', 'Perlindungan'], r: [['Hayat', 'kematian / hilang upaya'], ['Kesihatan', 'kos rawatan'], ['Kenderaan', 'pihak ketiga / komprehensif'], ['Kebakaran', 'harta'], ['Perjalanan', 'kecemasan semasa melancong']]},
+  {d: 'bar', cap: 'Contoh premium insurans hayat (RM/tahun, perlindungan RM100 000)', unit: 'RM', data: [['Umur 20', 250], ['Umur 30', 320], ['Umur 40', 520], ['Umur 50', 1100]]},
+  'Premium lebih rendah jika membeli insurans pada usia muda dan sihat.'],
+3: ['## Rajah & data',
+  {d: 'table', cap: 'Contoh kadar cukai pendapatan (berperingkat, ilustrasi)', h: ['Pendapatan bercukai (RM)', 'Kadar'], r: [['0 – 5 000', '0%'], ['5 001 – 20 000', '1%'], ['20 001 – 35 000', '3%'], ['35 001 – 50 000', '6%'], ['50 001 – 70 000', '11%']]},
+  {d: 'flow', cap: 'Mengira cukai pendapatan', items: ['Jumlah pendapatan', '− Pelepasan (diri, KWSP, insurans)', '= Pendapatan bercukai', 'Guna jadual kadar', '− Rebat', '= Cukai perlu dibayar']},
+  'Rujuk jadual kadar terkini LHDN kerana kadar boleh berubah setiap tahun.'],
+4: [{d: 'table', cap: 'Kekongruenan segi tiga', h: ['Syarat', 'Maksud'], r: [['SSS', '3 sisi sama'], ['SAS', '2 sisi + sudut kandung'], ['ASA', '2 sudut + sisi kandung'], ['AAS', '2 sudut + sisi bukan kandung'], ['RHS', 'sudut tegak, hipotenus, satu sisi']]}],
+5: [{d: 'plot', cap: 'y = tan x', f: ['tan(x)'], x: [-1.4, 1.4], y: [-5, 5], n: ['y = tan x']}],
+7: [{d: 'line', cap: 'Model pertumbuhan penduduk bandar', xl: 'Tahun', yl: 'ribu', xr: [0, 10], yr: [100, 170], series: [{n: 'Data', p: [[0, 100], [2, 110], [4, 121], [6, 133], [8, 146], [10, 161]]}]}]
+});

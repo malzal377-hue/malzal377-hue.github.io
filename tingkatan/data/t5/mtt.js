@@ -161,3 +161,14 @@ GT.more(5, 'mtt', {add: [
     ['Luas di bawah y = x² − 1 dari x = 0 hingga x = 1 (sebenar) ialah', ['2/3', '−2/3', '1/3', '0'], 'Kamiran −2/3, ambil mutlak.', 1]
   ]]
 ]});
+GT.more(5, 'mtt', {
+0: [{d: 'table', cap: 'Darjah ↔ radian', h: ['Darjah', 'Radian'], r: [['30°', 'π/6'], ['45°', 'π/4'], ['60°', 'π/3'], ['90°', 'π/2'], ['180°', 'π'], ['360°', '2π']]}],
+3: ['## Rajah & data',
+  {d: 'table', cap: 'Nilai ⁿCᵣ (segi tiga Pascal)', h: ['n', 'r=0', 'r=1', 'r=2', 'r=3', 'r=4'], r: [['1', '1', '1', '', '', ''], ['2', '1', '2', '1', '', ''], ['3', '1', '3', '3', '1', ''], ['4', '1', '4', '6', '4', '1']]},
+  {d: 'box', t: 'Kes khas pilihatur', b: ['Susunan bulat: (n − 1)!', 'Objek serupa: n! ÷ (p! q!)', 'Dua objek bersebelahan: anggap satu unit, × 2!']},
+  'Gunakan pendekatan pelengkap: "sekurang-kurangnya satu" = jumlah − "tiada".'],
+6: ['## Rajah & data',
+  {d: 'plot', cap: 'Pengaturcaraan linear: rantau tersaur', f: ['10-x', '(12-x)/3', '0*x+1'], x: [0, 12], y: [0, 10], n: ['x + y = 10', 'x + 3y = 12', 'y = 1'], pts: [[9, 1, '(9, 1)']]},
+  {d: 'box', t: 'Kinematik (pembezaan & pengamiran)', b: ['v = ds/dt, a = dv/dt', 's = ∫v dt, v = ∫a dt', 'Zarah berhenti seketika apabila v = 0']},
+  'Nilai optimum fungsi objektif berlaku di bucu rantau tersaur.']
+});

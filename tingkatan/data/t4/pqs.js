@@ -100,3 +100,8 @@ GT.more(4, 'pqs', {add: [
     ['Hadis "Sebaik-baik kamu..." mendorong pelajar untuk', ['belajar dan mengajarkan al-Quran', 'menyimpan ilmu sendiri', 'meninggalkan al-Quran', 'hanya membaca sekali'], '', 1]
   ]]
 ]});
+GT.more(4, 'pqs', {
+1: [{d: 'flow', cap: 'Rantaian sanad', items: ['Nabi SAW', 'Sahabat', 'Tabi\'in', 'Tabi\' tabi\'in', 'Perawi akhir (al-Bukhari)']}],
+2: ['## Rajah & data', {d: 'table', cap: 'Kitab tafsir terkenal', h: ['Tafsir', 'Pengarang'], r: [['Jami\' al-Bayan', 'at-Tabari'], ['Tafsir Ibnu Kathir', 'Ibnu Kathir'], ['Tafsir al-Jalalain', 'al-Mahalli & as-Suyuti'], ['Tafsir Pimpinan ar-Rahman', 'JAKIM (bahasa Melayu)']]}, {d: 'venn', cap: 'Tafsir vs takwil', a: 'Tafsir', b: 'Takwil', ao: 'menjelaskan makna zahir', ab: 'memahami al-Quran', bo: 'memilih makna yang lebih tepat'}, 'Syarat mufassir: menguasai bahasa Arab, ulum al-Quran, hadis dan akidah yang sahih.'],
+3: ['## Rajah & data', {d: 'table', cap: 'Hadis & amalan', h: ['Hadis', 'Amalan'], r: [['Senyum ialah sedekah', 'bermuka manis'], ['Kebersihan sebahagian iman', 'jaga kebersihan'], ['Muslim saudara Muslim', 'membantu rakan']]}, {d: 'icons', cap: 'Kitab hadis', items: [['📕', 'Sahih al-Bukhari'], ['📗', 'Sahih Muslim'], ['📘', 'Sunan Abu Daud'], ['📙', 'Sunan at-Tirmizi']]}, 'Sahih al-Bukhari dianggap kitab paling sahih selepas al-Quran.']
+});

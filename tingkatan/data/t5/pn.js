@@ -116,3 +116,9 @@ GT.more(5, 'pn', {add: [
     ['Cabaran utama perusahaan sosial ialah', ['mengimbangi keuntungan dan misi sosial', 'tiada pelanggan langsung', 'terlalu banyak untung', 'tiada masalah sosial'], '', 1]
   ]]
 ]});
+GT.more(5, 'pn', {
+0: ['## Rajah & data', {d: 'table', cap: 'Kandungan rancangan perniagaan', h: ['Bahagian', 'Isi'], r: [['Ringkasan eksekutif', 'gambaran keseluruhan'], ['Pemasaran', 'pasaran sasaran, 4P'], ['Operasi', 'lokasi, proses, pembekal'], ['Organisasi', 'carta, tugas'], ['Kewangan', 'modal, unjuran untung']]}, {d: 'box', t: 'Titik pulang modal', b: ['TPM = kos tetap ÷ (harga − kos berubah seunit)', 'KT RM3 000, harga RM15, KB RM9', 'TPM = 3 000 ÷ 6 = 500 unit']}, 'Rancangan perniagaan diperlukan untuk memohon pinjaman bank.'],
+2: [{d: 'flow', cap: 'Pengurusan operasi', items: ['Input', 'Proses', 'Output', 'Kawalan kualiti']}],
+3: ['## Rajah & data', {d: 'table', cap: 'Akta perlindungan', h: ['Akta', 'Melindungi'], r: [['Akta Perlindungan Pengguna 1999', 'pengguna daripada penipuan'], ['Akta Perihal Dagangan 2011', 'iklan & label palsu'], ['Akta Persaingan 2010', 'amalan antipersaingan'], ['Akta Perlindungan Data Peribadi 2010', 'data pelanggan']]}, {d: 'icons', cap: 'Etika perniagaan', items: [['💯', 'Jujur'], ['⚖️', 'Adil'], ['🌍', 'Mesra alam'], ['🤝', 'Tanggungjawab sosial']]}, 'Tanggungjawab sosial korporat (CSR): biasiswa, program alam sekitar, bantuan komuniti.'],
+4: [{d: 'bar', cap: 'Nilai e-dagang Malaysia (RM bilion, anggaran)', unit: 'RM bil', data: [['2019', 676], ['2020', 896], ['2021', 1090], ['2022', 1100]]}]
+});

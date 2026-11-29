@@ -178,3 +178,11 @@ GT.more(4, 'sj', {add: [
     ['Peranan media hari ini yang selari dengan akhbar zaman kemerdekaan ialah', ['menyampaikan maklumat sahih untuk membina negara', 'menyebar fitnah', 'menghasut perkauman', 'menyembunyikan kebenaran'], '', 1]
   ]]
 ]});
+GT.more(4, 'sj', {
+0: [{d: 'timeline', cap: 'Warisan negara bangsa', items: [['abad ke-1', 'kerajaan awal Alam Melayu'], ['1400', 'Kesultanan Melayu Melaka'], ['1957', 'Persekutuan Tanah Melayu merdeka'], ['1963', 'Malaysia']]}],
+1: ['## Rajah & data', {d: 'table', cap: 'Faktor nasionalisme', h: ['Faktor', 'Contoh'], r: [['Agama', 'Kaum Muda, Al-Imam'], ['Pendidikan', 'SITC, sekolah Inggeris'], ['Akhbar', 'Utusan Melayu, Majlis'], ['Pengaruh luar', 'Jepun kalahkan Rusia 1905, gerakan di Indonesia & Turki']]}, {d: 'icons', cap: 'Pertubuhan awal', items: [['📜', 'Kesatuan Melayu Singapura (1926)'], ['✊', 'KMM (1938)'], ['🕌', 'Persatuan negeri']]}, 'Nasionalisme berkembang dari kesedaran agama → pendidikan → politik.'],
+2: [{d: 'icons', cap: 'Kesan pendudukan Jepun', items: [['🍚', 'Kekurangan makanan'], ['💸', 'Wang pokok pisang'], ['⛓️', 'Buruh paksa (Landasan Maut)'], ['🔥', 'Semangat nasionalisme']]}],
+3: [{d: 'flow', cap: 'Penentangan Malayan Union', items: ['Bantahan Raja-raja', 'Kongres Melayu (Mac 1946)', 'UMNO ditubuhkan (Mei 1946)', 'Malayan Union dibubarkan (1948)']}],
+4: ['## Rajah & data', {d: 'venn', cap: 'Malayan Union vs Persekutuan 1948', a: 'Malayan Union', b: 'Persekutuan 1948', ao: 'Gabenor; kuasa Raja hilang; jus soli', ab: 'kerajaan pusat', bo: 'Pesuruhjaya Tinggi; kuasa Raja dikembalikan; kerakyatan diketatkan'}, {d: 'table', cap: 'Ciri Persekutuan 1948', h: ['Aspek', 'Ciri'], r: [['Ketua', 'Pesuruhjaya Tinggi British'], ['Negeri', '9 negeri Melayu + Pulau Pinang + Melaka'], ['Raja', 'kedaulatan dikembalikan'], ['Kerakyatan', 'syarat lebih ketat']]}, 'Persekutuan 1948 menjadi asas kepada Persekutuan Tanah Melayu merdeka.'],
+5: [{d: 'icons', cap: 'Langkah mengatasi komunis', items: [['🏘️', 'Rancangan Briggs'], ['🛡️', 'Home Guard'], ['🪪', 'Kad pengenalan'], ['🤝', 'Memenangi hati rakyat']]}]
+});

@@ -118,3 +118,8 @@ GT.more(2, 'pjk', {add: [
     ['Latihan kecergasan paling penting untuk badminton ialah', ['ketangkasan dan kepantasan', 'kelenturan sahaja', 'berat badan', 'renang'], '', 1]
   ]]
 ]});
+GT.more(2, 'pjk', {
+1: ['## Rajah & data', {d: 'flow', cap: 'Taktik serangan', items: ['Kawal bola', 'Cipta ruang', 'Hantaran pantas', 'Gerak ke kawasan sasaran', 'Jaringan']}, {d: 'venn', cap: 'Pertahanan', a: 'Zon', b: 'Individu (man-to-man)', ao: 'jaga kawasan', ab: 'menghalang lawan', bo: 'jaga seorang lawan'}, 'Komunikasi dalam pasukan menentukan kejayaan taktik.'],
+2: ['## Rajah & data', {d: 'table', cap: 'Lari berganti-ganti 4 × 100 m', h: ['Aspek', 'Teknik'], r: [['Zon pertukaran', '30 m (termasuk zon pecutan)'], ['Pertukaran', 'bawah atau atas tangan'], ['Pelari 1', 'mula di selekoh'], ['Pelari 4', 'paling laju — penamat']]}, {d: 'flow', cap: 'Lompat tinggi (Fosbury flop)', items: ['Lari landas berbentuk J', 'Lonjak sebelah kaki', 'Belakang melepasi palang', 'Mendarat di bahu']}, 'Gimnastik: imbangan statik (dirian satu kaki) dan dinamik (berjalan atas palang).'],
+3: [{d: 'icons', cap: 'Kesejahteraan remaja', items: [['🧠', 'Mental'], ['💪', 'Fizikal'], ['❤️', 'Emosi'], ['👥', 'Sosial'], ['🙏', 'Spiritual']]}]
+});

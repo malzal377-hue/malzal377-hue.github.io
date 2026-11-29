@@ -95,3 +95,8 @@ GT.more(5, 'pm', {add: [
     ['Dilema: produk mesra alam lebih mahal. Pilihan bermoral dan rasional ialah', ['menimbang kemampuan dan memilih alternatif lestari apabila boleh', 'tidak peduli alam sekitar', 'mencuri produk', 'membeli secara berlebihan'], '', 1]
   ]]
 ]});
+GT.more(5, 'pm', {
+1: [{d: 'icons', cap: 'Kemahiran kerjaya abad ke-21', items: [['💬', 'Komunikasi'], ['🤝', 'Kerja berpasukan'], ['💡', 'Pemikiran kritis'], ['💻', 'Literasi digital']]}],
+2: ['## Rajah & data', {d: 'table', cap: 'Peranan ahli keluarga', h: ['Ahli', 'Peranan'], r: [['Ibu bapa', 'menyara, mendidik'], ['Anak', 'taat, membantu'], ['Warga emas', 'menasihati']]}, {d: 'flow', cap: 'Keluarga sejahtera', items: ['Komunikasi', 'Kasih sayang', 'Tanggungjawab', 'Masa berkualiti']}, 'Warga emas perlu dihormati dan dijaga dengan penuh kasih sayang.'],
+3: ['## Rajah & data', {d: 'icons', cap: 'Peranan Malaysia sejagat', items: [['🪖', 'Misi pengaman PBB'], ['🩹', 'Bantuan bencana'], ['🤝', 'ASEAN'], ['🕊️', 'Diplomasi']]}, {d: 'table', cap: 'Badan kemanusiaan', h: ['Badan', 'Peranan'], r: [['Bulan Sabit Merah', 'bantuan kecemasan'], ['MERCY Malaysia', 'perubatan'], ['UNHCR', 'pelarian']]}, 'Malaysia menyertai misi pengaman PBB sejak 1960 (Congo).']
+});

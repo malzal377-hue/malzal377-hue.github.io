@@ -101,3 +101,9 @@ GT.more(5, 'rc', {add: [
     ['Penutup pitch yang paling berkesan ialah', ['permintaan jelas, cth. "Kami memerlukan RM10 000 untuk 100 unit pertama"', '"Itu sahaja."', 'membaca semula slaid pertama', 'senyap'], '', 1]
   ]]
 ]});
+GT.more(5, 'rc', {
+0: ['## Rajah & data', {d: 'cycle', cap: 'Pemikiran reka bentuk', items: ['Empati', 'Takrif', 'Idea', 'Prototaip', 'Uji']}, {d: 'icons', cap: 'Teknik kreativiti', items: [['🧠', 'Sumbang saran'], ['🔄', 'SCAMPER'], ['🗺️', 'Peta minda'], ['🎲', 'Rangsangan rawak']]}, 'Empati: fahami pengguna sebenar sebelum mencipta penyelesaian.'],
+1: [{d: 'flow', cap: 'Sistem automasi', items: ['Sensor', 'Mikropengawal', 'Penggerak', 'Suap balik']}],
+2: [{d: 'table', cap: 'Ujian produk', h: ['Ujian', 'Tujuan'], r: [['Fungsi', 'berfungsi?'], ['Ketahanan', 'tahan lama?'], ['Keselamatan', 'selamat?'], ['Pengguna', 'mudah guna?']]}],
+3: [{d: 'icons', cap: 'Sokongan pengkomersialan', items: [['🏛️', 'MyIPO'], ['💰', 'MTDC'], ['🚀', 'Cradle'], ['🏆', 'Pertandingan inovasi']]}]
+});

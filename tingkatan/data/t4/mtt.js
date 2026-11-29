@@ -208,3 +208,17 @@ GT.more(4, 'mtt', {add: [
     ['Satu punca x² + px + 12 = 0 ialah 3. Nilai p ialah', ['−7', '7', '−4', '4'], 'Punca lain 4, jumlah 7 = −p.', 1]
   ]]
 ]});
+GT.more(4, 'mtt', {
+2: ['## Rajah & data',
+  {d: 'box', t: 'Tiga persamaan linear', b: ['x + y + z = 6, 2x − y + z = 3, x + 2y − z = 2', 'Hapus z: (1)+(3) → 2x + 3y = 8; (2)+(3) → 3x + y = 5', 'Selesai: x = 1, y = 2, z = 3']},
+  {d: 'plot', cap: 'Persamaan linear & tak linear: y = x + 1 dan y = x² − 1', f: ['x+1', 'x*x-1'], x: [-3, 4], y: [-2, 8], n: ['y = x + 1', 'y = x² − 1'], pts: [[-1, 0, '(−1, 0)'], [2, 3, '(2, 3)']]},
+  'Kaedah penggantian: ungkapkan satu pemboleh ubah dari persamaan linear dan gantikan ke persamaan tak linear.'],
+4: [{d: 'bar', cap: 'JG: 3, 6, 12, 24, 48 (r = 2)', unit: '', data: [['T1', 3], ['T2', 6], ['T3', 12], ['T4', 24], ['T5', 48]]}],
+5: [{d: 'plot', cap: 'Garis lurus terbaik selepas penukaran (Y = log y melawan x)', f: ['0.3*x+0.5'], x: [0, 6], y: [0, 3], n: ['Y = 0.3x + 0.5'], pts: [[1, 0.8, ''], [2, 1.1, ''], [3, 1.4, ''], [4, 1.7, ''], [5, 2.0, '']]}],
+6: ['## Rajah & data',
+  {d: 'table', cap: 'Rumus geometri koordinat', h: ['Konsep', 'Rumus'], r: [['Jarak', '√((x₂−x₁)² + (y₂−y₁)²)'], ['Titik tengah', '((x₁+x₂)/2, (y₁+y₂)/2)'], ['Pembahagi tembereng m:n', '((nx₁+mx₂)/(m+n), (ny₁+my₂)/(m+n))'], ['Luas segi tiga', '½|x₁y₂ + x₂y₃ + x₃y₁ − x₂y₁ − x₃y₂ − x₁y₃|'], ['Garis selari', 'm₁ = m₂'], ['Garis serenjang', 'm₁m₂ = −1']]},
+  {d: 'plot', cap: 'Garis serenjang: y = 2x dan y = −½x + 5', f: ['2*x', '-0.5*x+5'], x: [-1, 6], y: [-1, 8], n: ['m = 2', 'm = −½'], pts: [[2, 4, '(2, 4)']]},
+  'Persamaan lokus: tulis syarat jarak dalam sebutan (x, y) dan permudahkan.'],
+7: [{d: 'box', t: 'Contoh vektor', b: ['a = 3i + 4j → |a| = 5', 'Vektor unit â = (3i + 4j)/5', 'Jika a ∥ b maka a = kb']}],
+8: [{d: 'tri', cap: 'Segi tiga ABC', ang: 'A', adj: 'b', opp: 'a', hyp: 'c'}]
+});

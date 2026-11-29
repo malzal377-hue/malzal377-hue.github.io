@@ -214,3 +214,27 @@ GT.more(1, 'bm', {add: [
     ['Penutup terbaik untuk cerita tentang kejujuran ialah', ['Sejak hari itu, Aiman sedar kejujuran membawa ketenangan hati.', 'Tamat.', 'Itu sahaja cerita saya.', 'Aiman pulang.'], 'Penutup mengandungi pengajaran.', 1]
   ]]
 ]});
+GT.more(1, 'bm', {
+0: [{d: 'flow', v: 1, cap: 'Empat golongan kata', items: [['Kata nama', 'khas, am, ganti nama'], ['Kata kerja', 'transitif, tak transitif'], ['Kata adjektif', 'sifat, warna, ukuran, waktu...'], ['Kata tugas', 'sendi, hubung, seru, tanya, bilangan...']]},
+  {d: 'table', cap: 'Contoh dalam ayat', h: ['Perkataan', 'Golongan'], r: [['Siti', 'kata nama khas'], ['membaca', 'kata kerja transitif'], ['buku', 'kata nama am'], ['tebal', 'kata adjektif'], ['di', 'kata sendi nama']]}],
+1: [{d: 'table', cap: 'Kata sendi nama yang kerap keliru', h: ['Kata', 'Penggunaan', 'Contoh'], r: [['di', 'tempat', 'di sekolah'], ['ke', 'arah tempat', 'ke Melaka'], ['dari', 'tempat/masa', 'dari Ipoh, dari pagi'], ['daripada', 'orang, punca, perbandingan', 'daripada ibu, lebih tinggi daripada'], ['kepada', 'orang/pihak', 'kepada guru'], ['pada', 'masa, orang (abstrak)', 'pada pukul 8']]},
+  {d: 'icons', cap: 'Ejaan "di"', items: [['✅', 'di rumah', 'kata sendi — dijarakkan'], ['✅', 'dibaca', 'awalan — dirapatkan']]}],
+2: [{d: 'table', cap: 'Imbuhan meN- (bentuk mengikut huruf awal)', h: ['Bentuk', 'Huruf awal', 'Contoh'], r: [['me-', 'l, m, n, r, w, y', 'melukis, merasa'], ['mem-', 'b, f, p (luluh)', 'membaca, memukul'], ['men-', 'c, d, j, t (luluh)', 'mencari, menulis'], ['meng-', 'vokal, g, h, k (luluh)', 'mengambil, mengira'], ['meny-', 's (luluh)', 'menyapu'], ['menge-', 'satu suku kata', 'mengecat']]},
+  {d: 'icons', cap: 'Jenis imbuhan', items: [['⬅️', 'Awalan', 'ber-, ter-'], ['➡️', 'Akhiran', '-an, -kan'], ['↔️', 'Apitan', 'ke-...-an'], ['🔽', 'Sisipan', '-el-, -em-']]}],
+3: ['## Rajah & data',
+  {d: 'table', cap: 'Jenis kata ganda', h: ['Jenis', 'Contoh'], r: [['Penuh', 'buku-buku, rumah-rumah'], ['Separa', 'lelaki, jejari, bebola'], ['Berentak (pengulangan vokal)', 'gunung-ganang, kuih-muih'], ['Berentak (konsonan)', 'kayu-kayan, lauk-pauk']]},
+  {d: 'table', cap: 'Kata majmuk', h: ['Jenis', 'Ejaan', 'Contoh'], r: [['Rangkai kata bebas', 'dieja terpisah', 'kapal terbang, jalan raya'], ['Istilah khusus', 'terpisah', 'kertas kerja, garis pusat'], ['Kiasan', 'terpisah', 'kaki ayam, buah hati'], ['Mantap', 'dieja rapat', 'kerjasama, setiausaha, beritahu']]},
+  'Penggandaan kata majmuk: gandakan unsur pertama sahaja — **jalan-jalan raya**, bukan jalan raya-jalan raya.'],
+5: [{d: 'flow', cap: 'Proses menulis karangan', items: ['Faham tajuk', 'Peta minda isi', 'Rangka', 'Tulis draf', 'Semak & baiki']},
+  {d: 'table', cap: 'Jenis karangan T1', h: ['Jenis', 'Fokus'], r: [['Naratif', 'cerita mengikut urutan'], ['Deskriptif', 'gambaran terperinci'], ['Fakta', 'maklumat & huraian'], ['Surat kiriman', 'format rasmi/tidak rasmi']]}],
+6: ['## Rajah & data',
+  {d: 'table', cap: 'Peribahasa mengikut tema', h: ['Tema', 'Peribahasa', 'Maksud'], r: [['Kerjasama', 'Berat sama dipikul, ringan sama dijinjing', 'susah senang bersama'], ['Ilmu', 'Ikut resmi padi, makin berisi makin tunduk', 'makin berilmu makin merendah diri'], ['Usaha', 'Sedikit-sedikit, lama-lama jadi bukit', 'usaha berterusan berhasil'], ['Masa', 'Masa itu emas', 'masa sangat berharga']]},
+  {d: 'icons', cap: 'Jenis peribahasa', items: [['🔗', 'Simpulan bahasa', 'berat tulang'], ['🪞', 'Perumpamaan', 'bagai/seperti'], ['📜', 'Pepatah', 'Adat Perpatih'], ['💬', 'Bidalan', 'nasihat']]},
+  '💡 Gunakan 1–2 peribahasa yang tepat dalam karangan — lebih baik sedikit tetapi betul.'],
+7: [{d: 'venn', cap: 'Pantun vs syair', a: 'Pantun', b: 'Syair', ao: 'pembayang + maksud; rima a-b-a-b', ab: '4 baris serangkap', bo: 'semua maksud; rima a-a-a-a; bercerita'},
+  {d: 'table', cap: 'Puisi moden (sajak)', h: ['Ciri', 'Penerangan'], r: [['Bentuk', 'bebas — baris & rangkap tidak terikat'], ['Tema', 'kemanusiaan, alam, patriotisme'], ['Gaya bahasa', 'metafora, personifikasi, repetisi']]}],
+8: [{d: 'flow', cap: 'Plot cerpen', items: ['Permulaan', 'Perkembangan', 'Konflik', 'Klimaks', 'Peleraian']},
+  {d: 'table', cap: 'Aspek kajian prosa', h: ['Aspek', 'Soalan panduan'], r: [['Tema', 'Apakah persoalan utama?'], ['Watak', 'Siapakah protagonis? Apakah sifatnya?'], ['Latar', 'Di mana, bila, masyarakat apa?'], ['Nilai & pengajaran', 'Apa yang boleh dicontohi?']]}],
+9: [{d: 'table', cap: 'Tanda baca', h: ['Tanda', 'Kegunaan'], r: [['Noktah (.)', 'akhir ayat penyata'], ['Koma (,)', 'senarai, selepas penanda wacana'], ['Tanda soal (?)', 'ayat tanya'], ['Tanda seru (!)', 'ayat seruan/perintah'], ['Tanda petik (" ")', 'cakap ajuk'], ['Sempang (-)', 'kata ganda']]},
+  {d: 'table', cap: 'Ejaan yang kerap salah', h: ['Salah', 'Betul'], r: [['analisa', 'analisis'], ['aktiviti2', 'aktiviti-aktiviti'], ['kebanyakkan', 'kebanyakan'], ['mempastikan', 'memastikan'], ['merubah', 'mengubah'], ['di jual', 'dijual'], ['dimana', 'di mana']]}]
+});

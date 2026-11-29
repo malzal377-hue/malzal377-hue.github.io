@@ -98,3 +98,9 @@ GT.more(3, 'ba', {add: [
     ['Jawapan sesuai bagi مَاذَا تُرِيدُ أَنْ تَكُونَ؟ ialah', ['أُرِيدُ أَنْ أَكُونَ شُرْطِيًّا', 'أَنَا فِي الْفَصْلِ', 'السَّاعَةُ الثَّالِثَةُ', 'هَذَا كِتَابٌ'], '', 1]
   ]]
 ]});
+GT.more(3, 'ba', {
+0: [{d: 'table', cap: 'Ungkapan perjalanan', h: ['Arab', 'Maksud'], r: [['تَذْكِرَةٌ', 'tiket'], ['الْمَطَارُ', 'lapangan terbang'], ['جَوَازُ السَّفَرِ', 'pasport'], ['رِحْلَةٌ سَعِيدَةٌ', 'selamat jalan']]}],
+1: [{d: 'table', cap: 'Di klinik', h: ['Arab', 'Maksud'], r: [['أَشْعُرُ بِالْحُمَّى', 'saya demam'], ['الدَّوَاءُ', 'ubat'], ['الْمُمَرِّضَةُ', 'jururawat'], ['شَفَاكَ اللهُ', 'semoga Allah menyembuhkanmu']]}],
+2: ['## Rajah & data', {d: 'icons', cap: 'Alam sekitar', items: [['🌳', 'الشَّجَرَةُ', 'pokok'], ['🌊', 'الْبَحْرُ', 'laut'], ['🏞️', 'النَّهْرُ', 'sungai'], ['🗑️', 'النُّفَايَاتُ', 'sampah'], ['💨', 'التَّلَوُّثُ', 'pencemaran']]}, {d: 'table', cap: 'Ayat suruhan & larangan', h: ['Arab', 'Maksud'], r: [['حَافِظْ عَلَى الْبِيئَةِ', 'Jagalah alam sekitar'], ['لَا تَرْمِ النُّفَايَاتِ', 'Jangan buang sampah'], ['ازْرَعِ الْأَشْجَارَ', 'Tanamlah pokok']]}, 'لَا النَّاهِيَة + fi\'il mudhari\' menjadi majzum: لَا تَرْمِ، لَا تَكْتُبْ.'],
+3: ['## Rajah & data', {d: 'table', cap: 'Perayaan', h: ['Arab', 'Maksud'], r: [['عِيدُ الْفِطْرِ', 'Hari Raya Aidilfitri'], ['عِيدُ الْأَضْحَى', 'Hari Raya Aidiladha'], ['الْمَوْلِدُ النَّبَوِيُّ', 'Maulidur Rasul'], ['يَوْمُ الِاسْتِقْلَالِ', 'Hari Kemerdekaan']]}, {d: 'icons', cap: 'Ucapan', items: [['🌙', 'عِيدٌ مُبَارَكٌ', 'Selamat hari raya'], ['🤲', 'كُلُّ عَامٍ وَأَنْتُمْ بِخَيْرٍ', 'semoga sejahtera setiap tahun']]}, 'Pada Aidiladha umat Islam melaksanakan ibadah korban (الْأُضْحِيَةُ).']
+});

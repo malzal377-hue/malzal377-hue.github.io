@@ -122,3 +122,14 @@ GT.more(2, 'pi', {add: [
     ['Gelaran khatamun nabiyyin menunjukkan', ['tiada nabi selepas Nabi Muhammad SAW', 'nabi pertama', 'nabi paling muda', 'nabi bagi satu kaum sahaja'], '', 1]
   ]]
 ]});
+GT.more(2, 'pi', {
+1: ['## Rajah & data',
+  {d: 'table', cap: 'Malaikat dan tugas', h: ['Malaikat', 'Tugas'], r: [['Jibril', 'menyampaikan wahyu'], ['Mikail', 'menurunkan hujan & rezeki'], ['Israfil', 'meniup sangkakala'], ['Izrail', 'mencabut nyawa'], ['Raqib & Atid', 'mencatat amalan'], ['Munkar & Nakir', 'menyoal di alam kubur'], ['Malik', 'penjaga neraka'], ['Ridwan', 'penjaga syurga']]},
+  {d: 'table', cap: 'Kitab dan rasul', h: ['Kitab', 'Rasul', 'Bahasa'], r: [['Taurat', 'Nabi Musa', 'Ibrani'], ['Zabur', 'Nabi Daud', 'Qibti'], ['Injil', 'Nabi Isa', 'Suryani'], ['Al-Quran', 'Nabi Muhammad SAW', 'Arab']]},
+  'Al-Quran ialah kitab terakhir yang dipelihara keasliannya oleh Allah (al-Hijr 9).'],
+3: [{d: 'timeline', cap: 'Peristiwa hijrah', items: [['620 M', 'Israk & Mikraj — solat 5 waktu'], ['621 M', 'Perjanjian Aqabah 1'], ['622 M', 'Perjanjian Aqabah 2'], ['622 M', 'Hijrah, singgah di Gua Thur'], ['622 M', 'Tiba di Quba, kemudian Madinah']]}],
+4: ['## Rajah & data',
+  {d: 'icons', cap: 'Hak jiran', items: [['🤝', 'Memberi salam'], ['🍲', 'Berkongsi makanan'], ['🏥', 'Menziarahi ketika sakit'], ['🔇', 'Tidak mengganggu']]},
+  {d: 'table', cap: 'Adab majlis ilmu', h: ['Adab', 'Contoh'], r: [['Niat ikhlas', 'mencari reda Allah'], ['Tumpu perhatian', 'tidak bermain telefon'], ['Bertanya sopan', 'angkat tangan'], ['Catat ilmu', 'buku nota']]},
+  '"Tidak beriman seseorang yang jirannya tidak aman daripada gangguannya" (riwayat al-Bukhari).']
+});

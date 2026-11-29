@@ -137,3 +137,13 @@ GT.more(2, 'bi', {add: [
     ['"The train is faster than the bus" means the same as', ['The bus is not as fast as the train.', 'The bus is as fast as the train.', 'The bus is the fastest.', 'The train is slower than the bus.'], '', 1]
   ]]
 ]});
+GT.more(2, 'bi', {
+1: [{d: 'numline', cap: 'Future time: now → future plans', from: 0, to: 10, seg: 5, marks: [{v: 0}, {v: 6, dir: 'r'}]}],
+2: [{d: 'table', cap: 'Modal verbs and functions', h: ['Modal', 'Function', 'Example'], r: [['can / could', 'ability, request', 'Can you help me?'], ['must', 'strong obligation', 'You must wear a helmet.'], ['should', 'advice', 'You should rest.'], ['may / might', 'possibility, permission', 'It might rain.'], ['mustn\'t', 'prohibition', 'You mustn\'t smoke here.']]}],
+3: [{d: 'table', cap: 'Sentence types', h: ['Type', 'Structure', 'Example'], r: [['Simple', '1 independent clause', 'I read a book.'], ['Compound', '2 clauses + FANBOYS', 'I read a book, and Ali watched TV.'], ['Complex', 'main + dependent clause', 'Although it rained, we played.']]}],
+4: [{d: 'icons', cap: 'Descriptive senses', items: [['👀', 'Sight'], ['👂', 'Sound'], ['👃', 'Smell'], ['👅', 'Taste'], ['✋', 'Touch']]}],
+5: ['## Charts & tips',
+  {d: 'table', cap: 'Prefixes and meanings', h: ['Prefix', 'Meaning', 'Example'], r: [['un-', 'not', 'unhappy'], ['re-', 'again', 'rewrite'], ['pre-', 'before', 'preview'], ['mis-', 'wrongly', 'misunderstand'], ['over-', 'too much', 'overcook']]},
+  {d: 'flow', cap: 'Guessing meaning from context', items: ['Read the whole sentence', 'Look for clues (examples, contrast)', 'Guess the word class', 'Replace with your guess', 'Check if it makes sense']},
+  'Contrast signals (but, however) show the unknown word may be the opposite of a known word.']
+});

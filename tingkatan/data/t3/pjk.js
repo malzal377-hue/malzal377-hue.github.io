@@ -101,3 +101,7 @@ GT.more(3, 'pjk', {add: [
     ['Sebelum membantu mangsa renjatan elektrik, langkah pertama ialah', ['putuskan bekalan elektrik', 'sentuh mangsa terus', 'siram air', 'tarik dengan tangan basah'], '', 1]
   ]]
 ]});
+GT.more(3, 'pjk', {
+1: ['## Rajah & data', {d: 'table', cap: 'Ukuran gelanggang bola jaring', h: ['Ukuran', 'Nilai'], r: [['Panjang', '30.5 m'], ['Lebar', '15.25 m'], ['Bulatan gol (jejari)', '4.9 m'], ['Tinggi tiang gol', '3.05 m']]}, {d: 'icons', cap: 'Posisi bola jaring', items: [['🎯', 'GS / GA', 'penjaring'], ['🔄', 'WA / C / WD', 'tengah'], ['🛡️', 'GD / GK', 'pertahanan']]}, 'Pemain bola jaring tidak boleh memegang bola lebih daripada 3 saat.'],
+3: ['## Rajah & data', {d: 'table', cap: 'Perhubungan sihat', h: ['Sihat', 'Tidak sihat'], r: [['saling menghormati', 'mengawal'], ['jujur', 'menipu'], ['menyokong', 'merendah-rendahkan']]}, {d: 'flow', cap: 'Langkah melindungi diri', items: ['Kenal pasti situasi berisiko', 'Katakan TIDAK', 'Beredar', 'Laporkan kepada orang dewasa dipercayai']}, 'Sentuhan tidak selamat mesti dilaporkan — Talian Kasih 15999.']
+});
