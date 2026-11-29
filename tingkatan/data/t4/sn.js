@@ -155,3 +155,16 @@ GT.more(4, 'sn', {add: [
     ['Panel 5 kW beroperasi 4 jam sehari. Tenaga sebulan (30 hari) ialah', ['600 kWj', '20 kWj', '150 kWj', '6000 kWj'], '5 × 4 × 30.', 1]
   ]]
 ]});
+GT.more(4, 'sn', {
+0: [{d: 'icons', cap: 'Peralatan keselamatan makmal', items: [['🥽', 'Cermin mata'], ['🥼', 'Kot makmal'], ['🧤', 'Sarung tangan'], ['🚿', 'Pancuran keselamatan'], ['🌬️', 'Kebuk wasap']]}],
+1: ['## Rajah & data',
+  {d: 'table', cap: 'Teknologi pengimejan perubatan', h: ['Teknologi', 'Prinsip', 'Kegunaan'], r: [['Sinar-X', 'sinaran menembusi tisu lembut', 'tulang patah'], ['Ultrabunyi', 'gema gelombang bunyi frekuensi tinggi', 'pemeriksaan janin'], ['MRI', 'medan magnet & gelombang radio', 'otak, saraf'], ['CT scan', 'sinar-X berbilang sudut', 'imej keratan 3D'], ['Endoskopi', 'kamera gentian optik', 'perut, usus']]},
+  {d: 'flow', cap: 'Pemindahan organ', items: ['Penderma berdaftar', 'Padanan tisu & darah', 'Pembedahan', 'Ubat imunosupresan', 'Pemantauan']},
+  'Telemedicine membolehkan pesakit di kawasan pedalaman berunding dengan doktor melalui video.'],
+3: [{d: 'fig', n: 'tuas', cap: 'Tuas dalam kehidupan'}],
+4: ['## Rajah & data',
+  {d: 'table', cap: 'Bahan kimia industri', h: ['Bahan', 'Proses', 'Kegunaan'], r: [['Ammonia', 'Haber (N₂ + H₂, 450°C, 200 atm, Fe)', 'baja'], ['Asid sulfurik', 'Sentuh (V₂O₅)', 'baja, bateri, detergen'], ['Natrium hidroksida', 'elektrolisis air garam', 'sabun, kertas'], ['Klorin', 'elektrolisis air garam', 'rawatan air, PVC']]},
+  {d: 'flow', cap: 'Proses Haber', items: ['N₂ (udara) + H₂ (gas asli)', '450°C, 200 atm', 'Mangkin ferum', 'Ammonia (NH₃)', 'Baja ammonium']},
+  'Industri petrokimia Malaysia tertumpu di Kerteh dan Gebeng.'],
+6: [{d: 'fig', n: 'kitar-air', cap: 'Kitar air — dijejaskan oleh pencemaran dan penebangan hutan'}]
+});

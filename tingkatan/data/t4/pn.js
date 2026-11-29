@@ -141,3 +141,10 @@ GT.more(4, 'pn', {add: [
     ['Jualan purata 50 unit seminggu dan penghantaran mengambil 3 minggu. Paras pesanan semula minimum ialah', ['150 unit', '50 unit', '53 unit', '17 unit'], '50 × 3.', 1]
   ]]
 ]});
+GT.more(4, 'pn', {
+0: [{d: 'flow', cap: 'Persekitaran perniagaan', items: ['Ekonomi', 'Politik & undang-undang', 'Sosial & budaya', 'Teknologi', 'Pesaing']}],
+1: ['## Rajah & data', {d: 'icons', cap: 'Ciri usahawan', items: [['💡', 'Kreatif'], ['🎲', 'Berani mengambil risiko'], ['🔥', 'Bermotivasi'], ['🧭', 'Berwawasan'], ['💪', 'Tabah']]}, {d: 'table', cap: 'Agensi sokongan usahawan', h: ['Agensi', 'Bantuan'], r: [['MARA', 'pembiayaan & latihan'], ['TEKUN', 'pinjaman mikro'], ['SME Corp', 'pembangunan PKS'], ['MaGIC/Cradle', 'syarikat permulaan']]}, 'Usahawan berjaya Malaysia: Tan Sri Syed Mokhtar Albukhary, Tony Fernandes, Datuk Seri Vida.'],
+2: [{d: 'pie', cap: 'Taburan PKS mengikut bentuk pemilikan (anggaran)', data: [['Milikan tunggal', 60], ['Perkongsian', 10], ['Sdn. Bhd.', 30]]}],
+3: [{d: 'flow', v: 1, cap: 'Carta organisasi ringkas', items: [['Pengurus Besar', 'pengurusan atasan'], ['Pengurus jabatan', 'pengurusan pertengahan'], ['Penyelia', 'pengurusan bawahan'], ['Pekerja', 'operasi']]}],
+5: [{d: 'table', cap: 'Contoh penyata aliran tunai', h: ['Bulan', 'Masuk', 'Keluar', 'Baki'], r: [['Jan', '8 000', '6 500', '1 500'], ['Feb', '7 000', '7 500', '1 000'], ['Mac', '9 000', '6 000', '4 000']]}]
+});

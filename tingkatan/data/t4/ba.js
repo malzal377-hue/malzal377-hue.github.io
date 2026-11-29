@@ -99,3 +99,9 @@ GT.more(4, 'ba', {add: [
     ['Frasa yang merupakan na\'at, BUKAN idafah, ialah', ['الْقَلَمُ الْجَدِيدُ', 'قَلَمُ أَحْمَدَ', 'بَابُ الْفَصْلِ', 'كِتَابُ اللهِ'], '', 1]
   ]]
 ]});
+GT.more(4, 'ba', {
+0: [{d: 'table', cap: 'Jenis khabar', h: ['Jenis', 'Contoh'], r: [['Mufrad (satu perkataan)', 'الْجَوُّ جَمِيلٌ'], ['Jumlah fi\'liyyah', 'الطَّالِبُ يَقْرَأُ'], ['Syibh jumlah', 'الْكِتَابُ عَلَى الْمَكْتَبِ']]}],
+1: [{d: 'table', cap: 'Fi\'il ikut fa\'il', h: ['Fa\'il', 'Fi\'il madhi'], r: [['طَالِبٌ (lelaki)', 'ذَهَبَ'], ['طَالِبَةٌ (perempuan)', 'ذَهَبَتْ'], ['الطُّلَّابُ (jamak)', 'ذَهَبَ الطُّلَّابُ (fi\'il di depan kekal mufrad)']]}],
+2: ['## Rajah & data', {d: 'flow', cap: 'Strategi kefahaman', items: ['Baca soalan', 'Kenal pasti kata kunci', 'Cari dalam teks', 'Jawab dengan ayat lengkap']}, {d: 'table', cap: 'Kata tanya', h: ['Arab', 'Maksud'], r: [['مَنْ', 'siapa'], ['مَاذَا', 'apa (kata kerja)'], ['أَيْنَ', 'di mana'], ['مَتَى', 'bila'], ['لِمَاذَا', 'mengapa'], ['كَيْفَ', 'bagaimana'], ['كَمْ', 'berapa']]}, 'Jawapan mesti mengikut i\'rab yang betul.'],
+3: ['## Rajah & data', {d: 'flow', cap: 'Struktur karangan', items: ['Muqaddimah (pendahuluan)', 'Isi (3 perenggan)', 'Khatimah (penutup)']}, {d: 'table', cap: 'Penanda wacana', h: ['Arab', 'Maksud'], r: [['أَوَّلًا', 'pertama'], ['ثُمَّ', 'kemudian'], ['بِالْإِضَافَةِ إِلَى ذَلِكَ', 'selain itu'], ['وَأَخِيرًا', 'akhirnya']]}, 'Perbualan: gunakan salam, soalan, jawapan dan penutup yang sopan.']
+});

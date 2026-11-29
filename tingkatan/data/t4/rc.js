@@ -99,3 +99,8 @@ GT.more(4, 'rc', {add: [
     ['Mengapa persona pengguna dibina awal?', ['membantu pereka memahami keperluan sebenar pengguna sasaran', 'untuk menghias laporan', 'menambah kos', 'tiada fungsi'], '', 1]
   ]]
 ]});
+GT.more(4, 'rc', {
+0: ['## Rajah & data', {d: 'timeline', cap: 'Reka cipta penting', items: [['1876', 'Telefon (Bell)'], ['1903', 'Kapal terbang (Wright)'], ['1928', 'Penisilin (Fleming)'], ['1983', 'Internet (TCP/IP)'], ['2007', 'Telefon pintar sentuh']]}, {d: 'icons', cap: 'Ciri reka cipta', items: [['🆕', 'Baharu'], ['💡', 'Inventif'], ['🏭', 'Boleh dihasilkan industri'], ['🎯', 'Menyelesaikan masalah']]}, 'Reka cipta Malaysia: pemadam api berasaskan tepung (Uni), lampu isyarat pejalan kaki pintar.'],
+2: ['## Rajah & data', {d: 'table', cap: 'Mekanisme', h: ['Mekanisme', 'Fungsi'], r: [['Gear', 'ubah kelajuan/arah'], ['Takal', 'angkat beban'], ['Sesondol', 'putaran → linear'], ['Engkol', 'linear ↔ putaran'], ['Spring', 'simpan tenaga']]}, {d: 'fig', n: 'tuas', cap: 'Tuas'}, 'Elektronik dalam reka cipta: sensor, mikropengawal, penggerak.'],
+3: [{d: 'flow', cap: 'Mendaftar paten', items: ['Carian paten', 'Permohonan MyIPO', 'Pemeriksaan', 'Pemberian paten', 'Bayar fi tahunan']}]
+});

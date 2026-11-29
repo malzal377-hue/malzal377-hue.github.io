@@ -99,3 +99,9 @@ GT.more(4, 'pjk', {add: [
     ['Mengapa minuman bergas tidak sesuai semasa sukan?', ['menyebabkan kembung dan tinggi gula', 'terlalu masin', 'terlalu sejuk', 'tiada sebab'], '', 1]
   ]]
 ]});
+GT.more(4, 'pjk', {
+0: [{d: 'line', cap: 'Zon latihan kadar nadi (umur 16)', xl: 'Intensiti (%)', yl: 'dpm', xr: [50, 100], yr: [100, 210], series: [{n: 'Kadar nadi', p: [[50, 102], [60, 122], [70, 143], [80, 163], [90, 184], [100, 204]]}]}],
+1: [{d: 'fig', n: 'tuas', cap: 'Tuas dalam pergerakan badan'}],
+2: ['## Rajah & data', {d: 'table', cap: 'Aktiviti rekreasi', h: ['Aktiviti', 'Kemahiran'], r: [['Perkhemahan', 'mendirikan khemah, memasak'], ['Mendaki', 'navigasi, stamina'], ['Kayak', 'mendayung, keselamatan air'], ['Orienteering', 'membaca peta & kompas']]}, {d: 'fig', n: 'kompas', cap: 'Kompas — alat navigasi'}, 'Pemimpin rekreasi merancang laluan, menyemak cuaca dan menyediakan pelan kecemasan.'],
+3: ['## Rajah & data', {d: 'table', cap: 'Isu kesihatan remaja', h: ['Isu', 'Pencegahan'], r: [['Obesiti', 'pemakanan seimbang, bersenam'], ['Stres', 'urus masa, berbincang'], ['Vape', 'kemahiran menolak'], ['Kurang tidur', 'jadual tidur tetap']]}, {d: 'bar', cap: 'Kadar obesiti remaja Malaysia (anggaran, %)', unit: '%', data: [['2012', 6], ['2017', 14], ['2022', 15]]}, 'Aktiviti fizikal 60 minit sehari disyorkan untuk remaja.']
+});

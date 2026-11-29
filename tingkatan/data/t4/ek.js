@@ -139,3 +139,7 @@ GT.more(4, 'ek', {add: [
     ['Cara terbaik individu meningkatkan pendapatan jangka panjang ialah', ['meningkatkan kemahiran dan pendidikan', 'bekerja tanpa latihan', 'berhenti kerja', 'mengurangkan produktiviti'], '', 1]
   ]]
 ]});
+GT.more(4, 'ek', {
+2: [{d: 'table', cap: 'Faktor penawaran', h: ['Faktor', 'Kesan jika meningkat'], r: [['Kos pengeluaran', 'S ke kiri'], ['Teknologi', 'S ke kanan'], ['Bilangan pengeluar', 'S ke kanan'], ['Cukai', 'S ke kiri'], ['Subsidi', 'S ke kanan']]}],
+5: [{d: 'bar', cap: 'Bilangan firma mengikut struktur pasaran (ilustrasi)', unit: '', data: [['Persaingan sempurna', 1000], ['Persaingan bermonopoli', 200], ['Oligopoli', 5], ['Monopoli', 1]]}]
+});

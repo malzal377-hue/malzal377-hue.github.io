@@ -99,3 +99,9 @@ GT.more(4, 'kmk', {add: [
     ['Perbezaan utama gurindam dan pantun ialah', ['gurindam tiada pembayang dan hanya dua baris', 'gurindam ada pembayang', 'pantun dua baris', 'tiada beza'], '', 1]
   ]]
 ]});
+GT.more(4, 'kmk', {
+0: ['## Rajah & data', {d: 'table', cap: 'Genre kesusasteraan Melayu', h: ['Genre', 'Contoh'], r: [['Puisi tradisional', 'pantun, syair, gurindam, seloka'], ['Puisi moden', 'sajak'], ['Prosa tradisional', 'hikayat, cerita jenaka'], ['Prosa moden', 'cerpen, novel'], ['Drama', 'bangsawan, drama moden']]}, {d: 'icons', cap: 'Fungsi sastera', items: [['📚', 'Mendidik'], ['😊', 'Menghibur'], ['🧭', 'Membentuk akhlak'], ['🏛️', 'Mewarisi budaya']]}, 'Sastera mencerminkan pemikiran dan nilai masyarakat pada zamannya.'],
+1: [{d: 'venn', cap: 'Pantun vs sajak', a: 'Pantun', b: 'Sajak', ao: 'terikat; pembayang', ab: 'puisi', bo: 'bebas; nama penyair'}],
+2: [{d: 'timeline', cap: 'Perkembangan prosa', items: [['abad ke-15', 'Hikayat Hang Tuah'], ['1612', 'Sulalatus Salatin'], ['1849', 'Hikayat Abdullah'], ['1926', 'novel Hikayat Faridah Hanom'], ['1960-an', 'novel realisme']]}],
+3: ['## Rajah & data', {d: 'flow', cap: 'Struktur drama', items: ['Eksposisi', 'Konflik', 'Klimaks', 'Peleraian']}, {d: 'table', cap: 'Pendekatan kritikan', h: ['Pendekatan', 'Fokus'], r: [['Moral', 'nilai'], ['Sosiologi', 'masyarakat'], ['Psikologi', 'jiwa watak'], ['Formalistik', 'struktur & bahasa']]}, 'Kritikan yang baik disokong bukti daripada teks.']
+});

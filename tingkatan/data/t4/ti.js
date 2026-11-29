@@ -98,3 +98,8 @@ GT.more(4, 'ti', {add: [
     ['Kesan pemimpin yang amanah kepada organisasi ialah', ['kepercayaan anggota meningkat dan organisasi maju', 'rasuah bertambah', 'konflik meningkat', 'anggota keluar'], '', 1]
   ]]
 ]});
+GT.more(4, 'ti', {
+0: [{d: 'venn', cap: 'Al-Din vs agama sempit', a: 'Islam (al-Din)', b: 'Pandangan sekular', ao: 'merangkumi seluruh kehidupan', ab: 'kepercayaan', bo: 'agama urusan peribadi sahaja'}],
+1: ['## Rajah & data', {d: 'table', cap: 'Pembahagian tauhid', h: ['Tauhid', 'Maksud'], r: [['Rububiyyah', 'Allah Pencipta & Pentadbir'], ['Uluhiyyah', 'hanya Allah disembah'], ['Asma\' wa sifat', 'beriman dengan nama & sifat Allah']]}, {d: 'flow', cap: 'Kesan akidah', items: ['Yakin', 'Ikhlas', 'Tenang', 'Berani', 'Bertanggungjawab']}, 'Akidah yang mantap menjadi asas ibadah dan akhlak.'],
+2: ['## Rajah & data', {d: 'table', cap: 'Sumber syariah', h: ['Sumber', 'Contoh'], r: [['Al-Quran', 'perintah solat'], ['Sunnah', 'cara solat'], ['Ijmak', 'pengumpulan al-Quran'], ['Qiyas', 'dadah diharamkan seperti arak']]}, {d: 'icons', cap: 'Bidang syariah', items: [['🕌', 'Ibadah'], ['💰', 'Muamalat'], ['👪', 'Munakahat'], ['⚖️', 'Jinayah']]}, 'Syariah bertujuan menjaga lima perkara asas: agama, nyawa, akal, keturunan, harta.']
+});

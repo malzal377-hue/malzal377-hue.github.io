@@ -138,3 +138,9 @@ GT.more(4, 'pp', {add: [
     ['Jumlah debit Imbangan Duga RM50 200 dan kredit RM50 000. Akaun Gantung akan berbaki', ['kredit RM200', 'debit RM200', 'kredit RM50 200', 'tiada baki'], '', 1]
   ]]
 ]});
+GT.more(4, 'pp', {
+0: ['## Rajah & data', {d: 'flow', cap: 'Kitaran perakaunan', items: ['Dokumen sumber', 'Buku catatan pertama', 'Lejar', 'Imbangan duga', 'Penyata kewangan']}, {d: 'icons', cap: 'Pengguna maklumat perakaunan', items: [['👤', 'Pemilik'], ['🏦', 'Bank'], ['🏛️', 'LHDN'], ['💼', 'Pelabur'], ['👷', 'Pekerja']]}, 'Prinsip: entiti berasingan, kos sejarah, konsisten, akruan.'],
+3: ['## Rajah & data', {d: 'table', cap: 'Akaun T: Tunai', h: ['Dt', 'RM', 'Kt', 'RM'], r: [['Modal', '10 000', 'Belian', '3 000'], ['Jualan', '4 000', 'Sewa', '1 000'], ['', '', 'Baki h/b', '10 000'], ['', '14 000', '', '14 000']]}, {d: 'table', cap: 'Imbangan Duga ringkas', h: ['Akaun', 'Dt (RM)', 'Kt (RM)'], r: [['Tunai', '10 000', ''], ['Belian', '3 000', ''], ['Sewa', '1 000', ''], ['Modal', '', '10 000'], ['Jualan', '', '4 000'], ['Jumlah', '14 000', '14 000']]}, 'Imbangan Duga seimbang tidak bermakna tiada kesilapan langsung.'],
+4: [{d: 'flow', v: 1, cap: 'Kunci kira-kira', items: ['Aset bukan semasa', '+ Aset semasa', '− Liabiliti semasa', '= Modal kerja', '→ Ekuiti pemilik + liabiliti bukan semasa']}],
+5: ['## Rajah & data', {d: 'table', cap: 'Pelarasan biasa', h: ['Pelarasan', 'Kesan untung'], r: [['Belanja terakru', 'berkurang'], ['Hasil terakru', 'bertambah'], ['Susut nilai', 'berkurang'], ['Hutang lapuk', 'berkurang']]}, {d: 'box', t: 'Susut nilai garis lurus', b: ['(Kos − nilai sisa) ÷ jangka hayat', 'Mesin RM12 000, sisa RM2 000, 5 tahun', '= RM2 000 setahun']}, 'Kawalan dalaman: pengasingan tugas, kebenaran bertulis, resit bernombor.']
+});

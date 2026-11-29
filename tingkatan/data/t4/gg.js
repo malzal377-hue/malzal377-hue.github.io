@@ -120,3 +120,9 @@ GT.more(4, 'gg', {add: [
     ['Langkah segera untuk cerun yang baru ditarah di tepi lebuh raya ialah', ['menanam rumput penutup bumi dan membina saliran', 'membiarkan terdedah', 'menambah beban di atas cerun', 'menebang lagi pokok'], '', 1]
   ]]
 ]});
+GT.more(4, 'gg', {
+0: ['## Rajah & data', {d: 'table', cap: 'Simbol peta topografi', h: ['Simbol', 'Maksud'], r: [['Garis kontur coklat', 'ketinggian'], ['Biru', 'sungai, tasik'], ['Hijau', 'hutan, ladang'], ['Merah/hitam', 'jalan, bangunan'], ['Titik tinggi ▲', 'ketinggian tepat']]}, {d: 'box', t: 'Kecerunan', b: ['Kecerunan = beza tinggi ÷ jarak mengufuk', 'Cth: 200 m ÷ 2 000 m = 1 : 10', 'Kontur rapat = curam']}, 'Keratan rentas dibina dengan memindahkan ketinggian kontur ke graf.'],
+2: [{d: 'fig', n: 'kitar-air', cap: 'Kitar hidrologi'}],
+3: [{d: 'flow', cap: 'Aliran tenaga ekosistem', items: ['Matahari', 'Pengeluar', 'Pengguna primer', 'Pengguna sekunder', 'Pengurai']}],
+4: ['## Rajah & data', {d: 'fig', n: 'profil-sungai', cap: 'Profil sungai'}, {d: 'table', cap: 'Pengurusan sumber', h: ['Sumber', 'Isu', 'Pengurusan'], r: [['Hutan', 'pembalakan haram', 'hutan simpan kekal'], ['Air', 'pencemaran', 'Akta Kualiti Alam Sekeliling 1974'], ['Tanah', 'hakisan', 'teres, tanaman penutup'], ['Mineral', 'lombong tinggal', 'pemulihan tanah']]}, 'Pembangunan lestari mengimbangi ekonomi, sosial dan alam sekitar.']
+});

@@ -95,3 +95,8 @@ GT.more(4, 'psv', {add: [
     ['Mengapa dua bekas air digunakan?', ['satu membilas berus, satu air bersih supaya warna tidak kotor', 'supaya cantik', 'untuk minum', 'tiada sebab'], '', 1]
   ]]
 ]});
+GT.more(4, 'psv', {
+1: ['## Rajah & data', {d: 'table', cap: 'Bidang reka bentuk komunikasi visual', h: ['Bidang', 'Contoh'], r: [['Tipografi', 'reka bentuk fon'], ['Ilustrasi', 'buku kanak-kanak'], ['Grafik gerakan', 'animasi logo'], ['Reka letak', 'majalah']]}, {d: 'flow', cap: 'Proses reka bentuk', items: ['Taklimat', 'Kajian', 'Lakaran', 'Digital', 'Maklum balas', 'Muktamad']}, 'Grid membantu menyusun elemen reka letak secara kemas.'],
+2: ['## Rajah & data', {d: 'table', cap: 'Media catan', h: ['Media', 'Ciri'], r: [['Cat minyak', 'lambat kering, kaya warna'], ['Akrilik', 'cepat kering, kalis air'], ['Cat air', 'lutsinar'], ['Gouache', 'legap']]}, {d: 'icons', cap: 'Teknik arca', items: [['➕', 'Aditif'], ['➖', 'Subtraktif'], ['🔩', 'Binaan'], ['🫗', 'Acuan']]}, 'Pelukis arca terkenal: Syed Ahmad Jamal (arca awam), Anthony Lau.'],
+3: ['## Rajah & data', {d: 'table', cap: 'Kraf tradisional Malaysia', h: ['Kraf', 'Negeri'], r: [['Songket', 'Terengganu'], ['Batik', 'Kelantan'], ['Labu sayong', 'Perak'], ['Pua kumbu', 'Sarawak'], ['Tekat', 'Perak']]}, {d: 'flow', cap: 'Kritikan seni', items: ['Huraian', 'Analisis', 'Interpretasi', 'Penilaian']}, 'Pua kumbu ialah tenunan Iban dengan motif simbolik.']
+});

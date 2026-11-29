@@ -229,3 +229,25 @@ GT.more(4, 'bio', {add: [
     ['Rawan haus di sendi lutut akan menyebabkan', ['geseran tulang dan kesakitan', 'pergerakan lebih licin', 'tulang lebih kuat', 'tiada kesan'], '', 1]
   ]]
 ]});
+GT.more(4, 'bio', {
+2: ['## Rajah & data',
+  {d: 'table', cap: 'Sebatian organik dalam sel', h: ['Sebatian', 'Unit asas', 'Fungsi', 'Contoh'], r: [['Karbohidrat', 'monosakarida (glukosa)', 'sumber tenaga', 'kanji, glikogen, selulosa'], ['Protein', 'asid amino', 'enzim, hormon, struktur', 'keratin, insulin'], ['Lipid', 'asid lemak + gliserol', 'simpanan tenaga, membran', 'lemak, fosfolipid'], ['Asid nukleik', 'nukleotida', 'maklumat genetik', 'DNA, RNA']]},
+  {d: 'fig', n: 'dna', cap: 'Struktur DNA'},
+  {d: 'pie', cap: 'Komposisi kimia sel (anggaran % jisim)', data: [['Air', 70], ['Protein', 15], ['Lipid', 5], ['Karbohidrat', 2], ['Asid nukleik', 7], ['Ion', 1]]},
+  'Tindak balas **kondensasi** membentuk polimer dan membebaskan air; **hidrolisis** memecahkan polimer dengan menambah air.'],
+4: [{d: 'fig', n: 'mitosis', cap: 'Peringkat mitosis'}],
+5: [{d: 'venn', cap: 'Respirasi aerob vs fermentasi', a: 'Aerob', b: 'Fermentasi', ao: 'perlu O₂; mitokondria; 2898 kJ', ab: 'glukosa sebagai substrat', bo: 'tanpa O₂; sitoplasma; etanol/asid laktik'}],
+6: ['## Rajah & data',
+  {d: 'fig', n: 'pernafasan', cap: 'Sistem respirasi manusia'},
+  {d: 'table', cap: 'Permukaan respirasi haiwan', h: ['Haiwan', 'Struktur', 'Adaptasi'], r: [['Protozoa (Amoeba)', 'membran plasma', 'nisbah JLP/I besar'], ['Serangga', 'trakea & spirakel', 'sistem tiub terus ke sel'], ['Ikan', 'insang', 'filamen & aliran berlawanan arah'], ['Amfibia', 'kulit & peparu', 'kulit lembap bervaskular'], ['Manusia', 'alveolus', 'dinding 1 sel, banyak kapilari']]},
+  'Hemoglobin mengangkut O₂ sebagai oksihemoglobin; CO₂ kebanyakannya diangkut sebagai ion bikarbonat (HCO₃⁻).'],
+7: ['## Rajah & data',
+  {d: 'fig', n: 'pencernaan', cap: 'Sistem pencernaan manusia'},
+  {d: 'table', cap: 'Penyerapan di vilus', h: ['Hasil pencernaan', 'Diserap ke', 'Cara'], r: [['Glukosa, asid amino', 'kapilari darah', 'resapan berbantu / aktif'], ['Asid lemak, gliserol', 'lakteal', 'resapan ringkas'], ['Vitamin larut lemak (A, D, E, K)', 'lakteal', 'bersama lipid'], ['Air', 'usus besar', 'osmosis']]},
+  'Vilus meningkatkan luas permukaan penyerapan; dindingnya setebal satu sel.'],
+9: [{d: 'fig', n: 'ginjal', cap: 'Sistem urinari'}],
+10: ['## Rajah & data',
+  {d: 'fig', n: 'bunga', cap: 'Struktur bunga'},
+  {d: 'table', cap: 'Sokongan tumbuhan', h: ['Struktur', 'Sokongan'], r: [['Sel segah', 'tekanan turgor (herba)'], ['Xilem berlignin', 'tumbuhan berkayu'], ['Sulur paut', 'tumbuhan memanjat'], ['Akar banir', 'pokok besar hutan hujan']]},
+  'Pergerakan manusia melibatkan tulang, sendi, otot rangka, tendon dan ligamen bekerja bersama.']
+});

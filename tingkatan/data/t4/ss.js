@@ -105,3 +105,7 @@ GT.more(4, 'ss', {add: [
     ['Atlet bertubuh tinggi dan kurus paling berpotensi dalam', ['lompat tinggi', 'sumo', 'angkat berat kelas berat', 'lontar peluru'], '', 1]
   ]]
 ]});
+GT.more(4, 'ss', {
+1: [{d: 'line', cap: 'VO₂ maks sebelum & selepas 12 minggu latihan', xl: 'Minggu', yl: 'mL/kg/min', xr: [0, 12], yr: [35, 55], series: [{n: 'VO₂ maks', p: [[0, 40], [4, 44], [8, 47], [12, 50]]}]}],
+3: ['## Rajah & data', {d: 'line', cap: 'Hukum Yerkes-Dodson: keresahan vs prestasi', xl: 'Tahap keresahan', yl: 'Prestasi', xr: [0, 10], yr: [0, 10], series: [{n: 'Prestasi', p: [[0, 2], [3, 6], [5, 9], [7, 6], [10, 2]]}]}, {d: 'table', cap: 'Teknik psikologi', h: ['Teknik', 'Tujuan'], r: [['Visualisasi', 'bayangkan kejayaan'], ['Bual kendiri positif', 'keyakinan'], ['Pernafasan', 'kurangkan keresahan'], ['Penetapan matlamat', 'motivasi']]}, 'Keresahan sederhana menghasilkan prestasi terbaik.']
+});

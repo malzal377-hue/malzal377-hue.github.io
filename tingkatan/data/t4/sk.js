@@ -136,3 +136,10 @@ GT.more(4, 'sk', {add: [
     ['Atribut baki akaun bank sebaiknya dikapsulkan supaya', ['hanya diubah melalui kaedah seperti deposit() dan keluar()', 'sesiapa boleh mengubahnya terus', 'tidak boleh dibaca langsung', 'boleh dipadam'], '', 1]
   ]]
 ]});
+GT.more(4, 'sk', {
+0: [{d: 'icons', cap: 'Teknik pemikiran komputasional', items: [['🧩', 'Leraian'], ['🔍', 'Pengecaman corak'], ['🎯', 'Peniskalaan'], ['📋', 'Algoritma']]}],
+1: [{d: 'table', cap: 'Saiz jenis data (Java)', h: ['Jenis', 'Saiz', 'Contoh'], r: [['int', '4 bait', '100'], ['double', '8 bait', '3.14'], ['char', '2 bait', "'A'"], ['boolean', '1 bit (logik)', 'true']]}],
+2: [{d: 'flow', v: 1, cap: 'Struktur pilihan bersarang', items: ['MULA', ['markah ≥ 80?', 'Ya → A'], ['markah ≥ 60?', 'Ya → B'], ['Tidak', 'C'], 'TAMAT']}],
+3: ['## Rajah & data', {d: 'table', cap: 'Tatasusunan', h: ['Indeks', '0', '1', '2', '3'], r: [['markah[ ]', '75', '82', '64', '90']]}, {d: 'box', t: 'Fungsi modular', b: ['def purata(senarai):', '    return sum(senarai) / len(senarai)', 'print(purata([75, 82, 64, 90]))  # 77.75']}, 'Pengaturcaraan modular memecahkan atur cara besar kepada fungsi kecil yang boleh diguna semula.'],
+5: [{d: 'table', cap: 'Peranti input interaksi', h: ['Peranti', 'Interaksi'], r: [['Skrin sentuh', 'sentuhan & gerak isyarat'], ['Mikrofon', 'suara'], ['Kamera', 'pengecaman wajah'], ['Sensor gerakan', 'gerakan badan']]}]
+});

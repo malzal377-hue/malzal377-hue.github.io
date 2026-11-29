@@ -211,3 +211,14 @@ GT.more(4, 'mt', {add: [
     ['Graf lengkap dengan 5 bucu mempunyai bilangan tepi', ['10', '5', '20', '25'], '5 × 4 ÷ 2.', 1]
   ]]
 ]});
+GT.more(4, 'mt', {
+4: ['## Rajah & data',
+  {d: 'table', cap: 'Jenis graf', h: ['Jenis', 'Ciri'], r: [['Graf ringkas', 'tiada gelung & tepi berbilang'], ['Graf terarah', 'tepi ada arah'], ['Graf berpemberat', 'tepi ada nilai'], ['Subgraf', 'sebahagian graf']]},
+  {d: 'box', t: 'Contoh darjah', b: ['Bucu A bersambung ke B, C, D → darjah A = 3', 'Σ darjah = 2 × bilangan tepi', '4 tepi → Σ darjah = 8']},
+  {d: 'icons', cap: 'Aplikasi', items: [['🗺️', 'Peta jalan'], ['✈️', 'Laluan penerbangan'], ['🔌', 'Rangkaian elektrik'], ['👥', 'Media sosial']]}],
+5: ['## Rajah & data',
+  {d: 'plot', cap: 'Rantau y ≤ −x + 6, y ≥ x, x ≥ 0', f: ['-x+6', 'x'], x: [0, 7], y: [0, 7], n: ['y = −x + 6', 'y = x'], pts: [[3, 3, '(3, 3)']]},
+  {d: 'table', cap: 'Simbol & garis', h: ['Ketaksamaan', 'Garis', 'Rantau'], r: [['y > mx + c', 'putus-putus', 'atas garis'], ['y ≥ mx + c', 'penuh', 'atas garis'], ['y < mx + c', 'putus-putus', 'bawah garis'], ['y ≤ mx + c', 'penuh', 'bawah garis']]},
+  'Uji titik (0, 0) untuk menentukan rantau jika garis tidak melalui asalan.'],
+8: [{d: 'table', cap: 'Contoh: dua dadu', h: ['Peristiwa', 'Kebarangkalian'], r: [['Jumlah 7', '6/36 = 1/6'], ['Kedua-dua genap', '9/36 = 1/4'], ['Sekurang-kurangnya satu 6', '11/36']]}]
+});
