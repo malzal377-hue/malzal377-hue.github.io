@@ -4,5 +4,8 @@
   "statusUrl": "data/status.json",
   "serverMonitorLabel": "24/7 server monitors",
   "breachCheckUrl": "",
-  "brands": {}
+  "brands": {},
+  "appName": "",
+  "hub": "",
+  "mapView": "malaysia"
 }

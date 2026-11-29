@@ -25,7 +25,11 @@ from email.message import EmailMessage
 from urllib.parse import urlsplit
 
 HISTORY_KEEP = 288          # 24 h of 5-minute checks
+HOURLY_KEEP = 336           # 14 days of hourly roll-ups: [hour_start, checks, failures, ms_sum, ms_count]
 INCIDENTS_KEEP = 50
+EVENTS_KEEP = 300
+META_FIELDS = ('site', 'lat', 'lon', 'code', 'type', 'criticality', 'group', 'owner', 'description')
+CRITICALITY = ('critical', 'high', 'medium', 'low')
 UA = 'SentinelMonitor/1.0 (uptime check; +https://github.com)'
 
 
@@ -131,6 +135,9 @@ def run(config, prev, now):
     prev_mons = {m['id']: m for m in prev.get('monitors', [])}
     incidents = prev.get('incidents', [])
     alerts = list(prev.get('pending_alerts', []))  # alerts whose email failed last time
+    first_new = len(alerts)
+    events = list(prev.get('events', []))
+    extra = []  # events that are not emailed (start of monitoring, slow / normal response)
     out = []
     seen = set()
     for m in config.get('monitors', []):
@@ -147,6 +154,7 @@ def run(config, prev, now):
         name = m.get('name') or urlsplit(url).hostname
         p = prev_mons.get(mid, {})
         r = tcp_check(m, d) if m.get('tcp') else http_check(m, d)
+        crit = m.get('criticality') if m.get('criticality') in CRITICALITY else 'high'
         st = {
             'id': mid, 'name': name, 'url': url,
             'status': p.get('status', 'pending'), 'since': p.get('since', now),
@@ -156,11 +164,33 @@ def run(config, prev, now):
             'slow': bool(r['ok'] and r['ms'] is not None and r['ms'] > m.get('slow_ms', d['slow_ms'])),
             'history': (p.get('history', []) + [[now, 1 if r['ok'] else 0, r['ms']]])[-HISTORY_KEEP:],
         }
+        for k in META_FIELDS:
+            if k in m:
+                st[k] = m[k]
+        st['criticality'] = crit
+        hb = now - now % 3600
+        hourly = [list(h) for h in p.get('hourly', [])]
+        if not hourly or hourly[-1][0] != hb:
+            hourly.append([hb, 0, 0, 0, 0])
+        cur = hourly[-1]
+        cur[1] += 1
+        cur[2] += 0 if r['ok'] else 1
+        if r['ok'] and r['ms'] is not None:
+            cur[3] += r['ms']; cur[4] += 1
+        st['hourly'] = hourly[-HOURLY_KEEP:]
+        base = {'t': now, 'id': mid, 'name': name, 'url': url, 'severity': crit}
+        if r['ok'] and st['status'] == 'pending':
+            extra.append(dict(base, kind='start', sev='info', title='Monitoring started',
+                              msg=f'{name} is up ({r["ms"]} ms); monitoring started.'))
+        if r['ok'] and st['status'] != 'down' and st['slow'] != bool(p.get('slow')) and st['status'] != 'pending':
+            extra.append(dict(base, kind='slow' if st['slow'] else 'normal', sev='warning' if st['slow'] else 'ok',
+                              title='Slow response' if st['slow'] else 'Response time normal',
+                              msg=f'{name} responded in {r["ms"]} ms' + (' (slow)' if st['slow'] else ' (back to normal)') + '.'))
         confirm = m.get('confirm_failures', d['confirm_failures'])
         if r['ok']:
             if st['status'] == 'down':
                 down_for = now - st['since']
-                alerts.append({'t': now, 'kind': 'recovered', 'name': name, 'url': url,
+                alerts.append({**base, 'kind': 'recovered',
                                'msg': f'{name} is back UP after {duration(down_for)} ({"HTTP " + str(r["code"]) + ", " if r["code"] else ""}{r["ms"]} ms).'})
                 for inc in incidents:
                     if inc['id'] == mid and not inc.get('end'):
@@ -173,12 +203,12 @@ def run(config, prev, now):
             st['fails'] += 1
             if st['fails'] >= confirm and st['status'] != 'down':
                 st['status'], st['since'], st['last_alert'] = 'down', now, now
-                alerts.append({'t': now, 'kind': 'down', 'name': name, 'url': url,
+                alerts.append({**base, 'kind': 'down',
                                'msg': f'{name} is DOWN: {r["error"]} (failed {st["fails"]} checks in a row).'})
                 incidents.insert(0, {'id': mid, 'name': name, 'start': now, 'end': None, 'error': r['error']})
             elif st['status'] == 'down' and now - st['last_alert'] >= m.get('remind_hours', d['remind_hours']) * 3600:
                 st['last_alert'] = now
-                alerts.append({'t': now, 'kind': 'still-down', 'name': name, 'url': url,
+                alerts.append({**base, 'kind': 'still-down',
                                'msg': f'{name} is STILL DOWN after {duration(now - st["since"])}: {r["error"]}.'})
         # certificate expiry: check about once an hour, warn at most once a week
         if r['ok'] and (st['cert_days'] is None or now - p.get('cert_checked', 0) >= 3600):
@@ -189,13 +219,20 @@ def run(config, prev, now):
         warn_days = m.get('cert_warn_days', d['cert_warn_days'])
         if st['cert_days'] is not None and st['cert_days'] <= warn_days and now - st['cert_alerted'] >= 7 * 86400:
             st['cert_alerted'] = now
-            alerts.append({'t': now, 'kind': 'cert', 'name': name, 'url': url,
+            alerts.append({**base, 'kind': 'cert', 'days': st['cert_days'],
                            'msg': f'SSL certificate for {name} expires in {st["cert_days"]} day(s).'})
         day = [h for h in st['history'] if h[0] >= now - 86400]
         st['uptime24'] = round(100 * sum(h[1] for h in day) / len(day), 2) if day else None
         out.append(st)
         print(f'{st["status"].upper():8} {name}: {r["error"] or "OK"} code={r["code"]} ms={r["ms"]} cert={st["cert_days"]}')
-    return out, incidents[:INCIDENTS_KEEP], alerts
+    titles = {'down': 'Service down', 'still-down': 'Still down', 'recovered': 'Service recovered', 'cert': 'Certificate expiring'}
+    for a in alerts[first_new:]:
+        sev = ('critical' if a.get('severity') in ('critical', 'high') else 'warning') if a['kind'] in ('down', 'still-down') \
+            else 'ok' if a['kind'] == 'recovered' else 'warning'
+        events.append(dict(a, sev=sev, title=titles.get(a['kind'], a['kind'])))
+    events.extend(extra)
+    events.sort(key=lambda e: e['t'])
+    return out, incidents[:INCIDENTS_KEEP], alerts, events[-EVENTS_KEEP:]
 
 
 def send_email(alerts, dashboard, test=False):
@@ -210,7 +247,8 @@ def send_email(alerts, dashboard, test=False):
         subject = '🧪 Sentinel test alert: email alerts are working'
     elif len(alerts) == 1:
         a = alerts[0]
-        subject = f'{icons.get(a["kind"], "⚠️")} {"RECOVERED" if a["kind"] == "recovered" else "SSL" if a["kind"] == "cert" else "DOWN"}: {a["name"]}'
+        sev = f' [{a["severity"].upper()}]' if a.get('severity') and a['kind'] in ('down', 'still-down') else ''
+        subject = f'{icons.get(a["kind"], "⚠️")} {"RECOVERED" if a["kind"] == "recovered" else "SSL" if a["kind"] == "cert" else "DOWN"}{sev}: {a["name"]}'
     else:
         downs = sum(a['kind'] in ('down', 'still-down') for a in alerts)
         subject = f'{"🔴" if downs else "🟢"} Sentinel: {len(alerts)} alerts ({downs} down)'
@@ -243,6 +281,18 @@ def send_email(alerts, dashboard, test=False):
 
 
 _syslog = None
+
+
+def source_info():
+    gh = os.environ.get('GITHUB_ACTIONS') == 'true'
+    to = os.environ.get('ALERT_EMAIL_TO', '').strip()
+    return {
+        'kind': 'github-actions' if gh else 'server',
+        'host': 'GitHub Actions' if gh else socket.gethostname(),
+        'email': bool(to and (os.environ.get('SMTP_USERNAME') or os.environ.get('SMTP_SERVER'))),
+        'siem': bool(os.environ.get('ALERT_LOG') or os.environ.get('ALERT_SYSLOG') == '1'),
+        'python': '.'.join(map(str, sys.version_info[:3])),
+    }
 
 
 def record_alerts(alerts):
@@ -291,7 +341,7 @@ def once(a, test_email=False):
     if a.interval:
         config.setdefault('interval_min', max(1, round(a.interval / 60)))
     now = now_ts()
-    monitors, incidents, alerts = run(config, prev, now)
+    monitors, incidents, alerts, events = run(config, prev, now)
     dashboard = os.environ.get('DASHBOARD_URL') or default_dashboard()
     ok = True
     record_alerts([x for x in alerts if x not in prev.get('pending_alerts', [])])
@@ -306,6 +356,8 @@ def once(a, test_email=False):
         'monitors': monitors, 'incidents': incidents,
         'pending_alerts': [] if ok else alerts[-20:],
         'email': 'ok' if ok else 'failed',
+        'events': events,
+        'source': source_info(),
     }
     os.makedirs(os.path.dirname(a.out) or '.', exist_ok=True)
     tmp = a.out + '.tmp'
