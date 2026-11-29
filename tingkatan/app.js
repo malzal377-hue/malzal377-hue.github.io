@@ -397,33 +397,48 @@
   }
 
   // ---------- SPM ----------
-  function spmBest(sid) { var b = null; for (var i = 1; i <= SPM_PAPERS; i++) { var v = store.best['spm/' + sid + '/k' + i]; if (v != null && (b === null || v > b)) b = v; } return b; }
+  function spmBest(sid, scores) { var b = null; for (var i = 1; i <= SPM_PAPERS; i++) { var v = scores['spm/' + sid + '/k' + i]; if (v != null && (b === null || v > b)) b = v; } return b; }
+  function spmProfileHtml(P) {
+    return '<div class="panel"><label for="spmProfile"><b>Profil pelajar:</b></label> <select id="spmProfile" class="btn ghost"><option value="">Pilih profil</option>' +
+      PROFILES.map(function (p) { return '<option value="' + esc(p.id) + '"' + (P === p ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') +
+      '</select>' + (P ? '' : '<p class="tiny">Pilih profil untuk melihat markah sendiri.</p>') + '</div>';
+  }
+  function bindSpmProfile(refresh) {
+    document.getElementById('spmProfile').addEventListener('change', function (e) {
+      var P = prof(e.target.value);
+      store.cur = P ? P.name : null;
+      save();
+      refresh();
+    });
+  }
   function viewSpm() {
     loadIndex().then(function () {
-      var ids = spmSubjects();
+      var ids = spmSubjects(), P = prof(store.cur), scores = (P && store.bestU[P.name]) || {};
       var h = crumb('#/', 'Utama') + '<div class="page-head"><div class="ico" style="background:#ffe6e0">🎯</div><div><h1>Peperiksaan SPM</h1><p>' + ids.length + ' subjek · ' + SPM_PAPERS + ' kertas percubaan setiap subjek · ' + ids.length * SPM_PAPERS + ' kertas</p></div></div>' +
-        '<div class="panel spm-info"><b>Cara ia berfungsi</b><ul><li>Setiap kertas: ' + SPM_LEN + ' soalan objektif daripada sukatan Tingkatan 4 dan 5.</li><li>Masa: ' + Math.round(SPM_LEN * MIN_PER_Q) + ' minit — kertas dihantar automatik apabila masa tamat.</li><li>Jawapan hanya ditunjukkan selepas kertas dihantar, seperti peperiksaan sebenar.</li><li>Gred skala SPM: A+ (90–100) · A (80–89) · A− (70–79) · B+ (65) · B (60) · C+ (55) · C (50) · D (45) · E (40) · G.</li></ul></div>' +
+        spmProfileHtml(P) + '<div class="panel spm-info"><b>Cara ia berfungsi</b><ul><li>Setiap kertas: ' + SPM_LEN + ' soalan objektif daripada sukatan Tingkatan 4 dan 5.</li><li>Masa: ' + Math.round(SPM_LEN * MIN_PER_Q) + ' minit — kertas dihantar automatik apabila masa tamat.</li><li>Jawapan hanya ditunjukkan selepas kertas dihantar, seperti peperiksaan sebenar.</li><li>Gred skala SPM: A+ (90–100) · A (80–89) · A− (70–79) · B+ (65) · B (60) · C+ (55) · C (50) · D (45) · E (40) · G.</li></ul></div>' +
         '<div class="grid subj-grid">';
       ids.forEach(function (sid) {
-        var S = SUBJECTS[sid], b = spmBest(sid), dn = 0;
-        for (var i = 1; i <= SPM_PAPERS; i++) if (store.best['spm/' + sid + '/k' + i] != null) dn++;
+        var S = SUBJECTS[sid], b = spmBest(sid, scores), dn = 0;
+        for (var i = 1; i <= SPM_PAPERS; i++) if (scores['spm/' + sid + '/k' + i] != null) dn++;
         h += '<a class="card subj" href="#/spm/' + sid + '"><div class="ico" style="background:' + S.color + '">' + S.icon + '</div><div class="meta"><h3>' + esc(S.name) + '</h3><p>' + dn + '/' + SPM_PAPERS + ' kertas dijawab' + (b != null ? ' · terbaik ' + b + '% (' + grade(b) + ')' : '') + '</p><div class="bar"><i style="width:' + dn * 100 / SPM_PAPERS + '%"></i></div></div></a>';
       });
       render(h + '</div>');
+      bindSpmProfile(viewSpm);
     }, fail);
   }
   function viewSpmSubject(sid) {
     loadIndex().then(function () { return Promise.all([loadSubject(4, sid), loadSubject(5, sid)]); }).then(function (r) {
-      var S = SUBJECTS[sid], pool = sum(r[0], function (c) { return (c[2] || []).length; }) + sum(r[1], function (c) { return (c[2] || []).length; }), nn = Math.min(SPM_LEN, pool);
-      var h = crumb('#/spm', 'Peperiksaan SPM') + '<div class="page-head"><div class="ico" style="background:' + S.color + '">' + S.icon + '</div><div><h1>' + esc(S.name) + '</h1><p>Kertas Percubaan SPM · bank ' + pool + ' soalan (T4 ' + r[0].length + ' bab + T5 ' + r[1].length + ' bab)</p></div></div><div class="test-list">';
+      var S = SUBJECTS[sid], P = prof(store.cur), scores = (P && store.bestU[P.name]) || {}, pool = sum(r[0], function (c) { return (c[2] || []).length; }) + sum(r[1], function (c) { return (c[2] || []).length; }), nn = Math.min(SPM_LEN, pool);
+      var h = crumb('#/spm', 'Peperiksaan SPM') + '<div class="page-head"><div class="ico" style="background:' + S.color + '">' + S.icon + '</div><div><h1>' + esc(S.name) + '</h1><p>Kertas Percubaan SPM · bank ' + pool + ' soalan (T4 ' + r[0].length + ' bab + T5 ' + r[1].length + ' bab)</p></div></div>' + spmProfileHtml(P) + '<div class="test-list">';
       for (var i = 1; i <= SPM_PAPERS; i++) {
-        var b = store.best['spm/' + sid + '/k' + i];
+        var b = scores['spm/' + sid + '/k' + i];
         h += '<a class="test spm" href="#/spm/' + sid + '/k' + i + '"><span class="t-ico">' + i + '</span><span class="t-body"><b>Kertas Percubaan SPM ' + i + '</b><span class="tiny">' + nn + ' soalan · ' + Math.round(nn * MIN_PER_Q) + ' minit · mod peperiksaan</span></span>' + (b != null ? '<span class="score-tag">' + b + '% · ' + grade(b) + '</span>' : '<span class="tiny">Belum</span>') + '</a>';
       }
       h += '</div><div class="btn-row"><a class="btn ghost" href="#/t/4/' + sid + '">📘 Nota T4</a><a class="btn ghost" href="#/t/5/' + sid + '">📘 Nota T5</a></div>';
-      var hist = store.hist.filter(function (x) { return x.k.indexOf('spm/' + sid + '/') === 0; }).slice(0, 5);
+      var hist = store.hist.filter(function (x) { return P && x.u === P.name && x.k.indexOf('spm/' + sid + '/') === 0; }).slice(0, 5);
       if (hist.length) h += '<div class="panel"><h3>Percubaan terkini</h3><table class="rec">' + hist.map(function (x) { return '<tr><td>' + esc(testName(x.k)) + '<br><span class="tiny">' + new Date(x.t).toLocaleString('ms-MY') + '</span></td><td>' + x.s + '/' + x.n + ' · ' + x.p + '% · ' + grade(x.p) + '</td></tr>'; }).join('') + '</table></div>';
       render(h);
+      bindSpmProfile(function () { viewSpmSubject(sid); });
     }, fail);
   }
 
@@ -516,8 +531,8 @@
           return '<tr><td><a href="#/t/' + f + (sid === 'campuran' ? '' : '/' + sid + '/ujian') + '">' + esc(nm) + '</a></td><td>' + b + '% · ' + grade(b) + '</td></tr>';
         }).join('') + '</table></div>';
       });
-      var sp = spmSubjects().filter(function (sid) { return spmBest(sid) != null; });
-      if (sp.length) h += '<div class="panel"><h3>🎯 Kertas Percubaan SPM</h3><table class="rec">' + sp.map(function (sid) { var b = spmBest(sid); return '<tr><td><a href="#/spm/' + sid + '">' + SUBJECTS[sid].icon + ' ' + esc(SUBJECTS[sid].name) + '</a></td><td>' + b + '% · ' + grade(b) + '</td></tr>'; }).join('') + '</table></div>';
+      var sp = spmSubjects().filter(function (sid) { return spmBest(sid, store.best) != null; });
+      if (sp.length) h += '<div class="panel"><h3>🎯 Kertas Percubaan SPM</h3><table class="rec">' + sp.map(function (sid) { var b = spmBest(sid, store.best); return '<tr><td><a href="#/spm/' + sid + '">' + SUBJECTS[sid].icon + ' ' + esc(SUBJECTS[sid].name) + '</a></td><td>' + b + '% · ' + grade(b) + '</td></tr>'; }).join('') + '</table></div>';
       if (!store.hist.length) h += '<div class="panel empty">Belum ada ujian diambil. Pilih tingkatan dan subjek untuk bermula! 🚀</div>';
       else {
         h += '<div class="panel"><h3>Sejarah ujian</h3><table class="rec">' + store.hist.slice(0, 30).map(function (r) {
