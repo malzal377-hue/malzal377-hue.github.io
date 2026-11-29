@@ -115,6 +115,35 @@
     S.monitors.forEach(function (m) { if (!m.paused && (!m.last || now - m.last >= m.interval * 1000)) check(m); });
   }
 
+  // ---------- 24/7 cloud monitor (GitHub Actions) ----------
+  // The scheduled workflow publishes status.json to the sentinel-data branch; read it from raw.githubusercontent.com.
+  var cloud = { data: null, err: '', loaded: 0 };
+  function cloudUrl() {
+    if (S.settings.cloudUrl) return S.settings.cloudUrl;
+    var h = location.hostname;
+    if (!/\.github\.io$/i.test(h)) return '';
+    var owner = h.split('.')[0], seg = location.pathname.split('/')[1] || '';
+    var repo = !seg || seg === 'sentinel' ? h : seg;
+    return 'https://raw.githubusercontent.com/' + owner + '/' + repo + '/sentinel-data/status.json';
+  }
+  function loadCloud() {
+    var url = cloudUrl();
+    if (!url) { cloud.err = 'not-configured'; return Promise.resolve(); }
+    return fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 't=' + Math.floor(Date.now() / 60000), { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' })
+      .then(function (r) { if (r.status === 404) throw new Error('no-data'); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) {
+        var prev = cloud.data ? cloud.data.monitors.reduce(function (o, m) { o[m.id] = m.status; return o; }, {}) : null;
+        cloud.data = d; cloud.err = ''; cloud.loaded = Date.now();
+        if (prev) d.monitors.forEach(function (m) {
+          if (prev[m.id] && prev[m.id] !== m.status && (m.status === 'down' || prev[m.id] === 'down'))
+            logEvent(m.status === 'down' ? 'critical' : 'ok', '24/7', m.name + (m.status === 'down' ? ' is DOWN — ' + (m.error || '') : ' recovered'), true);
+        });
+        if (route() === '' || route() === 'monitors') render();
+      })
+      .catch(function (e) { cloud.err = e.message; if (route() === 'monitors') render(); });
+  }
+  function cloudStale() { return cloud.data && Date.now() / 1000 - cloud.data.generated > 30 * 60; }
+
   // ---------- device security audit ----------
   function audit() {
     var out = [];
@@ -285,7 +314,9 @@
     var sc = lastAudit ? lastAudit.score : null;
     var col = sc == null ? 'var(--dim)' : sc >= 80 ? 'var(--ok)' : sc >= 60 ? 'var(--warn)' : 'var(--bad)';
     var C = 2 * Math.PI * 52, off = C * (1 - (sc || 0) / 100);
-    var threat = down || crit ? ['bad', 'ELEVATED'] : slow || warn ? ['warn', 'GUARDED'] : ['ok', 'NORMAL'];
+    var cm = cloud.data ? cloud.data.monitors : [];
+    var cDown = cm.filter(function (m) { return m.status === 'down'; }).length;
+    var threat = down || crit || cDown ? ['bad', 'ELEVATED'] : slow || warn ? ['warn', 'GUARDED'] : ['ok', 'NORMAL'];
     var ups = mons.map(uptime).filter(function (x) { return x != null; });
     var avgUp = ups.length ? (ups.reduce(function (a, b) { return a + b; }, 0) / ups.length).toFixed(1) + '%' : '—';
     return '<h1>Security overview</h1><p class="lead">Live status of your monitored services and this device. Everything runs locally in your browser.</p>' +
@@ -296,6 +327,8 @@
           '<div class="stat"><div class="k">Threat level</div><div class="v ' + threat[0] + '" style="font-size:22px">' + threat[1] + '</div><a href="#/audit" class="s">Open device audit →</a></div></div></div>' +
         '<div class="card stat"><div class="k">Monitors</div><div class="v">' + mons.length + '</div><div class="s">' +
           (mons.length ? '<span class="ok">' + mons.filter(function (m) { return m.status === 'up'; }).length + ' up</span> · <span class="warn">' + slow + ' slow</span> · <span class="bad">' + down + ' down</span>' : '<a href="#/monitors">Add your first monitor →</a>') + '</div></div>' +
+        '<div class="card stat"><div class="k">24/7 cloud</div><div class="v ' + (cDown ? 'bad' : cm.length ? 'ok' : '') + '">' + (cm.length ? (cm.length - cDown) + '/' + cm.length : '—') + '</div><div class="s">' +
+          (cloud.data ? (cDown ? '<span class="bad">' + cDown + ' down</span> · ' : 'all up · ') + 'run ' + ago(cloud.data.generated * 1000) + (cloudStale() ? ' <span class="warn">(stale)</span>' : '') : '<a href="#/monitors">Set up 24/7 monitoring →</a>') + '</div></div>' +
         '<div class="card stat"><div class="k">Average uptime</div><div class="v">' + avgUp + '</div><div class="s">Across recorded checks</div></div>' +
         '<div class="card stat"><div class="k">Alerts · 24h</div><div class="v ' + (crit ? 'bad' : warn ? 'warn' : 'ok') + '">' + (crit + warn) + '</div><div class="s">' + crit + ' critical · ' + warn + ' warning</div></div>' +
       '</div>' +
@@ -316,8 +349,9 @@
   }
 
   views.monitors = function () {
-    return '<h1>Uptime monitors</h1><p class="lead">Checks whether websites and services are reachable from this device, tracks response time and raises alerts when something goes down.</p>' +
-      '<div class="card"><h2>Add monitor</h2><form id="addMon" class="form-grid" autocomplete="off">' +
+    return '<h1>Uptime monitors</h1><p class="lead">Checks whether websites and services are reachable, tracks response time and raises alerts when something goes down.</p>' +
+      cloudCard() +
+      '<div class="card"><h2>Browser monitors <span class="dim" style="font-weight:400;font-size:13px">· run while this app is open</span></h2><h2 style="font-size:14px">Add monitor</h2><form id="addMon" class="form-grid" autocomplete="off">' +
         '<label class="f">Name<input type="text" name="name" placeholder="My website" maxlength="60" required></label>' +
         '<label class="f">URL<input type="url" name="url" placeholder="https://example.com" required></label>' +
         '<label class="f">Every<select name="interval"><option value="30">30 s</option><option value="60" selected>1 min</option><option value="300">5 min</option><option value="900">15 min</option></select></label>' +
@@ -334,7 +368,35 @@
             '<td><div class="row" style="flex-wrap:nowrap;gap:6px"><button class="btn sm ghost" data-act="check">Check</button><button class="btn sm ghost" data-act="pause">' + (m.paused ? 'Resume' : 'Pause') + '</button><button class="btn sm danger" data-act="del" aria-label="Delete ' + esc(m.name) + '">✕</button></div></td></tr>';
         }).join('') + '</tbody></table></div>' : '<p class="empty">Nothing monitored yet. Add a website above.</p>') + '</div>';
   };
+  function cloudCard() {
+    var head = '<div class="card"><div class="row"><h2 style="margin:0">24/7 cloud monitors</h2><span class="pill ' + (cloud.data ? (cloudStale() ? 'warn' : 'ok') : 'idle') + '">' +
+      (cloud.data ? (cloudStale() ? 'STALE' : 'ACTIVE') : 'NOT SET UP') + '</span><span class="spacer"></span>' + (cloud.data ? '<span class="dim" style="font-size:13px">last run ' + ago(cloud.data.generated * 1000) + '</span>' : '') +
+      '<button class="btn sm ghost" id="cloudRefresh">Refresh</button></div>';
+    if (!cloud.data) {
+      return head + '<p class="dim">' + (cloud.err === 'not-configured' ? 'Set the cloud status URL in Settings.' : cloud.err === 'no-data' || !cloud.err ? 'No results yet.' : 'Could not load results (' + esc(cloud.err) + ').') +
+        ' The 24/7 monitor runs on GitHub Actions every 5 minutes — even when your devices are off — and emails you when a site goes down. Edit <code>sentinel/monitors.json</code> in the repository to choose sites, and add the SMTP secrets described in <code>sentinel/README.md</code>.</p></div>';
+    }
+    var d = cloud.data;
+    var rows = d.monitors.map(function (m) {
+      var st = m.status === 'up' && m.slow ? 'slow' : m.status;
+      var hist = { history: (m.history || []).map(function (h) { return { t: h[0] * 1000, ok: !!h[1], ms: h[2] }; }) };
+      var cert = m.cert_days == null ? '—' : '<span class="' + (m.cert_days <= 14 ? 'bad' : m.cert_days <= 30 ? 'warn' : '') + '">' + m.cert_days + ' d</span>';
+      return '<tr><td>' + pillFor(st) + '</td><td><b>' + esc(m.name) + '</b>' + (m.error ? '<div class="' + (m.status === 'down' ? 'bad' : 'warn') + '" style="font-size:12px">' + esc(m.error) + '</div>' : '') +
+        (m.status === 'down' ? '<div class="dim" style="font-size:12px">down for ' + ago(m.since * 1000).replace(' ago', '') + '</div>' : '') + '</td>' +
+        '<td class="url mono" title="' + esc(m.url) + '">' + esc(m.url) + '</td><td class="mono">' + (m.code || '—') + '</td><td class="mono">' + (m.ms != null ? m.ms + ' ms' : '—') + '</td>' +
+        '<td class="mono">' + (m.uptime24 == null ? '—' : m.uptime24 + '%') + '</td><td class="mono">' + cert + '</td><td>' + spark(hist) + '</td></tr>';
+    }).join('');
+    var inc = (d.incidents || []).slice(0, 6).map(function (i) {
+      return '<li><span class="mono dim">' + esc(fmtTime(i.start * 1000)) + '</span><span class="sev ' + (i.end ? 'ok' : 'critical') + '">' + (i.end ? 'resolved' : 'ongoing') + '</span><span class="src dim">' + esc(i.name) + '</span><span class="msg">' +
+        esc(i.error || '') + (i.end ? ' · lasted ' + ago(Date.now() - (i.end - i.start) * 1000).replace(' ago', '') : '') + '</span></li>';
+    }).join('');
+    return head + (d.email === 'failed' ? '<p class="bad" style="font-size:13px"><b>Alert email failed to send on the last run.</b> Check the SMTP secrets and the workflow log on GitHub.</p>' : '') +
+      '<div class="tbl-wrap"><table><thead><tr><th>Status</th><th>Name</th><th>URL</th><th>HTTP</th><th>Response</th><th>Uptime 24h</th><th>SSL</th><th>Trend</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      (inc ? '<h2 style="margin-top:16px;font-size:14px">Incidents</h2><ul class="log">' + inc + '</ul>' : '') +
+      '<p class="note">Checked from GitHub’s servers every ~5 minutes, around the clock. Email alerts go out when a site fails 2 checks in a row, recovers, stays down (reminder every 6 h) or its SSL certificate is about to expire. Change sites in <code>sentinel/monitors.json</code>.</p></div>';
+  }
   function bindMonitors() {
+    var cr = $('#cloudRefresh'); if (cr) cr.onclick = function () { cr.disabled = true; loadCloud().then(function () { toast(cloud.data ? 'Cloud results updated' : 'No cloud results'); render(); }); };
     var f = $('#addMon');
     f.onsubmit = function (e) {
       e.preventDefault();
@@ -524,6 +586,7 @@
       '<p class="dim" style="font-size:13px">Browser permission: ' + perm + '</p>' +
       '<label class="f" style="max-width:260px">Mark a response as slow above (ms)<input type="number" id="slow" min="200" max="10000" step="100" value="' + S.settings.slowMs + '"></label>' +
       '<button class="btn sm ghost" id="testN">Send test alert</button></div>' +
+      '<div class="card"><h2>24/7 cloud monitor</h2><label class="f">Status file URL (leave empty to detect automatically)<input type="url" id="cloudUrl" placeholder="' + esc(cloudUrl() || 'https://raw.githubusercontent.com/OWNER/REPO/sentinel-data/status.json') + '" value="' + esc(S.settings.cloudUrl || '') + '"></label></div>' +
       '<div class="card"><h2>Appearance</h2><select id="theme" style="max-width:260px">' + [['auto', 'Follow system'], ['dark', 'Dark'], ['light', 'Light']].map(function (o) { return '<option value="' + o[0] + '"' + (S.settings.theme === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
       '<div class="card"><h2>Data</h2><p class="dim">All data stays in this browser. Back it up or move it to another device.</p><div class="row"><button class="btn ghost" id="bk">Export backup</button><button class="btn ghost" id="rs">Import backup</button><input type="file" id="rsIn" accept="application/json" hidden><button class="btn danger" id="wipe">Erase everything</button></div></div>';
   };
@@ -536,6 +599,7 @@
     };
     $('#slow').onchange = function () { S.settings.slowMs = Math.min(10000, Math.max(200, +this.value || 2000)); save(); };
     $('#testN').onclick = function () { logEvent('critical', 'Test', 'This is a test alert', true); toast('Test alert logged' + (S.settings.notify ? ' and notified' : '')); };
+    $('#cloudUrl').onchange = function () { S.settings.cloudUrl = this.value.trim(); save(); cloud.data = null; loadCloud(); };
     $('#theme').onchange = function () { S.settings.theme = this.value; applyTheme(); save(); };
     $('#bk').onclick = function () { download('sentinel-backup-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(S), 'application/json'); };
     $('#rs').onclick = function () { $('#rsIn').click(); };
@@ -575,7 +639,8 @@
   }
   function updateTop() {
     var p = $('#netPill');
-    var down = S.monitors.some(function (m) { return m.status === 'down' && !m.paused; });
+    var down = S.monitors.some(function (m) { return m.status === 'down' && !m.paused; }) ||
+      !!(cloud.data && cloud.data.monitors.some(function (m) { return m.status === 'down'; }));
     if (!navigator.onLine) { p.className = 'pill bad live'; p.textContent = 'OFFLINE'; }
     else if (down) { p.className = 'pill bad live'; p.textContent = 'ALERT'; }
     else { p.className = 'pill ok'; p.textContent = 'MONITORING'; }
@@ -596,6 +661,7 @@
   render(); updateTop(); tick();
   setInterval(function () { tick(); updateTop(); }, 1000);
   setInterval(function () { if (route() === '' || route() === 'monitors') render(); }, 15000);
+  loadCloud(); setInterval(loadCloud, 120000);
 
   var deferred = null;
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; $('#installBtn').hidden = false; });

@@ -1,0 +1,68 @@
+name: Sentinel 24/7 monitor
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'   # every 5 minutes (GitHub may delay scheduled runs by a few minutes)
+  workflow_dispatch:
+    inputs:
+      test_email:
+        description: 'Send a test email alert'
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ['sentinel/monitors.json', 'sentinel/cloud/**']
+
+permissions:
+  contents: write   # to publish status.json to the sentinel-data branch
+
+concurrency:
+  group: sentinel-monitor
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: sentinel
+
+      - name: Load previous state
+        run: |
+          if git fetch --depth=1 origin sentinel-data 2>/dev/null; then
+            git show FETCH_HEAD:status.json > prev.json || echo '{}' > prev.json
+          else
+            echo '{}' > prev.json
+          fi
+
+      - name: Check sites and send alerts
+        env:
+          SMTP_SERVER: ${{ secrets.SMTP_SERVER }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          ALERT_EMAIL_FROM: ${{ secrets.ALERT_EMAIL_FROM }}
+          DASHBOARD_URL: ${{ vars.SENTINEL_DASHBOARD_URL }}
+        run: >
+          python3 sentinel/cloud/check.py
+          --config sentinel/monitors.json --state prev.json --out data/status.json
+          ${{ github.event.inputs.test_email == 'true' && '--test-email' || '' }}
+
+      # Status lives on its own single-commit branch so main is not flooded with commits
+      # and GitHub Pages is not rebuilt every 5 minutes.
+      - name: Publish status
+        if: always() && hashFiles('data/status.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd data
+          git init -q -b sentinel-data
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add status.json
+          git commit -q -m "Sentinel status $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:sentinel-data
