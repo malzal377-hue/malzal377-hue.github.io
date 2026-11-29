@@ -78,3 +78,24 @@ add: [
   ]]
 ]
 });
+GT.more(2, 'mz', {add: [
+  ['Lagu Patriotik dan Nyanyian Koir', [
+    {d: 'table', cap: 'Lagu patriotik Malaysia', h: ['Lagu', 'Pencipta / keterangan'], r: [['Negaraku', 'lagu kebangsaan sejak 1957'], ['Jalur Gemilang', 'lagu bendera'], ['Tanggal 31', 'Tan Sri P. Ramlee (lirik Abdul Rahim)'], ['Keranamu Malaysia', 'lagu semangat'], ['Warisan', 'Sudirman — semangat bangsa']]},
+    {d: 'table', cap: 'Julat suara koir (SATB)', h: ['Suara', 'Jantina', 'Julat'], r: [['Soprano', 'perempuan', 'tinggi'], ['Alto', 'perempuan', 'rendah'], ['Tenor', 'lelaki', 'tinggi'], ['Bes', 'lelaki', 'rendah']]},
+    {d: 'bar', cap: 'Julat pic suara (rendah → tinggi)', unit: '', data: [['Bes', 1], ['Tenor', 2], ['Alto', 3], ['Soprano', 4]]},
+    {d: 'icons', cap: 'Teknik nyanyian', items: [['🫁', 'Pernafasan diafragma'], ['🧍', 'Postur tegak'], ['👄', 'Sebutan jelas'], ['🎚️', 'Kawalan dinamik']]},
+    'Ketika Negaraku dimainkan, semua berdiri tegak sebagai tanda hormat.',
+    '💡 Pernafasan diafragma membantu menyanyi frasa panjang tanpa tercungap.'
+  ], [
+    ['Lagu kebangsaan Malaysia ialah', ['Negaraku', 'Jalur Gemilang', 'Tanggal 31', 'Warisan'], ''],
+    ['Suara perempuan paling tinggi ialah', ['soprano', 'alto', 'tenor', 'bes'], ''],
+    ['Suara lelaki paling rendah ialah', ['bes', 'tenor', 'soprano', 'alto'], ''],
+    ['SATB bermaksud', ['Soprano, Alto, Tenor, Bes', 'Satu, Alat, Tiup, Bunyi', 'Skel, Akor, Tempo, Bar', 'Senyap, Aktif, Tinggi, Bawah'], ''],
+    ['Lagu "Warisan" dinyanyikan oleh', ['Sudirman', 'P. Ramlee', 'Siti Nurhaliza', 'Datuk Lat'], ''],
+    ['Sikap ketika lagu Negaraku dimainkan ialah', ['berdiri tegak', 'duduk', 'berjalan', 'bercakap'], ''],
+    ['Koir sekolah kerap tercungap pada frasa panjang. Latihan terbaik ialah', ['latihan pernafasan diafragma', 'menyanyi lebih kuat', 'mempercepat tempo', 'berhenti di tengah perkataan'], '', 1],
+    ['Lagu patriotik dinyanyikan dengan dinamik forte dan tempo sederhana untuk', ['membangkitkan semangat cinta akan negara', 'menidurkan pendengar', 'menimbulkan rasa sedih', 'tiada tujuan'], '', 1],
+    ['Seorang murid lelaki bersuara tinggi sesuai dimasukkan ke bahagian', ['tenor', 'bes', 'alto', 'soprano'], '', 1],
+    ['Persembahan koir kurang jelas liriknya. Pembaikan terbaik ialah', ['menekankan sebutan konsonan yang jelas', 'menyanyi lebih perlahan sahaja', 'menambah alat muzik', 'menutup mulut'], '', 1]
+  ]]
+]});

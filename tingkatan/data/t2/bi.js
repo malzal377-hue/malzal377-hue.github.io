@@ -117,3 +117,23 @@ add: [
   ]]
 ]
 });
+GT.more(2, 'bi', {add: [
+  ['Comparatives and Superlatives', [
+    {d: 'table', cap: 'Forming comparatives and superlatives', h: ['Adjective', 'Comparative', 'Superlative'], r: [['tall (1 syllable)', 'taller', 'the tallest'], ['big (CVC)', 'bigger', 'the biggest'], ['happy (-y)', 'happier', 'the happiest'], ['beautiful (long)', 'more beautiful', 'the most beautiful'], ['good (irregular)', 'better', 'the best'], ['bad (irregular)', 'worse', 'the worst'], ['far', 'farther / further', 'the farthest']]},
+    {d: 'bar', cap: 'Height of famous towers (m)', unit: 'm', data: [['Menara KL', 421], ['Petronas Twin Towers', 452], ['Merdeka 118', 679]]},
+    'Example: Merdeka 118 is **taller than** the Petronas Twin Towers. It is **the tallest** building in Malaysia.',
+    {d: 'box', t: 'Other structures', b: ['as + adjective + as: Ali is as tall as Ben.', 'not as ... as: The bus is not as fast as the train.', 'less + adjective: This book is less expensive.']},
+    '💡 Use "than" after comparatives; use "the" before superlatives.'
+  ], [
+    ['The comparative of "big" is', ['bigger', 'more big', 'biggest', 'bigest'], ''],
+    ['The superlative of "good" is', ['the best', 'the goodest', 'better', 'the most good'], ''],
+    ['"Beautiful" becomes', ['more beautiful', 'beautifuller', 'beautifulest', 'most beautifuller'], ''],
+    ['The comparative of "happy" is', ['happier', 'more happy', 'happyer', 'happiest'], ''],
+    ['The superlative of "bad" is', ['the worst', 'the baddest', 'worse', 'the most bad'], ''],
+    ['"Ali is as ___ as his brother."', ['tall', 'taller', 'tallest', 'more tall'], ''],
+    ['Based on the chart, which sentence is correct?', ['Merdeka 118 is the tallest of the three buildings.', 'Menara KL is taller than Merdeka 118.', 'The Petronas Twin Towers are the shortest.', 'All three are the same height.'], '', 1],
+    ['How much taller is Merdeka 118 than Menara KL?', ['258 m', '227 m', '31 m', '679 m'], '679 − 421.', 1],
+    ['Choose the correct sentence.', ['This is the most interesting book I have ever read.', 'This is the interestingest book.', 'This is more interesting book.', 'This is most interesting than that.'], '', 1],
+    ['"The train is faster than the bus" means the same as', ['The bus is not as fast as the train.', 'The bus is as fast as the train.', 'The bus is the fastest.', 'The train is slower than the bus.'], '', 1]
+  ]]
+]});

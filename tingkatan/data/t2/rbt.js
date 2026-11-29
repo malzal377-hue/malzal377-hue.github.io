@@ -97,3 +97,24 @@ add: [
   ]]
 ]
 });
+GT.more(2, 'rbt', {add: [
+  ['Reka Bentuk Struktur dan Seni Bina', [
+    'Struktur mesti kukuh, stabil dan mampu menanggung beban.',
+    {d: 'table', cap: 'Daya pada struktur', h: ['Daya', 'Maksud', 'Contoh'], r: [['Mampatan', 'menekan/memendekkan', 'tiang bangunan'], ['Tegangan', 'menarik/memanjangkan', 'kabel jambatan gantung'], ['Lenturan', 'membengkok', 'rasuk lantai'], ['Kilasan', 'memulas', 'pemutar skru'], ['Ricihan', 'menggelongsor/memotong', 'gunting']]},
+    {d: 'icons', cap: 'Jenis jambatan', items: [['🌉', 'Gantung', 'Pulau Pinang Kedua'], ['🔺', 'Kekuda (truss)', 'kereta api'], ['🌈', 'Gerbang', 'kukuh dengan mampatan'], ['➖', 'Rasuk', 'ringkas, pendek']]},
+    {d: 'box', t: 'Mengapa segi tiga kukuh?', b: ['Bentuk segi tiga tidak berubah apabila ditekan', 'Segi empat mudah herot → tambah pepenjuru (bracing)', 'Digunakan dalam bumbung dan kekuda jambatan']},
+    {d: 'flow', cap: 'Projek jambatan straw', items: ['Kaji jenis jambatan', 'Lakar', 'Bina dengan straw & pita', 'Uji beban (duit syiling)', 'Nisbah beban:berat']},
+    '💡 Kecekapan struktur = beban ditanggung ÷ berat struktur.'
+  ], [
+    ['Daya yang menekan tiang bangunan ialah', ['mampatan', 'tegangan', 'kilasan', 'ricihan'], ''],
+    ['Kabel jambatan gantung mengalami daya', ['tegangan', 'mampatan', 'kilasan', 'lenturan'], ''],
+    ['Bentuk paling kukuh untuk kekuda ialah', ['segi tiga', 'segi empat', 'bulatan', 'pentagon'], ''],
+    ['Gunting memotong kertas menggunakan daya', ['ricihan', 'tegangan', 'mampatan', 'kilasan'], ''],
+    ['Rasuk lantai yang membengkok mengalami', ['lenturan', 'kilasan', 'ricihan', 'tegangan sahaja'], ''],
+    ['Jambatan Pulau Pinang Kedua (Sultan Abdul Halim) sebahagiannya jenis', ['kabel', 'gerbang batu', 'kayu', 'apung'], ''],
+    ['Rak buku segi empat bergoyang ke kiri dan kanan. Penyelesaian terbaik ialah', ['menambah pepenjuru membentuk segi tiga', 'mengecat semula', 'membuang rak', 'menambah buku'], '', 1],
+    ['Jambatan A (20 g) menanggung 2 kg; Jambatan B (40 g) menanggung 3 kg. Yang lebih cekap ialah', ['A (nisbah 100 : 1)', 'B (nisbah 75 : 1)', 'sama', 'tidak dapat ditentukan'], '', 1],
+    ['Gerbang sesuai untuk jambatan batu kerana', ['batu kuat menahan mampatan', 'batu kuat menahan tegangan', 'batu ringan', 'batu lentur'], '', 1],
+    ['Kesan sekiranya struktur tidak diuji sebelum digunakan ialah', ['risiko runtuh dan kecederaan', 'kos menjadi murah', 'lebih cantik', 'tiada kesan'], '', 1]
+  ]]
+]});

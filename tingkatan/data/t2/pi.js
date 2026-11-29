@@ -102,3 +102,23 @@ add: [
   ]]
 ]
 });
+GT.more(2, 'pi', {add: [
+  ['Akidah: Beriman kepada Rasul', [
+    'Rasul ialah lelaki yang dipilih Allah untuk menerima wahyu dan wajib menyampaikannya. Wajib mengetahui **25 orang rasul** yang disebut dalam al-Quran.',
+    {d: 'table', cap: 'Sifat wajib rasul', h: ['Sifat wajib', 'Maksud', 'Sifat mustahil'], r: [['Siddiq', 'benar', 'kizib (dusta)'], ['Amanah', 'dipercayai', 'khianat'], ['Tabligh', 'menyampaikan', 'kitman (menyembunyikan)'], ['Fatanah', 'bijaksana', 'baladah (bodoh)']]},
+    {d: 'icons', cap: 'Rasul Ulul Azmi', items: [['⛵', 'Nabi Nuh'], ['🔥', 'Nabi Ibrahim'], ['🌊', 'Nabi Musa'], ['✨', 'Nabi Isa'], ['🌙', 'Nabi Muhammad SAW']]},
+    {d: 'table', cap: 'Mukjizat (contoh)', h: ['Rasul', 'Mukjizat'], r: [['Nabi Ibrahim', 'tidak terbakar dalam api'], ['Nabi Musa', 'tongkat membelah laut'], ['Nabi Isa', 'menyembuhkan orang buta'], ['Nabi Muhammad SAW', 'al-Quran, Israk & Mikraj']]},
+    '💡 Nabi Muhammad SAW ialah khatamun nabiyyin — penutup segala nabi.'
+  ], [
+    ['Bilangan rasul yang wajib diketahui ialah', ['25', '5', '10', '313'], ''],
+    ['Sifat wajib rasul yang bermaksud benar ialah', ['siddiq', 'amanah', 'tabligh', 'fatanah'], ''],
+    ['Sifat mustahil bagi tabligh ialah', ['kitman', 'kizib', 'khianat', 'baladah'], ''],
+    ['Mukjizat Nabi Musa ialah', ['tongkat membelah laut', 'tidak terbakar dalam api', 'al-Quran', 'menghidupkan orang mati'], ''],
+    ['Mukjizat terbesar Nabi Muhammad SAW ialah', ['al-Quran', 'tongkat', 'kapal', 'unta'], ''],
+    ['Rasul Ulul Azmi berjumlah', ['5', '25', '4', '10'], ''],
+    ['Mengapa rasul mesti bersifat amanah?', ['supaya wahyu disampaikan tanpa diubah', 'supaya kaya', 'supaya terkenal', 'supaya berkuasa'], '', 1],
+    ['Pelajar yang menyampaikan ilmu kepada rakan meneladani sifat rasul', ['tabligh', 'kizib', 'kitman', 'baladah'], '', 1],
+    ['Kesan beriman kepada rasul dalam kehidupan ialah', ['menjadikan rasul sebagai contoh akhlak', 'meninggalkan sunnah', 'mengutamakan dunia', 'tiada kesan'], '', 1],
+    ['Gelaran khatamun nabiyyin menunjukkan', ['tiada nabi selepas Nabi Muhammad SAW', 'nabi pertama', 'nabi paling muda', 'nabi bagi satu kaum sahaja'], '', 1]
+  ]]
+]});

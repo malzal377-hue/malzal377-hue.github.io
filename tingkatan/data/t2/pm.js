@@ -92,3 +92,23 @@ add: [
   ]]
 ]
 });
+GT.more(2, 'pm', {add: [
+  ['Kasih Sayang dan Tanggungjawab dalam Keluarga', [
+    {d: 'table', cap: 'Peranan ahli keluarga', h: ['Ahli', 'Tanggungjawab'], r: [['Ibu bapa', 'menyara, mendidik, melindungi'], ['Anak', 'taat, membantu kerja rumah, belajar'], ['Adik-beradik', 'saling membantu, berkongsi'], ['Datuk & nenek', 'menasihati, mewariskan nilai']]},
+    {d: 'icons', cap: 'Amalan keluarga bahagia', items: [['🍽️', 'Makan bersama'], ['💬', 'Komunikasi terbuka'], ['🧹', 'Berkongsi tugas'], ['🎉', 'Meraikan kejayaan'], ['🙏', 'Beribadat bersama']]},
+    {d: 'pie', cap: 'Contoh pembahagian tugas rumah', data: [['Ibu', 35], ['Bapa', 30], ['Anak sulung', 20], ['Anak bongsu', 15]]},
+    {d: 'flow', cap: 'Menyelesaikan konflik keluarga', items: ['Bertenang', 'Dengar semua pihak', 'Cari punca', 'Bincang penyelesaian', 'Maaf-memaafkan']},
+    '💡 Keluarga ialah institusi asas pembentukan sahsiah.'
+  ], [
+    ['Tanggungjawab anak dalam keluarga ialah', ['membantu kerja rumah', 'menyara keluarga sepenuhnya', 'tidak mengendahkan ibu bapa', 'bermain sepanjang masa'], ''],
+    ['Amalan yang mengeratkan hubungan keluarga ialah', ['makan bersama', 'makan berasingan setiap hari', 'tidak bercakap', 'bermain telefon ketika makan'], ''],
+    ['Langkah pertama menyelesaikan konflik ialah', ['bertenang', 'menjerit', 'keluar rumah', 'menyalahkan orang lain'], ''],
+    ['Datuk dan nenek berperanan', ['menasihati dan mewariskan nilai', 'membuat semua kerja rumah', 'tidak berperanan', 'menghukum cucu'], ''],
+    ['Institusi asas pembentukan sahsiah ialah', ['keluarga', 'pasar', 'stadium', 'pawagam'], ''],
+    ['Berdasarkan carta pai, ahli yang paling banyak melakukan tugas ialah', ['ibu', 'bapa', 'anak sulung', 'anak bongsu'], ''],
+    ['Abang dan adik bergaduh kerana berebut televisyen. Penyelesaian terbaik ialah', ['membuat jadual giliran menonton', 'merampas alat kawalan', 'mengadu sambil marah', 'merosakkan televisyen'], '', 1],
+    ['Ibu bekerja syif malam dan keletihan. Tindakan anak yang bertanggungjawab ialah', ['menyediakan sarapan dan mengemas rumah', 'meminta ibu memasak juga', 'bermain di luar sehingga lewat', 'tidak peduli'], '', 1],
+    ['Kesan komunikasi terbuka dalam keluarga ialah', ['anak berani berkongsi masalah dan mendapat bimbingan', 'konflik meningkat', 'anak lebih berahsia', 'keluarga renggang'], '', 1],
+    ['Pembahagian tugas rumah yang adil mengajar anak nilai', ['tanggungjawab dan kerjasama', 'malas', 'pentingkan diri', 'boros'], '', 1]
+  ]]
+]});

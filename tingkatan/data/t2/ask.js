@@ -84,3 +84,24 @@ add: [
   ]]
 ]
 });
+GT.more(2, 'ask', {add: [
+  ['Ralat dan Penyahpepijatan Atur Cara', [
+    '**Pepijat (bug)** ialah ralat dalam atur cara. **Penyahpepijatan (debugging)** ialah proses mencari dan membetulkannya.',
+    {d: 'table', cap: 'Jenis ralat', h: ['Ralat', 'Maksud', 'Contoh Python'], r: [['Sintaks', 'melanggar peraturan bahasa', 'print("Hai"  ← tiada kurungan tutup'], ['Masa larian', 'berlaku ketika dijalankan', '10 / 0 → ZeroDivisionError'], ['Logik', 'atur cara berjalan tetapi hasil salah', 'purata = a + b / 2']]},
+    {d: 'box', t: 'Contoh ralat logik', b: ['purata = a + b / 2   ✗ (b/2 dahulu)', 'purata = (a + b) / 2   ✓', 'a = 4, b = 6 → salah: 7.0, betul: 5.0']},
+    {d: 'flow', cap: 'Langkah penyahpepijatan', items: ['Kenal pasti simptom', 'Baca mesej ralat', 'Surih kod (print nilai)', 'Betulkan', 'Uji semula']},
+    {d: 'table', cap: 'Jadual surih: for i in range(3): jumlah += i', h: ['i', 'jumlah'], r: [['—', '0'], ['0', '0'], ['1', '1'], ['2', '3']]},
+    '💡 Ralat sintaks dikesan sebelum atur cara berjalan; ralat logik paling sukar dikesan.'
+  ], [
+    ['Ralat yang menyebabkan hasil salah walaupun atur cara berjalan ialah', ['ralat logik', 'ralat sintaks', 'ralat perkakasan', 'tiada ralat'], ''],
+    ['print("Hai" tanpa kurungan tutup ialah ralat', ['sintaks', 'logik', 'masa larian', 'input'], ''],
+    ['Membahagi dengan sifar menyebabkan ralat', ['masa larian', 'sintaks', 'logik', 'format'], ''],
+    ['Proses membetulkan ralat dipanggil', ['penyahpepijatan', 'pengekodan', 'penyulitan', 'pemampatan'], ''],
+    ['Ralat yang paling sukar dikesan ialah', ['ralat logik', 'ralat sintaks', 'ralat ejaan', 'ralat warna'], ''],
+    ['Jadual surih digunakan untuk', ['menjejak nilai pemboleh ubah langkah demi langkah', 'melukis grafik', 'menyimpan fail', 'memasang perisian'], ''],
+    ['Bagi a = 4, b = 6, kod purata = a + b / 2 menghasilkan', ['7.0', '5.0', '10.0', '3.0'], '4 + 3.', 1],
+    ['Atur cara: if markah > 50: print("Lulus"). Murid dengan markah 50 tidak lulus walaupun lulus ialah ≥ 50. Pembetulan ialah', ['tukar > kepada >=', 'tukar 50 kepada 60', 'buang if', 'tukar print kepada input'], '', 1],
+    ['Nilai jumlah selepas: jumlah = 0; for i in range(1, 4): jumlah += i * 2', ['12', '6', '8', '14'], '2 + 4 + 6.', 1],
+    ['Strategi terbaik mencari ralat logik dalam gelung ialah', ['mencetak nilai pemboleh ubah dalam setiap ulangan', 'memadam semua kod', 'menukar komputer', 'menambah warna'], '', 1]
+  ]]
+]});

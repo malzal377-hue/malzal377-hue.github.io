@@ -118,3 +118,24 @@ add: [
   ]]
 ]
 });
+GT.more(2, 'gg', {add: [
+  ['Pantai dan Pinggir Laut', [
+    'Malaysia mempunyai garis pantai sepanjang lebih kurang **4 800 km**.',
+    {d: 'table', cap: 'Bentuk muka bumi pantai', h: ['Proses', 'Bentuk', 'Contoh'], r: [['Hakisan ombak', 'tanjung, teluk, gua laut, gerbang laut, tunggul', 'Pulau Langkawi'], ['Pemendapan ombak', 'pantai berpasir, anak tanjung, tombolo', 'Pantai Cenang'], ['Pemendapan lumpur', 'paya bakau', 'Kuala Selangor']]},
+    {d: 'flow', cap: 'Pembentukan tunggul laut', items: ['Rekahan di tanjung', 'Gua laut', 'Gerbang laut', 'Bumbung runtuh', 'Tunggul laut']},
+    {d: 'icons', cap: 'Kegiatan ekonomi pantai', items: [['🎣', 'Perikanan'], ['🏖️', 'Pelancongan'], ['⚓', 'Pelabuhan'], ['🦐', 'Akuakultur'], ['🧂', 'Pembuatan garam']]},
+    {d: 'table', cap: 'Pengurusan hakisan pantai', h: ['Kaedah', 'Cara'], r: [['Tembok laut', 'konkrit menahan ombak'], ['Pemecah ombak', 'batu di laut'], ['Penanaman bakau', 'akar menstabilkan lumpur'], ['Penambakan pasir', 'tambah pasir semula']]},
+    '💡 Gerbang laut terkenal: Pulau Payar dan Batu Feringgi menunjukkan hasil hakisan ombak.'
+  ], [
+    ['Panjang garis pantai Malaysia lebih kurang', ['4 800 km', '480 km', '48 000 km', '48 km'], ''],
+    ['Bentuk muka bumi hasil pemendapan ombak ialah', ['pantai berpasir', 'gua laut', 'tunggul laut', 'gerbang laut'], ''],
+    ['Urutan pembentukan tunggul laut ialah', ['gua → gerbang → tunggul', 'tunggul → gerbang → gua', 'gerbang → gua → tunggul', 'tunggul → gua → gerbang'], ''],
+    ['Paya bakau terbentuk di kawasan pantai', ['berlumpur dan terlindung', 'berbatu dan curam', 'berpasir putih', 'bersalji'], ''],
+    ['Kaedah semula jadi mengawal hakisan pantai ialah', ['penanaman bakau', 'tembok konkrit', 'pemecah ombak batu', 'pengorekan pasir'], ''],
+    ['Kegiatan ekonomi utama di kampung nelayan ialah', ['perikanan', 'perlombongan', 'pembalakan', 'penternakan lembu'], ''],
+    ['Pantai yang menghadap Laut China Selatan mengalami hakisan kuat ketika', ['Monsun Timur Laut', 'Monsun Barat Daya', 'musim kering', 'peralihan monsun'], '', 1],
+    ['Kesan pembangunan hotel terlalu hampir dengan pantai ialah', ['hakisan pantai bertambah dan habitat musnah', 'pantai bertambah luas', 'tiada kesan', 'ikan bertambah'], '', 1],
+    ['Tembok laut kurang mesra alam berbanding bakau kerana', ['ia memusnahkan habitat dan memantulkan tenaga ombak ke tempat lain', 'ia lebih murah', 'ia menanam pokok', 'ia menambah ikan'], '', 1],
+    ['Pelabuhan Klang sesuai dibina di kawasannya kerana', ['terlindung dan berhampiran Selat Melaka yang sibuk', 'berada di gunung', 'jauh dari laut', 'banyak ombak besar'], '', 1]
+  ]]
+]});

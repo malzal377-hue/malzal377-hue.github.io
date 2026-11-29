@@ -98,3 +98,23 @@ add: [
   ]]
 ]
 });
+GT.more(2, 'pjk', {add: [
+  ['Kemahiran Badminton dan Peraturan Asas', [
+    {d: 'table', cap: 'Ukuran gelanggang badminton', h: ['Ukuran', 'Nilai'], r: [['Panjang', '13.40 m'], ['Lebar (beregu)', '6.10 m'], ['Lebar (perseorangan)', '5.18 m'], ['Tinggi jaring (tengah)', '1.524 m']]},
+    {d: 'icons', cap: 'Pukulan asas', items: [['⬆️', 'Servis tinggi'], ['⤵️', 'Servis rendah'], ['💥', 'Smesy'], ['🪶', 'Dropshot'], ['↗️', 'Lob (clear)'], ['🕸️', 'Pukulan jaring']]},
+    {d: 'box', t: 'Sistem mata (rally point)', b: ['Permainan 21 mata, terbaik 3 set', 'Jika 20–20, menang dengan beza 2 mata', 'Had maksimum 30 mata', 'Servis dari kanan apabila mata genap']},
+    {d: 'table', cap: 'Kesalahan (fault)', h: ['Kesalahan', 'Contoh'], r: [['Servis', 'bulu tangkis dipukul melebihi 1.15 m'], ['Menyentuh jaring', 'raket/badan sentuh jaring'], ['Bulu tangkis di luar', 'jatuh di luar garisan'], ['Pukul dua kali', 'pemain sama memukul dua kali']]},
+    '💡 Smesy paling berkesan apabila bulu tangkis tinggi dan dekat jaring.'
+  ], [
+    ['Jumlah mata untuk memenangi satu set badminton ialah', ['21', '15', '11', '25'], ''],
+    ['Had maksimum mata dalam satu set ialah', ['30', '21', '25', '40'], ''],
+    ['Pukulan menurun yang laju dan kuat ialah', ['smesy', 'lob', 'dropshot', 'servis rendah'], ''],
+    ['Panjang gelanggang badminton ialah', ['13.40 m', '10 m', '20 m', '6.10 m'], ''],
+    ['Pemain menyentuh jaring ketika permainan dianggap', ['kesalahan', 'mata bonus', 'sah', 'servis semula'], ''],
+    ['Servis dibuat dari petak kanan apabila mata pemain servis', ['genap', 'ganjil', 'sifar sahaja', '21'], ''],
+    ['Skor 20–20 dalam set penentuan. Pemain A perlu', ['mendapat beza 2 mata atau mencapai 30 dahulu', 'mendapat 1 mata sahaja', 'tamat seri', 'servis semula'], '', 1],
+    ['Lawan berdiri di belakang gelanggang. Pukulan paling berkesan ialah', ['dropshot ke depan jaring', 'lob tinggi ke belakang', 'servis tinggi', 'pukulan ke tengah badan dari jauh'], '', 1],
+    ['Dalam beregu, pemain yang kuat smesy sebaiknya berada di', ['belakang gelanggang', 'luar gelanggang', 'tepi jaring sahaja', 'kerusi'], '', 1],
+    ['Latihan kecergasan paling penting untuk badminton ialah', ['ketangkasan dan kepantasan', 'kelenturan sahaja', 'berat badan', 'renang'], '', 1]
+  ]]
+]});

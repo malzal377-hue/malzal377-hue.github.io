@@ -79,3 +79,23 @@ add: [
   ]]
 ]
 });
+GT.more(2, 'ba', {add: [
+  ['الْمَسْجِدُ وَالْعِبَادَةُ (Masjid dan Ibadah)', [
+    {d: 'icons', cap: 'Bahagian masjid', items: [['🕌', 'الْمِحْرَابُ', 'mihrab'], ['🪜', 'الْمِنْبَرُ', 'mimbar'], ['🗼', 'الْمِئْذَنَةُ', 'menara'], ['🚿', 'مَكَانُ الْوُضُوءِ', 'tempat wuduk'], ['🧎', 'الْمُصَلَّى', 'ruang solat']]},
+    {d: 'table', cap: 'Kata kerja ibadah', h: ['Madhi', 'Mudhari\'', 'Maksud'], r: [['صَلَّى', 'يُصَلِّي', 'solat'], ['تَوَضَّأَ', 'يَتَوَضَّأُ', 'berwuduk'], ['صَامَ', 'يَصُومُ', 'berpuasa'], ['قَرَأَ', 'يَقْرَأُ', 'membaca']]},
+    {d: 'table', cap: 'Waktu solat', h: ['Arab', 'Maksud'], r: [['الْفَجْرُ', 'Subuh'], ['الظُّهْرُ', 'Zohor'], ['الْعَصْرُ', 'Asar'], ['الْمَغْرِبُ', 'Maghrib'], ['الْعِشَاءُ', 'Isyak']]},
+    'Contoh: أَذْهَبُ إِلَى الْمَسْجِدِ لِصَلَاةِ الْجُمُعَةِ (Saya pergi ke masjid untuk solat Jumaat).',
+    '💡 الْإِمَامُ = imam, الْمُؤَذِّنُ = bilal (orang yang azan).'
+  ], [
+    ['الْمِنْبَرُ bermaksud', ['mimbar', 'menara', 'mihrab', 'tempat wuduk'], ''],
+    ['يَتَوَضَّأُ bermaksud', ['berwuduk', 'berpuasa', 'membaca', 'solat'], ''],
+    ['Waktu Asar dalam bahasa Arab ialah', ['الْعَصْرُ', 'الظُّهْرُ', 'الْفَجْرُ', 'الْعِشَاءُ'], ''],
+    ['الْمُؤَذِّنُ ialah', ['orang yang melaungkan azan', 'imam', 'penceramah', 'penjaga kasut'], ''],
+    ['Fi\'il mudhari\' bagi صَامَ ialah', ['يَصُومُ', 'يُصَلِّي', 'يَقْرَأُ', 'يَتَوَضَّأُ'], ''],
+    ['الْمِئْذَنَةُ bermaksud', ['menara', 'mimbar', 'mihrab', 'kolam'], ''],
+    ['"Saya berwuduk sebelum solat" ialah', ['أَتَوَضَّأُ قَبْلَ الصَّلَاةِ', 'أُصَلِّي قَبْلَ الْوُضُوءِ', 'أَصُومُ قَبْلَ الصَّلَاةِ', 'أَقْرَأُ بَعْدَ الصَّلَاةِ'], '', 1],
+    ['Solat yang ditunaikan selepas الْمَغْرِبُ ialah', ['الْعِشَاءُ', 'الْفَجْرُ', 'الْعَصْرُ', 'الظُّهْرُ'], '', 1],
+    ['Imam berdiri di hadapan di bahagian', ['الْمِحْرَابُ', 'الْمِئْذَنَةُ', 'مَكَانُ الْوُضُوءِ', 'الْبَابُ'], '', 1],
+    ['"Ahmad membaca al-Quran di masjid" ialah', ['يَقْرَأُ أَحْمَدُ الْقُرْآنَ فِي الْمَسْجِدِ', 'تَقْرَأُ أَحْمَدُ الْقُرْآنَ', 'يَصُومُ أَحْمَدُ فِي الْمَسْجِدِ', 'قَرَأَتْ أَحْمَدُ'], '', 1]
+  ]]
+]});

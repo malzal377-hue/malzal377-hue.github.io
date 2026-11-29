@@ -205,3 +205,24 @@ add: [
   ]]
 ]
 });
+GT.more(2, 'mt', {add: [
+  ['Persamaan Linear Serentak', [
+    'Dua persamaan linear dengan dua pemboleh ubah diselesaikan serentak untuk mencari nilai x dan y yang memuaskan kedua-duanya.',
+    {d: 'box', t: 'Kaedah penggantian', b: ['x + y = 10 ...(1)', 'x − y = 4 ...(2)', 'Dari (1): x = 10 − y', 'Ganti: 10 − y − y = 4 → y = 3, x = 7']},
+    {d: 'box', t: 'Kaedah penghapusan', b: ['2x + 3y = 12 ...(1)', '2x − y = 4 ...(2)', '(1) − (2): 4y = 8 → y = 2', 'x = 3']},
+    {d: 'plot', cap: 'Kaedah graf: titik persilangan ialah penyelesaian', f: ['10-x', 'x-4'], x: [0, 10], y: [-4, 10], n: ['x + y = 10', 'x − y = 4'], pts: [[7, 3, '(7, 3)']]},
+    {d: 'table', cap: 'Jenis penyelesaian', h: ['Garis', 'Penyelesaian'], r: [['Bersilang', 'satu penyelesaian'], ['Selari', 'tiada penyelesaian'], ['Bertindih', 'penyelesaian tak terhingga']]},
+    '💡 Semak jawapan dengan menggantikan x dan y ke dalam kedua-dua persamaan.'
+  ], [
+    ['Selesaikan x + y = 8 dan x − y = 2. Nilai x ialah', ['5', '3', '6', '4'], ''],
+    ['Bagi x + y = 8 dan x − y = 2, nilai y ialah', ['3', '5', '2', '6'], ''],
+    ['Dua garis selari mempunyai', ['tiada penyelesaian', 'satu penyelesaian', 'dua penyelesaian', 'tak terhingga'], ''],
+    ['Penyelesaian secara graf ditentukan oleh', ['titik persilangan dua garis', 'pintasan-y sahaja', 'kecerunan sahaja', 'asalan'], ''],
+    ['Selesaikan 2x + y = 7 dan x + y = 4. Nilai x ialah', ['3', '1', '4', '2'], 'Tolak: x = 3.'],
+    ['Jika 3x = 12 dan x + y = 9, nilai y ialah', ['5', '4', '3', '9'], ''],
+    ['Harga 2 pen dan 3 pensel ialah RM12; 2 pen dan 1 pensel RM8. Harga sebatang pensel ialah', ['RM2', 'RM3', 'RM1', 'RM4'], '2 pensel = RM4.', 1],
+    ['Jumlah umur Ali dan ayahnya 60 tahun. Ayah 30 tahun lebih tua. Umur Ali ialah', ['15 tahun', '30 tahun', '20 tahun', '45 tahun'], 'a + (a + 30) = 60.', 1],
+    ['Tiket dewasa RM10, kanak-kanak RM6. 20 tiket berjumlah RM160. Bilangan tiket dewasa ialah', ['10', '8', '12', '6'], '10d + 6(20 − d) = 160.', 1],
+    ['Persamaan y = 2x + 1 dan y = 2x − 3 tidak mempunyai penyelesaian kerana', ['kecerunan sama, garis selari', 'garis bersilang', 'garis bertindih', 'pintasan-y sama'], '', 1]
+  ]]
+]});

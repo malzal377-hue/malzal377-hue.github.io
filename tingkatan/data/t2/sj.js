@@ -106,3 +106,24 @@ add: [
   ]]
 ]
 });
+GT.more(2, 'sj', {add: [
+  ['Struktur Sosial dan Budaya Masyarakat Alam Melayu', [
+    {d: 'flow', v: 1, cap: 'Susun lapis masyarakat Melayu tradisional', items: [['Golongan pemerintah', 'Sultan, kerabat diraja, pembesar'], ['Golongan diperintah', 'rakyat biasa, golongan agama, pedagang'], ['Hamba', 'hamba berhutang, hamba abdi']]},
+    {d: 'table', cap: 'Konsep penting', h: ['Konsep', 'Maksud'], r: [['Daulat', 'kuasa luar biasa raja'], ['Derhaka', 'menentang raja — dikenakan tulah'], ['Waad', 'perjanjian antara Sang Sapurba dan Demang Lebar Daun'], ['Kerah', 'rakyat bekerja untuk raja tanpa upah']]},
+    {d: 'icons', cap: 'Warisan budaya', items: [['📜', 'Kesusasteraan', 'hikayat, syair'], ['🎭', 'Seni persembahan', 'mak yong, wayang kulit'], ['🥋', 'Seni mempertahankan diri', 'silat'], ['🏠', 'Seni bina', 'rumah Melayu tradisional']]},
+    'Bahasa Melayu menjadi **lingua franca** — bahasa perhubungan pedagang di rantau ini.',
+    'Islam mempengaruhi undang-undang (Hukum Kanun Melaka), pendidikan (pondok) dan budaya.',
+    '💡 Mak yong diiktiraf UNESCO sebagai Warisan Budaya Tidak Ketara Manusia (2005).'
+  ], [
+    ['Golongan tertinggi dalam masyarakat Melayu tradisional ialah', ['golongan pemerintah', 'hamba', 'pedagang', 'rakyat biasa'], ''],
+    ['Daulat bermaksud', ['kuasa luar biasa raja', 'cukai pelabuhan', 'perjanjian dagang', 'hukuman'], ''],
+    ['Waad dimeterai antara Sang Sapurba dan', ['Demang Lebar Daun', 'Hang Tuah', 'Parameswara', 'Tun Perak'], ''],
+    ['Bahasa perhubungan pedagang di Alam Melayu ialah', ['bahasa Melayu', 'bahasa Portugis', 'bahasa Inggeris', 'bahasa Tamil'], ''],
+    ['Seni persembahan yang diiktiraf UNESCO ialah', ['mak yong', 'kuda kepang', 'boria', 'dikir barat'], ''],
+    ['Sistem kerah bermaksud', ['rakyat bekerja untuk raja tanpa upah', 'membayar cukai', 'berdagang', 'berperang dengan bayaran'], ''],
+    ['Konsep waad menunjukkan hubungan raja dan rakyat berasaskan', ['persetujuan saling menghormati dan taat setia', 'paksaan semata-mata', 'perniagaan', 'perkahwinan'], '', 1],
+    ['Penggunaan bahasa Melayu sebagai lingua franca membawa kesan', ['memudahkan perdagangan dan penyebaran Islam', 'menyekat perdagangan', 'menghapuskan budaya tempatan', 'tiada kesan'], '', 1],
+    ['Nilai daripada konsep daulat dan derhaka yang relevan hari ini ialah', ['kesetiaan kepada Raja dan negara', 'menentang pemimpin', 'mementingkan diri', 'kebebasan mutlak'], '', 1],
+    ['Langkah terbaik memelihara warisan seperti silat dan mak yong ialah', ['mempelajari dan mempersembahkannya dalam aktiviti sekolah', 'mengabaikannya', 'melarang persembahan', 'menggantikannya dengan budaya asing'], '', 1]
+  ]]
+]});

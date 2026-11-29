@@ -96,3 +96,24 @@ add: [
   ]]
 ]
 });
+GT.more(2, 'psv', {add: [
+  ['Lukisan Perspektif', [
+    '**Perspektif** ialah teknik melukis objek 3D di atas permukaan 2D supaya kelihatan jauh dan dekat.',
+    {d: 'table', cap: 'Jenis perspektif', h: ['Jenis', 'Titik lenyap', 'Contoh'], r: [['Satu titik', '1', 'jalan raya lurus, koridor'], ['Dua titik', '2', 'sudut bangunan'], ['Tiga titik', '3', 'bangunan tinggi dari bawah/atas']]},
+    {d: 'icons', cap: 'Istilah penting', items: [['➖', 'Garis ufuk', 'paras mata'], ['🎯', 'Titik lenyap', 'garisan bertemu'], ['📐', 'Garis ortogonal', 'menuju titik lenyap']]},
+    {d: 'table', cap: 'Petua kedalaman', h: ['Objek dekat', 'Objek jauh'], r: [['besar', 'kecil'], ['terperinci', 'kurang butiran'], ['warna terang & kontras', 'warna pudar kebiruan'], ['di bahagian bawah kertas', 'lebih dekat garis ufuk']]},
+    {d: 'flow', cap: 'Melukis perspektif satu titik', items: ['Lukis garis ufuk', 'Tanda titik lenyap', 'Lukis muka depan objek', 'Tarik garis ke titik lenyap', 'Tentukan kedalaman', 'Padam garisan bantu']},
+    '💡 Perspektif atmosfera: objek jauh kelihatan pudar akibat udara dan jerebu.'
+  ], [
+    ['Garis ufuk mewakili', ['paras mata pelukis', 'tanah', 'langit', 'bingkai'], ''],
+    ['Perspektif dengan satu titik lenyap sesuai untuk melukis', ['jalan raya lurus', 'sudut bangunan', 'bangunan tinggi dari bawah', 'potret'], ''],
+    ['Objek yang jauh dilukis', ['lebih kecil', 'lebih besar', 'lebih terang', 'lebih terperinci'], ''],
+    ['Perspektif dua titik mempunyai', ['dua titik lenyap', 'satu titik lenyap', 'tiada titik lenyap', 'tiga titik lenyap'], ''],
+    ['Garisan yang menuju ke titik lenyap dipanggil', ['ortogonal', 'ufuk', 'kontur', 'arsir'], ''],
+    ['Warna gunung jauh biasanya', ['pudar kebiruan', 'merah terang', 'hitam pekat', 'kuning terang'], ''],
+    ['Lukisan koridor sekolah kelihatan rata. Pembaikan terbaik ialah', ['gunakan satu titik lenyap dan kecilkan objek yang jauh', 'besarkan semua objek', 'buang garis ufuk', 'warnakan semua sama'], '', 1],
+    ['Untuk menggambarkan bangunan pencakar langit yang megah dari bawah, gunakan', ['perspektif tiga titik dengan sudut rendah', 'perspektif satu titik dari atas', 'lukisan rata', 'kolaj'], '', 1],
+    ['Garis ufuk diletakkan rendah dalam lukisan menyebabkan', ['lebih banyak ruang langit dan objek kelihatan tinggi', 'lebih banyak tanah', 'tiada perspektif', 'objek kelihatan kecil'], '', 1],
+    ['Mengapa objek dekat dilukis lebih terperinci?', ['mata melihat lebih banyak butiran pada jarak dekat', 'supaya kertas penuh', 'peraturan warna', 'tiada sebab'], '', 1]
+  ]]
+]});

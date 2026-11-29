@@ -201,3 +201,24 @@ add: [
   ]]
 ]
 });
+GT.more(2, 'sn', {add: [
+  ['Struktur Tumbuhan dan Fotosintesis', [
+    {d: 'fig', n: 'daun', cap: 'Keratan rentas daun'},
+    {d: 'table', cap: 'Bahagian tumbuhan', h: ['Bahagian', 'Fungsi'], r: [['Akar', 'serap air & garam mineral, cengkam tanah'], ['Batang', 'sokong, angkut air (xilem) & makanan (floem)'], ['Daun', 'fotosintesis, transpirasi'], ['Bunga', 'pembiakan'], ['Stoma', 'pertukaran gas']]},
+    {d: 'box', t: 'Persamaan fotosintesis', b: ['karbon dioksida + air → glukosa + oksigen', 'Syarat: cahaya matahari + klorofil', 'Glukosa disimpan sebagai kanji']},
+    {d: 'line', cap: 'Kadar fotosintesis vs keamatan cahaya', xl: 'Keamatan cahaya', yl: 'Kadar (gelembung O₂/min)', xr: [0, 10], yr: [0, 30], series: [{n: 'Kadar', p: [[0, 0], [2, 8], [4, 16], [6, 22], [8, 25], [10, 25]]}]},
+    {d: 'flow', cap: 'Ujian kanji pada daun', items: ['Rebus daun (lembutkan)', 'Rendam dalam alkohol (buang klorofil)', 'Bilas air', 'Titis iodin', 'Biru tua = ada kanji']},
+    '💡 Fotosintesis membekalkan oksigen dan makanan kepada hampir semua hidupan di Bumi.'
+  ], [
+    ['Gas yang diserap untuk fotosintesis ialah', ['karbon dioksida', 'oksigen', 'nitrogen', 'hidrogen'], ''],
+    ['Pigmen hijau yang menyerap cahaya ialah', ['klorofil', 'hemoglobin', 'melanin', 'kanji'], ''],
+    ['Tisu yang mengangkut air dari akar ialah', ['xilem', 'floem', 'epidermis', 'stoma'], ''],
+    ['Pertukaran gas pada daun berlaku melalui', ['stoma', 'akar', 'floem', 'kutikel'], ''],
+    ['Reagen untuk menguji kanji ialah', ['larutan iodin', 'Benedict', 'Millon', 'alkohol'], ''],
+    ['Hasil fotosintesis disimpan sebagai', ['kanji', 'protein', 'lemak', 'garam'], ''],
+    ['Mengapa daun direndam dalam alkohol semasa ujian kanji?', ['untuk menyingkirkan klorofil supaya perubahan warna jelas', 'untuk menambah kanji', 'untuk membunuh kuman', 'untuk mengeringkan daun'], '', 1],
+    ['Berdasarkan graf, kadar fotosintesis tidak bertambah selepas keamatan 8 kerana', ['faktor lain seperti CO₂ mengehadkan kadar', 'cahaya terlalu sedikit', 'tumbuhan mati', 'oksigen habis'], '', 1],
+    ['Daun yang ditutup aluminium selama dua hari memberi keputusan iodin perang kerana', ['tiada cahaya, tiada fotosintesis, tiada kanji', 'terlalu banyak kanji', 'klorofil bertambah', 'iodin rosak'], '', 1],
+    ['Penebangan hutan secara besar-besaran mengurangkan', ['penghasilan oksigen melalui fotosintesis', 'karbon dioksida di udara', 'suhu dunia', 'hujan asid'], '', 1]
+  ]]
+]});

@@ -119,3 +119,23 @@ add: [
   ]]
 ]
 });
+GT.more(2, 'bm', {add: [
+  ['Karangan Fakta dan Perbincangan', [
+    '**Karangan fakta** memberi maklumat berdasarkan kebenaran. **Karangan perbincangan** membincangkan sesuatu isu dari pelbagai sudut (kebaikan & keburukan, punca & langkah).',
+    {d: 'table', cap: 'Jenis tajuk perbincangan', h: ['Jenis', 'Contoh tajuk'], r: [['Punca', 'Punca remaja ketagih gajet'], ['Langkah', 'Langkah memupuk minat membaca'], ['Kebaikan', 'Kebaikan aktiviti kokurikulum'], ['Kesan', 'Kesan pencemaran sungai'], ['Peranan', 'Peranan ibu bapa membentuk sahsiah anak']]},
+    {d: 'flow', cap: 'Struktur perenggan isi', items: ['Ayat topik (isi)', 'Huraian', 'Contoh', 'Kesan / ulasan', 'Penanda wacana ke isi seterusnya']},
+    {d: 'box', t: 'Contoh perenggan', b: ['Selain itu, ibu bapa perlu menjadi teladan kepada anak-anak.', 'Hal ini demikian kerana anak-anak cenderung meniru perlakuan orang dewasa.', 'Misalnya, ibu bapa yang gemar membaca akan melahirkan anak yang cintakan ilmu.', 'Jelaslah bahawa teladan baik membentuk sahsiah terpuji.']},
+    '💡 Isi mesti tepat dengan kehendak soalan — tajuk "langkah" memerlukan langkah, bukan punca.'
+  ], [
+    ['Karangan yang memberi maklumat berdasarkan kebenaran ialah karangan', ['fakta', 'naratif', 'deskriptif', 'cereka'], ''],
+    ['Ayat pertama dalam perenggan isi dipanggil', ['ayat topik', 'ayat penutup', 'contoh', 'dialog'], ''],
+    ['Frasa "Hal ini demikian kerana" digunakan untuk', ['menghuraikan isi', 'menutup karangan', 'memulakan cerita', 'membuat dialog'], ''],
+    ['Tajuk "Langkah memupuk minat membaca" memerlukan isi berbentuk', ['langkah', 'punca', 'kesan', 'definisi'], ''],
+    ['Perkataan yang sesuai untuk memulakan contoh ialah', ['Misalnya', 'Kesimpulannya', 'Pertama sekali', 'Walau bagaimanapun'], ''],
+    ['Bahagian karangan yang merumuskan keseluruhan isi ialah', ['penutup', 'pendahuluan', 'isi pertama', 'contoh'], ''],
+    ['Isi yang TIDAK sesuai untuk tajuk "Langkah mengurangkan sampah" ialah', ['Sikap malas masyarakat membuang sampah merata-rata', 'Mengamalkan kitar semula', 'Mengadakan kempen kesedaran', 'Mengenakan denda'], 'Itu punca, bukan langkah.', 1],
+    ['Contoh paling sesuai untuk isi "Kokurikulum membina kepimpinan" ialah', ['murid yang menjadi pengerusi kelab belajar mengurus mesyuarat', 'murid tidur awal', 'murid makan di kantin', 'murid membeli buku'], '', 1],
+    ['Susunan perenggan isi yang paling berkesan ialah', ['isi → huraian → contoh → ulasan', 'contoh → isi → penutup', 'penutup → isi', 'huraian → tajuk'], '', 1],
+    ['Penutup terbaik untuk karangan "Kesan pencemaran sungai" ialah', ['Semua pihak perlu berganding bahu memulihara sungai demi generasi akan datang.', 'Sungai ada ikan.', 'Tamat sudah.', 'Saya suka mandi sungai.'], '', 1]
+  ]]
+]});
