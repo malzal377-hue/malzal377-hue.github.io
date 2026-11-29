@@ -302,3 +302,26 @@ GT.more(1, 'mt', {add: [
     ['Peniaga membeli 20 biji tembikai RM4 sebiji dan menjual semua RM6 sebiji. Untungnya ialah', ['RM40', 'RM120', 'RM80', 'RM20'], '20 × 2.', 1]
   ]]
 ]});
+GT.more(1, 'mt', {
+1: ['## Rajah & data',
+  {d: 'flow', v: 1, cap: 'Pokok faktor 60', items: [['60', '= 2 × 30'], ['30', '= 2 × 15'], ['15', '= 3 × 5'], ['Faktor perdana', '60 = 2² × 3 × 5']]},
+  {d: 'table', cap: 'FSTB dan GSTK', h: ['Nombor', 'Faktor perdana', 'FSTB', 'GSTK'], r: [['12 dan 18', '2²×3 dan 2×3²', '2×3 = 6', '2²×3² = 36'], ['8 dan 20', '2³ dan 2²×5', '2² = 4', '2³×5 = 40']]},
+  {d: 'box', t: 'Aplikasi', b: ['FSTB: bahagi 24 epal & 36 oren sama rata → 12 bungkusan', 'GSTK: bas A setiap 12 min, bas B setiap 18 min → bertemu semula selepas 36 min']}],
+2: [{d: 'bar', cap: 'Kuasa dua sempurna', unit: '', data: [['1²', 1], ['2²', 4], ['3²', 9], ['4²', 16], ['5²', 25], ['6²', 36], ['7²', 49]]},
+  {d: 'table', cap: 'Kuasa tiga & punca kuasa tiga', h: ['n', 'n³', '∛(n³)'], r: [['2', '8', '2'], ['3', '27', '3'], ['4', '64', '4'], ['5', '125', '5'], ['−3', '−27', '−3']]},
+  'Anggaran: √50 terletak antara √49 = 7 dan √64 = 8, lebih hampir dengan 7 (≈ 7.07).'],
+4: ['## Rajah & data',
+  {d: 'table', cap: 'Istilah algebra: 3x² − 5xy + 7', h: ['Istilah', 'Contoh'], r: [['Sebutan', '3x², −5xy, 7'], ['Pekali x²', '3'], ['Pemalar', '7'], ['Sebutan serupa', '4ab dan −2ab'], ['Sebutan tak serupa', '4ab dan 4a²b']]},
+  {d: 'box', t: 'Permudahkan', b: ['5a + 3b − 2a + b', '= (5a − 2a) + (3b + b)', '= 3a + 4b']},
+  {d: 'box', t: 'Nilai ungkapan', b: ['2x + 3y apabila x = 4, y = −1', '= 2(4) + 3(−1) = 8 − 3 = 5']}],
+5: [{d: 'flow', cap: 'Menyelesaikan 3x + 5 = 20', items: ['3x + 5 − 5 = 20 − 5', '3x = 15', 'x = 15 ÷ 3', 'x = 5', 'Semak: 3(5) + 5 = 20 ✓']},
+  {d: 'plot', cap: 'Persamaan linear 2 pemboleh ubah: x + y = 6', f: ['6-x'], x: [0, 7], y: [0, 7], n: ['x + y = 6'], pts: [[2, 4, '(2, 4)'], [5, 1, '(5, 1)']]}],
+7: [{d: 'table', cap: 'Jenis sudut', h: ['Sudut', 'Saiz'], r: [['Tirus', '< 90°'], ['Tegak', '= 90°'], ['Cakah', '90° – 180°'], ['Lurus', '= 180°'], ['Refleks', '180° – 360°']]},
+  {d: 'table', cap: 'Sudut & garis selari (dipotong garis rentas)', h: ['Pasangan', 'Hubungan'], r: [['Sudut sepadan', 'sama'], ['Sudut selang-seli', 'sama'], ['Sudut pedalaman', 'jumlah 180°'], ['Sudut bertentang bucu', 'sama'], ['Sudut pada garis lurus', 'jumlah 180°']]}],
+8: [{d: 'table', cap: 'Jenis segi tiga', h: ['Jenis', 'Ciri'], r: [['Sama sisi', '3 sisi sama, 3 sudut 60°'], ['Sama kaki', '2 sisi sama, 2 sudut tapak sama'], ['Tak sama sisi', 'semua berbeza'], ['Bersudut tegak', 'satu sudut 90°']]},
+  {d: 'table', cap: 'Sisi empat', h: ['Bentuk', 'Sisi selari', 'Pepenjuru'], r: [['Segi empat sama', '2 pasang', 'sama panjang, ⊥'], ['Segi empat tepat', '2 pasang', 'sama panjang'], ['Rombus', '2 pasang', '⊥, membahagi dua sama'], ['Segi empat selari', '2 pasang', 'membahagi dua sama'], ['Trapezium', '1 pasang', '—'], ['Lelayang', 'tiada', '⊥']]}],
+9: [{d: 'table', cap: 'Rumus luas', h: ['Bentuk', 'Luas'], r: [['Segi empat tepat', 'p × l'], ['Segi tiga', '½ × tapak × tinggi'], ['Segi empat selari', 'tapak × tinggi'], ['Trapezium', '½ × (a + b) × t'], ['Lelayang/rombus', '½ × d₁ × d₂']]},
+  {d: 'box', t: 'Contoh gabungan', b: ['Bilik L: 8 m × 5 m tolak 3 m × 2 m', '= 40 − 6 = 34 m²', 'Kos jubin RM25/m² → RM850']}],
+10: [{d: 'venn', cap: 'ξ = {1, 2, ..., 10}, P = gandaan 2, Q = nombor perdana', a: 'P', b: 'Q', ao: '4, 6, 8, 10', ab: '2', bo: '3, 5, 7', out: '1, 9'},
+  {d: 'table', cap: 'Tatatanda set', h: ['Simbol', 'Maksud'], r: [['∈', 'unsur bagi'], ['∉', 'bukan unsur'], ['ξ', 'set semesta'], ['⊂', 'subset'], ['∅ atau { }', 'set kosong'], ["A'", 'pelengkap A'], ['n(A)', 'bilangan unsur']]}]
+});

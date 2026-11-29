@@ -124,3 +124,15 @@ GT.more(1, 'rbt', {add: [
     ['Produk kerusi daripada tayar lama menyumbang kepada alam sekitar kerana', ['mengurangkan sisa di tapak pelupusan', 'menambah sisa', 'menggunakan lebih banyak getah baharu', 'meningkatkan pencemaran'], '', 1]
   ]]
 ]});
+GT.more(1, 'rbt', {
+0: [{d: 'flow', cap: 'Proses reka bentuk', items: ['Kenal pasti masalah', 'Kumpul maklumat', 'Jana idea', 'Pilih idea terbaik', 'Bina prototaip', 'Uji & nilai', 'Tambah baik']}],
+1: [{d: 'table', cap: 'Alat lukisan teknikal', h: ['Alat', 'Kegunaan'], r: [['Pensel 2H', 'garisan binaan nipis'], ['Pensel HB', 'garisan objek'], ['Pembaris T', 'garisan mengufuk'], ['Sesiku 45°, 30°/60°', 'sudut'], ['Jangka lukis', 'bulatan, lengkok']]}],
+2: ['## Rajah & data',
+  {d: 'table', cap: 'Teknologi pertanian moden', h: ['Teknologi', 'Kelebihan'], r: [['Fertigasi', 'baja & air tepat ke akar'], ['Hidroponik', 'tanpa tanah, jimat ruang'], ['Sungkupan', 'kurang rumpai, lembapan kekal'], ['Rumah lindungan hujan', 'lindungi daripada hujan lebat']]},
+  {d: 'flow', cap: 'Menanam dalam polibeg', items: ['Isi media (tanah + kompos)', 'Semai biji', 'Siram setiap hari', 'Baja', 'Kawal perosak', 'Tuai']},
+  'Sayuran daun seperti sawi boleh dituai dalam ≈ 30 hari.'],
+4: ['## Rajah & data',
+  {d: 'table', cap: 'Bahan dan sifat', h: ['Bahan', 'Sifat', 'Kegunaan'], r: [['Kayu', 'mudah dipotong, kuat', 'perabot'], ['Logam', 'kuat, konduktor', 'rangka, alat'], ['Plastik', 'ringan, kalis air', 'bekas'], ['Tekstil', 'lembut, lentur', 'pakaian']]},
+  {d: 'icons', cap: 'Keselamatan bengkel', items: [['🥽', 'Cermin mata keselamatan'], ['🧤', 'Sarung tangan'], ['👟', 'Kasut tertutup'], ['🧯', 'Alat pemadam api'], ['🩹', 'Peti pertolongan cemas']]},
+  'Jangan bergurau di bengkel; laporkan kerosakan alat kepada guru segera.']
+});

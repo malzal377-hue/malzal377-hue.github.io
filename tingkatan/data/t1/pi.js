@@ -147,3 +147,17 @@ GT.more(1, 'pi', {add: [
     ['Hubungan antara berbakti kepada ibu bapa dan kejayaan hidup ialah', ['doa ibu bapa membawa keberkatan', 'tiada kaitan', 'menyusahkan hidup', 'hanya membuang masa'], '', 1]
   ]]
 ]});
+GT.more(1, 'pi', {
+0: [{d: 'table', cap: 'Hukum mim sakinah', h: ['Hukum', 'Huruf selepas', 'Contoh'], r: [['Ikhfa\' syafawi', 'ب', 'تَرْمِيهِمْ بِحِجَارَةٍ'], ['Idgham mithlain', 'م', 'لَهُمْ مَا'], ['Izhar syafawi', 'selain ب & م', 'لَهُمْ فِيهَا']]},
+  {d: 'bar', cap: 'Panjang bacaan (harakat)', unit: 'harakat', data: [['Mad asli', 2], ['Ghunnah', 2], ['Mad wajib', 5], ['Mad lazim', 6]]}],
+1: [{d: 'table', cap: 'Sifat 20: kumpulan', h: ['Kumpulan', 'Sifat'], r: [['Nafsiah (1)', 'Wujud'], ['Salbiah (5)', 'Qidam, Baqa\', Mukhalafatuhu lil-hawadith, Qiyamuhu binafsih, Wahdaniyyah'], ['Ma\'ani (7)', 'Qudrat, Iradat, Ilmu, Hayat, Sama\', Basar, Kalam'], ['Ma\'nawiyyah (7)', 'Kaunuhu Qadiran ... Kaunuhu Mutakalliman']]},
+  {d: 'flow', cap: 'Kesan beriman', items: ['Yakin kepada Allah', 'Takut melakukan dosa', 'Ikhlas beramal', 'Tenang menghadapi ujian']}],
+3: [{d: 'flow', cap: 'Rukun solat (ringkas)', items: ['Niat', 'Takbiratul ihram', 'Berdiri & al-Fatihah', 'Rukuk', 'Iktidal', 'Sujud', 'Duduk antara dua sujud', 'Tahiyat akhir', 'Salam', 'Tertib']},
+  {d: 'table', cap: 'Waktu solat', h: ['Solat', 'Mula waktu'], r: [['Subuh', 'terbit fajar sadiq'], ['Zohor', 'matahari tergelincir'], ['Asar', 'bayang = panjang objek'], ['Maghrib', 'terbenam matahari'], ['Isyak', 'hilang mega merah']]}],
+4: [{d: 'icons', cap: 'Peristiwa sebelum kerasulan', items: [['🐘', 'Tahun Gajah (570 M)'], ['🧑‍🍼', 'Disusukan Halimatus Saadiah'], ['🐫', 'Berniaga ke Syam'], ['🕋', 'Meletakkan Hajarul Aswad']]},
+  {d: 'table', cap: 'Gelaran Nabi', h: ['Gelaran', 'Maksud'], r: [['al-Amin', 'yang dipercayai'], ['as-Siddiq', 'yang benar'], ['Khatamun Nabiyyin', 'penutup para nabi']]}],
+5: ['## Rajah & data',
+  {d: 'table', cap: 'Adab harian', h: ['Situasi', 'Adab / doa'], r: [['Sebelum makan', 'basmalah, tangan kanan'], ['Masuk tandas', 'kaki kiri dahulu, doa'], ['Bertemu Muslim', 'memberi salam'], ['Bersin', 'Alhamdulillah'], ['Sebelum tidur', 'berwuduk, doa tidur']]},
+  {d: 'venn', cap: 'Akhlak mahmudah vs mazmumah', a: 'Mahmudah (terpuji)', b: 'Mazmumah (keji)', ao: 'jujur, sabar, amanah', ab: 'Akhlak', bo: 'dengki, sombong, mengumpat'},
+  '💡 "Sesungguhnya aku diutus untuk menyempurnakan akhlak yang mulia" (riwayat Ahmad).']
+});

@@ -127,3 +127,18 @@ GT.more(1, 'psv', {add: [
     ['Seorang murid mahu menghasilkan corak bertemakan alam semula jadi Malaysia. Motif paling sesuai ialah', ['daun keladi dan bunga raya', 'bangunan pencakar langit', 'kereta lumba', 'robot'], '', 1]
   ]]
 ]});
+GT.more(1, 'psv', {
+0: [{d: 'table', cap: 'Jenis garisan & kesan', h: ['Garisan', 'Kesan'], r: [['Mengufuk', 'tenang'], ['Menegak', 'tegap, kukuh'], ['Pepenjuru', 'bergerak, dinamik'], ['Zigzag', 'tegang, cemas'], ['Beralun', 'lembut, mengalir']]}],
+1: ['## Rajah & data',
+  {d: 'icons', cap: 'Prinsip rekaan', items: [['⚖️', 'Imbangan'], ['🌈', 'Harmoni'], ['⚡', 'Kontras'], ['🎯', 'Penegasan'], ['🔁', 'Pergerakan'], ['🧩', 'Kesatuan'], ['📐', 'Kepelbagaian']]},
+  {d: 'venn', cap: 'Imbangan', a: 'Simetri (formal)', b: 'Asimetri (tidak formal)', ao: 'kiri = kanan; cermin', ab: 'karya seimbang', bo: 'berbeza tetapi berat visual sama'},
+  'Penegasan (fokus) boleh dicipta dengan saiz besar, warna kontras atau kedudukan di tengah.'],
+3: ['## Rajah & data',
+  {d: 'table', cap: 'Teknik menggambar', h: ['Teknik', 'Media'], r: [['Lukisan', 'pensel, arang, pen'], ['Catan', 'cat air, cat poster'], ['Kolaj', 'kertas, kain, gambar'], ['Montaj', 'gambar foto'], ['Gosokan (frottage)', 'krayon atas permukaan bertekstur']]},
+  {d: 'table', cap: 'Kraf tradisional', h: ['Kraf', 'Bahan'], r: [['Anyaman', 'mengkuang, rotan'], ['Tekat', 'benang emas'], ['Tembikar', 'tanah liat'], ['Ukiran', 'kayu']]},
+  'Kraf tradisional mencerminkan identiti dan nilai budaya masyarakat.'],
+4: ['## Rajah & data',
+  {d: 'flow', cap: 'Proses reka bentuk & binaan', items: ['Kenal pasti masalah', 'Kajian & idea', 'Lakaran', 'Bina model', 'Nilai']},
+  {d: 'fig', n: 'rumah-melayu', cap: 'Rumah tradisional Melayu — reka bentuk ikut iklim'},
+  'Bahan binaan model: kadbod, straw, aiskrim, polistirena; gunakan gam dan pisau dengan selamat.']
+});

@@ -104,3 +104,12 @@ GT.more(1, 'ba', {add: [
     ['Ayat yang sesuai untuk hari mendung ialah', ['الْجَوُّ غَائِمٌ', 'الْجَوُّ مُشْمِسٌ', 'الْجَوُّ حَارٌّ جِدًّا', 'السَّمَاءُ صَافِيَةٌ'], '', 1]
   ]]
 ]});
+GT.more(1, 'ba', {
+0: [{d: 'table', cap: 'Ungkapan perkenalan', h: ['Arab', 'Maksud'], r: [['مَا اسْمُكَ؟', 'Siapa nama kamu?'], ['اِسْمِي أَحْمَدُ', 'Nama saya Ahmad'], ['مِنْ أَيْنَ أَنْتَ؟', 'Dari mana kamu?'], ['أَنَا مِنْ مَالِيزِيَا', 'Saya dari Malaysia'], ['تَشَرَّفْنَا', 'Selamat berkenalan']]}],
+1: [{d: 'table', cap: 'Bilik di sekolah', h: ['Arab', 'Maksud'], r: [['الْفَصْلُ', 'kelas'], ['الْمَكْتَبَةُ', 'perpustakaan'], ['الْمَقْصَفُ', 'kantin'], ['الْمُخْتَبَرُ', 'makmal'], ['الْمَلْعَبُ', 'padang']]}],
+2: [{d: 'icons', cap: 'Kata sifat keluarga', items: [['👨', 'طَوِيلٌ', 'tinggi'], ['👵', 'كَبِيرَةٌ', 'tua (pr)'], ['👶', 'صَغِيرٌ', 'kecil'], ['😊', 'لَطِيفٌ', 'baik hati']]}],
+3: ['## Rajah & data',
+  {d: 'timeline', cap: 'Rutin harian (الرُّوتِينُ الْيَوْمِيُّ)', items: [['٦:٠٠', 'أَسْتَيْقِظُ — saya bangun'], ['٦:٣٠', 'أُصَلِّي الصُّبْحَ — solat Subuh'], ['٧:٠٠', 'أَذْهَبُ إِلَى الْمَدْرَسَةِ — ke sekolah'], ['١:٣٠', 'أَرْجِعُ إِلَى الْبَيْتِ — pulang'], ['١٠:٠٠', 'أَنَامُ — tidur']]},
+  {d: 'table', cap: 'Kata kerja harian', h: ['Arab', 'Maksud'], r: [['أَغْتَسِلُ', 'saya mandi'], ['أَتَنَاوَلُ الْفُطُورَ', 'saya bersarapan'], ['أَدْرُسُ', 'saya belajar'], ['أَلْعَبُ', 'saya bermain']]},
+  'Kata kerja mudhari\' dengan أَ di awal menunjukkan "saya" (أَنَا).']
+});

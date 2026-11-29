@@ -261,3 +261,17 @@ GT.more(1, 'sn', {add: [
     ['Sebuah mentol menerima 100 J tenaga elektrik dan menghasilkan 20 J cahaya. Baki tenaga berubah menjadi', ['80 J haba', '120 J cahaya', '0 J', '20 J bunyi'], 'Keabadian tenaga.', 1]
   ]]
 ]});
+GT.more(1, 'sn', {
+2: ['## Rajah & data',
+  {d: 'flow', cap: 'Laluan gerak balas sedar', items: ['Rangsangan (bunyi loceng)', 'Reseptor (telinga)', 'Neuron deria', 'Otak (tafsir)', 'Neuron motor', 'Efektor (otot kaki bergerak)']},
+  {d: 'fig', n: 'telinga', cap: 'Telinga — organ deria pendengaran'},
+  {d: 'fig', n: 'ginjal', cap: 'Ginjal mengawal atur kandungan air badan (homeostasis)'},
+  {d: 'table', cap: 'Homeostasis pada manusia', h: ['Faktor', 'Jika meningkat', 'Gerak balas badan'], r: [['Suhu badan', 'cuaca panas', 'berpeluh, salur darah kulit mengembang'], ['Kandungan air', 'banyak minum', 'air kencing banyak & cair'], ['Glukosa darah', 'selepas makan', 'insulin menukar glukosa → glikogen']]},
+  'Tumbuhan juga mengamalkan homeostasis: stoma tertutup pada hari panas untuk mengurangkan kehilangan air.'],
+5: ['## Rajah & data',
+  {d: 'table', cap: '20 unsur pertama Jadual Berkala', h: ['Kala', 'Unsur'], r: [['1', 'H, He'], ['2', 'Li, Be, B, C, N, O, F, Ne'], ['3', 'Na, Mg, Al, Si, P, S, Cl, Ar'], ['4', 'K, Ca, ...']]},
+  {d: 'venn', cap: 'Logam vs bukan logam', a: 'Logam', b: 'Bukan logam', ao: 'berkilat; konduktor; mulur; bunyi nyaring', ab: 'Unsur', bo: 'pudar; penebat; rapuh (pepejal)'},
+  {d: 'atom', cap: 'Atom karbon', n: 'C', el: 6, shells: [2, 4], note: '6 proton, 6 neutron'},
+  {d: 'icons', cap: 'Unsur dalam kehidupan', items: [['🫁', 'Oksigen', 'respirasi'], ['🪙', 'Kuprum', 'wayar elektrik'], ['🥫', 'Aluminium', 'tin minuman'], ['🎈', 'Helium', 'belon'], ['💎', 'Karbon', 'intan, grafit']]},
+  'Unsur disusun mengikut **nombor proton** menaik. Lajur menegak = **Kumpulan** (sifat kimia serupa), baris mengufuk = **Kala**.']
+});

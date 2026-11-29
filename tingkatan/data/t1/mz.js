@@ -104,3 +104,14 @@ GT.more(1, 'mz', {add: [
     ['Konduktor menggerakkan tangan dengan lebih besar menunjukkan', ['dinamik lebih kuat', 'muzik berhenti', 'tempo lebih perlahan sahaja', 'pemuzik berehat'], '', 1]
   ]]
 ]});
+GT.more(1, 'mz', {
+0: ['## Rajah & data',
+  {d: 'icons', cap: 'Elemen muzik', items: [['🎵', 'Pic', 'tinggi rendah'], ['⏱️', 'Tempo', 'laju perlahan'], ['🔊', 'Dinamik', 'kuat lembut'], ['🥁', 'Irama', 'panjang pendek'], ['🎨', 'Warna ton', 'ciri bunyi'], ['🧩', 'Bentuk', 'struktur lagu']]},
+  {d: 'bar', cap: 'Contoh pic: not tangga C major (rendah → tinggi)', unit: '', data: [['C', 1], ['D', 2], ['E', 3], ['F', 4], ['G', 5], ['A', 6], ['B', 7], ['C\'', 8]]},
+  'Warna ton membolehkan kita membezakan bunyi biola dan seruling walaupun memainkan not yang sama.'],
+2: ['## Rajah & data',
+  {d: 'table', cap: 'Rekoder: jari & not (tangan kiri)', h: ['Not', 'Lubang ditutup'], r: [['B', 'ibu jari belakang + 1'], ['A', 'ibu jari + 1, 2'], ['G', 'ibu jari + 1, 2, 3'], ['C\'', 'ibu jari + 2'], ['D\'', '2 sahaja']]},
+  {d: 'icons', cap: 'Teknik nyanyian', items: [['🧍', 'Postur tegak'], ['🫁', 'Pernafasan'], ['👄', 'Sebutan jelas'], ['🎚️', 'Pic tepat']]},
+  'Tiupan lembut menghasilkan bunyi rekoder yang jelas; tiupan kuat menyebabkan bunyi pecah.'],
+3: [{d: 'table', cap: 'Alat muzik tradisional', h: ['Alat', 'Kelas', 'Asal'], r: [['Kompang', 'membranofon', 'Melayu'], ['Gong', 'idiofon', 'gamelan'], ['Sape', 'kordofon', 'Sarawak'], ['Serunai', 'aerofon', 'Melayu'], ['Sompoton', 'aerofon', 'Sabah']]}]
+});

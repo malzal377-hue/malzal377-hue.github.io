@@ -111,3 +111,9 @@ GT.more(1, 'ask', {add: [
     ['Susunan yang betul untuk algoritma menyimpan fail ialah', ['Klik Fail → Simpan → taip nama → klik OK', 'Klik OK → taip nama → Simpan', 'Taip nama → tutup komputer', 'Simpan → padam fail'], '', 1]
   ]]
 ]});
+GT.more(1, 'ask', {
+2: ['## Rajah & data',
+  {d: 'table', cap: 'Kategori blok Scratch', h: ['Kategori', 'Warna', 'Contoh'], r: [['Gerakan (Motion)', 'biru', 'move 10 steps'], ['Rupa (Looks)', 'ungu', 'say Hello!'], ['Bunyi (Sound)', 'merah jambu', 'play sound'], ['Peristiwa (Events)', 'kuning', 'when green flag clicked'], ['Kawalan (Control)', 'jingga', 'repeat 10, if...then'], ['Penderia (Sensing)', 'biru muda', 'touching edge?'], ['Pemboleh ubah', 'jingga gelap', 'set skor to 0']]},
+  {d: 'box', t: 'Skrip: kucing berjalan berulang', b: ['when green flag clicked', 'repeat 10', '   move 10 steps', '   if on edge, bounce', 'say "Selesai!"']},
+  'Sprite ialah watak; pentas (stage) ialah latar. Koordinat pentas: x dari −240 hingga 240, y dari −180 hingga 180.']
+});

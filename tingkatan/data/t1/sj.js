@@ -187,3 +187,20 @@ GT.more(1, 'sj', {add: [
     ['Sumbangan tamadun Islam yang paling berkait dengan Matematik ialah', ['algebra oleh al-Khawarizmi', 'kertas papirus', 'Sukan Olimpik', 'akueduk'], '', 1]
   ]]
 ]});
+GT.more(1, 'sj', {
+0: [{d: 'table', cap: 'Sumber sejarah', h: ['Jenis', 'Contoh'], r: [['Sumber pertama (primer)', 'artifak, fosil, dokumen asal, temu bual saksi'], ['Sumber kedua (sekunder)', 'buku teks, ensiklopedia, jurnal']]},
+  {d: 'flow', cap: 'Kaedah penyelidikan sejarah', items: ['Pilih tajuk', 'Kumpul sumber', 'Analisis & tafsir', 'Bandingkan sumber', 'Tulis laporan']},
+  {d: 'box', t: 'Kiraan masa', b: ['1 dekad = 10 tahun', '1 abad = 100 tahun', '1 alaf = 1 000 tahun', 'SM = Sebelum Masihi, M = Masihi']}],
+1: [{d: 'timeline', cap: 'Zaman Air Batu', items: [['2.6 juta tahun lalu', 'bermula zaman Pleistosen'], ['≈ 20 000 tahun lalu', 'kemuncak glasier'], ['≈ 11 700 tahun lalu', 'zaman air batu terakhir berakhir']]},
+  {d: 'icons', cap: 'Kesan Zaman Air Batu', items: [['🌉', 'Jambatan darat (Pentas Sunda)'], ['🚶', 'Penghijrahan manusia'], ['🦣', 'Haiwan besar (mamot)'], ['🌊', 'Paras laut turun ≈ 120 m']]}],
+4: ['## Rajah & data',
+  {d: 'venn', cap: 'Yunani vs Rom', a: 'Yunani', b: 'Rom', ao: 'negara kota (Athens, Sparta); demokrasi; falsafah', ab: 'seni bina tiang; sukan', bo: 'empayar; undang-undang; jalan raya & akueduk'},
+  {d: 'table', cap: 'Tokoh dan sumbangan', h: ['Tokoh', 'Bidang'], r: [['Socrates, Plato, Aristotle', 'falsafah'], ['Pythagoras', 'matematik'], ['Hippocrates', 'perubatan (Sumpah Hippocrates)'], ['Julius Caesar', 'kalendar Julian']]},
+  {d: 'timeline', cap: 'Kronologi', items: [['776 SM', 'Sukan Olimpik pertama'], ['508 SM', 'demokrasi Athens'], ['27 SM', 'Empayar Rom bermula'], ['476 M', 'Rom Barat jatuh']]}],
+5: ['## Rajah & data',
+  {d: 'table', cap: 'Tamadun India dan China', h: ['Aspek', 'India (Indus & Ganges)', 'China (Hwang Ho)'], r: [['Lokasi', 'Lembah Indus', 'Lembah Sungai Kuning'], ['Bandar', 'Mohenjo-Daro, Harappa', 'Anyang'], ['Sumbangan', 'sistem angka (sifar), perubatan Ayurveda', 'kertas, kompas, serbuk letupan, percetakan'], ['Pemerintahan', 'kerajaan Maurya, Gupta', 'dinasti Shang, Zhou, Qin, Han']]},
+  {d: 'timeline', cap: 'Garis masa', items: [['2500 SM', 'Mohenjo-Daro'], ['1600 SM', 'Dinasti Shang'], ['221 SM', 'Qin Shi Huang menyatukan China'], ['105 M', 'Cai Lun mencipta kertas']]},
+  '💡 Tembok Besar China dibina untuk mempertahankan negara daripada serangan dari utara.'],
+6: [{d: 'timeline', cap: 'Zaman kegemilangan Islam', items: [['622 M', 'Hijrah — negara Madinah'], ['762 M', 'Baghdad diasaskan'], ['830 M', 'Baitul Hikmah berkembang'], ['929 M', 'Khilafah Andalus (Cordoba)']]},
+  {d: 'icons', cap: 'Sumbangan ilmu', items: [['🔢', 'Algebra', 'al-Khawarizmi'], ['🩺', 'Perubatan', 'Ibnu Sina'], ['👁️', 'Optik', 'Ibnu al-Haytham'], ['🌍', 'Geografi', 'al-Idrisi']]}]
+});

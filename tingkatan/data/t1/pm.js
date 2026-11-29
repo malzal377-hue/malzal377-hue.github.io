@@ -116,3 +116,9 @@ GT.more(1, 'pm', {add: [
     ['Gurauan tentang agama di media sosial boleh menyebabkan', ['salah faham dan ketegangan kaum', 'perpaduan', 'lebih ramai rakan', 'tiada kesan'], '', 1]
   ]]
 ]});
+GT.more(1, 'pm', {
+1: ['## Rajah & data', {d: 'icons', cap: 'Nilai kendiri', items: [['💪', 'Keyakinan diri'], ['🧘', 'Kawalan diri'], ['🎯', 'Berdikari'], ['🙏', 'Rendah hati']]}, {d: 'box', t: 'Analisis SWOT diri', b: ['Kekuatan: rajin, pandai melukis', 'Kelemahan: mudah gugup bercakap', 'Peluang: kelab pidato', 'Ancaman: rakan negatif']}, 'Mengenali diri membantu merancang matlamat dan membuat keputusan bermoral.'],
+2: ['## Rajah & data', {d: 'flow', v: 1, cap: 'Salasilah ringkas keluarga', items: [['Datuk & nenek', 'generasi 1'], ['Ibu & bapa', 'generasi 2'], ['Saya & adik-beradik', 'generasi 3']]}, {d: 'table', cap: 'Peranan dalam keluarga', h: ['Ahli', 'Peranan'], r: [['Ibu bapa', 'menyara & mendidik'], ['Anak', 'taat & membantu'], ['Adik-beradik', 'saling menyayangi']]}, 'Keluarga harmoni dibina melalui kasih sayang, komunikasi dan hormat-menghormati.'],
+3: ['## Rajah & data', {d: 'icons', cap: 'Warga sekolah', items: [['👩‍🏫', 'Guru'], ['🧑‍🎓', 'Murid'], ['🧹', 'Staf sokongan'], ['👪', 'PIBG']]}, {d: 'table', cap: 'Peraturan & nilai', h: ['Peraturan', 'Nilai'], r: [['Datang tepat masa', 'menepati masa'], ['Pakaian seragam kemas', 'kebersihan'], ['Hormat guru', 'hormat-menghormati'], ['Jaga harta sekolah', 'bertanggungjawab']]}, 'Masyarakat yang bermuafakat melahirkan kawasan kejiranan yang selamat.'],
+5: [{d: 'bar', cap: 'Simpanan Aiman (RM)', unit: 'RM', data: [['Jan', 20], ['Feb', 35], ['Mac', 50], ['Apr', 70]]}]
+});
