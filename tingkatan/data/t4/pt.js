@@ -108,3 +108,29 @@ GT.more(4, 'pt', {
 2: [{d: 'bar', cap: 'Contoh pengeluaran akuakultur mengikut spesies (ribu tan, ilustrasi)', unit: 'ribu tan', data: [['Tilapia', 40], ['Keli', 50], ['Udang', 60], ['Kerang', 30]]}],
 3: [{d: 'flow', cap: 'Rantaian nilai agroperniagaan', items: ['Input', 'Pengeluaran', 'Pemprosesan', 'Pembungkusan', 'Pemasaran', 'Pengguna']}]
 });
+// Soalan tambahan SPM
+GT.more(4, 'pt', {q: {
+0: [['Tanih liat mempunyai ciri', ['zarah halus dan tahan air', 'zarah besar dan saliran baik', 'tiada zarah', 'sangat berasid sentiasa'], ''],
+  ['pH tanih yang sesuai untuk kebanyakan tanaman ialah', ['5.5 – 6.5', '1 – 2', '9 – 10', '12 – 14'], ''],
+  ['Kapur pertanian digunakan untuk', ['menaikkan pH tanah berasid', 'menurunkan pH', 'membunuh tanaman', 'menyejukkan tanah'], ''],
+  ['Industri pertanian penting kepada Malaysia kerana', ['membekalkan makanan dan pendapatan eksport', 'tidak menyumbang', 'mencemarkan sahaja', 'mengurangkan pekerjaan'], '', 1]],
+1: [['Cantuman sesuai untuk pokok', ['durian dan rambutan', 'padi', 'jagung', 'sawi'], ''],
+  ['Kaedah pembiakan menggunakan keratan batang sesuai untuk', ['ubi kayu', 'padi', 'jagung', 'kacang tanah'], ''],
+  ['Kelebihan pembiakan vegetatif ialah', ['anak pokok serupa induk dan cepat berbuah', 'variasi genetik tinggi', 'perlu biji benih', 'lambat berbuah'], ''],
+  ['Mengapakah petani durian memilih anak benih cantuman?', ['berbuah lebih cepat dan mengekalkan mutu klon', 'lebih murah sahaja', 'tidak perlu dijaga', 'tiada sebab'], '', 1]],
+2: [['Baka lembu tenusu ialah', ['Friesian', 'Brahman', 'Kedah-Kelantan', 'Boer'], ''],
+  ['Baka kambing pedaging terkenal ialah', ['Boer', 'Saanen', 'Friesian', 'Jersey'], ''],
+  ['Ikan air tawar yang popular dalam akuakultur Malaysia ialah', ['tilapia dan keli', 'tuna', 'salmon', 'kod'], ''],
+  ['Vaksinasi ternakan bertujuan', ['mencegah penyakit dan kematian ternakan', 'menambah berat serta-merta', 'menukar baka', 'tidak perlu'], '', 1]],
+3: [['Fertigasi menggabungkan', ['pembajaan dan pengairan', 'penuaian dan pemasaran', 'kawalan perosak dan pembajaan pepejal', 'semaian dan cantuman'], ''],
+  ['Dron dalam pertanian digunakan untuk', ['menyembur dan memantau tanaman', 'membajak', 'menuai padi', 'memerah susu'], ''],
+  ['Agensi yang menjalankan penyelidikan pertanian di Malaysia ialah', ['MARDI', 'FAMA', 'LHDN', 'JPJ'], ''],
+  ['Pertanian pintar meningkatkan hasil kerana', ['input digunakan dengan tepat berdasarkan data', 'mengurangkan teknologi', 'menambah pembaziran', 'tidak perlu pemantauan'], '', 1]],
+4: [['Giliran tanaman membantu', ['mengekalkan kesuburan tanah dan memutuskan kitaran perosak', 'menambah perosak', 'mengurangkan hasil', 'mengeringkan tanah'], ''],
+  ['Kompos dihasilkan daripada', ['sisa organik yang terurai', 'plastik', 'logam', 'kaca'], ''],
+  ['Kawalan biologi tikus di ladang sawit menggunakan', ['burung hantu', 'racun kimia sahaja', 'api', 'perangkap elektrik'], ''],
+  ['IPM menggunakan racun kimia sebagai', ['pilihan terakhir', 'pilihan pertama', 'setiap hari', 'tidak pernah langsung'], '', 1]],
+5: [['Sayur daun yang cepat dituai ialah', ['bayam', 'keledek', 'lobak merah', 'tembikai'], ''],
+  ['Sungkupan berfungsi', ['mengekalkan lembapan dan mengurangkan rumpai', 'menambah rumpai', 'mengeringkan tanah', 'menyekat cahaya daun'], ''],
+  ['Tanaman dalam polibeg sesuai untuk kawasan bandar kerana', ['tidak memerlukan tanah luas dan mudah diurus', 'memerlukan sawah', 'perlu jentera besar', 'tidak boleh disiram'], '', 1]]
+}});

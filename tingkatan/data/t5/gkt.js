@@ -106,3 +106,26 @@ GT.more(5, 'gkt', {
 1: [{d: 'table', cap: 'Bentangan', h: ['Objek', 'Bentuk bentangan'], r: [['Silinder', 'segi empat tepat + 2 bulatan'], ['Kon', 'sektor bulatan'], ['Prisma heksagon', '6 segi empat tepat bersambung'], ['Piramid', 'segi tiga mengelilingi tapak']]}],
 3: [{d: 'table', cap: 'Arahan CAD', h: ['Arahan', 'Fungsi'], r: [['LINE', 'garisan'], ['CIRCLE', 'bulatan'], ['TRIM', 'potong'], ['FILLET', 'bucu bulat'], ['HATCH', 'arsir'], ['DIM', 'dimensi']]}]
 });
+// Soalan tambahan SPM
+GT.more(5, 'gkt', {q: {
+0: [['Lukisan yang menunjukkan cara komponen dicantumkan ialah lukisan', ['pemasangan', 'butiran', 'perspektif', 'lakaran'], ''],
+  ['Senarai bahagian mengandungi', ['nombor, nama, bahan dan kuantiti', 'harga jualan', 'nama pelanggan', 'warna kertas'], ''],
+  ['Petak tajuk mengandungi maklumat', ['skala, jenis unjuran dan nama pelukis', 'harga', 'cuaca', 'nombor telefon pelanggan'], ''],
+  ['Lukisan butiran penting kepada juruteknik kerana', ['memberi dimensi tepat untuk membuat setiap komponen', 'menunjukkan harga', 'hanya untuk hiasan', 'tidak penting'], '', 1]],
+1: [['Bentangan silinder terdiri daripada', ['segi empat tepat dan dua bulatan', 'tiga segi tiga', 'sektor bulatan', 'enam segi empat'], ''],
+  ['Bentangan kon berbentuk', ['sektor bulatan', 'segi empat tepat', 'segi tiga sama sisi', 'heksagon'], ''],
+  ['Kaedah garis jejari digunakan untuk bentangan', ['kon dan piramid', 'silinder', 'prisma', 'kubus'], ''],
+  ['Pembuatan corong logam memerlukan bentangan', ['kon terpenggal', 'kubus', 'silinder penuh', 'prisma segi tiga'], '', 1]],
+2: [['Skala lazim untuk pelan lantai rumah ialah', ['1 : 100', '1 : 1', '10 : 1', '1 : 1 000 000'], ''],
+  ['Simbol pintu pada pelan lantai menunjukkan', ['arah bukaan pintu', 'warna pintu', 'harga pintu', 'jenis kunci'], ''],
+  ['Pelan tapak menunjukkan', ['kedudukan bangunan dalam lot tanah', 'butiran pendawaian', 'warna dinding', 'perabot'], ''],
+  ['Anak panah utara pada pelan bangunan penting untuk', ['menentukan orientasi bangunan terhadap matahari dan angin', 'hiasan', 'menunjukkan harga', 'tiada fungsi'], '', 1]],
+3: [['Arahan CAD untuk memotong garisan berlebihan ialah', ['TRIM', 'LINE', 'CIRCLE', 'COPY'], ''],
+  ['Arahan CAD untuk membuat salinan cermin ialah', ['MIRROR', 'OFFSET', 'FILLET', 'HATCH'], ''],
+  ['Arahan CAD untuk membulatkan bucu ialah', ['FILLET', 'TRIM', 'MOVE', 'ERASE'], ''],
+  ['Kelebihan CAD berbanding lukisan manual ialah', ['mudah diubah suai, tepat dan boleh dikongsi secara digital', 'lebih lambat', 'tidak tepat', 'tidak boleh dicetak'], '', 1]],
+4: [['Perisian yang membahagikan model 3D kepada lapisan ialah', ['slicer', 'pelayar web', 'pemproses kata', 'antivirus'], ''],
+  ['Objek 30 mm dicetak dengan lapisan 0.2 mm memerlukan', ['150 lapisan', '30 lapisan', '600 lapisan', '15 lapisan'], '', 1]],
+5: [['Separuh keratan menunjukkan', ['bentuk luar dan dalam serentak', 'luar sahaja', 'dalam sahaja', 'tiada keratan'], ''],
+  ['Keratan berofset digunakan apabila', ['ciri-ciri dalaman tidak terletak pada satu garis lurus', 'objek simetri', 'objek pepejal', 'tiada ciri dalaman'], '', 1]]
+}});

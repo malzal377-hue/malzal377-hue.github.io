@@ -104,3 +104,27 @@ GT.more(4, 'rc', {
 2: ['## Rajah & data', {d: 'table', cap: 'Mekanisme', h: ['Mekanisme', 'Fungsi'], r: [['Gear', 'ubah kelajuan/arah'], ['Takal', 'angkat beban'], ['Sesondol', 'putaran → linear'], ['Engkol', 'linear ↔ putaran'], ['Spring', 'simpan tenaga']]}, {d: 'fig', n: 'tuas', cap: 'Tuas'}, 'Elektronik dalam reka cipta: sensor, mikropengawal, penggerak.'],
 3: [{d: 'flow', cap: 'Mendaftar paten', items: ['Carian paten', 'Permohonan MyIPO', 'Pemeriksaan', 'Pemberian paten', 'Bayar fi tahunan']}]
 });
+// Soalan tambahan SPM
+GT.more(4, 'rc', {q: {
+0: [['Reka cipta ialah', ['penghasilan sesuatu yang baharu dan berguna', 'menyalin produk', 'membeli produk', 'membaiki produk lama sahaja'], ''],
+  ['Inovasi berbeza daripada reka cipta kerana', ['inovasi menambah baik sesuatu yang sedia ada', 'inovasi sentiasa baharu sepenuhnya', 'tiada beza', 'inovasi haram'], ''],
+  ['Ciri reka cipta yang boleh dipatenkan ialah', ['baharu, inventif dan boleh digunakan dalam industri', 'lama', 'tiada kegunaan', 'disalin'], ''],
+  ['Pereka cipta perlu memahami masalah pengguna kerana', ['reka cipta yang berjaya menyelesaikan masalah sebenar', 'supaya mahal', 'tidak penting', 'untuk iklan sahaja'], '', 1]],
+1: [['Matriks penilaian digunakan untuk', ['memilih idea terbaik berdasarkan kriteria', 'mengira cukai', 'melukis', 'menjual'], ''],
+  ['Buku log reka cipta merekod', ['setiap peringkat proses', 'harga sahaja', 'nama pelanggan', 'tiada apa'], ''],
+  ['Prototaip gagal semasa ujian. Tindakan terbaik ialah', ['menganalisis punca dan menambah baik reka bentuk', 'membuang projek', 'menyorok kegagalan', 'menukar tajuk sahaja'], '', 1]],
+2: [['Gear digunakan untuk', ['mengubah kelajuan atau arah putaran', 'menyimpan cas', 'mengukur suhu', 'menyambung wayar'], ''],
+  ['Sesondol menukarkan gerakan', ['putaran kepada linear', 'linear kepada putaran sahaja', 'haba kepada elektrik', 'cahaya kepada bunyi'], ''],
+  ['Komponen elektronik yang menghadkan arus ialah', ['perintang', 'LED', 'kapasitor', 'motor'], ''],
+  ['Sensor LDR sesuai untuk reka cipta lampu automatik kerana', ['rintangannya berubah mengikut keamatan cahaya', 'mengesan suhu', 'mengesan bunyi', 'menyimpan tenaga'], '', 1]],
+3: [['Tempoh perlindungan paten ialah', ['20 tahun', '5 tahun', '50 tahun', 'selama-lamanya'], ''],
+  ['Logo jenama dilindungi melalui', ['cap dagangan', 'paten', 'hak cipta', 'rahsia dagangan'], ''],
+  ['Badan yang mendaftar harta intelek di Malaysia ialah', ['MyIPO', 'SSM', 'LHDN', 'SPRM'], ''],
+  ['Pereka cipta perlu mendaftar paten sebelum mendedahkan reka cipta kepada umum kerana', ['pendedahan awal boleh menjejaskan kebaharuan', 'tidak penting', 'paten percuma', 'tiada sebab'], '', 1]],
+4: [['Teknik SCAMPER "C" bermaksud', ['Combine', 'Cut', 'Copy', 'Create'], ''],
+  ['Peraturan sumbang saran ialah', ['jangan mengkritik idea semasa sesi', 'kritik setiap idea', 'satu idea sahaja', 'ketua sahaja bercakap'], ''],
+  ['Peta minda membantu', ['menyusun dan menghubungkan idea', 'mengira kos', 'menulis kod', 'membina prototaip'], ''],
+  ['Mengubah botol plastik menjadi pasu bunga ialah teknik SCAMPER', ['Put to other use', 'Eliminate', 'Reverse', 'Combine'], '', 1]],
+5: [['Ergonomik ialah kajian', ['kesesuaian produk dengan tubuh manusia', 'warna produk', 'harga produk', 'sejarah produk'], ''],
+  ['Pemegang alat yang lebih tebal membantu warga emas kerana', ['lebih mudah digenggam dengan kekuatan tangan yang lemah', 'lebih berat', 'lebih cantik', 'tiada kesan'], '', 1]]
+}});
