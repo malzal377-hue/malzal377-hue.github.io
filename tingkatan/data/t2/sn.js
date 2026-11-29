@@ -222,3 +222,11 @@ GT.more(2, 'sn', {add: [
     ['Penebangan hutan secara besar-besaran mengurangkan', ['penghasilan oksigen melalui fotosintesis', 'karbon dioksida di udara', 'suhu dunia', 'hujan asid'], '', 1]
   ]]
 ]});
+GT.more(2, 'sn', {
+2: [{d: 'fig', n: 'pencernaan', cap: 'Sistem pencernaan manusia'}, {d: 'table', cap: 'Enzim pencernaan', h: ['Enzim', 'Tempat', 'Substrat → hasil'], r: [['Amilase liur', 'mulut', 'kanji → maltosa'], ['Pepsin', 'perut', 'protein → polipeptida'], ['Amilase pankreas', 'usus kecil', 'kanji → maltosa'], ['Lipase', 'usus kecil', 'lemak → asid lemak + gliserol'], ['Maltase', 'usus kecil', 'maltosa → glukosa']]}],
+3: ['## Rajah & data',
+  {d: 'table', cap: 'Penyakit berjangkit', h: ['Penyakit', 'Patogen', 'Cara merebak'], r: [['Denggi', 'virus', 'nyamuk Aedes'], ['Malaria', 'protozoa Plasmodium', 'nyamuk Anopheles'], ['Selesema', 'virus', 'udara (titisan)'], ['Kolera', 'bakteria', 'air & makanan tercemar'], ['Kurap', 'kulat', 'sentuhan']]},
+  {d: 'flow', cap: 'Pertahanan badan', items: ['Barisan 1: kulit, mukus, asid perut', 'Barisan 2: sel darah putih fagositosis', 'Barisan 3: antibodi (keimunan)']},
+  {d: 'venn', cap: 'Keimunan', a: 'Aktif', b: 'Pasif', ao: 'badan hasilkan antibodi sendiri (vaksin, jangkitan)', ab: 'melindungi daripada penyakit', bo: 'antibodi diterima dari luar (susu ibu, serum)'},
+  'Vaksin mengandungi antigen lemah/mati yang merangsang penghasilan antibodi dan sel memori.']
+});

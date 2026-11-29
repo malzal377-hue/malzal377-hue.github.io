@@ -139,3 +139,8 @@ GT.more(2, 'gg', {add: [
     ['Pelabuhan Klang sesuai dibina di kawasannya kerana', ['terlindung dan berhampiran Selat Melaka yang sibuk', 'berada di gunung', 'jauh dari laut', 'banyak ombak besar'], '', 1]
   ]]
 ]});
+GT.more(2, 'gg', {
+3: [{d: 'fig', n: 'musim', cap: 'Kedudukan Bumi dalam orbit dan musim'}, {d: 'venn', cap: 'Putaran vs peredaran Bumi', a: 'Putaran', b: 'Peredaran', ao: 'pada paksi; 24 jam; siang & malam', ab: 'gerakan Bumi', bo: 'mengelilingi Matahari; 365¼ hari; musim'}],
+4: [{d: 'table', cap: 'Zon tumbuhan dunia', h: ['Zon', 'Iklim', 'Tumbuhan'], r: [['Hutan hujan tropika', 'panas lembap', 'malar hijau, 3 lapisan'], ['Savana', 'panas, musim kering', 'rumput tinggi, pokok baobab'], ['Gurun', 'kering', 'kaktus'], ['Hutan konifer', 'sejuk', 'pain, cemara'], ['Tundra', 'sangat sejuk', 'lumut, liken']]},
+  {d: 'icons', cap: 'Adaptasi hidupan', items: [['🐪', 'Unta', 'bonggol simpan lemak'], ['🐻‍❄️', 'Beruang kutub', 'bulu tebal'], ['🌵', 'Kaktus', 'daun duri'], ['🦧', 'Orang utan', 'lengan panjang memanjat']]}]
+});

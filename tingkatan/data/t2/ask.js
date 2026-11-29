@@ -105,3 +105,7 @@ GT.more(2, 'ask', {add: [
     ['Strategi terbaik mencari ralat logik dalam gelung ialah', ['mencetak nilai pemboleh ubah dalam setiap ulangan', 'memadam semua kod', 'menukar komputer', 'menambah warna'], '', 1]
   ]]
 ]});
+GT.more(2, 'ask', {
+2: [{d: 'table', cap: 'Fungsi Python asas', h: ['Fungsi', 'Kegunaan', 'Contoh'], r: [['print()', 'papar output', 'print("Hai")'], ['input()', 'terima input (str)', 'nama = input("Nama: ")'], ['int()', 'tukar ke integer', 'umur = int(input())'], ['len()', 'panjang', 'len("Malaysia") → 8'], ['round()', 'bundarkan', 'round(3.567, 2) → 3.57']]}],
+3: [{d: 'table', cap: 'Tag HTML asas', h: ['Tag', 'Fungsi'], r: [['<h1>…<h6>', 'tajuk'], ['<p>', 'perenggan'], ['<a href="">', 'pautan'], ['<img src="">', 'gambar'], ['<ul><li>', 'senarai'], ['<table>', 'jadual']]}]
+});

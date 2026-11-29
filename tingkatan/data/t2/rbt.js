@@ -118,3 +118,8 @@ GT.more(2, 'rbt', {add: [
     ['Kesan sekiranya struktur tidak diuji sebelum digunakan ialah', ['risiko runtuh dan kecederaan', 'kos menjadi murah', 'lebih cantik', 'tiada kesan'], '', 1]
   ]]
 ]});
+GT.more(2, 'rbt', {
+0: [{d: 'table', cap: 'Elemen grafik', h: ['Elemen', 'Contoh'], r: [['Garisan', 'pemisah ruang'], ['Bentuk', 'ikon, logo'], ['Warna', 'identiti jenama'], ['Tipografi', 'tajuk, slogan'], ['Ruang', 'ruang negatif']]}],
+1: ['## Rajah & data', {d: 'flow', cap: 'Proses reka bentuk fesyen', items: ['Kajian trend', 'Papan mood', 'Lakaran fesyen', 'Pilih fabrik', 'Pola & jahitan', 'Pakaian siap']}, {d: 'table', cap: 'Fabrik & sifat', h: ['Fabrik', 'Sifat', 'Sesuai untuk'], r: [['Kapas', 'menyerap peluh', 'baju harian'], ['Poliester', 'tahan kedut', 'pakaian sukan'], ['Sutera', 'licin, berkilat', 'pakaian majlis'], ['Denim', 'tahan lasak', 'seluar jean']]}, 'Reka bentuk fesyen lestari menggunakan fabrik kitar semula dan jahitan tahan lama.'],
+4: [{d: 'fig', n: 'litar-sesiri', cap: 'Litar asas'}]
+});

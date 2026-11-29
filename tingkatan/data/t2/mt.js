@@ -226,3 +226,14 @@ GT.more(2, 'mt', {add: [
     ['Persamaan y = 2x + 1 dan y = 2x − 3 tidak mempunyai penyelesaian kerana', ['kecerunan sama, garis selari', 'garis bersilang', 'garis bertindih', 'pintasan-y sama'], '', 1]
   ]]
 ]});
+GT.more(2, 'mt', {
+1: [{d: 'table', cap: 'Kaedah pemfaktoran', h: ['Kaedah', 'Contoh'], r: [['Faktor sepunya', '6x + 9 = 3(2x + 3)'], ['Beza kuasa dua', 'x² − 16 = (x + 4)(x − 4)'], ['Trinomial', 'x² + 7x + 12 = (x + 3)(x + 4)'], ['Kumpulan sebutan', 'ax + ay + bx + by = (a + b)(x + y)']]}],
+2: ['## Rajah & data',
+  {d: 'flow', cap: 'Menukar perkara rumus: v = u + at → t', items: ['v − u = at', 't = (v − u) ÷ a']},
+  {d: 'table', cap: 'Rumus dalam kehidupan', h: ['Rumus', 'Kegunaan'], r: [['Laju = jarak ÷ masa', 'perjalanan'], ['A = πj²', 'luas bulatan'], ['F = 9C/5 + 32', 'tukar suhu °C → °F'], ['I = Prt', 'faedah mudah']]},
+  {d: 'box', t: 'Contoh', b: ['F = 9C/5 + 32, cari C apabila F = 86', '86 − 32 = 54 = 9C/5', 'C = 54 × 5 ÷ 9 = 30°C']}],
+4: [{d: 'table', cap: 'Ciri bentuk 3D', h: ['Bentuk', 'Muka', 'Tepi', 'Bucu'], r: [['Kubus', '6', '12', '8'], ['Kuboid', '6', '12', '8'], ['Prisma segi tiga', '5', '9', '6'], ['Piramid tapak segi empat', '5', '8', '5'], ['Silinder', '3 (2 rata)', '2', '0'], ['Kon', '2', '1', '1'], ['Sfera', '1', '0', '0']]},
+  {d: 'box', t: 'Rumus Euler (polihedron)', b: ['M + B − T = 2', 'Kubus: 6 + 8 − 12 = 2 ✓']}],
+8: [{d: 'plot', cap: 'Pantulan pada paksi-y: (2, 3) → (−2, 3)', f: ['0*x'], x: [-5, 5], y: [-1, 5], n: ['paksi-x'], pts: [[2, 3, 'objek (2,3)'], [-2, 3, 'imej (−2,3)']]},
+  {d: 'table', cap: 'Peraturan koordinat', h: ['Transformasi', '(x, y) →'], r: [['Translasi (a b)', '(x + a, y + b)'], ['Pantulan paksi-x', '(x, −y)'], ['Pantulan paksi-y', '(−x, y)'], ['Putaran 180° pada asalan', '(−x, −y)'], ['Putaran 90° ikut jam pada asalan', '(y, −x)']]}]
+});

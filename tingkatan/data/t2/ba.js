@@ -99,3 +99,15 @@ GT.more(2, 'ba', {add: [
     ['"Ahmad membaca al-Quran di masjid" ialah', ['يَقْرَأُ أَحْمَدُ الْقُرْآنَ فِي الْمَسْجِدِ', 'تَقْرَأُ أَحْمَدُ الْقُرْآنَ', 'يَصُومُ أَحْمَدُ فِي الْمَسْجِدِ', 'قَرَأَتْ أَحْمَدُ'], '', 1]
   ]]
 ]});
+GT.more(2, 'ba', {
+0: [{d: 'table', cap: 'Perabot rumah', h: ['Arab', 'Maksud'], r: [['سَرِيرٌ', 'katil'], ['خِزَانَةٌ', 'almari'], ['ثَلَّاجَةٌ', 'peti sejuk'], ['مِرْوَحَةٌ', 'kipas'], ['نَافِذَةٌ', 'tingkap']]}],
+1: [{d: 'pie', cap: 'Pinggan Sihat (الصَّحْنُ الصِّحِّيُّ)', data: [['خُضْرَوَاتٌ وَفَوَاكِهُ (sayur & buah)', 50], ['أَرُزٌّ (nasi/bijirin)', 25], ['دَجَاجٌ/سَمَكٌ (protein)', 25]]}],
+2: ['## Rajah & data',
+  {d: 'icons', cap: 'Hobi & sukan', items: [['⚽', 'كُرَةُ الْقَدَمِ', 'bola sepak'], ['🏸', 'الرِّيشَةُ الطَّائِرَةُ', 'badminton'], ['🏊', 'السِّبَاحَةُ', 'renang'], ['📚', 'الْقِرَاءَةُ', 'membaca'], ['🎨', 'الرَّسْمُ', 'melukis']]},
+  {d: 'table', cap: 'Ungkapan', h: ['Arab', 'Maksud'], r: [['مَا هِوَايَتُكَ؟', 'Apakah hobi kamu?'], ['هِوَايَتِي الْقِرَاءَةُ', 'Hobi saya membaca'], ['أُحِبُّ السِّبَاحَةَ', 'Saya suka berenang']]},
+  'Selepas أُحِبُّ, kata nama menjadi mansub: أُحِبُّ الرَّسْمَ.'],
+3: ['## Rajah & data',
+  {d: 'table', cap: 'Di pasar', h: ['Arab', 'Maksud'], r: [['بِكَمْ هَذَا؟', 'Berapa harga ini?'], ['هَذَا بِعَشْرَةِ رِنْغِيتَ', 'Ini sepuluh ringgit'], ['غَالٍ', 'mahal'], ['رَخِيصٌ', 'murah'], ['الْبَائِعُ', 'penjual']]},
+  {d: 'icons', cap: 'Pekerjaan', items: [['👨‍🍳', 'طَبَّاخٌ', 'tukang masak'], ['🎣', 'صَيَّادٌ', 'nelayan'], ['🧑‍🌾', 'فَلَّاحٌ', 'petani'], ['🛒', 'تَاجِرٌ', 'peniaga']]},
+  'Kata pekerjaan banyak menggunakan wazan فَعَّالٌ: طَبَّاخٌ، صَيَّادٌ، خَبَّازٌ.']
+});

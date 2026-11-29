@@ -112,3 +112,9 @@ GT.more(2, 'pm', {add: [
     ['Pembahagian tugas rumah yang adil mengajar anak nilai', ['tanggungjawab dan kerjasama', 'malas', 'pentingkan diri', 'boros'], '', 1]
   ]]
 ]});
+GT.more(2, 'pm', {
+0: [{d: 'icons', cap: 'Aktiviti sukarela', items: [['🧹', 'Gotong-royong'], ['🍲', 'Dapur jalanan'], ['📚', 'Kelas tuisyen percuma'], ['🌳', 'Tanam pokok']]}],
+1: ['## Rajah & data', {d: 'table', cap: 'Hak & tanggungjawab', h: ['Peringkat', 'Hak', 'Tanggungjawab'], r: [['Keluarga', 'kasih sayang, perlindungan', 'taat, bantu kerja rumah'], ['Sekolah', 'pendidikan', 'patuh peraturan'], ['Masyarakat', 'kemudahan awam', 'jaga harta awam'], ['Negara', 'keselamatan', 'patuh undang-undang']]}, {d: 'flow', cap: 'Keseimbangan', items: ['Hak dinikmati', 'Tanggungjawab dilaksana', 'Masyarakat harmoni']}, 'Menuntut hak tanpa melaksanakan tanggungjawab mewujudkan konflik.'],
+3: [{d: 'table', cap: 'Asas perpaduan', h: ['Asas', 'Contoh'], r: [['Rukun Negara', 'prinsip bersama'], ['Bahasa kebangsaan', 'bahasa perpaduan'], ['Sekolah', 'aktiviti pelbagai kaum'], ['Sukan', 'sokong pasukan negara']]}],
+4: ['## Rajah & data', {d: 'icons', cap: 'Ciri pemimpin', items: [['🧭', 'Berwawasan'], ['⚖️', 'Adil'], ['🗣️', 'Komunikasi'], ['🤝', 'Bekerjasama'], ['💯', 'Berintegriti']]}, {d: 'flow', v: 1, cap: 'Kepimpinan negara', items: [['Yang di-Pertuan Agong', 'Ketua Negara'], ['Perdana Menteri', 'Ketua Kerajaan'], ['Menteri', 'kementerian'], ['Penjawat awam', 'pelaksana']]}, 'Pemimpin yang baik mendengar pandangan dan bertanggungjawab atas keputusan.']
+});

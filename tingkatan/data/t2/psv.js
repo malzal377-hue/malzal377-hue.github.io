@@ -117,3 +117,10 @@ GT.more(2, 'psv', {add: [
     ['Mengapa objek dekat dilukis lebih terperinci?', ['mata melihat lebih banyak butiran pada jarak dekat', 'supaya kertas penuh', 'peraturan warna', 'tiada sebab'], '', 1]
   ]]
 ]});
+GT.more(2, 'psv', {
+0: [{d: 'table', cap: 'Teknik lorekan', h: ['Teknik', 'Kesan'], r: [['Garis selari', 'ton rata'], ['Garis silang', 'ton gelap'], ['Titik (stippling)', 'jalinan halus'], ['Gosok (blending)', 'ton lembut']]}],
+1: [{d: 'table', cap: 'Prinsip tipografi', h: ['Prinsip', 'Panduan'], r: [['Kebolehbacaan', 'saiz teks badan ≥ 12 pt'], ['Hierarki', 'tajuk > subtajuk > teks'], ['Kontras', 'teks gelap atas latar cerah'], ['Konsisten', 'maksimum 2 jenis fon']]}],
+2: [{d: 'flow', cap: 'Proses menenun songket', items: ['Sediakan benang sutera', 'Pasang pada kek (alat tenun)', 'Susun corak', 'Tenun benang emas (cungkit)', 'Siap kain']}],
+3: ['## Rajah & data', {d: 'table', cap: 'Teknik arca', h: ['Teknik', 'Cara', 'Bahan'], r: [['Tambah (aditif)', 'menambah bahan', 'tanah liat, plastisin'], ['Kurang (subtraktif)', 'membuang bahan', 'kayu, sabun, batu'], ['Binaan (konstruktif)', 'mencantum bahagian', 'dawai, kadbod'], ['Acuan', 'tuang ke dalam acuan', 'simen, plaster']]}, {d: 'icons', cap: 'Jenis arca', items: [['🗿', 'Timbul'], ['🗽', 'Bulat (360°)'], ['🎐', 'Mobail'], ['🧱', 'Stabail']]}, 'Arca bulat boleh dilihat dari semua arah; arca timbul hanya dari hadapan.'],
+4: ['## Rajah & data', {d: 'flow', cap: 'Model apresiasi Feldman', items: ['Huraian', 'Analisis formal', 'Interpretasi', 'Penilaian']}, {d: 'table', cap: 'Soalan panduan', h: ['Peringkat', 'Soalan'], r: [['Huraian', 'Apa yang saya lihat?'], ['Analisis', 'Bagaimana unsur & prinsip digunakan?'], ['Interpretasi', 'Apakah maksud karya?'], ['Penilaian', 'Adakah karya berjaya? Mengapa?']]}, 'Apresiasi melatih pemikiran kritis dan menghargai hasil seni.']
+});
