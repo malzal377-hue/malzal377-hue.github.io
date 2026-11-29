@@ -122,3 +122,33 @@ GT.more(5, 'pn', {
 3: ['## Rajah & data', {d: 'table', cap: 'Akta perlindungan', h: ['Akta', 'Melindungi'], r: [['Akta Perlindungan Pengguna 1999', 'pengguna daripada penipuan'], ['Akta Perihal Dagangan 2011', 'iklan & label palsu'], ['Akta Persaingan 2010', 'amalan antipersaingan'], ['Akta Perlindungan Data Peribadi 2010', 'data pelanggan']]}, {d: 'icons', cap: 'Etika perniagaan', items: [['💯', 'Jujur'], ['⚖️', 'Adil'], ['🌍', 'Mesra alam'], ['🤝', 'Tanggungjawab sosial']]}, 'Tanggungjawab sosial korporat (CSR): biasiswa, program alam sekitar, bantuan komuniti.'],
 4: [{d: 'bar', cap: 'Nilai e-dagang Malaysia (RM bilion, anggaran)', unit: 'RM bil', data: [['2019', 676], ['2020', 896], ['2021', 1090], ['2022', 1100]]}]
 });
+// Soalan tambahan SPM
+GT.more(5, 'pn', {q: {
+0: [['Analisis SWOT menilai', ['kekuatan, kelemahan, peluang dan ancaman', 'jualan sahaja', 'cukai', 'harga saham'], ''],
+  ['Bahagian rancangan perniagaan yang menunjukkan unjuran untung ialah', ['rancangan kewangan', 'rancangan pemasaran', 'rancangan operasi', 'ringkasan eksekutif'], ''],
+  ['Faktor luaran dalam SWOT ialah', ['peluang dan ancaman', 'kekuatan dan kelemahan', 'modal dan pekerja', 'harga dan kos'], ''],
+  ['Mengapakah bank memerlukan rancangan perniagaan sebelum memberi pinjaman?', ['untuk menilai daya maju dan keupayaan membayar balik', 'untuk mengira cukai', 'untuk mengiklankan perniagaan', 'tidak perlu'], '', 1]],
+1: [['Proses mencari calon pekerja dipanggil', ['pengambilan', 'pemecatan', 'latihan', 'persaraan'], ''],
+  ['Latihan semasa kerja (on-the-job) bermaksud', ['pekerja belajar sambil melakukan tugas sebenar', 'latihan di luar negara sahaja', 'tiada latihan', 'kursus universiti'], ''],
+  ['Mengikut Maslow, keperluan paling asas ialah', ['fisiologi', 'penghargaan', 'penyempurnaan kendiri', 'sosial'], ''],
+  ['Faedah pekerja yang diwajibkan undang-undang ialah', ['caruman KWSP dan PERKESO', 'kereta syarikat', 'percutian luar negara', 'saham percuma'], ''],
+  ['Pekerja yang diberi anugerah pekerja cemerlang akan lebih bermotivasi kerana', ['keperluan penghargaan dipenuhi', 'gaji dikurangkan', 'kerja bertambah tanpa ganjaran', 'tiada kesan'], '', 1]],
+2: [['Kaedah pengeluaran berterusan menggunakan automasi ialah pengeluaran', ['aliran', 'job', 'kelompok', 'tradisional'], ''],
+  ['Faktor pemilihan lokasi kilang ialah', ['dekat bahan mentah, buruh dan pengangkutan', 'warna bangunan', 'nama jalan', 'cuaca sahaja'], ''],
+  ['Kawalan kualiti bertujuan', ['memastikan produk memenuhi piawaian', 'menambah kecacatan', 'mengurangkan pelanggan', 'menaikkan harga'], ''],
+  ['Kilang roti menghasilkan 500 roti sekali gus beberapa kali sehari. Kaedah pengeluaran ini ialah', ['kelompok', 'job', 'aliran', 'tempahan tunggal'], '', 1]],
+3: [['Tanggungjawab sosial korporat (CSR) bermaksud', ['syarikat menyumbang kepada masyarakat dan alam sekitar', 'syarikat mengelak cukai', 'syarikat menaikkan harga', 'syarikat menutup perniagaan'], ''],
+  ['Akta yang melindungi pengguna daripada iklan palsu ialah', ['Akta Perihal Dagangan 2011', 'Akta Kanak-kanak 2001', 'Akta Pendidikan 1996', 'Akta Jalan Raya 1987'], ''],
+  ['Amalan perniagaan beretika ialah', ['memberi maklumat produk yang jujur', 'menipu timbangan', 'menyorok barang', 'meniru jenama orang lain'], ''],
+  ['Peniaga menaikkan harga melampau semasa bencana. Amalan ini dipanggil', ['pencatutan (profiteering)', 'promosi', 'diskaun', 'CSR'], '', 1]],
+4: [['E-dagang B2C bermaksud perniagaan kepada', ['pengguna', 'perniagaan', 'kerajaan', 'pekerja'], ''],
+  ['Contoh platform e-dagang di Malaysia ialah', ['Shopee', 'SSM', 'KWSP', 'LHDN'], ''],
+  ['Kelebihan perniagaan dalam talian ialah', ['pasaran luas dan beroperasi 24 jam', 'perlu kedai fizikal besar', 'pelanggan terhad', 'kos sewa tinggi'], ''],
+  ['Risiko utama perniagaan dalam talian ialah', ['penipuan siber dan kebocoran data', 'cuaca', 'kesesakan jalan', 'kekurangan papan tanda'], '', 1]],
+5: [['Insurans memindahkan risiko kewangan kepada', ['syarikat insurans', 'pekerja', 'pelanggan', 'kerajaan'], ''],
+  ['Prinsip indemniti bermaksud', ['dipulihkan ke kedudukan kewangan asal', 'mendapat untung daripada kerugian', 'tiada pampasan', 'membayar dua kali'], ''],
+  ['Risiko yang boleh diinsuranskan ialah', ['kebakaran premis', 'kerugian akibat persaingan', 'perubahan citarasa pengguna', 'pengurusan yang lemah'], '', 1]],
+6: [['Perusahaan sosial mengutamakan', ['impak sosial', 'untung maksimum sahaja', 'monopoli', 'pengelakan cukai'], ''],
+  ['Triple bottom line merangkumi', ['manusia, planet, keuntungan', 'produk, harga, promosi', 'modal, buruh, tanah', 'masa, wang, tenaga'], ''],
+  ['Contoh perusahaan sosial ialah', ['kafe yang menggaji golongan OKU', 'bank pelaburan', 'kasino', 'syarikat minyak'], '', 1]]
+}});
