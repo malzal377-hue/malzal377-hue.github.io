@@ -1,6 +1,6 @@
-# Sentinel Security Monitor
+# ATM Nightwatch
 
-A cybersecurity monitoring and encryption app. It is an installable web app (PWA), and everything runs in the browser; data stays on the device.
+**ATM Nightwatch** (code name *Sentinel*, served from `/sentinel/`) is a security operations console with monitoring and encryption. It is an installable web app (PWA), and everything runs in the browser; data stays on the device.
 
 Sentinel runs in two ways:
 - **Public demo**: `/sentinel/` on this site, with 24/7 checks run by GitHub Actions.
@@ -15,7 +15,13 @@ Sentinel runs in two ways:
 - **Asset map**: an offline dotted world map (`map.js` + `geo-land.js`; Natural Earth data, no map tiles).
   - Sites are placed by town name or coordinates, coloured by live status, and linked to a monitoring hub.
   - Pan, zoom and pinch are supported, and a location activity table lists each site.
-- **Event stream**: server monitor events merged with this device's activity. Filter by severity, source or text, and export as CSV or JSON.
+- **Event stream**: server monitor events, imported security-log events and this device's activity in one stream. Filter by severity, source, event type or text, browse 40 per page, click any event for full details, and export as CSV or JSON.
+- **Security-log import**: load a JSONL export from a firewall, IDS, VPN or authentication system, or **watch a file live** (desktop Chrome/Edge). Logs become events, high and critical findings become alerts, assets are listed, and blocked threats appear on the map as routes from `origin` to `city`. Use **Download sample** under Data sources for the format.
+- **Threat map**: your sites and their health, plus threat origins and routes taken from blocked events in the logs.
+- **Demo workspace**: simulated Malaysian sites, monitor results and log events for presentations. It is clearly marked **DEMO DATA** and never mixes with real data; turn it on or off under Data sources.
+- **Detail popups**: click an alert or event to see every field, then acknowledge, resolve or add a note.
+- **KPI cards** link to the matching filtered list.
+- **Display settings**: map animation on or off, timestamps in local time or UTC, and dark or light mode.
 - **Alerts**: outages, certificate expiry, file-integrity changes, key-unlock failures and weak device posture, each with a severity. Operators can acknowledge, resolve and add notes.
 - **Assets**: server-monitored assets (type, site, criticality, group, response time, uptime, TLS, trend) plus browser monitors, which can be given a site and criticality.
 - **Data sources**: the health and configuration of every feed.
@@ -70,7 +76,7 @@ Without the secrets, the workflow still runs and records status but sends no ema
 ## Project layout
 | Path | Contents |
 |---|---|
-| `index.html`, `app.js`, `crypto.js`, `map.js`, `geo-land.js`, `app.css`, `sw.js` | The web app. `crypto.js` is the encryption engine (Web Crypto only). `map.js` is the offline map renderer, with its list of known places. `geo-land.js` is the land outline data |
+| `index.html`, `app.js`, `crypto.js`, `map.js`, `geo-land.js`, `demo.js`, `app.css`, `sw.js`, `fonts/` | The web app. `crypto.js` is the encryption engine (Web Crypto only). `map.js` is the offline map renderer, with its list of known places. `geo-land.js` is the land outline data. `demo.js` generates the demo workspace. `fonts/` holds Inter (SIL Open Font License, licence file included) |
 | `tools/land.js` | Regenerates `geo-land.js` from world-atlas (Natural Earth) |
 | `config.json` | Deployment settings for the public demo. A self-hosted server uses `/etc/sentinel/config.json` instead |
 | `cloud/check.py` | The 24/7 monitor, using only Python's standard library. Used by GitHub Actions and by the self-hosted service |

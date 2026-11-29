@@ -73,14 +73,14 @@
     cv.setAttribute('role', 'img');
     cv.setAttribute('aria-label', opts.label || 'Map of monitored sites');
     el.appendChild(cv); el.appendChild(tip);
-    var V = { cx: 10, cy: 15, z: 1 }, W = 0, H = 0, dpr = 1, dots = null, nodes = [], hub = null, hover = null;
+    var V = { cx: 10, cy: 15, z: 1 }, W = 0, H = 0, dpr = 1, dots = null, nodes = [], hub = null, hover = null, routes = [];
     var timer = 0, raf = 0, alive = true, t0 = performance.now(), userMoved = false;
-    var reduce = global.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reduce = (global.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || opts.animate === false;
 
     function css(name, fb) { var v = getComputedStyle(el).getPropertyValue(name).trim(); return v || fb; }
     function pal() {
       return { land: css('--map-land', '#2c5a4c'), grid: css('--map-grid', 'rgba(120,160,150,.07)'), up: css('--ok', '#3ddc97'),
-        slow: css('--warn', '#f0b429'), down: css('--bad', '#f0524f'), pending: css('--dim', '#8a9993'), hub: css('--info', '#6c9eff'),
+        slow: css('--warn', '#f0b429'), down: css('--bad', '#f0524f'), pending: css('--dim', '#8a9993'), hub: css('--info', '#6c9eff'), threat: css('--threat', '#f2a46e'),
         label: css('--text', '#e8efec'), labelBg: css('--map-label-bg', 'rgba(10,14,13,.78)'), line: css('--line', '#1e2724') };
     }
     function scale() { return W / 360 * V.z; }
@@ -102,7 +102,9 @@
     }
     function fit() {
       userMoved = false;
-      var pts = nodes.concat(hub ? [hub] : []).filter(function (n) { return isFinite(n.lat) && isFinite(n.lon); });
+      // frame your own sites; threat origins abroad stay off-screen so their routes arrive from the edge
+      var own = nodes.filter(function (n) { return n.status !== 'threat'; });
+      var pts = (own.length ? own : nodes).concat(hub ? [hub] : []).filter(function (n) { return isFinite(n.lat) && isFinite(n.lon); });
       if (!pts.length) return view(opts.defaultView || 'world');
       var b = [180, 90, -180, -90];
       pts.forEach(function (n) { b[0] = Math.min(b[0], n.lon); b[1] = Math.min(b[1], n.lat); b[2] = Math.max(b[2], n.lon); b[3] = Math.max(b[3], n.lat); });
@@ -137,7 +139,7 @@
       for (var y = 0; y < gh; y++) for (var x = 0; x < gw; x++) if (d[(y * gw + x) * 4 + 3] > 80) pts.push((x + 0.5) * sp, (y + 0.5) * sp);
       dots = { pts: pts, r: Math.max(0.9, sp * 0.2) };
     }
-    function colorOf(st, c) { return st === 'down' ? c.down : st === 'slow' ? c.slow : st === 'up' ? c.up : c.pending; }
+    function colorOf(st, c) { return st === 'down' ? c.down : st === 'slow' ? c.slow : st === 'up' ? c.up : st === 'threat' ? c.threat : c.pending; }
     function alpha(col, a) {
       if (/^#([0-9a-f]{6})$/i.test(col)) { var n = parseInt(col.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
       return col;
@@ -183,6 +185,17 @@
           }
         });
       }
+      // threat routes (origin -> target) from security logs
+      var maxR = routes.reduce(function (m, x) { return Math.max(m, x.count || 1); }, 1);
+      routes.forEach(function (rt, k) {
+        var a = proj(rt.from.lon, rt.from.lat), b = proj(rt.to.lon, rt.to.lat), q = ctrl(a, b);
+        ctx.strokeStyle = alpha(c.threat, 0.35 + 0.35 * (rt.count || 1) / maxR); ctx.lineWidth = 1 + 1.2 * (rt.count || 1) / maxR;
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(q[0], q[1], b[0], b[1]); ctx.stroke();
+        if (anim || (!reduce && routes.length)) {
+          var t = ((now - t0) / 2200 + k * 0.21) % 1;
+          for (var j = 0; j < 4; j++) { var m = qpt(a, q, b, Math.max(0, t - j * 0.025)); ctx.fillStyle = alpha(c.threat, 0.9 - j * 0.22); ctx.beginPath(); ctx.arc(m[0], m[1], 2.2 - j * 0.35, 0, 6.2832); ctx.fill(); }
+        }
+      });
       // nodes
       var showLabels = nodes.length <= 14 || V.z >= 3;
       ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
@@ -214,7 +227,7 @@
           ctx.fillStyle = c.label; ctx.fillText(label, lx + 4, ly + 10.5);
         }
       });
-      if (anim && !document.hidden) { clearTimeout(timer); timer = setTimeout(function () { raf = requestAnimationFrame(draw); }, 40); }
+      if ((anim || (!reduce && routes.length)) && !document.hidden) { clearTimeout(timer); timer = setTimeout(function () { raf = requestAnimationFrame(draw); }, 40); }
     }
     function nodeAt(x, y) {
       var best = null, bd = 14;
@@ -282,7 +295,8 @@
     }
     resize();
     return {
-      setNodes: function (list, h) {
+      setNodes: function (list, h, rts) {
+        routes = (rts || []).filter(function (x) { return x.from && x.to && isFinite(x.from.lat) && isFinite(x.to.lat); });
         var phase = {}; nodes.forEach(function (n) { phase[n.id] = n; });
         nodes = (list || []).filter(function (n) { return isFinite(n.lat) && isFinite(n.lon); });
         hub = h && isFinite(h.lat) && isFinite(h.lon) ? h : null;
