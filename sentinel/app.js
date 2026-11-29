@@ -8,7 +8,7 @@
   var MAX_EVENTS = 1000, MAX_HISTORY = 720;
   function load() {
     try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.monitors) return s; } catch (e) {}
-    return { monitors: [], events: [], baselines: [], settings: { notify: false, theme: 'auto', slowMs: 2000 } };
+    return { monitors: [], events: [], baselines: [], settings: { notify: false, theme: 'dark', slowMs: 2000 } };
   }
   var S = load();
   // Deployment config: config.json next to the app (on a self-hosted server it is served from /etc/sentinel/config.json).
@@ -23,7 +23,7 @@
     mapView: 'auto',              // 'auto' (fit sites), 'world', 'malaysia', 'asean' or { "lat", "lon", "zoom" }
     brands: {}                    // extra impersonation watch-list: { "keyword": ["allowed-registrable-label", ...] }
   };
-  S.settings = Object.assign({ notify: false, theme: 'auto', slowMs: 2000, range: '24h' }, S.settings);
+  S.settings = Object.assign({ notify: false, theme: 'dark', slowMs: 2000, range: '24h' }, S.settings);
   var saveTimer = null;
   function save() {
     clearTimeout(saveTimer);
@@ -1700,11 +1700,10 @@
   }
   function isDark() { return S.settings.theme === 'dark' || (S.settings.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches); }
   function applyTheme() {
-    if (S.settings.theme === 'auto') document.documentElement.removeAttribute('data-theme');
-    else document.documentElement.setAttribute('data-theme', S.settings.theme);
     var b = $('#themeBtn'), dark = isDark();
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     if (b) { b.innerHTML = ic(dark ? 'sun' : 'moon'); b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode'); b.title = dark ? 'Light mode' : 'Dark mode'; }
-    var tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = dark ? '#0a0e0d' : '#f3f6f5';
+    var tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = dark ? '#0c0e10' : '#f3f6f5';
     if (mapInst) mapInst.redraw();
   }
   function updateTop() {
