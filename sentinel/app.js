@@ -160,6 +160,7 @@
     return fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 't=' + Math.floor(Date.now() / 60000), { cache: 'no-store', credentials: same ? 'same-origin' : 'omit', referrerPolicy: 'no-referrer' })
       .then(function (r) { if (r.status === 404) throw new Error('no-data'); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) {
+        if (demoOn()) return;
         var prevGen = cloud.data ? cloud.data.generated : 0, same = prevGen === d.generated;
         cloud.data = d; cloud.err = ''; cloud.loaded = Date.now();
         if (prevGen) (d.events || []).forEach(function (e) {
@@ -168,7 +169,7 @@
         if (same) { refreshChrome(); return; }
         if (['', 'map', 'assets', 'events', 'alerts', 'sources'].indexOf(route()) >= 0) render(); else refreshChrome();
       })
-      .catch(function (e) { cloud.err = e.message; if (route() === 'assets' || route() === 'sources') render(); else refreshChrome(); });
+      .catch(function (e) { if (demoOn()) return; cloud.err = e.message; if (route() === 'assets' || route() === 'sources') render(); else refreshChrome(); });
   }
   function cloudStale() { return cloud.data && Date.now() / 1000 - cloud.data.generated > 30 * 60; }
 
@@ -250,11 +251,17 @@
     }).catch(function (e) { if (e && e.name !== 'AbortError') { stopWatch(); logError = e.name === 'SecurityError' ? 'This browser view cannot watch files. Use Import log instead.' : e.message; render(true); } });
   }
   var DEMO = null;
-  function demoOn() { return !!S.settings.demo && !!window.SentinelDemo; }
+  var demoPreview = new URLSearchParams(location.search).get('demo') === '1';
+  function demoOn() { return (demoPreview || !!S.settings.demo) && !!window.SentinelDemo; }
   function demoData() { if (!DEMO) DEMO = window.SentinelDemo.make(Date.now()); return DEMO; }
   function logRecords() { return demoOn() ? demoData().logs : LOGS.records; }
   function logName() { return demoOn() ? 'Demo workspace' : (LOGS.name || 'Security log'); }
   function setDemo(on) {
+    if (!on && demoPreview) {
+      var url = new URL(location.href);
+      url.searchParams.delete('demo'); history.replaceState(history.state, '', url.href);
+      demoPreview = false;
+    }
     S.settings.demo = !!on; DEMO = null; cloud.data = null; save();
     logEvent('info', 'System', on ? 'Demo workspace turned on (simulated data)' : 'Demo workspace turned off');
     loadCloud().then(function () { render(true); });
@@ -521,7 +528,7 @@
         group: m.group || '', site: siteOf(m), history: m.history, hourly: [] };
     });
   }
-  function allAssets() { return serverAssets().concat(browserAssets()); }
+  function allAssets() { return serverAssets().concat(demoOn() ? [] : browserAssets()); }
 
   // alerts: server incidents + certificate warnings + alerts raised on this device; triage state is per device
   function titleFor(err) {
@@ -552,7 +559,7 @@
           end: a.cert != null && a.cert > e.days + 14 ? a.checked : null, source: 'Server monitor' });
       });
     }
-    (S.alerts || []).forEach(function (a) { out.push(Object.assign({ source: 'This device' }, a)); });
+    if (!demoOn()) (S.alerts || []).forEach(function (a) { out.push(Object.assign({ source: 'This device' }, a)); });
     var ln = logName();
     logRecords().forEach(function (r) {
       if (!r.alert) return;
@@ -561,6 +568,7 @@
     });
     var st = S.alertState || {};
     out.forEach(function (a) {
+      if (demoOn()) a.id = 'demo:' + a.id;
       var s = st[a.id];
       a.status = a.end ? 'resolved' : s ? s.status : 'open';
       a.triage = s || null;
@@ -610,7 +618,7 @@
     if (cloud.data) (cloud.data.events || []).forEach(function (e) {
       out.push({ t: e.t * 1000, sev: e.sev, title: e.title || e.kind, sub: e.name, msg: e.msg, kind: e.kind, src: 'Server monitor' });
     });
-    S.events.forEach(function (e) {
+    if (!demoOn()) S.events.forEach(function (e) {
       var k = kindOf(e);
       out.push({ t: e.t, sev: e.sev, title: e.msg, sub: e.src, msg: e.msg, kind: k, src: 'This device' });
     });
@@ -642,7 +650,7 @@
       if (r === '1h' || !a.hourly.length) a.history.forEach(addPoint);
       else a.hourly.forEach(function (h) { add(h[0] * 1000 + 1800000, h[1], h[2], h[3], h[4]); });
     });
-    S.monitors.forEach(function (m) { m.history.forEach(addPoint); });
+    if (!demoOn()) S.monitors.forEach(function (m) { m.history.forEach(addPoint); });
     allAlerts().forEach(function (a) { if (a.t >= start && a.t < end) al[Math.floor((a.t - start) / b.step)]++; });
     logRecords().forEach(function (r) { if (r.t >= start && r.t < end) { var i = Math.floor((r.t - start) / b.step); lg[i] += r.count; if (r.type === 'blocked') bl[i] += r.count; } });
     return { n: n, f: f, ms: ms, msn: msn, alerts: al, logs: lg, blocked: bl, start: start, end: end, step: b.step };
@@ -676,6 +684,7 @@
       '<path d="' + d + 'L' + W + ' ' + H + 'L0 ' + H + 'Z" fill="url(#' + gid + ')"/><path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="1.8" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
   }
   function liveState() {
+    if (demoOn()) return { cls: 'warn', label: 'Demo' };
     if (!cloud.data) return { cls: 'idle', label: cloud.err === 'not-configured' ? 'Not connected' : 'No data' };
     if (cloudStale()) return { cls: 'warn', label: 'Stale' };
     return { cls: 'ok', label: 'Live' };
@@ -774,7 +783,7 @@
   }
   function mapCard(full) {
     var ls = liveState(), sg = siteGroups();
-    return '<div class="card flush map-card' + (full ? ' full' : '') + '"><div class="card-head">' + ic('globe') + '<h2>' + (full ? 'Network activity' : 'Threat map') + '</h2><span class="spacer"></span><span class="live ' + ls.cls + '">' + ls.label + '</span></div>' +
+    return '<div class="card flush map-card' + (full ? ' full' : '') + '"><div class="card-head">' + ic('globe') + '<h2>' + (full ? 'Network activity' : demoOn() ? 'Global threat map' : 'Threat map') + '</h2><span class="spacer"></span><span class="live ' + ls.cls + '">' + ls.label + '</span></div>' +
       '<div class="map-wrap"><div class="map" id="mapEl"></div><div class="map-empty"' + (sg.sites.length ? ' hidden' : '') + '><b>No sites placed yet</b><span>Add <code>"site": "Kuala Lumpur"</code> (or any town, or <code>lat</code>/<code>lon</code>) to a monitor in <code>monitors.json</code>, or set a site on a browser monitor.</span></div></div>' +
       '<div class="card-foot"><span class="lg"><i class="dotst up"></i>Up</span><span class="lg"><i class="dotst slow"></i>Degraded</span><span class="lg"><i class="dotst down"></i>Down</span>' + (hubNode() ? '<span class="lg"><i class="dotst hub"></i>Hub</span>' : '') + (sg.routes.length ? '<span class="lg"><i class="dotst threat"></i>Threat origin</span>' : '') +
       '<span class="spacer"></span>' + scopeSeg(sg) + (full ? '<button class="icon-btn sq" id="mapOut" aria-label="Zoom out">' + ic('minus') + '</button><button class="icon-btn sq" id="mapIn" aria-label="Zoom in">' + ic('plus') + '</button><button class="icon-btn sq" id="mapFit" aria-label="Fit all sites">' + ic('target') + '</button>'
@@ -816,8 +825,41 @@
     }).join('');
   }
 
+  // The availability and IPsec entries are illustrative fixtures, never live measurements.
+  function pocAssessment(oa, start) {
+    var checks = [240, 240, 228, 234, 240, 240], total = checks.length * 240, passed = sum(checks);
+    var levels = ['critical', 'high', 'medium', 'low', 'info'];
+    var current = oa.filter(function (alert) { return alert.t >= start; });
+    function bar(label, value, max, display) {
+      return '<div class="poc-stat"><span>' + label + '</span><meter min="0" max="' + max + '" value="' + value +
+        '" aria-label="' + label + '"></meter><strong>' + display + '</strong></div>';
+    }
+    return '<section class="card poc-panel" aria-labelledby="poc-title"><header class="poc-head"><div>' +
+      '<h2 id="poc-title">ATM PoC assessment</h2><p>Availability, alert priority and encrypted transfer evidence</p></div>' +
+      '<span class="demo-tag">Sample data only</span></header><div class="poc-grid">' +
+      '<section><h3>Availability trend</h3><p><strong class="poc-number">' + (passed / total * 100).toFixed(2) + '%</strong> · ' +
+      passed.toLocaleString('en-US') + ' of ' + total.toLocaleString('en-US') + ' checks OK</p>' +
+      '<p class="poc-note">24-hour fixture · MYT · independent of the time filter</p>' +
+      checks.map(function (n, i) {
+        var label = String(i * 4).padStart(2, '0') + '–' + String((i + 1) * 4).padStart(2, '0') + ' MYT';
+        return bar(label, n, 240, (n / 240 * 100).toFixed(1) + '%');
+      }).join('') + '</section>' +
+      '<section><h3>Alerts by severity</h3><p>' + current.length + ' active demo alert' + (current.length === 1 ? '' : 's') + ' in this period</p>' +
+      levels.map(function (level) {
+        var n = current.filter(function (alert) { return alert.severity === level; }).length;
+        return bar(level.charAt(0).toUpperCase() + level.slice(1), n, Math.max(current.length, 1), n);
+      }).join('') + '</section>' +
+      '<section><h3>Encryption evidence</h3><p><strong class="poc-number">3 / 3</strong> · simulated checks passed</p>' +
+      '<ul><li>Encrypted transfer completed</li><li>Source and destination hashes matched</li>' +
+      '<li>Transfer blocked with IPsec off</li></ul><p class="poc-note">Lab A ↔ Lab B · AES-GCM example only. No encryption test was run by this dashboard.</p></section>' +
+      '</div><footer class="poc-analysis"><h3>What to investigate</h3>' +
+      '<p>Review critical and high alerts first. Verify whether the activity was expected.</p>' +
+      '<p>' + (total - passed) + ' sample checks failed between 08:00 and 16:00 MYT. Review service logs before assigning a cause. ' +
+      'The no-fallback example applies only to the test scenario.</p></footer></section>';
+  }
+
   views[''] = function () {
-    var r = range(), cur = series(r, 0), prev = series(r, 1), assets = allAssets(), oa = openAlerts();
+    var r = range(), cur = series(r, 0), prev = series(r, 1), assets = allAssets(), oa = openAlerts(), demo = demoOn();
     var hasLogs = logRecords().length > 0, logEv = sum(cur.logs), blocked = sum(cur.blocked);
     var checks = sum(cur.n), fails = sum(cur.f), hi = oa.filter(function (a) { return a.severity === 'critical' || a.severity === 'high'; }).length;
     var down = assets.filter(function (a) { return a.status === 'down'; }).length, reporting = assets.filter(function (a) { return a.status === 'up' || a.status === 'slow'; }).length;
@@ -832,7 +874,7 @@
     var c = getComputedStyle(document.documentElement);
     var col = function (v) { return c.getPropertyValue(v).trim(); };
     var evs = allEvents();
-    return pageHead('Security overview', 'A live view of your monitored assets, alerts and security activity.', true) +
+    return pageHead('Security overview', demo ? 'Review simulated events, alerts and PoC evidence.' : 'A live view of your monitored assets, alerts and security activity.', true) +
       '<div class="kpis">' +
         (hasLogs ? kpi('activity', 'ok', 'Events monitored', (logEv + checks).toLocaleString(), delta(logEv + checks, sum(prev.logs) + sum(prev.n), prev.start, null), sparkSvg(cur.logs.map(function (x, i) { return x + cur.n[i]; }), col('--ok')), '#/events')
           : kpi('activity', 'ok', 'Health checks run', checks.toLocaleString(), delta(checks, sum(prev.n), prev.start, null), sparkSvg(cur.n, col('--ok')), '#/assets')) +
@@ -841,20 +883,20 @@
         kpi('alert', 'warn', 'Active alerts', String(oa.length), '<span class="delta ' + (hi ? 'warn' : 'dim') + '">● ' + hi + ' high priority</span>', sparkSvg(cur.alerts, col('--warn')), '#/alerts') +
         kpi('server', 'info', 'Monitored assets', String(assets.length + extraAssets), '<span class="delta info">● ' + reporting + ' reporting' + (down ? '</span> <span class="delta bad">· ' + down + ' down' : '') + '</span>' +
           (extraAssets ? '<span class="dim"> · ' + extraAssets + ' from logs</span>' : availNow != null ? '<span class="dim"> · ' + availNow.toFixed(availNow === 100 ? 0 : 2) + '% available</span>' : ''), sparkSvg(avail, col('--info'), { floor: Math.min.apply(null, avail.concat([99])) - 1, min: 100 }), '#/assets') +
-      '</div>' +
+      '</div>' + (demo ? pocAssessment(oa, cur.start) : '') +
       '<div class="split">' + mapCard(false) +
         '<div class="card flush"><div class="card-head">' + ic('activity') + '<h2>Live event feed</h2><span class="spacer"></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>' +
-          feedList(evs, 6) + '<a class="card-link" href="#/events">View event stream</a></div>' +
+          feedList(evs, demo ? 5 : 6) + '<a class="card-link" href="#/events">View event stream</a></div>' +
       '</div>' +
       '<div class="card flush"><div class="card-head">' + ic('alert') + '<h2>Recent alerts</h2><span class="count">' + oa.length + '</span><span class="spacer"></span><a class="btn sm ghost" href="#/alerts">View all alerts</a></div>' +
         (allAlerts().length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Alert name</th><th>Severity</th><th>Asset</th><th>Detected' + tzLabel() + '</th><th>Status</th></tr></thead><tbody>' + alertRows(allAlerts().slice(0, 6), false) + '</tbody></table></div>'
           : '<p class="empty">No alerts. Everything monitored is healthy.</p>') + '</div>' +
-      '<div class="split even">' +
+      (demo ? '' : '<div class="split even">' +
         '<div class="card"><div class="card-head bare">' + ic('shieldCheck') + '<h2>Device posture</h2><span class="spacer"></span><a class="btn sm ghost" href="#/audit">Audit</a></div>' + postureBlock() + '</div>' +
         '<div class="card"><div class="card-head bare">' + ic('lock') + '<h2>Security tools</h2></div><div class="tools">' +
           [['encrypt', 'lock', 'Encrypt', 'Messages & files'], ['url', 'link', 'URL scanner', 'Check suspicious links'], ['password', 'key', 'Password check', 'Strength & breaches'], ['integrity', 'file', 'File integrity', 'Detect tampering']]
             .map(function (t) { return '<a class="tool" href="#/' + t[0] + '">' + ic(t[1]) + '<b>' + t[2] + '</b><span>' + t[3] + '</span></a>'; }).join('') + '</div></div>' +
-      '</div>';
+      '</div>');
   };
   function postureBlock() {
     var a = lastAudit;
@@ -1728,7 +1770,8 @@
     .then(function (c) {
       Object.keys(c || {}).forEach(function (k) { if (k in CFG) CFG[k] = c[k]; });
       document.title = (CFG.appName || 'ATM Nightwatch') + (CFG.orgName ? ' · ' + CFG.orgName : '');
-      render(true); loadCloud();
+      if (demoOn()) loadCloud();
+      render(true); if (!demoOn()) loadCloud();
     });
   $('#logFile').onchange = function () {
     var f = this.files[0]; this.value = ''; if (!f) return;
