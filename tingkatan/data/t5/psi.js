@@ -107,3 +107,30 @@ GT.more(5, 'psi', {
 2: ['## Rajah & data', {d: 'flow', v: 1, cap: 'Sistem kehakiman syariah', items: [['Mahkamah Rayuan Syariah', 'tertinggi negeri'], ['Mahkamah Tinggi Syariah', 'kes besar'], ['Mahkamah Rendah Syariah', 'kes kecil']]}, {d: 'table', cap: 'Syarat hakim (qadi)', h: ['Syarat'], r: [['Islam, baligh, berakal'], ['Adil'], ['Berilmu syariah'], ['Sihat pancaindera']]}, 'Keadilan ialah asas kehakiman Islam (an-Nisa\' 58).'],
 3: ['## Rajah & data', {d: 'icons', cap: 'Prinsip siyasah syar\'iyyah', items: [['🤝', 'Syura'], ['⚖️', 'Keadilan'], ['🕊️', 'Keamanan'], ['📜', 'Menepati perjanjian']]}, {d: 'table', cap: 'Hubungan antarabangsa', h: ['Prinsip', 'Contoh'], r: [['Perdamaian', 'Perjanjian Hudaibiyah'], ['Diplomasi', 'surat Nabi kepada raja-raja'], ['Kerjasama', 'OIC']]}, 'Perjanjian Hudaibiyah menunjukkan kebijaksanaan diplomasi Rasulullah SAW.']
 });
+// Soalan tambahan SPM
+GT.more(5, 'psi', {q: {
+0: [['Kaedah "setiap perkara dinilai berdasarkan niat" ialah', ['al-umur bi maqasidiha', 'al-yaqin la yuzalu bisy-syak', 'al-masyaqqah tajlib at-taysir', 'ad-dharar yuzal'], ''],
+  ['Kaedah "kesukaran membawa kemudahan" menjadi asas kepada', ['rukhsah seperti qasar solat', 'larangan riba', 'hukuman hudud', 'zakat fitrah'], ''],
+  ['Kaedah "adat boleh menjadi hukum" bermaksud', ['uruf diambil kira selagi tidak bercanggah syarak', 'semua adat wajib', 'adat mengatasi al-Quran', 'adat diharamkan'], ''],
+  ['Seseorang yakin telah berwuduk tetapi ragu sama ada batal. Hukumnya', ['masih berwuduk', 'batal', 'wajib mandi', 'solat tidak sah'], 'Yakin tidak hilang dengan syak.', 1]],
+1: [['Kad kredit-i menggunakan konsep', ['patuh syariah tanpa faedah berganda', 'riba', 'judi', 'gharar'], ''],
+  ['E-dompet patuh syariah mesti', ['bebas daripada riba dan transaksi haram', 'memberi faedah', 'membenarkan perjudian', 'tidak dikawal'], ''],
+  ['Takaful berasaskan konsep', ['tabarru\' (sumbangan bersama)', 'riba', 'pertaruhan', 'monopoli'], ''],
+  ['Pelabur Muslim memilih saham patuh syariah kerana', ['syarikat tidak terlibat dalam aktiviti haram', 'pulangan dijamin', 'tiada risiko', 'tiada peraturan'], '', 1]],
+2: [['Mahkamah Syariah di Malaysia berada di bawah bidang kuasa', ['kerajaan negeri', 'Persekutuan sepenuhnya', 'PBB', 'mahkamah sivil'], ''],
+  ['Syarat hakim dalam Islam termasuk', ['adil dan berilmu', 'kaya', 'terkenal', 'muda'], ''],
+  ['Asas keadilan kehakiman terdapat dalam surah', ['an-Nisa\' 58', 'al-Fil', 'al-Kautsar', 'an-Nas'], ''],
+  ['Prinsip "tertuduh tidak bersalah sehingga dibuktikan" selaras dengan Islam kerana', ['hukuman memerlukan bukti dan saksi yang sah', 'tuduhan sudah cukup', 'hakim boleh meneka', 'tiada bukti diperlukan'], '', 1]],
+3: [['Perjanjian Hudaibiyah menunjukkan kepentingan', ['diplomasi dan perdamaian', 'peperangan', 'pengasingan', 'paksaan'], ''],
+  ['Pertubuhan antarabangsa negara Islam ialah', ['OIC', 'NATO', 'EU', 'OPEC'], ''],
+  ['Siyasah syar\'iyyah bermaksud', ['pentadbiran negara berasaskan syariat untuk maslahah rakyat', 'politik tanpa agama', 'pemerintahan diktator', 'sistem beraja mutlak'], ''],
+  ['Malaysia menghantar bantuan kemanusiaan ke negara bergolak berdasarkan prinsip', ['ukhuwah dan kemanusiaan sejagat', 'kepentingan diri', 'perluasan wilayah', 'perkauman'], '', 1]],
+4: [['Badan yang mengeluarkan sijil halal peringkat persekutuan ialah', ['JAKIM', 'KKM', 'SSM', 'KPDN'], ''],
+  ['Fatwa negeri menjadi mengikat selepas', ['diwartakan', 'dibincang', 'ditulis di akhbar', 'diumumkan di masjid sahaja'], ''],
+  ['Ketua agama Islam bagi negeri Melaka ialah', ['Yang di-Pertuan Agong', 'Ketua Menteri', 'Yang di-Pertua Negeri', 'Mufti'], ''],
+  ['Isu baharu seperti mata wang kripto memerlukan fatwa kerana', ['tiada nas khusus dan perlu ijtihad ulama', 'sudah jelas dalam al-Quran', 'tidak penting', 'semua harus'], '', 1]],
+5: [['Haiwan yang haram dimakan ialah', ['haiwan bertaring yang memburu', 'lembu', 'kambing', 'ayam'], ''],
+  ['Syubhah bermaksud', ['perkara yang tidak jelas status halal haramnya', 'jelas halal', 'jelas haram', 'wajib'], ''],
+  ['Sembelihan sah apabila memutuskan', ['halkum dan urat mari\'', 'kepala sepenuhnya', 'kaki', 'ekor'], ''],
+  ['Makanan halal tetapi tidak tayyib contohnya', ['makanan basi atau memudaratkan kesihatan', 'buah segar', 'nasi', 'air kosong'], '', 1]]
+}});
