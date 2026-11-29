@@ -105,3 +105,27 @@ GT.more(4, 'srt', {
 2: [{d: 'table', cap: 'Peralatan jahitan', h: ['Alat', 'Kegunaan'], r: [['Pita ukur', 'mengukur badan'], ['Kapur jahit', 'menanda'], ['Gunting fabrik', 'memotong kain'], ['Mesin jahit', 'jahitan kekal'], ['Bidal', 'lindungi jari']]}],
 3: ['## Rajah & data', {d: 'pie', cap: 'Contoh belanjawan isi rumah', data: [['Makanan', 30], ['Rumah', 30], ['Pengangkutan', 15], ['Simpanan', 15], ['Lain-lain', 10]]}, {d: 'flow', cap: 'Pengurusan rumah', items: ['Rancang tugas', 'Bahagi tugas', 'Laksana', 'Nilai']}, 'Rumah selamat: alat pengesan asap, pemadam api dan peti pertolongan cemas.']
 });
+// Soalan tambahan SPM
+GT.more(4, 'srt', {q: {
+0: [['Nutrien yang membekalkan tenaga paling banyak per gram ialah', ['lemak', 'karbohidrat', 'protein', 'vitamin'], ''],
+  ['Mengikut Pinggan Sihat Malaysia, separuh pinggan ialah', ['sayur dan buah', 'nasi', 'daging', 'kuih'], ''],
+  ['Pelawas membantu', ['mencegah sembelit', 'membina otot', 'membekalkan vitamin C', 'menambah lemak'], ''],
+  ['Remaja yang kerap mengambil minuman manis berisiko', ['obesiti dan kerosakan gigi', 'otot bertambah', 'tulang lebih kuat', 'tiada risiko'], '', 1]],
+1: [['Pencemaran silang berlaku apabila', ['bakteria berpindah dari makanan mentah ke makanan masak', 'makanan dimasak sempurna', 'makanan disimpan sejuk', 'tangan dicuci'], ''],
+  ['Papan pemotong berasingan digunakan untuk', ['mengelakkan pencemaran silang', 'kelihatan cantik', 'menjimatkan masa', 'menambah rasa'], ''],
+  ['Kaedah memasak yang paling sihat ialah', ['mengukus', 'menggoreng rendam', 'menggoreng berulang minyak', 'membakar hangus'], ''],
+  ['Lauk yang dibiarkan 4 jam pada suhu bilik sebaiknya', ['dibuang kerana berisiko keracunan', 'dimakan terus', 'dipanaskan sekali dan dimakan', 'dibekukan untuk esok'], '', 1]],
+2: [['Gentian semula jadi daripada tumbuhan ialah', ['kapas', 'nilon', 'poliester', 'akrilik'], ''],
+  ['Jahitan sementara dipanggil jahitan', ['jelujur', 'mesin', 'sembat', 'lilit kemas'], ''],
+  ['Kain yang sesuai untuk iklim panas ialah', ['kapas', 'bulu bebiri', 'kulit', 'nilon tebal'], ''],
+  ['Mengapakah kain perlu dibasuh sebelum dipotong dan dijahit?', ['untuk mengelakkan pengecutan selepas pakaian siap', 'supaya warna bertambah', 'supaya lebih berat', 'tidak perlu'], '', 1]],
+3: [['Pengurusan rumah yang baik melibatkan', ['perancangan, pembahagian tugas dan penilaian', 'satu orang membuat semua kerja', 'tiada jadual', 'membiarkan rumah kotor'], ''],
+  ['Alat yang mengesan asap kebakaran ialah', ['pengesan asap', 'termometer', 'barometer', 'meter elektrik'], ''],
+  ['Bahan kimia pembersih perlu disimpan', ['di luar capaian kanak-kanak', 'di dapur bersama makanan', 'di atas lantai', 'dalam botol air minuman'], '', 1]],
+4: [['Simpanan kecemasan disyorkan bersamaan', ['3–6 bulan perbelanjaan', '1 hari', '1 minggu', 'tiada'], ''],
+  ['Kaedah belanjawan 50/30/20 memperuntukkan 20% untuk', ['simpanan', 'keperluan', 'kehendak', 'cukai'], ''],
+  ['Langkah berjimat membeli-belah ialah', ['membuat senarai dan membandingkan harga', 'membeli secara impuls', 'membeli semasa lapar', 'mengabaikan harga'], '', 1]],
+5: [['Simbol segi tiga dipangkah pada label pakaian bermaksud', ['jangan guna peluntur', 'basuh tangan', 'seterika panas', 'cuci kering'], ''],
+  ['Pakaian sutera diseterika pada suhu', ['rendah', 'tinggi', 'maksimum', 'tidak perlu'], ''],
+  ['Baju putih bertukar warna selepas dibasuh bersama baju merah. Punca ialah', ['pewarna luntur dari baju merah', 'air terlalu sejuk', 'terlalu sedikit sabun', 'jemur di matahari'], '', 1]]
+}});

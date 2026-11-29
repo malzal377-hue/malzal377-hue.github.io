@@ -109,3 +109,29 @@ GT.more(4, 'ss', {
 1: [{d: 'line', cap: 'VO₂ maks sebelum & selepas 12 minggu latihan', xl: 'Minggu', yl: 'mL/kg/min', xr: [0, 12], yr: [35, 55], series: [{n: 'VO₂ maks', p: [[0, 40], [4, 44], [8, 47], [12, 50]]}]}],
 3: ['## Rajah & data', {d: 'line', cap: 'Hukum Yerkes-Dodson: keresahan vs prestasi', xl: 'Tahap keresahan', yl: 'Prestasi', xr: [0, 10], yr: [0, 10], series: [{n: 'Prestasi', p: [[0, 2], [3, 6], [5, 9], [7, 6], [10, 2]]}]}, {d: 'table', cap: 'Teknik psikologi', h: ['Teknik', 'Tujuan'], r: [['Visualisasi', 'bayangkan kejayaan'], ['Bual kendiri positif', 'keyakinan'], ['Pernafasan', 'kurangkan keresahan'], ['Penetapan matlamat', 'motivasi']]}, 'Keresahan sederhana menghasilkan prestasi terbaik.']
 });
+// Soalan tambahan SPM
+GT.more(4, 'ss', {q: {
+0: [['Sendi bahu ialah sendi', ['lesung', 'engsel', 'pelsi', 'gelincir'], ''],
+  ['Otot yang bertanggungjawab membengkokkan lutut ialah', ['hamstring', 'kuadriseps', 'biseps', 'deltoid'], ''],
+  ['Otot rangka dikawal secara', ['sedar', 'luar kawal', 'automatik', 'hormon sahaja'], ''],
+  ['Pengetahuan anatomi membantu jurulatih kerana', ['dapat merancang latihan khusus untuk otot dan sendi yang terlibat', 'tidak perlu latihan', 'mengurangkan pemain', 'mengubah peraturan permainan'], '', 1]],
+1: [['VO₂ maks mengukur', ['kapasiti pengambilan oksigen maksimum', 'kekuatan otot', 'kelenturan', 'kelajuan tindak balas'], ''],
+  ['Kesan latihan aerobik jangka panjang ialah', ['kadar nadi rehat menurun', 'kadar nadi rehat meningkat', 'isi padu strok menurun', 'paru-paru mengecil'], ''],
+  ['Isi padu strok ialah', ['isi padu darah dipam setiap degupan', 'bilangan degupan seminit', 'tekanan darah', 'isi padu paru-paru'], ''],
+  ['Output kardiak = kadar nadi ×', ['isi padu strok', 'tekanan darah', 'VO₂ maks', 'kadar pernafasan'], ''],
+  ['Atlet berlatih di kawasan tanah tinggi untuk', ['meningkatkan penghasilan sel darah merah', 'mengurangkan oksigen dalam darah kekal', 'menyejukkan badan', 'mengurangkan berat'], '', 1]],
+2: [['Momentum ialah hasil darab', ['jisim dan halaju', 'daya dan masa', 'jisim dan pecutan', 'daya dan jarak'], ''],
+  ['Lontar peluru paling jauh secara teori pada sudut lebih kurang', ['45°', '10°', '90°', '75°'], 'Dengan ketinggian pelepasan, sudut optimum sedikit kurang daripada 45°.'],
+  ['Ikut lajak (follow through) dalam pukulan bertujuan', ['memaksimumkan daya dan mengurangkan kecederaan', 'menghentikan bola', 'mengurangkan kelajuan', 'tidak penting'], ''],
+  ['Pemain gimnastik melebarkan tangan semasa berpusing untuk', ['memperlahankan putaran', 'mempercepat putaran', 'melompat tinggi', 'mendarat cepat'], '', 1]],
+3: [['Teknik visualisasi dalam psikologi sukan bermaksud', ['membayangkan pelaksanaan kemahiran dengan berjaya', 'menonton televisyen', 'tidur', 'makan'], ''],
+  ['Motivasi intrinsik datang daripada', ['minat dan kepuasan diri', 'hadiah wang', 'pujian orang lain', 'trofi'], ''],
+  ['Keresahan yang terlalu tinggi menyebabkan prestasi', ['menurun', 'meningkat tanpa had', 'tidak berubah', 'sentiasa terbaik'], ''],
+  ['Atlet gugup sebelum penalti. Teknik terbaik ialah', ['pernafasan dalam dan bual kendiri positif', 'melarikan diri', 'menjerit kepada pengadil', 'menutup mata sepanjang masa'], '', 1]],
+4: [['Sistem tenaga untuk pecut 100 m ialah', ['ATP-PC', 'aerobik', 'asid laktik jangka panjang', 'lemak'], ''],
+  ['Sistem aerobik membekalkan tenaga untuk aktiviti', ['melebihi 2 minit', '5 saat', '10 saat', '30 saat'], ''],
+  ['Pemain bola sepak memerlukan semua sistem tenaga kerana', ['permainan menggabungkan pecutan pendek dan larian berterusan', 'hanya berjalan', 'hanya pecut', 'tiada pergerakan'], '', 1]],
+5: [['Somatotip kurus dan tinggi dipanggil', ['ektomorf', 'mesomorf', 'endomorf', 'atletik'], ''],
+  ['Ujian lompat menegak mengukur', ['kuasa kaki', 'kelenturan', 'daya tahan', 'imbangan'], ''],
+  ['Mengapakah ujian kecergasan perlu dijalankan dalam keadaan yang sama setiap kali?', ['untuk memastikan keputusan boleh dipercayai dan dibandingkan', 'supaya cepat', 'tidak penting', 'untuk mengelirukan'], '', 1]]
+}});
