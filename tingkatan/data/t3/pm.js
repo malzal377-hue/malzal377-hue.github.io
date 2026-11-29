@@ -97,3 +97,8 @@ GT.more(3, 'pm', {add: [
     ['Kesan jika rakyat tiada semangat patriotik ialah', ['negara mudah dipengaruhi anasir luar dan berpecah', 'negara lebih kuat', 'ekonomi meningkat', 'perpaduan bertambah'], '', 1]
   ]]
 ]});
+GT.more(3, 'pm', {
+0: ['## Rajah & data', {d: 'table', cap: 'Gaya kepimpinan', h: ['Gaya', 'Ciri'], r: [['Autokratik', 'keputusan sendiri'], ['Demokratik', 'berbincang'], ['Laissez-faire', 'bebas kepada ahli']]}, {d: 'icons', cap: 'Tanggungjawab pemimpin pelajar', items: [['📋', 'Merancang'], ['🗣️', 'Berkomunikasi'], ['🤝', 'Membantu'], ['⚖️', 'Adil']]}, 'Pemimpin demokratik meningkatkan semangat kerjasama ahli.'],
+2: ['## Rajah & data', {d: 'flow', cap: 'Ciri masyarakat sejahtera', items: ['Hormat-menghormati', 'Bertolak ansur', 'Gotong-royong', 'Aman & harmoni']}, {d: 'table', cap: 'Isu & penyelesaian', h: ['Isu', 'Penyelesaian'], r: [['Vandalisme', 'kempen jaga harta awam'], ['Sampah', 'gotong-royong'], ['Jenayah', 'Rukun Tetangga'], ['Warga emas terpinggir', 'lawatan sukarela']]}, 'Rukun Tetangga membantu keselamatan dan perpaduan kejiranan.'],
+3: [{d: 'icons', cap: 'Kesejahteraan negara', items: [['🕊️', 'Keamanan'], ['📈', 'Ekonomi stabil'], ['🏥', 'Kesihatan'], ['🎓', 'Pendidikan']]}]
+});

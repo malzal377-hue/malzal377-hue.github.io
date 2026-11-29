@@ -103,3 +103,7 @@ GT.more(3, 'rbt', {add: [
     ['Robot pengikut garisan menggunakan sensor', ['inframerah untuk membezakan garisan hitam dan permukaan putih', 'suhu', 'bunyi', 'tekanan udara'], '', 1]
   ]]
 ]});
+GT.more(3, 'rbt', {
+1: [{d: 'fig', n: 'tuas', cap: 'Tuas — prinsip mekanikal dalam reka bentuk ergonomik'}],
+2: ['## Rajah & data', {d: 'flow', cap: 'Pembangunan aplikasi', items: ['Kenal pasti masalah', 'Reka antara muka (wireframe)', 'Kod', 'Uji', 'Lancar']}, {d: 'table', cap: 'Prinsip antara muka', h: ['Prinsip', 'Contoh'], r: [['Mudah', 'menu ringkas'], ['Konsisten', 'butang sama di semua skrin'], ['Maklum balas', 'mesej "Berjaya disimpan"'], ['Kebolehcapaian', 'teks besar, kontras']]}, 'Wireframe ialah lakaran susun atur skrin sebelum warna dan grafik ditambah.']
+});

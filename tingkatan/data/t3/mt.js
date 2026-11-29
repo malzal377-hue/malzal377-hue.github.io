@@ -204,3 +204,20 @@ GT.more(3, 'mt', {add: [
     ['Hasil 2.4 × 3.15 (masing-masing 2 dan 3 a.b.) sepatutnya dinyatakan sebagai', ['7.6', '7.56', '7.560', '8'], 'Ikut a.b. paling kecil (2).', 1]
   ]]
 ]});
+GT.more(3, 'mt', {
+1: [{d: 'table', cap: 'Operasi bentuk piawai', h: ['Operasi', 'Contoh'], r: [['Darab', '(3 × 10⁴)(2 × 10³) = 6 × 10⁷'], ['Bahagi', '(8 × 10⁶) ÷ (2 × 10²) = 4 × 10⁴'], ['Tambah (indeks sama)', '3.2 × 10⁵ + 1.5 × 10⁵ = 4.7 × 10⁵']]}],
+3: [{d: 'bar', cap: 'Faedah kad kredit 18% setahun atas baki RM1 000 (bayar minimum sahaja, anggaran baki)', unit: 'RM', data: [['Bulan 0', 1000], ['Bulan 6', 960], ['Bulan 12', 915], ['Bulan 24', 820]]}],
+4: ['## Rajah & data',
+  {d: 'box', t: 'Skala lukisan', b: ['Skala 1 : n → lukisan dikecilkan n kali', 'Skala 2 : 1 → lukisan dibesarkan 2 kali', 'Panjang sebenar = panjang lukisan × n']},
+  {d: 'table', cap: 'Contoh pelan rumah skala 1 : 100', h: ['Bilik', 'Lukisan', 'Sebenar'], r: [['Ruang tamu', '5 cm × 4 cm', '5 m × 4 m'], ['Bilik tidur', '3.5 cm × 3 cm', '3.5 m × 3 m'], ['Dapur', '3 cm × 2.5 cm', '3 m × 2.5 m']]},
+  'Luas sebenar = luas lukisan × n². Contoh: 20 cm² pada 1 : 100 → 20 × 10 000 cm² = 20 m².'],
+6: [{d: 'table', cap: 'Teorem bulatan', h: ['Teorem', 'Penyataan'], r: [['Sudut di pusat', '= 2 × sudut di lilitan'], ['Sudut tembereng sama', 'sama besar'], ['Semibulatan', 'sudut = 90°'], ['Sisi empat kitaran', 'sudut bertentangan = 180°'], ['Tangen & jejari', 'berserenjang (90°)']]}],
+7: ['## Rajah & data',
+  {d: 'table', cap: 'Unjuran ortogon', h: ['Pandangan', 'Arah'], r: [['Pelan', 'dari atas'], ['Dongakan depan', 'dari hadapan'], ['Dongakan sisi', 'dari sisi']]},
+  {d: 'icons', cap: 'Garisan', items: [['━', 'Tepi nampak (garis penuh)'], ['┅', 'Tepi tersembunyi (putus-putus)'], ['─ · ─', 'Paksi simetri']]},
+  'Pelan dan dongakan dilukis mengikut skala sebenar; garisan pembinaan dilukis nipis.'],
+8: ['## Rajah & data',
+  {d: 'table', cap: 'Lokus asas 2D', h: ['Syarat', 'Lokus'], r: [['Jarak tetap dari titik P', 'bulatan berpusat P'], ['Sama jarak dari A dan B', 'pembahagi dua sama serenjang AB'], ['Jarak tetap dari garis', 'dua garis selari'], ['Sama jarak dari dua garis bersilang', 'pembahagi dua sama sudut']]},
+  {d: 'box', t: 'Persilangan lokus', b: ['X: 3 cm dari P', 'Y: sama jarak dari A dan B', 'Titik persilangan X dan Y memenuhi kedua-dua syarat']},
+  'Lokus di kehidupan: kambing tertambat (bulatan), menara pemancar sama jarak dari dua bandar.']
+});

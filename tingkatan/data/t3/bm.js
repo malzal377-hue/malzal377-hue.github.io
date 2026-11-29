@@ -140,3 +140,16 @@ GT.more(3, 'bm', {add: [
     ['Penutup ulasan yang sesuai ialah', ['Novel ini wajar dibaca oleh remaja kerana sarat dengan nilai ketabahan.', 'Sekian.', 'Bab 1 bermula di kampung.', 'Pengarang lahir pada 1970.'], '', 1]
   ]]
 ]});
+GT.more(3, 'bm', {
+0: [{d: 'table', cap: 'Kohesi', h: ['Alat', 'Contoh'], r: [['Penanda wacana', 'selain itu, oleh itu'], ['Rujukan', 'beliau, tersebut, ini'], ['Penggantian', 'murid → mereka'], ['Ulangan kata kunci', 'alam sekitar ... alam sekitar']]}],
+1: [{d: 'icons', cap: 'Gaya bunyi', items: [['🔊', 'Aliterasi', 'ulangan konsonan'], ['🎶', 'Asonansi', 'ulangan vokal'], ['🔁', 'Repetisi', 'ulangan kata'], ['📢', 'Anafora', 'ulangan awal baris']]}],
+3: [{d: 'table', cap: 'Kesalahan frasa', h: ['Salah', 'Betul'], r: [['Ini hari', 'Hari ini'], ['Lain-lain hal', 'Hal-hal lain'], ['Dia punya buku', 'Buku dia / bukunya'], ['Para-para hadirin', 'Para hadirin']]}],
+4: ['## Rajah & data',
+  {d: 'table', cap: 'Ciri prosa tradisional', h: ['Ciri', 'Contoh'], r: [['Bahasa klasik', 'syahadan, arakian, hatta'], ['Watak istana', 'raja, puteri, pembesar'], ['Unsur ajaib', 'kesaktian, makhluk halus'], ['Pengajaran', 'taat setia, keadilan']]},
+  {d: 'table', cap: 'Kata klasik', h: ['Kata', 'Maksud'], r: [['syahadan', 'selanjutnya'], ['hatta', 'kemudian'], ['sebermula', 'pada mulanya'], ['titah', 'kata-kata raja'], ['patik', 'saya (kepada raja)']]},
+  'Dalam pemahaman prosa klasik, gunakan konteks ayat untuk meneka maksud kata klasik.'],
+5: ['## Rajah & data',
+  {d: 'flow', cap: 'Menjawab soalan puisi', items: ['Baca keseluruhan puisi', 'Kenal pasti tema', 'Senaraikan persoalan', 'Cari gaya bahasa + baris', 'Nyatakan nilai & pengajaran']},
+  {d: 'table', cap: 'Contoh analisis rangkap', h: ['Aspek', 'Jawapan'], r: [['Maksud', 'penyair menyeru remaja menghargai ilmu'], ['Gaya bahasa', 'metafora "lautan ilmu"'], ['Nilai', 'cintakan ilmu'], ['Pengajaran', 'kita hendaklah tekun menuntut ilmu']]},
+  'Jawapan nilai mesti berbentuk kata nama (contoh: "ketabahan"); pengajaran berbentuk ayat saranan ("Kita hendaklah...").']
+});

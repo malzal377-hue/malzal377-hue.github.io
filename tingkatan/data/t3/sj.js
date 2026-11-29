@@ -141,3 +141,14 @@ GT.more(3, 'sj', {add: [
     ['Mengapa British membina jalan kereta api dari lombong ke pelabuhan?', ['memudahkan eksport bijih timah dengan cepat dan murah', 'untuk pelancongan', 'untuk sekolah', 'untuk menghalang pedagang'], '', 1]
   ]]
 ]});
+GT.more(3, 'sj', {
+1: ['## Rajah & data',
+  {d: 'timeline', cap: 'Negeri-negeri Selat', items: [['1786', 'Francis Light — Pulau Pinang'], ['1819', 'Raffles — Singapura'], ['1824', 'Melaka diserahkan kepada British'], ['1826', 'NNS dibentuk (pusat: Pulau Pinang)'], ['1832', 'Pusat pentadbiran ke Singapura'], ['1867', 'NNS menjadi tanah jajahan mahkota']]},
+  {d: 'table', cap: 'Pentadbiran NNS', h: ['Jawatan', 'Peranan'], r: [['Gabenor', 'ketua pentadbir'], ['Residen Konsular', 'mentadbir setiap negeri'], ['Majlis Perundangan', 'menggubal undang-undang']]},
+  'Singapura berkembang pesat sebagai pelabuhan bebas tanpa cukai.'],
+3: ['## Rajah & data',
+  {d: 'timeline', cap: 'Pentadbiran Barat di Borneo', items: [['1841', 'James Brooke — Raja Sarawak'], ['1881', 'Syarikat Borneo Utara British (SBUB) di Sabah'], ['1888', 'Sarawak & Sabah naungan British'], ['1946', 'Sarawak & Sabah tanah jajahan mahkota']]},
+  {d: 'venn', cap: 'Brooke vs SBUB', a: 'Keluarga Brooke (Sarawak)', b: 'SBUB (Sabah)', ao: 'Majlis Tertinggi; Majlis Negeri', ab: 'eksploitasi ekonomi', bo: 'Gabenor; Majlis Penasihat; cukai tinggi'},
+  'Penentangan: Rentap & Syarif Masahor (Sarawak), Mat Salleh & Antanom (Sabah).'],
+4: [{d: 'icons', cap: 'Punca penentangan', items: [['💰', 'Sistem cukai baharu'], ['🏛️', 'Hilang kuasa pembesar'], ['🕌', 'Campur tangan adat & agama'], ['⛓️', 'Kerahan buruh']]}]
+});

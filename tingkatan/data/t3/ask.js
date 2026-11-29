@@ -106,3 +106,10 @@ GT.more(3, 'ask', {add: [
     ['Maklum balas pengguna penting kerana', ['membantu mengenal pasti masalah dan menambah baik aplikasi', 'tidak berguna', 'melambatkan projek', 'menambah kos sahaja'], '', 1]
   ]]
 ]});
+GT.more(3, 'ask', {
+3: ['## Rajah & data',
+  {d: 'table', cap: 'Undang-undang siber Malaysia', h: ['Akta', 'Kesalahan'], r: [['Akta Jenayah Komputer 1997', 'capaian tanpa izin, menggodam'], ['Akta Komunikasi & Multimedia 1998', 'kandungan jelik, ancaman dalam talian'], ['Akta Perlindungan Data Peribadi 2010', 'salah guna data peribadi'], ['Akta Hak Cipta 1987', 'cetak rompak perisian']]},
+  {d: 'icons', cap: 'Ancaman keselamatan', items: [['🦠', 'Virus'], ['🎣', 'Pancingan data'], ['🔒', 'Ransomware'], ['🕵️', 'Perisian intip']]},
+  {d: 'flow', cap: 'Langkah keselamatan', items: ['Kata laluan kuat', 'Pengesahan 2 faktor', 'Kemas kini perisian', 'Antivirus', 'Sandaran data']},
+  'Etika: hormati privasi, jangan muat turun bahan cetak rompak, beri kredit kepada pencipta.']
+});
