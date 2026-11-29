@@ -1,0 +1,38 @@
+# Sentinel with Docker (alternative to install.sh). Run from this folder:
+#   cp -n ../config.json ../monitors.example.json ../sentinel.env.example etc/   (first time; see DEPLOY.md)
+#   docker compose up -d
+# Air-gapped servers: load the two images first (docker load -i sentinel-images.tar), see DEPLOY.md.
+services:
+  web:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "443:443"
+      - "80:80"
+    volumes:
+      - ../../www:/opt/sentinel/www:ro
+      - ../nginx/sentinel.conf:/etc/nginx/conf.d/default.conf:ro
+      - ../nginx/sentinel-headers.conf:/etc/nginx/sentinel-headers.conf:ro
+      - ./etc:/etc/sentinel:ro
+      - status:/var/lib/sentinel:ro
+    depends_on: [monitor]
+    security_opt: ["no-new-privileges:true"]
+
+  monitor:
+    image: python:3.12-alpine
+    restart: unless-stopped
+    command: ["python3", "-u", "/opt/sentinel/bin/check.py", "--loop", "--interval", "300",
+              "--config", "/etc/sentinel/monitors.json", "--out", "/var/lib/sentinel/status.json"]
+    env_file: ./etc/sentinel.env
+    volumes:
+      - ../../bin/check.py:/opt/sentinel/bin/check.py:ro
+      - ./etc:/etc/sentinel:ro
+      - status:/var/lib/sentinel
+      - logs:/var/log/sentinel
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  status:
+  logs:

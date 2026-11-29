@@ -1,0 +1,16 @@
+{
+  "defaults": {
+    "timeout": 10,
+    "slow_ms": 3000,
+    "confirm_failures": 2,
+    "remind_hours": 6,
+    "cert_warn_days": 30
+  },
+  "monitors": [
+    { "name": "Sentinel web server", "tcp": "127.0.0.1:443" },
+    { "name": "Intranet portal", "url": "https://intranet.example.internal/", "keyword": "Intranet" },
+    { "name": "Mail relay", "tcp": "mail.example.internal:25" },
+    { "name": "Directory server (LDAPS)", "tcp": "10.0.0.10:636" },
+    { "name": "Core switch management", "tcp": "10.0.0.2:22", "enabled": false }
+  ]
+}
