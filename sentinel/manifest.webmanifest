@@ -1,16 +1,29 @@
 {
-  "name": "Sentinel Security Monitor",
-  "short_name": "Sentinel",
-  "description": "Website uptime monitoring, device security audit, password and URL checks, file integrity and a security event log.",
+  "name": "ATM Nightwatch",
+  "short_name": "Nightwatch",
+  "description": "Security operations console: 24/7 asset monitoring, threat map, event stream, alert triage, security-log import and end-to-end encryption. Works offline on a private network.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1220",
-  "theme_color": "#0b1220",
+  "background_color": "#0c0e10",
+  "theme_color": "#0c0e10",
   "icons": [
-    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }

@@ -1,6 +1,6 @@
-# Sentinel: self-hosted deployment (private network)
+# ATM Nightwatch: self-hosted deployment (private network)
 
-Sentinel is a security monitoring and encryption app that runs entirely on your own server. Once installed it needs **no internet access**: it has no external scripts, fonts, APIs or telemetry.
+ATM Nightwatch (code name Sentinel) is a security monitoring and encryption app that runs entirely on your own server. Once installed it needs **no internet access**: it has no external scripts, fonts, APIs or telemetry.
 
 ```
                  private network
@@ -120,13 +120,33 @@ systemctl status sentinel-monitor; journalctl -u sentinel-monitor -f
 | Key | Purpose |
 |---|---|
 | `orgName` | Workspace name, shown in the sidebar, breadcrumb and browser tab |
-| `appName` | Product name shown in the sidebar (default `Sentinel`) |
+| `appName` | Product name shown in the sidebar and title (default `ATM Nightwatch`) |
 | `hub` | The monitoring centre drawn on the map. Every site is linked to it, and the links turn red and dashed when a site is down. Use a town (`"Kuala Lumpur"`) or `{ "name", "lat", "lon", "code" }` |
 | `mapView` | Starting map area when no sites are placed: `"malaysia"`, `"asean"`, `"world"` or `{ "lat", "lon", "zoom" }`. Once sites exist, the map zooms to fit them |
 | `breachCheckUrl` | `""` = offline (default). Can point at an internal mirror of a k-anonymity password-range API, e.g. `"/pwned/range/"` |
 | `brands` | extra phishing watch-list for the URL scanner: `{ "keyword": ["allowed-registrable-label", ...] }`. Any link that mentions the keyword under a different registered domain is flagged as impersonation |
 
-## 7. Using the encryption features
+## 7. Feeding security logs into the console
+Under **Data sources → Local security log**:
+- **Import log:** load a JSONL export (one JSON object per line, up to 4 MB / 4,000 events).
+- **Watch file:** follow a log file live while the page is open (desktop Chrome or Edge).
+
+Each line needs `timestamp` and `message`. These fields are optional:
+
+| Field | What it does |
+|---|---|
+| `asset` | The host or device the event is about |
+| `severity` | `critical`, `high`, `medium`, `low` or `info`. Syslog words such as `error` and `warning` also work |
+| `type` | `blocked`, `auth`, `detection`, `health`, `policy` or `traffic`. Sets the icon, and `blocked` counts toward Threats blocked |
+| `city` | Where the event happened. Use a site name from the built-in list, so it appears on the map |
+| `origin` | Where a blocked threat came from. Draws a threat route on the map |
+| `count` | How many occurrences this line represents |
+
+High and critical findings become alerts, unless they are `blocked` (already stopped) or carry `"alert": false`. Imported logs stay in the operator's browser and are never uploaded. **Download sample** gives a ready-made example file.
+
+**Demo workspace** (also under Data sources) shows simulated data for presentations and training. It is labelled **DEMO DATA** everywhere, and turning it off returns to the real feeds.
+
+## 8. Using the encryption features
 Open **Encryption** in the app. Everything happens inside the user's browser, and nothing is uploaded to the server.
 - **Passphrase mode:** encrypt a message or file with a shared passphrase. Send the encrypted block or `.sntl` file one way, and the passphrase another way (in person, or by phone).
 - **Public-key mode:**
@@ -137,7 +157,7 @@ Open **Encryption** in the app. Everything happens inside the user's browser, an
 - **Where keys live:** private keys are stored in the browser only in encrypted form, and stay unlocked in memory for at most 10 minutes. **Clearing browser data deletes the key pair.** Users should export a backup (Settings → Data → Export backup; the private key inside stays encrypted) and keep it somewhere safe.
 - Files up to 512 MB.
 
-## 8. Docker option
+## 9. Docker option
 On a machine with internet access:
 ```sh
 docker pull nginx:1.27-alpine && docker pull python:3.12-alpine
@@ -153,7 +173,7 @@ HTPASSWD=etc/htpasswd sh ../add-user.sh alice
 docker compose up -d
 ```
 
-## 9. Operations
+## 10. Operations
 - **Upgrade:** unpack the new bundle and run `sudo sh deploy/install.sh` again.
 - **Backup:** `/etc/sentinel` (configuration, users, certificates) and `/var/lib/sentinel/status.json`. Users' encryption keys live in their own browsers and are not on the server.
 - **Uninstall:**
@@ -164,7 +184,7 @@ docker compose up -d
   userdel sentinel
   ```
 
-## 10. Security notes for this proof of concept
+## 11. Security notes for this proof of concept
 - **This is a proof of concept.** It has not been through security accreditation or penetration testing. Do not use it for classified or official-secret material until it has passed your organisation's approval process.
 - **Logins** use HTTP basic authentication over TLS. For production, integrate with your directory or SSO (for example nginx with LDAP/Kerberos, or client certificates/PKI cards) and enforce MFA.
 - **Crypto validation:** the encryption runs on the browser's native Web Crypto. If you need FIPS 140-validated or nationally certified cryptography, run browsers and operating systems in their validated modes, and have the design reviewed by your crypto authority.
