@@ -152,3 +152,23 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'mt', {add: [
+  ['Matriks: Menyelesaikan Persamaan Linear Serentak', [
+    {d: 'box', t: 'Bentuk matriks', b: ['2x + 3y = 13', 'x − y = −1', '(2 3; 1 −1)(x; y) = (13; −1)']},
+    {d: 'box', t: 'Penyelesaian X = A⁻¹B', b: ['det A = 2(−1) − 3(1) = −5', 'A⁻¹ = (1/−5)(−1 −3; −1 2)', 'X = A⁻¹B = (1/−5)(−13 + 3; −13 − 2) = (2; 3)', 'x = 2, y = 3']},
+    {d: 'table', cap: 'Operasi matriks', h: ['Operasi', 'Syarat / Peraturan'], r: [['Tambah/tolak', 'peringkat sama'], ['Darab dengan skalar', 'darab setiap unsur'], ['Darab dua matriks', 'bil. lajur A = bil. baris B'], ['Matriks identiti I', 'AI = IA = A'], ['Songsang', 'wujud jika det ≠ 0']]},
+    {d: 'table', cap: 'Aplikasi: harga barang', h: ['Pembeli', 'Pen', 'Buku', 'Jumlah (RM)'], r: [['Ali', '2', '3', '13'], ['Ben', '1', '1', '5']]},
+    '💡 Jika det A = 0, persamaan tidak mempunyai penyelesaian unik (garis selari atau bertindih).'
+  ], [
+    ['Det bagi (3 2; 1 4) ialah', ['10', '14', '12', '2'], ''],
+    ['Matriks songsang wujud jika', ['det ≠ 0', 'det = 0', 'matriks 3×2', 'semua unsur positif'], ''],
+    ['Matriks 2×3 boleh didarab dengan matriks', ['3×1', '2×2', '2×3', '1×2'], ''],
+    ['AI bersamaan', ['A', 'I', '0', 'A⁻¹'], ''],
+    ['Penyelesaian AX = B ialah', ['X = A⁻¹B', 'X = BA⁻¹ sahaja', 'X = AB', 'X = A + B'], ''],
+    ['2 × (1 −2; 0 3) bersamaan', ['(2 −4; 0 6)', '(3 0; 2 5)', '(2 −2; 0 3)', '(1 −4; 0 6)'], ''],
+    ['Berdasarkan jadual, harga sebatang pen ialah', ['RM2', 'RM3', 'RM1', 'RM4'], '2p + 3b = 13, p + b = 5.', 1],
+    ['Persamaan 2x + 4y = 6 dan x + 2y = 3 tidak mempunyai penyelesaian unik kerana', ['det = 0', 'det = 8', 'matriks identiti', 'pekali positif'], '', 1],
+    ['Hasil (1 2; 3 4)(1; 1) ialah', ['(3; 7)', '(4; 6)', '(1; 3)', '(2; 4)'], '', 1],
+    ['Songsang bagi (2 1; 5 3) ialah', ['(3 −1; −5 2)', '(2 −1; −5 3)', '(3 1; 5 2)', '(−3 1; 5 −2)'], 'det = 1.', 1]
+  ]]
+]});

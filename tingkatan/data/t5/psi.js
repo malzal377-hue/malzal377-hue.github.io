@@ -81,3 +81,23 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'psi', {add: [
+  ['Hukum Makanan: Halal, Haram dan Syubhah', [
+    'Firman Allah: "Wahai manusia, makanlah daripada apa yang ada di bumi, yang halal lagi baik (halalan tayyiban)" (al-Baqarah 168).',
+    {d: 'table', cap: 'Kategori makanan', h: ['Kategori', 'Contoh'], r: [['Halal', 'haiwan ternakan disembelih, ikan, sayur'], ['Haram', 'babi, darah, bangkai, arak, haiwan bertaring/berkuku tajam'], ['Syubhah', 'status tidak jelas — tinggalkan'], ['Darurat', 'haram dibenarkan sekadar menyelamatkan nyawa']]},
+    {d: 'flow', cap: 'Syarat sembelihan', items: ['Penyembelih Muslim baligh berakal', 'Alat tajam', 'Sebut nama Allah', 'Putus halkum & urat mari\'', 'Haiwan hidup ketika disembelih']},
+    {d: 'icons', cap: 'Semak produk', items: [['✅', 'Logo halal JAKIM'], ['📜', 'Senarai ramuan'], ['🔢', 'Kod E (cth. gelatin)'], ['🏭', 'Pengeluar']]},
+    '💡 Kaedah: "Sesuatu yang memudaratkan diharamkan" — termasuk makanan yang membahayakan kesihatan.'
+  ], [
+    ['Halalan tayyiban bermaksud', ['halal lagi baik', 'murah dan banyak', 'sedap sahaja', 'import'], ''],
+    ['Logo halal di Malaysia dikeluarkan oleh', ['JAKIM', 'KKM', 'SSM', 'LHDN'], ''],
+    ['Makanan yang statusnya tidak jelas dipanggil', ['syubhah', 'halal', 'haram', 'makruh'], ''],
+    ['Antara syarat sembelihan ialah', ['memutuskan halkum dan urat mari\'', 'menggunakan alat tumpul', 'tidak menyebut nama Allah', 'haiwan telah mati'], ''],
+    ['Contoh haiwan haram dimakan ialah', ['haiwan bertaring seperti harimau', 'lembu', 'ikan', 'ayam'], ''],
+    ['Ayat "makanlah yang halal lagi baik" terdapat dalam', ['al-Baqarah 168', 'al-Fatihah 1', 'an-Nas 1', 'al-Ikhlas 1'], ''],
+    ['Seorang Muslim sesat di hutan dan hanya menemui makanan haram. Hukumnya', ['harus sekadar menyelamatkan nyawa (darurat)', 'haram mutlak walaupun mati', 'wajib makan sebanyaknya', 'sunat'], '', 1],
+    ['Gula-gula import mengandungi gelatin tanpa logo halal. Tindakan terbaik ialah', ['tidak membelinya sehingga status jelas', 'terus makan', 'membeli banyak', 'memberi kepada orang lain'], '', 1],
+    ['Makanan halal tetapi tidak tayyib contohnya', ['makanan halal yang basi atau terlalu bergula hingga memudaratkan', 'buah segar', 'nasi dan sayur', 'air kosong'], '', 1],
+    ['Kepentingan pensijilan halal kepada industri ialah', ['memberi keyakinan pengguna dan membuka pasaran global', 'menaikkan harga sahaja', 'tiada kepentingan', 'mengurangkan pembeli'], '', 1]
+  ]]
+]});

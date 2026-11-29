@@ -75,3 +75,23 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'pm', {add: [
+  ['Kelestarian dan Gaya Hidup Hijau', [
+    '**Pembangunan lestari**: memenuhi keperluan masa kini tanpa menjejaskan keupayaan generasi akan datang.',
+    {d: 'pie', cap: 'Komposisi sisa pepejal domestik Malaysia (anggaran)', data: [['Sisa makanan', 45], ['Plastik', 15], ['Kertas', 13], ['Kain, kaca, logam', 12], ['Lain-lain', 15]]},
+    {d: 'icons', cap: 'Amalan hijau', items: [['🛍️', 'Beg guna semula'], ['🚌', 'Pengangkutan awam'], ['💡', 'Peralatan cekap tenaga'], ['🥗', 'Kurangkan sisa makanan'], ['♻️', 'Asingkan sisa']]},
+    {d: 'table', cap: 'Pengasingan sisa di punca', h: ['Tong', 'Bahan'], r: [['Biru', 'kertas'], ['Coklat', 'kaca'], ['Jingga', 'plastik & logam'], ['Hijau/hitam', 'sisa am & makanan']]},
+    '💡 Hampir separuh sisa domestik ialah sisa makanan — rancang menu dan simpan makanan dengan betul.'
+  ], [
+    ['Pembangunan lestari mengambil kira keperluan', ['generasi kini dan akan datang', 'generasi kini sahaja', 'syarikat sahaja', 'negara maju sahaja'], ''],
+    ['Komponen terbesar sisa domestik Malaysia ialah', ['sisa makanan', 'plastik', 'kaca', 'logam'], ''],
+    ['Tong biru untuk', ['kertas', 'kaca', 'plastik', 'sisa makanan'], ''],
+    ['Tong coklat untuk', ['kaca', 'kertas', 'plastik', 'sisa am'], ''],
+    ['Contoh amalan hijau ialah', ['membawa beg guna semula', 'membeli air botol setiap hari', 'membakar sampah', 'membiarkan paip bocor'], ''],
+    ['Nilai yang dipupuk melalui gaya hidup hijau ialah', ['bertanggungjawab terhadap alam sekitar', 'boros', 'pentingkan diri', 'malas'], ''],
+    ['Keluarga membuang banyak makanan setiap minggu. Langkah paling berkesan ialah', ['merancang menu dan membeli mengikut keperluan', 'membeli lebih banyak', 'memasak berlebihan', 'membuang ke longkang'], '', 1],
+    ['Mengapa pengasingan sisa di punca penting?', ['memudahkan kitar semula dan mengurangkan sisa ke tapak pelupusan', 'menambah kerja sahaja', 'tidak penting', 'meningkatkan sampah'], '', 1],
+    ['Penggunaan pengangkutan awam menyumbang kepada kelestarian kerana', ['mengurangkan pelepasan karbon per penumpang', 'menambah kesesakan', 'menggunakan lebih banyak minyak per orang', 'tiada kesan'], '', 1],
+    ['Dilema: produk mesra alam lebih mahal. Pilihan bermoral dan rasional ialah', ['menimbang kemampuan dan memilih alternatif lestari apabila boleh', 'tidak peduli alam sekitar', 'mencuri produk', 'membeli secara berlebihan'], '', 1]
+  ]]
+]});

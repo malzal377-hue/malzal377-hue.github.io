@@ -81,3 +81,23 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'ti', {add: [
+  ['Islam, Sains dan Teknologi', [
+    'Wahyu pertama "Iqra\'" (al-\'Alaq 1–5) menekankan ilmu. Islam tidak memisahkan ilmu agama dan ilmu dunia.',
+    {d: 'table', cap: 'Ilmuwan Islam & sumbangan', h: ['Ilmuwan', 'Bidang', 'Sumbangan'], r: [['Ibnu al-Haytham', 'optik', 'kaedah eksperimen, kamera obscura'], ['Al-Zahrawi', 'pembedahan', 'alat bedah, kitab al-Tasrif'], ['Al-Jazari', 'kejuruteraan', 'mesin automatik, aci engkol'], ['Jabir ibn Hayyan', 'kimia', 'penyulingan, penghabluran'], ['Ibnu Sina', 'perubatan', 'al-Qanun fi al-Tibb'], ['Al-Khawarizmi', 'matematik', 'algebra, algoritma']]},
+    {d: 'flow', cap: 'Etika teknologi menurut Islam', items: ['Niat baik', 'Manfaat (maslahah)', 'Elak mudarat', 'Patuh syariah', 'Amanah & tanggungjawab']},
+    {d: 'icons', cap: 'Isu kontemporari', items: [['🤖', 'Kecerdasan buatan'], ['🧬', 'Kejuruteraan genetik'], ['💳', 'Mata wang digital'], ['📱', 'Media sosial']]},
+    '💡 Perkataan "algoritma" berasal daripada nama al-Khawarizmi.'
+  ], [
+    ['Wahyu pertama yang menekankan ilmu ialah', ['Iqra\' (al-\'Alaq 1–5)', 'al-Fatihah', 'al-Ikhlas', 'an-Nas'], ''],
+    ['Bapa pembedahan moden dalam Islam ialah', ['al-Zahrawi', 'al-Khawarizmi', 'Jabir ibn Hayyan', 'Ibnu Khaldun'], ''],
+    ['Perkataan "algoritma" berasal daripada nama', ['al-Khawarizmi', 'Ibnu Sina', 'al-Jazari', 'al-Biruni'], ''],
+    ['Ibnu al-Haytham terkenal dalam bidang', ['optik', 'astronomi sahaja', 'puisi', 'pertanian'], ''],
+    ['Al-Jazari terkenal dengan', ['mesin automatik dan aci engkol', 'kitab perubatan', 'teori evolusi', 'peta dunia'], ''],
+    ['Jabir ibn Hayyan menyumbang kepada', ['kimia (penyulingan)', 'muzik', 'seni bina', 'sastera'], ''],
+    ['Penggunaan AI untuk menipu (deepfake) bertentangan dengan prinsip', ['amanah dan mengelak mudarat', 'maslahah', 'niat baik', 'ilmu'], '', 1],
+    ['Kaedah eksperimen Ibnu al-Haytham penting kerana', ['menjadi asas kaedah saintifik moden', 'menggantikan al-Quran', 'menolak pemerhatian', 'tiada kepentingan'], '', 1],
+    ['Sikap Muslim terhadap teknologi baharu ialah', ['menilai manfaat dan mudarat berdasarkan syariah', 'menolak semua', 'menerima tanpa menilai', 'tidak peduli'], '', 1],
+    ['Hubungan ilmu agama dan sains dalam Islam ialah', ['saling melengkapi untuk mengenal Pencipta dan memakmurkan bumi', 'bertentangan', 'tiada kaitan', 'sains lebih penting daripada akhlak'], '', 1]
+  ]]
+]});

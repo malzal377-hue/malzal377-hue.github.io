@@ -135,3 +135,23 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'sj', {add: [
+  ['Pembangunan Luar Bandar dan Wilayah', [
+    {d: 'timeline', cap: 'Agensi pembangunan luar bandar', items: [['1950', 'RIDA (Lembaga Kemajuan Kampung dan Perusahaan)'], ['1956', 'FELDA — penempatan peneroka'], ['1965', 'FAMA — pemasaran hasil tani'], ['1966', 'MARA menggantikan RIDA'], ['1970', 'MADA — pengairan padi Muda'], ['1973', 'RISDA — pekebun kecil getah']]},
+    {d: 'table', cap: 'Peranan agensi', h: ['Agensi', 'Peranan'], r: [['FELDA', 'membuka tanah rancangan, kelapa sawit & getah'], ['RISDA', 'tanam semula getah pekebun kecil'], ['MARA', 'pendidikan & keusahawanan Bumiputera'], ['FAMA', 'pemasaran hasil pertanian'], ['KEJORA, KETENGAH', 'pembangunan wilayah']]},
+    {d: 'icons', cap: 'Koridor pembangunan wilayah', items: [['🌴', 'Koridor Utara (NCER)'], ['🌊', 'Koridor Pantai Timur (ECER)'], ['🏙️', 'Iskandar Malaysia'], ['⛰️', 'SCORE (Sarawak)'], ['🌺', 'SDC (Sabah)']]},
+    {d: 'line', cap: 'Kadar kemiskinan luar bandar (%, anggaran; garis kemiskinan disemak 2019)', xl: 'Tahun', yl: '%', xr: [1970, 2020], yr: [0, 60], xticks: [1970, 1980, 1990, 2000, 2010, 2020], series: [{n: 'Luar bandar', p: [[1970, 58.7], [1980, 37.7], [1990, 21.1], [1999, 12.4], [2009, 8.4], [2012, 3.4], [2019, 12.4]]}]},
+    '💡 Tun Abdul Razak dikenali sebagai Bapa Pembangunan kerana memperkenalkan Buku Merah dan bilik gerakan.'
+  ], [
+    ['Agensi yang membuka tanah rancangan untuk peneroka ialah', ['FELDA', 'RISDA', 'FAMA', 'MARA'], ''],
+    ['FELDA ditubuhkan pada tahun', ['1956', '1973', '1990', '1945'], ''],
+    ['RISDA membantu', ['pekebun kecil getah', 'nelayan', 'pelancong', 'pengilang kereta'], ''],
+    ['Bapa Pembangunan ialah', ['Tun Abdul Razak', 'Tunku Abdul Rahman', 'Tun Hussein Onn', 'Tun Dr Ismail'], ''],
+    ['Koridor pembangunan di Sarawak dikenali sebagai', ['SCORE', 'ECER', 'NCER', 'SDC'], ''],
+    ['MADA bertanggungjawab terhadap', ['pengairan padi kawasan Muda', 'pelancongan', 'perkapalan', 'tentera'], ''],
+    ['Berdasarkan graf, kemiskinan luar bandar menurun paling ketara antara', ['1970 dan 1980', '1999 dan 2009', '2012 dan 2019', '1990 dan 1999'], '', 1],
+    ['Tujuan utama penubuhan FELDA ialah', ['membasmi kemiskinan dengan memberi tanah dan pekerjaan', 'membina bandar besar', 'menambah import', 'menutup kampung'], '', 1],
+    ['Koridor pembangunan wilayah bertujuan', ['mengurangkan jurang pembangunan antara wilayah', 'menumpukan pembangunan di KL sahaja', 'mengurangkan pelaburan', 'menghapuskan pertanian'], '', 1],
+    ['Mengapa kadar kemiskinan luar bandar kelihatan meningkat pada 2019?', ['garis pendapatan kemiskinan disemak semula dengan kriteria lebih tinggi', 'FELDA ditubuhkan', 'harga getah tinggi', 'tiada sebab'], '', 1]
+  ]]
+]});

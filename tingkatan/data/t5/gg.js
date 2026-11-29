@@ -97,3 +97,24 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'gg', {add: [
+  ['Pembandaran dan Isu Bandar', [
+    '**Pembandaran**: peningkatan peratus penduduk yang tinggal di kawasan bandar.',
+    {d: 'bar', cap: 'Kadar pembandaran Malaysia (%)', unit: '%', data: [['1970', 27], ['1980', 34], ['1991', 51], ['2000', 62], ['2010', 71], ['2020', 75]]},
+    {d: 'table', cap: 'Faktor penolak & penarik', h: ['Penolak (desa)', 'Penarik (bandar)'], r: [['kurang peluang kerja', 'banyak pekerjaan, gaji tinggi'], ['kemudahan terhad', 'sekolah, hospital, hiburan'], ['pendapatan pertanian rendah', 'pengangkutan awam']]},
+    {d: 'icons', cap: 'Isu bandar', items: [['🚗', 'Kesesakan lalu lintas'], ['🏚️', 'Setinggan'], ['🌡️', 'Pulau haba bandar'], ['🗑️', 'Sisa pepejal'], ['🌊', 'Banjir kilat']]},
+    {d: 'table', cap: 'Penyelesaian bandar lestari', h: ['Isu', 'Penyelesaian'], r: [['Kesesakan', 'MRT, LRT, BRT'], ['Pulau haba', 'taman, bumbung hijau'], ['Banjir kilat', 'SMART Tunnel, kolam takungan'], ['Sisa', 'pengasingan sisa di punca']]},
+    '💡 SMART Tunnel di Kuala Lumpur berfungsi sebagai terowong jalan raya dan saluran banjir.'
+  ], [
+    ['Pembandaran bermaksud', ['peningkatan peratus penduduk bandar', 'pertambahan kampung', 'penurunan penduduk', 'pembukaan ladang'], ''],
+    ['Kadar pembandaran Malaysia pada 2020 ialah lebih kurang', ['75%', '27%', '50%', '95%'], ''],
+    ['Faktor penarik ke bandar ialah', ['peluang pekerjaan', 'kesesakan', 'pencemaran', 'kos sara hidup tinggi'], ''],
+    ['Pulau haba bandar berlaku kerana', ['konkrit dan asfalt menyerap haba', 'banyak pokok', 'hujan lebat', 'angin kuat'], ''],
+    ['Projek yang berfungsi sebagai jalan dan saluran banjir ialah', ['SMART Tunnel', 'MRT', 'Jambatan Pulau Pinang', 'KLIA'], ''],
+    ['Penyelesaian kesesakan lalu lintas ialah', ['pengangkutan awam seperti MRT', 'menambah kereta', 'menutup jalan', 'menghapus bas'], ''],
+    ['Berdasarkan carta, pertambahan pembandaran terbesar dalam satu dekad berlaku antara', ['1980 dan 1991', '2010 dan 2020', '2000 dan 2010', '1970 dan 1980'], '+17%.', 1],
+    ['Kesan pembandaran pesat terhadap kawasan luar bandar ialah', ['kekurangan tenaga kerja muda di kampung', 'kampung menjadi sesak', 'pertanian bertambah', 'tiada kesan'], '', 1],
+    ['Bumbung hijau membantu bandar kerana', ['mengurangkan suhu dan menyerap air hujan', 'menambah haba', 'menambah banjir', 'mengurangkan oksigen'], '', 1],
+    ['Langkah terbaik mengurangkan setinggan ialah', ['menyediakan perumahan mampu milik', 'merobohkan tanpa pampasan', 'mengabaikan', 'menambah kilang'], '', 1]
+  ]]
+]});

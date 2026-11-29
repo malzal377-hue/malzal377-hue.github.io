@@ -115,3 +115,23 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'pp', {add: [
+  ['Belanjawan Tunai', [
+    '**Belanjawan tunai** meramalkan aliran tunai masuk dan keluar untuk tempoh akan datang.',
+    {d: 'table', cap: 'Contoh belanjawan tunai (RM)', h: ['', 'Jan', 'Feb', 'Mac'], r: [['Baki awal', '2 000', '2 500', '1 300'], ['Terimaan: jualan tunai', '5 000', '4 000', '6 000'], ['Terimaan: penghutang', '1 000', '1 500', '1 200'], ['Jumlah tunai tersedia', '8 000', '8 000', '8 500'], ['Bayaran: belian', '3 500', '4 500', '3 000'], ['Bayaran: gaji & sewa', '2 000', '2 200', '2 000'], ['Baki akhir', '2 500', '1 300', '3 500']]},
+    {d: 'bar', cap: 'Baki tunai akhir bulan (RM)', unit: 'RM', data: [['Jan', 2500], ['Feb', 1300], ['Mac', 3500]]},
+    {d: 'box', t: 'Rumus', b: ['Baki akhir = baki awal + terimaan − bayaran', 'Baki akhir bulan ini = baki awal bulan depan', 'Susut nilai TIDAK dimasukkan (bukan aliran tunai)']},
+    '💡 Belanjawan tunai membantu merancang overdraf atau pinjaman sebelum kekurangan tunai berlaku.'
+  ], [
+    ['Belanjawan tunai meramalkan', ['aliran tunai masuk dan keluar', 'untung kasar sahaja', 'aset bukan semasa', 'modal saham'], ''],
+    ['Baki akhir dikira dengan', ['baki awal + terimaan − bayaran', 'terimaan × bayaran', 'bayaran − terimaan', 'baki awal sahaja'], ''],
+    ['Perkara yang TIDAK dimasukkan dalam belanjawan tunai ialah', ['susut nilai', 'gaji', 'sewa', 'jualan tunai'], ''],
+    ['Baki akhir Januari menjadi', ['baki awal Februari', 'baki akhir Mac', 'modal', 'untung'], ''],
+    ['Terimaan daripada penghutang termasuk', ['aliran tunai masuk', 'aliran tunai keluar', 'liabiliti', 'belanja'], ''],
+    ['Belanjawan tunai membantu', ['merancang keperluan pinjaman', 'mengira cukai jalan', 'menilai saham', 'mengira susut nilai'], ''],
+    ['Berdasarkan jadual, bulan dengan baki tunai paling rendah ialah', ['Februari', 'Januari', 'Mac', 'semua sama'], '', 1],
+    ['Jika belian Februari meningkat RM2 000, baki akhir Februari menjadi', ['−RM700 (kurangan)', 'RM3 300', 'RM1 300', 'RM700'], '1 300 − 2 000.', 1],
+    ['Tindakan terbaik jika belanjawan meramalkan kekurangan tunai bulan depan ialah', ['menyusun overdraf awal atau menangguhkan belian bukan segera', 'menambah belian', 'membayar dividen besar', 'mengabaikan'], '', 1],
+    ['Mengapa susut nilai tidak dimasukkan dalam belanjawan tunai?', ['ia bukan aliran keluar tunai', 'ia terlalu kecil', 'ia hasil', 'ia aset semasa'], '', 1]
+  ]]
+]});

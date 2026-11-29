@@ -83,3 +83,23 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'srt', {add: [
+  ['Perancangan Majlis dan Hidangan', [
+    {d: 'flow', cap: 'Perancangan jamuan', items: ['Tentukan tujuan & bilangan tetamu', 'Bajet', 'Rancang menu seimbang', 'Senarai bahan & kos', 'Jadual kerja', 'Hidang & kemas']},
+    {d: 'table', cap: 'Contoh kos jamuan 20 orang', h: ['Hidangan', 'Kos (RM)'], r: [['Nasi minyak', '60'], ['Ayam masak merah', '90'], ['Sayur campur', '30'], ['Buah-buahan', '40'], ['Air sirap', '20'], ['**Jumlah**', '**240**']]},
+    {d: 'box', t: 'Kos seorang', b: ['RM240 ÷ 20 orang = RM12 seorang', 'Tambah 10% kontinjensi → RM264']},
+    {d: 'table', cap: 'Gaya hidangan', h: ['Gaya', 'Ciri'], r: [['Bufet', 'tetamu ambil sendiri, ramai tetamu'], ['Hidangan berhidang (plated)', 'formal, dihidang per pinggan'], ['Talam / hidang', 'tradisional, makan berkongsi'], ['Keluarga', 'mangkuk besar di meja']]},
+    '💡 Susunan bufet: pinggan → nasi → lauk → sayur → sudu garpu di hujung.'
+  ], [
+    ['Langkah pertama merancang jamuan ialah', ['menentukan tujuan dan bilangan tetamu', 'memasak', 'mencuci pinggan', 'menghias meja'], ''],
+    ['Gaya hidangan di mana tetamu mengambil sendiri ialah', ['bufet', 'plated', 'talam', 'room service'], ''],
+    ['Berdasarkan jadual, kos seorang tetamu ialah', ['RM12', 'RM24', 'RM10', 'RM20'], ''],
+    ['Sudu dan garpu dalam bufet diletakkan', ['di hujung barisan', 'di awal sebelum pinggan', 'di dapur', 'tidak disediakan'], ''],
+    ['Menu seimbang perlu mengandungi', ['karbohidrat, protein dan sayur', 'gula sahaja', 'goreng sahaja', 'minuman sahaja'], ''],
+    ['Hidangan talam bersifat', ['tradisional dan berkongsi', 'formal per pinggan', 'layan diri', 'segera'], ''],
+    ['Jika kontinjensi 10% ditambah pada kos RM240, jumlah bajet ialah', ['RM264', 'RM250', 'RM240', 'RM284'], '', 1],
+    ['Majlis 200 tetamu dengan masa terhad paling sesuai menggunakan gaya', ['bufet', 'plated formal', 'talam untuk setiap orang', 'hidangan keluarga'], '', 1],
+    ['Lauk jamuan diletakkan terlalu lama pada suhu bilik. Risiko utama ialah', ['keracunan makanan akibat bakteria', 'makanan lebih sedap', 'tiada risiko', 'makanan menjadi sejuk beku'], '', 1],
+    ['Jika tetamu bertambah dari 20 ke 30 orang dengan kos seorang sama, jumlah kos menjadi', ['RM360', 'RM240', 'RM300', 'RM320'], '30 × RM12.', 1]
+  ]]
+]});

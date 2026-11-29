@@ -96,3 +96,23 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'pn', {add: [
+  ['Keusahawanan Sosial', [
+    '**Perusahaan sosial** menggunakan pendekatan perniagaan untuk menyelesaikan masalah sosial atau alam sekitar.',
+    {d: 'venn', cap: 'Perniagaan biasa vs perusahaan sosial', a: 'Perniagaan biasa', b: 'Perusahaan sosial', ao: 'matlamat utama untung', ab: 'menjual produk/perkhidmatan', bo: 'impak sosial; untung dilabur semula'},
+    {d: 'icons', cap: 'Tiga garis dasar (triple bottom line)', items: [['👥', 'People', 'manusia'], ['🌍', 'Planet', 'alam sekitar'], ['💰', 'Profit', 'keuntungan']]},
+    {d: 'table', cap: 'Contoh idea perusahaan sosial', h: ['Masalah', 'Penyelesaian perniagaan'], r: [['Pembaziran makanan', 'aplikasi jual lebihan makanan murah'], ['Pengangguran OKU', 'kafe yang mengambil pekerja OKU'], ['Sisa plastik', 'produk daripada plastik kitar semula'], ['Ibu tunggal', 'jualan kraf buatan tangan dalam talian']]},
+    '💡 Ukur impak sosial: bilangan penerima manfaat, kg sisa dikurangkan, pekerjaan dicipta.'
+  ], [
+    ['Matlamat utama perusahaan sosial ialah', ['impak sosial', 'untung maksimum semata-mata', 'monopoli', 'cukai rendah'], ''],
+    ['Triple bottom line merangkumi', ['people, planet, profit', 'produk, harga, promosi', 'modal, buruh, tanah', 'SWOT'], ''],
+    ['Contoh perusahaan sosial ialah', ['kafe yang menggaji pekerja OKU', 'kedai mewah biasa', 'bank pelaburan', 'syarikat minyak'], ''],
+    ['Untung perusahaan sosial biasanya', ['dilabur semula untuk misi sosial', 'dibahagi sepenuhnya kepada pemilik', 'dibuang', 'tidak wujud'], ''],
+    ['Impak sosial boleh diukur melalui', ['bilangan penerima manfaat', 'warna logo', 'saiz pejabat', 'jumlah iklan'], ''],
+    ['"Planet" dalam triple bottom line merujuk kepada', ['alam sekitar', 'pelanggan', 'pemegang saham', 'cukai'], ''],
+    ['Pelajar mahu mengurangkan sisa makanan kantin. Idea perusahaan sosial terbaik ialah', ['menjual lebihan makanan pada harga diskaun dan mengkomposkan baki', 'membuang makanan setiap hari', 'menaikkan harga', 'menutup kantin'], '', 1],
+    ['Perbezaan utama perusahaan sosial dan NGO amal ialah', ['perusahaan sosial menjana pendapatan sendiri melalui jualan', 'NGO menjual produk', 'perusahaan sosial bergantung derma sepenuhnya', 'tiada beza'], '', 1],
+    ['Penunjuk impak paling sesuai untuk perusahaan produk kitar semula plastik ialah', ['berat plastik yang dikitar semula', 'bilangan pekerja eksekutif', 'harga saham', 'saiz bangunan'], '', 1],
+    ['Cabaran utama perusahaan sosial ialah', ['mengimbangi keuntungan dan misi sosial', 'tiada pelanggan langsung', 'terlalu banyak untung', 'tiada masalah sosial'], '', 1]
+  ]]
+]});

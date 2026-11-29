@@ -100,3 +100,24 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'bm', {add: [
+  ['Strategi Rumusan SPM', [
+    'Rumusan SPM: **≤ 120 patah perkataan**, petikan ≈ 350–400 patah perkataan, biasanya 2 aspek (contoh: punca & langkah).',
+    {d: 'table', cap: 'Pembahagian markah rumusan (anggaran)', h: ['Komponen', 'Markah'], r: [['Isi tersurat & tersirat (≈ 8 isi)', '15'], ['Keterampilan bahasa', '5'], ['Jumlah', '20']]},
+    {d: 'flow', cap: 'Langkah', items: ['Baca soalan — kenal pasti 2 aspek', 'Garis isi tersurat', 'Cari isi tersirat', 'Tulis pendahuluan ringkas', 'Isi + penanda wacana', 'Penutup ringkas', 'Kira perkataan']},
+    {d: 'box', t: 'Contoh pendahuluan', b: ['Petikan membincangkan punca kemerosotan minat membaca dan langkah-langkah mengatasinya.', 'Punca kemerosotan ialah...']},
+    {d: 'icons', cap: 'Elakkan', items: [['❌', 'Contoh & statistik'], ['❌', 'Pendapat sendiri'], ['❌', 'Dialog'], ['❌', 'Melebihi 120 perkataan']]},
+    '💡 Isi tersirat selalunya terdapat di perenggan akhir — baca hingga habis.'
+  ], [
+    ['Had perkataan rumusan SPM ialah', ['120 patah perkataan', '200 patah perkataan', '50 patah perkataan', 'tiada had'], ''],
+    ['Rumusan tidak boleh mengandungi', ['contoh dan statistik', 'isi', 'penanda wacana', 'penutup'], ''],
+    ['Isi yang perlu dicari sendiri melalui inferens dipanggil isi', ['tersirat', 'tersurat', 'contoh', 'tambahan'], ''],
+    ['Langkah pertama menulis rumusan ialah', ['mengenal pasti aspek soalan', 'menulis penutup', 'mengira perkataan', 'menyalin petikan'], ''],
+    ['Rumusan biasanya meminta', ['dua aspek', 'lima aspek', 'satu ayat', 'pantun'], ''],
+    ['Bahagian rumusan yang ringkas di akhir ialah', ['penutup', 'pendahuluan', 'isi', 'tajuk'], ''],
+    ['Ayat yang sesuai dalam rumusan ialah', ['Antara langkahnya ialah ibu bapa perlu menjadi teladan.', 'Contohnya, 60% remaja tidak membaca.', 'Pada pendapat saya, membaca itu seronok.', '"Bacalah," kata ibu.'], '', 1],
+    ['Petikan menyebut "Perpustakaan desa kekurangan buku baharu." Isi rumusan bagi aspek punca ialah', ['kekurangan bahan bacaan terkini', 'membina perpustakaan baharu', 'membaca di rumah', 'mengadakan pesta buku'], '', 1],
+    ['Calon menulis 150 perkataan. Kesannya ialah', ['isi selepas perkataan ke-120 tidak diberi markah', 'markah bonus', 'tiada kesan', 'markah dua kali ganda'], '', 1],
+    ['Isi tersirat bagi petikan "Remaja banyak menghabiskan masa dengan gajet" (aspek punca kurang membaca) ialah', ['ketagihan gajet mengurangkan masa membaca', 'gajet mahal', 'gajet berwarna', 'remaja rajin'], '', 1]
+  ]]
+]});

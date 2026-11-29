@@ -78,3 +78,23 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'psv', {add: [
+  ['Seni Instalasi dan Seni Awam', [
+    '**Seni instalasi**: karya 3D berskala besar yang mengubah ruang dan sering melibatkan penonton.',
+    {d: 'table', cap: 'Bentuk seni kontemporari', h: ['Bentuk', 'Ciri', 'Contoh'], r: [['Instalasi', 'mengisi ruang, pelbagai media', 'karya di Balai Seni Negara'], ['Mural', 'catan dinding awam', 'mural George Town (Ernest Zacharevic)'], ['Arca awam', 'arca di ruang terbuka', 'Tugu Negara'], ['Seni persembahan', 'tubuh sebagai medium', 'performance art'], ['Seni digital interaktif', 'sensor, projeksi', 'pameran imersif']]},
+    {d: 'flow', cap: 'Merancang projek mural sekolah', items: ['Tema & mesej', 'Lakaran & kelulusan', 'Ukur dinding & grid', 'Cat asas', 'Catan', 'Salut pelindung']},
+    {d: 'icons', cap: 'Fungsi seni awam', items: [['🏙️', 'Mencantikkan bandar'], ['📢', 'Menyampaikan mesej'], ['🧳', 'Menarik pelancong'], ['🤝', 'Membina identiti komuniti']]},
+    '💡 Kaedah grid memindahkan lakaran kecil ke dinding besar dengan kadar yang tepat.'
+  ], [
+    ['Karya 3D berskala besar yang mengubah ruang dipanggil', ['seni instalasi', 'lukisan pensel', 'cetakan', 'fotografi'], ''],
+    ['Mural ialah', ['catan pada dinding', 'arca kecil', 'logo', 'tembikar'], ''],
+    ['Mural terkenal di George Town dihasilkan oleh', ['Ernest Zacharevic', 'Latiff Mohidin', 'Datuk Lat', 'Syed Ahmad Jamal'], ''],
+    ['Tugu Negara ialah contoh', ['arca awam', 'mural', 'instalasi digital', 'batik'], ''],
+    ['Kaedah memindahkan lakaran kecil ke dinding besar ialah', ['kaedah grid', 'kaedah resis', 'kaedah capan', 'kaedah canting'], ''],
+    ['Salutan pelindung pada mural berfungsi', ['melindungi daripada cuaca', 'menambah warna', 'memadam lakaran', 'menghilangkan dinding'], ''],
+    ['Mural kempen kebersihan di tepi sungai paling berkesan jika', ['menggunakan imej jelas dan mesej ringkas', 'penuh teks kecil', 'tiada warna', 'menggunakan bahasa sukar'], '', 1],
+    ['Seni awam meningkatkan ekonomi setempat kerana', ['menarik pelancong dan aktiviti perniagaan', 'menambah sampah', 'menutup jalan', 'tiada kaitan'], '', 1],
+    ['Seni instalasi berbeza daripada catan tradisional kerana', ['melibatkan ruang dan pengalaman penonton', 'hanya di atas kanvas', 'tidak boleh dilihat', 'sentiasa kecil'], '', 1],
+    ['Langkah yang mesti dibuat sebelum mengecat mural di dinding sekolah ialah', ['mendapat kelulusan pihak sekolah', 'terus mengecat', 'membeli kanvas', 'mengadakan pameran'], '', 1]
+  ]]
+]});

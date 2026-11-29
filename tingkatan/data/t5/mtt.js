@@ -140,3 +140,24 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'mtt', {add: [
+  ['Pengamiran: Luas dan Isi Padu Kisaran', [
+    {d: 'box', t: 'Luas di bawah lengkung', b: ['Luas = ∫ₐᵇ y dx (paksi-x)', 'Luas = ∫ₐᵇ x dy (paksi-y)', 'Bahagian di bawah paksi-x memberi nilai negatif — ambil nilai mutlak']},
+    {d: 'plot', cap: 'Luas antara y = 4 − x² dan paksi-x', f: ['4-x*x'], x: [-2.5, 2.5], y: [-1, 5], n: ['y = 4 − x²'], pts: [[-2, 0, '−2'], [2, 0, '2']]},
+    {d: 'box', t: 'Contoh', b: ['∫₋₂² (4 − x²) dx = [4x − x³/3]₋₂²', '= (8 − 8/3) − (−8 + 8/3)', '= 32/3 unit²']},
+    {d: 'box', t: 'Isi padu kisaran', b: ['Kisar pada paksi-x: V = π∫ₐᵇ y² dx', 'Kisar pada paksi-y: V = π∫ₐᵇ x² dy', 'Cth: y = x, 0 ≤ x ≤ 3 → V = π[x³/3]₀³ = 9π (kon)']},
+    {d: 'table', cap: 'Luas antara dua lengkung', h: ['Langkah', 'Tindakan'], r: [['1', 'cari titik persilangan'], ['2', 'kenal pasti lengkung atas'], ['3', 'Luas = ∫ (atas − bawah) dx']]},
+    '💡 Lakar graf dahulu untuk menentukan had dan bahagian mana di atas/bawah.'
+  ], [
+    ['Luas di bawah lengkung y = f(x) dari a ke b ialah', ['∫ₐᵇ y dx', '∫ₐᵇ x dx', 'dy/dx', 'π∫ y dx'], ''],
+    ['Isi padu kisaran pada paksi-x ialah', ['π∫ y² dx', '∫ y dx', 'π∫ x dy', '2π∫ y dx'], ''],
+    ['∫₀² 3x² dx bersamaan', ['8', '12', '6', '4'], ''],
+    ['∫₋₂² (4 − x²) dx bersamaan', ['32/3', '16/3', '8', '0'], ''],
+    ['Luas antara dua lengkung = ∫ (atas − bawah) dx. Langkah pertama ialah', ['cari titik persilangan', 'kisar graf', 'bezakan', 'darab π'], ''],
+    ['Bahagian kawasan di bawah paksi-x memberi kamiran', ['negatif', 'positif', 'sifar', 'tak tertakrif'], ''],
+    ['Isi padu apabila y = x (0 ≤ x ≤ 3) dikisar 360° pada paksi-x ialah', ['9π', '3π', '27π', '9'], '', 1],
+    ['Luas antara y = x² dan y = x (0 ≤ x ≤ 1) ialah', ['1/6', '1/2', '1/3', '1'], '∫(x − x²)dx = 1/2 − 1/3.', 1],
+    ['∫₀^π sin x dx bersamaan', ['2', '0', '1', 'π'], '[−kos x]₀^π.', 1],
+    ['Luas di bawah y = x² − 1 dari x = 0 hingga x = 1 (sebenar) ialah', ['2/3', '−2/3', '1/3', '0'], 'Kamiran −2/3, ambil mutlak.', 1]
+  ]]
+]});

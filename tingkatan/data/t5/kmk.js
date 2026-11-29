@@ -77,3 +77,22 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'kmk', {add: [
+  ['Drama Melayu: Unsur dan Persembahan', [
+    {d: 'table', cap: 'Unsur drama', h: ['Unsur', 'Penerangan'], r: [['Plot', 'jalinan peristiwa dalam babak'], ['Watak', 'protagonis, antagonis, watak sampingan'], ['Dialog', 'perbualan menggerakkan cerita'], ['Latar', 'masa, tempat, masyarakat'], ['Arahan pentas', 'gerak, emosi, cahaya (dalam kurungan)'], ['Konflik', 'pertentangan watak / nilai']]},
+    {d: 'timeline', cap: 'Perkembangan drama Melayu', items: [['Tradisional', 'mak yong, menora, wayang kulit'], ['1920-an', 'bangsawan'], ['1950-an', 'drama purbawara & sandiwara'], ['1960-an', 'drama realisme'], ['1970-an', 'drama absurd/eksperimental (Noordin Hassan)']]},
+    {d: 'flow', cap: 'Produksi drama', items: ['Pilih skrip', 'Uji bakat', 'Latihan', 'Set, kostum, cahaya', 'Raptai penuh', 'Persembahan']},
+    '💡 Noordin Hassan ("Bukan Lalang Ditiup Angin") dikenali sebagai pelopor teater fitrah.'
+  ], [
+    ['Watak utama yang membawa kebaikan ialah', ['protagonis', 'antagonis', 'watak pembantu', 'pencerita'], ''],
+    ['Arahan pentas biasanya ditulis dalam', ['kurungan', 'huruf besar sahaja', 'nota kaki', 'tajuk'], ''],
+    ['Drama tradisional Kelantan yang diiktiraf UNESCO ialah', ['mak yong', 'bangsawan', 'boria', 'sandiwara'], ''],
+    ['Pelopor teater fitrah ialah', ['Noordin Hassan', 'Usman Awang', 'A. Samad Said', 'Shahnon Ahmad'], ''],
+    ['Bangsawan berkembang sekitar', ['1920-an', '1500-an', '2010-an', '1800-an awal'], ''],
+    ['Raptai penuh dilakukan', ['sebelum persembahan sebenar', 'selepas persembahan', 'semasa uji bakat', 'tidak perlu'], ''],
+    ['Konflik dalam drama penting kerana', ['menggerakkan plot dan menarik minat penonton', 'memendekkan drama', 'tidak penting', 'mengurangkan watak'], '', 1],
+    ['Arahan "(Aminah menangis teresak-esak sambil memeluk gambar ibunya)" membantu pelakon', ['menghayati emosi dan gerak laku watak', 'menghafal dialog', 'memilih kostum', 'menentukan harga tiket'], '', 1],
+    ['Drama absurd berbeza daripada drama realisme kerana', ['menggunakan simbol dan peristiwa tidak logik untuk menyampaikan makna', 'meniru kehidupan sebenar', 'tiada dialog', 'hanya untuk kanak-kanak'], '', 1],
+    ['Pencahayaan malap dan muzik perlahan paling sesuai untuk babak', ['kesedihan atau kematian', 'pesta', 'perlawanan', 'jenaka'], '', 1]
+  ]]
+]});

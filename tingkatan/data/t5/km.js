@@ -108,3 +108,24 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'km', {add: [
+  ['Elektrolisis dan Aplikasi Industri', [
+    '**Elektrolisis**: penguraian sebatian dalam keadaan leburan atau akueus oleh arus elektrik.',
+    {d: 'table', cap: 'Sel elektrolisis vs sel kimia', h: ['Ciri', 'Elektrolisis', 'Sel kimia'], r: [['Tenaga', 'elektrik → kimia', 'kimia → elektrik'], ['Anod', 'positif (pengoksidaan)', 'negatif (pengoksidaan)'], ['Katod', 'negatif (penurunan)', 'positif (penurunan)']]},
+    {d: 'table', cap: 'Faktor pemilihan ion di elektrod (akueus)', h: ['Faktor', 'Kesan'], r: [['Kedudukan dalam siri elektrokimia', 'ion lebih rendah dinyahcas di katod (Cu²⁺ sebelum H⁺)'], ['Kepekatan', 'Cl⁻ pekat dinyahcas berbanding OH⁻'], ['Jenis elektrod', 'anod kuprum melarut dalam larutan CuSO₄']]},
+    {d: 'icons', cap: 'Aplikasi industri', items: [['🥄', 'Penyaduran logam'], ['🔩', 'Penulenan kuprum'], ['🏭', 'Pengekstrakan aluminium'], ['🧂', 'Penghasilan klorin & NaOH']]},
+    {d: 'box', t: 'Penyaduran sudu dengan perak', b: ['Sudu = katod, kepingan perak = anod', 'Elektrolit: larutan AgNO₃', 'Katod: Ag⁺ + e⁻ → Ag', 'Arus kecil → lapisan sekata']},
+    '💡 Elektrolisis leburan aluminium oksida (dengan kriolit) menghasilkan aluminium di katod.'
+  ], [
+    ['Dalam elektrolisis, pengoksidaan berlaku di', ['anod', 'katod', 'elektrolit', 'wayar'], ''],
+    ['Objek yang hendak disadur dijadikan', ['katod', 'anod', 'elektrolit', 'ammeter'], ''],
+    ['Elektrolit untuk penyaduran perak ialah', ['larutan argentum nitrat', 'larutan natrium klorida', 'air suling', 'minyak'], ''],
+    ['Elektrolisis menukarkan tenaga', ['elektrik kepada kimia', 'kimia kepada elektrik', 'haba kepada cahaya', 'bunyi kepada elektrik'], ''],
+    ['Logam yang diekstrak melalui elektrolisis leburan ialah', ['aluminium', 'besi', 'emas', 'kuprum melalui karbon'], ''],
+    ['Dalam elektrolisis larutan NaCl pekat, gas di anod ialah', ['klorin', 'oksigen', 'hidrogen', 'nitrogen'], 'Kepekatan Cl⁻ tinggi.'],
+    ['Elektrolisis CuSO₄ dengan elektrod karbon. Hasil di katod ialah', ['kuprum', 'hidrogen', 'oksigen', 'sulfur'], '', 1],
+    ['Lapisan saduran tidak sekata dan mudah tertanggal. Penambahbaikan terbaik ialah', ['gunakan arus kecil dan bersihkan objek sebelum disadur', 'gunakan arus sangat besar', 'jadikan objek anod', 'guna air suling'], '', 1],
+    ['Dalam penulenan kuprum, kuprum tak tulen dijadikan', ['anod yang melarut', 'katod', 'elektrolit', 'wayar penyambung'], '', 1],
+    ['Warna biru larutan CuSO₄ tidak berubah apabila menggunakan anod kuprum kerana', ['kadar Cu²⁺ terbentuk di anod sama dengan dinyahcas di katod', 'tiada tindak balas', 'larutan bertukar menjadi air', 'katod melarut'], '', 1]
+  ]]
+]});

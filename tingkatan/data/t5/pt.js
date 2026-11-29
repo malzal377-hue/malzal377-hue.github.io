@@ -81,3 +81,23 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'pt', {add: [
+  ['Pertanian Bandar dan Hidroponik', [
+    {d: 'table', cap: 'Sistem hidroponik', h: ['Sistem', 'Prinsip', 'Tanaman sesuai'], r: [['NFT (filem nutrien)', 'larutan nutrien mengalir nipis di saluran', 'salad, sawi'], ['Rakit terapung (DWC)', 'akar terendam larutan beroksigen', 'salad'], ['Fertigasi', 'baja larut melalui titisan ke media', 'cili, tomato, tembikai'], ['Wick (sumbu)', 'sumbu menyerap larutan', 'herba kecil'], ['Akuaponik', 'sisa ikan → nutrien tanaman', 'sayur daun + ikan']]},
+    {d: 'box', t: 'Kawalan larutan nutrien', b: ['pH 5.5–6.5', 'EC (kepekatan nutrien): sawi ≈ 1.5–2.0 mS/cm', 'Tukar larutan setiap 2–3 minggu']},
+    {d: 'cycle', cap: 'Kitaran akuaponik', items: ['Ikan menghasilkan sisa (ammonia)', 'Bakteria → nitrat', 'Tanaman serap nitrat', 'Air bersih kembali ke kolam']},
+    {d: 'bar', cap: 'Penggunaan air relatif (ladang tanah = 100)', unit: '', data: [['Tanah', 100], ['Fertigasi', 40], ['Hidroponik NFT', 10]]},
+    '💡 Hidroponik sesuai untuk kawasan bandar kerana tidak memerlukan tanah dan boleh disusun menegak.'
+  ], [
+    ['Hidroponik ialah penanaman', ['tanpa tanah menggunakan larutan nutrien', 'di sawah', 'di tanah gambut', 'di padang pasir'], ''],
+    ['Julat pH larutan hidroponik yang sesuai ialah', ['5.5–6.5', '1–2', '9–10', '12–14'], ''],
+    ['EC mengukur', ['kepekatan nutrien dalam larutan', 'suhu', 'cahaya', 'kelembapan udara'], ''],
+    ['Dalam akuaponik, sumber nutrien tanaman ialah', ['sisa ikan yang ditukar bakteria', 'baja kimia sahaja', 'air hujan', 'pasir'], ''],
+    ['Sistem yang sesuai untuk cili dan tomato ialah', ['fertigasi', 'wick', 'rakit terapung', 'NFT kecil'], ''],
+    ['Kelebihan hidroponik di bandar ialah', ['jimat ruang dan air', 'perlu tanah luas', 'perlu banyak racun', 'tidak boleh menegak'], ''],
+    ['Daun sawi hidroponik menguning dan bacaan EC sangat rendah. Tindakan terbaik ialah', ['menambah larutan nutrien A & B', 'menambah air sahaja', 'mengurangkan cahaya', 'membuang tanaman'], '', 1],
+    ['Berdasarkan carta, hidroponik NFT menggunakan air lebih kurang', ['10% daripada ladang tanah', '50%', '100%', '200%'], '', 1],
+    ['Ikan dalam sistem akuaponik mati kerana ammonia tinggi. Punca paling mungkin ialah', ['bakteria penukar belum stabil atau ikan terlalu padat', 'terlalu banyak tanaman', 'air terlalu bersih', 'cahaya terlalu terang'], '', 1],
+    ['Pertanian bandar menyumbang kepada keselamatan makanan kerana', ['mengurangkan kebergantungan import dan jarak pengangkutan', 'menambah import', 'meningkatkan harga', 'mengurangkan hasil'], '', 1]
+  ]]
+]});

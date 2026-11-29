@@ -96,3 +96,23 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'bi', {add: [
+  ['Reading Skills: Main Idea and Inference', [
+    {d: 'table', cap: 'Reading question types (SPM Paper 1)', h: ['Type', 'What to do'], r: [['Main idea', 'find the central point of a paragraph or text'], ['Detail', 'scan for specific facts'], ['Inference', 'read between the lines'], ['Vocabulary in context', 'use surrounding words'], ['Writer\'s purpose / attitude', 'why and how the writer feels']]},
+    {d: 'icons', cap: 'Reading strategies', items: [['👀', 'Skim for gist'], ['🔎', 'Scan for details'], ['🧩', 'Infer meaning'], ['🔗', 'Track reference words']]},
+    {d: 'box', t: 'Example', b: ['"Despite the heavy rain, the stadium was packed, and the crowd roared at every goal."', 'Inference: the match was popular / exciting.', 'Clues: "packed", "roared"']},
+    {d: 'table', cap: 'Writer\'s attitude words', h: ['Positive', 'Negative', 'Neutral'], r: [['optimistic, supportive', 'critical, sarcastic', 'objective, factual'], ['enthusiastic', 'pessimistic', 'informative']]},
+    '💡 Main idea is often (not always) in the first sentence of a paragraph.'
+  ], [
+    ['Reading quickly to get the general idea is', ['skimming', 'scanning', 'inferring', 'summarising'], ''],
+    ['Looking for a specific date in a text is', ['scanning', 'skimming', 'predicting', 'paraphrasing'], ''],
+    ['An inference is', ['a conclusion based on clues', 'a word-for-word quote', 'a title', 'a fact stated directly'], ''],
+    ['A writer who only presents facts without opinion is', ['objective', 'sarcastic', 'pessimistic', 'enthusiastic'], ''],
+    ['The main idea of a paragraph is often found in the', ['first sentence', 'last word', 'footnote', 'picture caption'], ''],
+    ['"It" in "The school built a garden. It has many herbs." refers to', ['the garden', 'the school', 'the herbs', 'the students'], ''],
+    ['"Ali dragged his feet into the exam hall, sighing." We can infer that Ali was', ['reluctant or worried', 'excited', 'hungry', 'late for a party'], '', 1],
+    ['"The so-called \'healthy\' snack contained 30 g of sugar." The writer\'s attitude is', ['critical/sarcastic', 'supportive', 'neutral', 'enthusiastic'], 'Quotation marks + so-called.', 1],
+    ['"The fragile vase shattered when it fell." "Fragile" most likely means', ['easily broken', 'very heavy', 'expensive', 'colourful'], '', 1],
+    ['Which is the best title for a text about how mangroves protect coastlines and provide fish nurseries?', ['The Hidden Value of Mangroves', 'Fishing Boats', 'How to Swim', 'Holiday at the Beach'], '', 1]
+  ]]
+]});

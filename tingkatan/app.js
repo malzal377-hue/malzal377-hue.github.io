@@ -132,7 +132,7 @@
       [1, 2, 3, 4, 5].forEach(function (f) { INDEX[f].forEach(function (m) { subj++; ch += m.ch.length; q += m.q; k += m.k; }); });
       var h = '<section class="hero"><div class="kicker">BELAJAR • FAHAM • UJI MINDA</div>' +
         '<h1>Jom Cemerlang,<br>Tingkatan 1–5!</h1>' +
-        '<p>Nota terperinci setiap bab mengikut silibus KSSM, ujian setiap bab, ujian penuh dan soalan KBAT untuk setiap subjek.</p>' +
+        '<p>Nota terperinci setiap bab mengikut silibus KSSM, ujian setiap bab, peperiksaan pertengahan & akhir tahun, soalan KBAT dan 5 kertas percubaan SPM bagi setiap subjek SPM.</p>' +
         '<div class="deco" aria-hidden="true">🎓</div>' +
         '<div class="pills"><span class="pill"><b>' + subj + '</b>Subjek</span><span class="pill"><b>' + ch + '</b>Bab</span><span class="pill"><b>' + q + '</b>Soalan</span><span class="pill"><b>' + k + '</b>KBAT</span></div></section>';
       h += '<div class="stats"><div class="stat"><b>' + Object.keys(store.read).length + '</b><span>Bab dibaca</span></div>' +
@@ -361,7 +361,7 @@
     var wrong = st.answers.filter(function (a) { return !a.ok; });
     var h = '<div class="panel result"><div class="q-label">KEPUTUSAN</div><h2>' + esc(st.title) + '</h2>' +
       '<div class="ring" style="--p:' + p + '"><div>' + p + '%</div></div>' +
-      '<div class="grade">' + (st.exam ? 'Gred SPM ' : 'Gred ') + grade(p) + '</div><p><b>' + st.score + ' / ' + n + '</b> betul · ' + Math.floor(secs / 60) + ' min ' + (secs % 60) + ' saat</p><p>' + praise(p) + '</p>' +
+      '<div class="grade">' + (st.spm ? 'Gred SPM ' : 'Gred ') + grade(p) + '</div><p><b>' + st.score + ' / ' + n + '</b> betul · ' + Math.floor(secs / 60) + ' min ' + (secs % 60) + ' saat</p><p>' + praise(p) + '</p>' +
       '<div class="btn-row"><a class="btn ghost" href="' + backHref(st) + '">' + (st.spm ? '🎯 Senarai kertas' : st.mixed ? 'Tingkatan ' + st.f : '📋 Senarai ujian') + '</a><button class="btn" id="again">🔁 Cuba lagi</button></div>';
     if (wrong.length) {
       h += '<div class="review"><h3>Semak jawapan salah (' + wrong.length + ')</h3>' + wrong.map(function (a) {

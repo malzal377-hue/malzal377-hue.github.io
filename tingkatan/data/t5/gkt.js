@@ -81,3 +81,23 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'gkt', {add: [
+  ['Lukisan Keratan', [
+    '**Lukisan keratan** menunjukkan bahagian dalam objek seolah-olah dipotong oleh satah keratan.',
+    {d: 'table', cap: 'Jenis keratan', h: ['Jenis', 'Penerangan'], r: [['Keratan penuh', 'objek dipotong sepenuhnya'], ['Separuh keratan', 'satu suku dibuang — luar & dalam serentak'], ['Keratan setempat (patah)', 'hanya bahagian kecil'], ['Keratan berputar', 'keratan rentas diputar 90° di tempatnya'], ['Keratan berofset', 'satah keratan berlangkah']]},
+    {d: 'box', t: 'Peraturan arsir', b: ['Garisan nipis 45°, jarak sekata (≈ 3 mm)', 'Komponen bersebelahan: arah arsir berbeza', 'Bebibir, aci, bolt, nat TIDAK diarsir jika dipotong memanjang']},
+    {d: 'icons', cap: 'Simbol', items: [['━ · ━', 'Satah keratan (rantai tebal di hujung)'], ['➡️', 'Anak panah arah pandangan'], ['A–A', 'Label keratan']]},
+    '💡 Lukisan keratan menggantikan banyak garis tersembunyi supaya lukisan lebih jelas.'
+  ], [
+    ['Tujuan lukisan keratan ialah', ['menunjukkan butiran dalaman objek', 'mewarna objek', 'menunjukkan harga', 'melukis perspektif'], ''],
+    ['Sudut garisan arsir yang lazim ialah', ['45°', '90°', '10°', '0°'], ''],
+    ['Keratan yang membuang satu suku objek ialah', ['separuh keratan', 'keratan penuh', 'keratan setempat', 'keratan berofset'], ''],
+    ['Komponen yang tidak diarsir apabila dipotong memanjang ialah', ['bolt dan aci', 'perumah', 'blok', 'plat'], ''],
+    ['Satah keratan ditunjukkan dengan garisan', ['rantai tebal di hujung', 'putus-putus', 'tebal penuh', 'zigzag'], ''],
+    ['Label keratan biasa ditulis sebagai', ['A–A', 'X', '1:1', 'Ø'], ''],
+    ['Dua komponen bersebelahan dalam pemasangan diarsir', ['dengan arah arsir berlainan', 'dengan arah sama', 'tidak diarsir', 'dengan warna'], '', 1],
+    ['Objek simetri yang perlu menunjukkan bentuk luar dan dalam dalam satu pandangan paling sesuai dilukis dengan', ['separuh keratan', 'keratan penuh', 'tiada keratan', 'keratan berofset'], '', 1],
+    ['Lubang yang tidak segaris pada satu blok paling sesuai ditunjukkan dengan', ['keratan berofset', 'keratan penuh lurus', 'keratan setempat', 'tanpa keratan'], '', 1],
+    ['Mengapa lukisan keratan mengurangkan garis tersembunyi?', ['bahagian dalam dilihat terus sebagai garisan nampak', 'garisan dipadam sahaja', 'objek dibuang', 'warna menggantikan garisan'], '', 1]
+  ]]
+]});

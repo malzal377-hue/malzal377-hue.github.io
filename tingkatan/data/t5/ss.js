@@ -82,3 +82,23 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'ss', {add: [
+  ['Biomekanik Lanjutan: Momentum dan Putaran', [
+    {d: 'box', t: 'Momentum & impuls', b: ['p = mv', 'Impuls = FΔt = Δp', 'Menambah masa hentaman (follow-through, mendarat bengkok lutut) mengurangkan daya']},
+    {d: 'table', cap: 'Gerakan putaran', h: ['Konsep', 'Maksud', 'Contoh sukan'], r: [['Momentum sudut', 'I × ω (kekal jika tiada tork luar)', 'terjun menyelam'], ['Momen inersia', 'taburan jisim dari paksi', 'peluncur ais menarik tangan → pusing laju'], ['Tork', 'daya × jarak serenjang', 'menendang bola berpusing'], ['Pusat graviti', 'titik keseimbangan', 'Fosbury flop']]},
+    {d: 'icons', cap: 'Kestabilan', items: [['🦶', 'Tapak sokongan luas'], ['⬇️', 'Pusat graviti rendah'], ['🎯', 'Garis graviti dalam tapak'], ['🏋️', 'Jisim besar']]},
+    {d: 'line', cap: 'Laju putaran peluncur ais', xl: 'Masa (s)', yl: 'Putaran/s', xr: [0, 6], yr: [0, 6], series: [{n: 'ω', p: [[0, 1.5], [2, 1.5], [3, 5], [5, 5], [6, 1.5]]}]},
+    '💡 Fosbury flop membolehkan pusat graviti melepasi di bawah palang sedangkan badan melepasi di atas.'
+  ], [
+    ['Impuls bersamaan', ['perubahan momentum', 'jisim × pecutan', 'tenaga kinetik', 'kuasa'], ''],
+    ['Peluncur ais menarik tangan ke badan untuk', ['mengurangkan momen inersia dan berpusing lebih laju', 'berhenti', 'melompat tinggi', 'menambah geseran'], ''],
+    ['Kestabilan bertambah apabila', ['tapak sokongan luas dan pusat graviti rendah', 'tapak sempit', 'pusat graviti tinggi', 'berdiri sebelah kaki'], ''],
+    ['Tork ialah', ['daya × jarak serenjang dari paksi', 'jisim × halaju', 'daya ÷ luas', 'kerja ÷ masa'], ''],
+    ['Momentum sudut kekal jika', ['tiada tork luar', 'tork besar', 'geseran tinggi', 'jisim bertambah'], ''],
+    ['Teknik lompat tinggi yang terkenal ialah', ['Fosbury flop', 'gaya bebas', 'smesy', 'servis'], ''],
+    ['Pemain bola keranjang membengkokkan lutut ketika mendarat untuk', ['menambah masa hentaman dan mengurangkan daya', 'melompat lebih tinggi', 'menambah daya', 'menambah momentum'], '', 1],
+    ['Berdasarkan graf, peluncur menarik tangan pada saat', ['2 hingga 3', '0', '5 hingga 6', '4'], '', 1],
+    ['Penjaga gol menangkap bola sambil menarik tangan ke belakang supaya', ['daya pada tangan berkurang', 'bola lebih laju', 'momentum bertambah', 'bola melantun'], '', 1],
+    ['Ahli gusti merendahkan badan dan melebarkan kaki untuk', ['meningkatkan kestabilan', 'berlari laju', 'melompat', 'mengurangkan kekuatan'], '', 1]
+  ]]
+]});

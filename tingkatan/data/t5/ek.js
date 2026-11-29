@@ -103,3 +103,23 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'ek', {add: [
+  ['Pertumbuhan dan Pembangunan Ekonomi', [
+    {d: 'venn', cap: 'Pertumbuhan vs pembangunan', a: 'Pertumbuhan', b: 'Pembangunan', ao: 'KDNK benar meningkat; kuantitatif', ab: 'Kemajuan ekonomi', bo: 'taraf hidup, pendidikan, kesihatan; kualitatif'},
+    {d: 'box', t: 'Kadar pertumbuhan ekonomi', b: ['= (KDNK benar tahun semasa − tahun lepas) ÷ tahun lepas × 100%', 'Cth: RM1 500 bilion → RM1 560 bilion', '= 60 ÷ 1 500 × 100% = 4%']},
+    {d: 'line', cap: 'Kadar pertumbuhan KDNK Malaysia (%)', xl: 'Tahun', yl: '%', xr: [2015, 2024], yr: [-7, 10], xticks: [2015, 2017, 2019, 2021, 2024], series: [{n: 'KDNK', p: [[2015, 5.1], [2016, 4.4], [2017, 5.8], [2018, 4.8], [2019, 4.4], [2020, -5.5], [2021, 3.3], [2022, 8.9], [2023, 3.6], [2024, 5.1]]}]},
+    {d: 'table', cap: 'Petunjuk pembangunan', h: ['Petunjuk', 'Mengukur'], r: [['KDNK per kapita', 'pendapatan purata'], ['Indeks Pembangunan Manusia (IPM)', 'kesihatan, pendidikan, pendapatan'], ['Pekali Gini', 'ketaksamaan pendapatan (0–1)'], ['Jangka hayat', 'kesihatan']]},
+    '💡 Pekali Gini menghampiri 0 bermaksud pengagihan pendapatan lebih sama rata.'
+  ], [
+    ['Pertumbuhan ekonomi diukur menggunakan', ['KDNK benar', 'bilangan sekolah', 'jangka hayat sahaja', 'kadar jenayah'], ''],
+    ['Pembangunan ekonomi bersifat', ['kualitatif dan menyeluruh', 'kuantitatif sahaja', 'tiada ukuran', 'hanya pendapatan'], ''],
+    ['IPM mengukur', ['kesihatan, pendidikan dan pendapatan', 'eksport sahaja', 'cukai', 'inflasi'], ''],
+    ['Pekali Gini yang menghampiri 0 menunjukkan', ['pengagihan pendapatan sama rata', 'ketaksamaan tinggi', 'inflasi tinggi', 'kemelesetan'], ''],
+    ['KDNK benar naik dari RM1 500 bilion ke RM1 560 bilion. Kadar pertumbuhan ialah', ['4%', '6%', '60%', '0.4%'], ''],
+    ['KDNK per kapita = ', ['KDNK ÷ jumlah penduduk', 'KDNK × penduduk', 'eksport ÷ import', 'cukai ÷ penduduk'], ''],
+    ['Berdasarkan graf, kadar pertumbuhan negatif pada 2020 disebabkan', ['pandemik COVID-19 dan sekatan pergerakan', 'harga minyak sangat tinggi', 'pembukaan sempadan', 'eksport meningkat'], '', 1],
+    ['Sebuah negara mempunyai KDNK tinggi tetapi jurang kaya-miskin besar. Ini menunjukkan', ['pertumbuhan tidak semestinya membawa pembangunan seimbang', 'pembangunan sempurna', 'tiada kemiskinan', 'Gini sifar'], '', 1],
+    ['Lonjakan pertumbuhan pada 2022 sebahagiannya disebabkan', ['pemulihan aktiviti ekonomi selepas pandemik', 'kemelesetan', 'perang saudara', 'pengurangan eksport'], '', 1],
+    ['Langkah kerajaan yang paling meningkatkan IPM ialah', ['melabur dalam pendidikan dan kesihatan', 'mengurangkan sekolah', 'menaikkan harga ubat', 'menutup hospital'], '', 1]
+  ]]
+]});

@@ -98,3 +98,23 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'pi', {add: [
+  ['Surah Luqman: Wasiat Luqman al-Hakim', [
+    'Surah Luqman ayat 12–19 mengandungi wasiat Luqman kepada anaknya.',
+    {d: 'table', cap: 'Wasiat Luqman', h: ['Ayat', 'Wasiat'], r: [['13', 'jangan syirik — kezaliman yang besar'], ['14–15', 'berbuat baik kepada ibu bapa'], ['16', 'Allah mengetahui walaupun sebesar biji sawi'], ['17', 'dirikan solat, amar makruf nahi mungkar, sabar'], ['18', 'jangan sombong & memalingkan muka'], ['19', 'sederhana berjalan, rendahkan suara']]},
+    {d: 'icons', cap: 'Bidang wasiat', items: [['☝️', 'Akidah'], ['🕌', 'Ibadah'], ['👪', 'Keluarga'], ['🌸', 'Akhlak']]},
+    {d: 'flow', cap: 'Kaedah pendidikan Luqman', items: ['Panggilan kasih (يَا بُنَيَّ)', 'Akidah dahulu', 'Ibadah', 'Akhlak sosial', 'Contoh & teladan']},
+    '💡 Panggilan "Wahai anakku" menunjukkan pendidikan bermula dengan kasih sayang.'
+  ], [
+    ['Wasiat pertama Luqman kepada anaknya ialah', ['jangan mensyirikkan Allah', 'rendahkan suara', 'berjalan sederhana', 'dirikan solat'], ''],
+    ['Syirik digambarkan sebagai', ['kezaliman yang besar', 'dosa kecil', 'perkara harus', 'kebaikan'], ''],
+    ['Ayat 19 menyuruh', ['merendahkan suara dan sederhana berjalan', 'bersorak kuat', 'berlari laju', 'berdiam selamanya'], ''],
+    ['Larangan sombong terdapat dalam ayat', ['18', '13', '14', '16'], ''],
+    ['Panggilan يَا بُنَيَّ bermaksud', ['wahai anakku', 'wahai sahabatku', 'wahai guruku', 'wahai bapaku'], ''],
+    ['Ayat 16 mengajar bahawa', ['Allah mengetahui setiap perbuatan walaupun kecil', 'perbuatan kecil tidak dikira', 'hanya amalan besar dikira', 'tiada balasan'], ''],
+    ['Kaedah pendidikan Luqman yang boleh diamalkan ibu bapa ialah', ['menasihati dengan kasih sayang dan bermula dengan akidah', 'memarahi setiap masa', 'membiarkan anak', 'mengutamakan hiburan'], '', 1],
+    ['Pelajar yang berjaya tetapi memandang rendah rakan melanggar wasiat ayat', ['18', '13', '14', '17'], '', 1],
+    ['Hubungan ayat 17 (amar makruf nahi mungkar) dengan sabar ialah', ['mengajak kebaikan sering menghadapi cabaran yang perlu dihadapi dengan sabar', 'tiada kaitan', 'sabar bermaksud diam', 'amar makruf mesti dengan kekerasan'], '', 1],
+    ['Contoh mengamalkan ayat 19 di sekolah ialah', ['bercakap dengan nada sopan dan tidak menjerit', 'menjerit di perpustakaan', 'berlari di koridor', 'bercakap kasar'], '', 1]
+  ]]
+]});

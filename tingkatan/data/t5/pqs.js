@@ -77,3 +77,23 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'pqs', {add: [
+  ['Hadis 40 Imam an-Nawawi: Hadis Pilihan', [
+    'Kitab **al-Arba\'in an-Nawawiyyah** mengandungi 42 hadis asas Islam yang dihimpun oleh Imam an-Nawawi (631–676 H).',
+    {d: 'table', cap: 'Hadis pilihan', h: ['No.', 'Matan ringkas', 'Pengajaran'], r: [['1', 'Setiap amalan bergantung pada niat', 'ikhlas'], ['2', 'Hadis Jibril: Islam, Iman, Ihsan', 'asas agama'], ['13', 'Tidak sempurna iman sehingga mengasihi saudaranya seperti dirinya', 'ukhuwah'], ['15', 'Berkata baik atau diam', 'adab lidah'], ['18', 'Bertakwalah di mana sahaja kamu berada', 'takwa & akhlak']]},
+    {d: 'flow', cap: 'Struktur hadis', items: ['Sanad (rangkaian perawi)', 'Matan (teks hadis)', 'Perawi akhir (cth. al-Bukhari)']},
+    {d: 'icons', cap: 'Rukun agama (Hadis 2)', items: [['🕌', 'Islam', 'amalan zahir'], ['❤️', 'Iman', 'kepercayaan'], ['👁️', 'Ihsan', 'beribadat seolah-olah melihat Allah']]},
+    '💡 Hadis niat dijadikan pembuka banyak kitab kerana semua amalan bermula dengan niat.'
+  ], [
+    ['Penghimpun Hadis 40 ialah', ['Imam an-Nawawi', 'Imam al-Bukhari', 'Imam Malik', 'Imam Ahmad'], ''],
+    ['Hadis pertama dalam Hadis 40 berkaitan', ['niat', 'puasa', 'zakat', 'haji'], ''],
+    ['Teks hadis dipanggil', ['matan', 'sanad', 'perawi', 'syarah'], ''],
+    ['Rangkaian perawi hadis dipanggil', ['sanad', 'matan', 'tafsir', 'mushaf'], ''],
+    ['Hadis Jibril menerangkan', ['Islam, Iman dan Ihsan', 'hukum faraid', 'kisah nabi', 'peperangan'], ''],
+    ['Ihsan bermaksud', ['beribadat seolah-olah melihat Allah', 'berpuasa', 'bersedekah sahaja', 'berjihad'], ''],
+    ['Rakan bergosip tentang orang lain. Tindakan selaras Hadis 15 ialah', ['berkata baik atau diam dan menasihati dengan hikmah', 'menambah cerita', 'menyebarkan di media sosial', 'turut ketawa'], '', 1],
+    ['Dua pelajar membuat kerja amal yang sama; seorang untuk pujian. Berdasarkan Hadis 1, pahalanya', ['bergantung pada niat masing-masing', 'sama sahaja', 'dua kali bagi yang mahu pujian', 'tiada bagi kedua-dua'], '', 1],
+    ['Mengamalkan Hadis 13 dalam kelas bermaksud', ['membantu rakan seperti mahu dibantu', 'bersaing secara tidak sihat', 'menyorok nota', 'mengejek rakan'], '', 1],
+    ['Hadis 18 "bertakwalah di mana sahaja kamu berada" relevan dengan dunia digital kerana', ['akhlak mesti dijaga walaupun tanpa diketahui orang', 'dunia digital bebas dosa', 'hanya di masjid perlu bertakwa', 'tiada kaitan'], '', 1]
+  ]]
+]});

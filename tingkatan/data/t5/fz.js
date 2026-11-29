@@ -143,3 +143,24 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'fz', {add: [
+  ['Gerakan Membulat dan Satelit', [
+    'Objek bergerak dalam bulatan dengan laju seragam mengalami **pecutan memusat** kerana arah halaju sentiasa berubah.',
+    {d: 'box', t: 'Rumus gerakan membulat', b: ['v = 2πr / T', 'Pecutan memusat a = v²/r', 'Daya memusat F = mv²/r', 'Arah daya: ke pusat bulatan']},
+    {d: 'table', cap: 'Sumber daya memusat', h: ['Situasi', 'Daya memusat dibekalkan oleh'], r: [['Kereta membelok', 'geseran tayar'], ['Satelit mengorbit', 'daya graviti'], ['Batu diikat tali diputar', 'tegangan tali'], ['Elektron mengelilingi nukleus', 'daya elektrostatik']]},
+    {d: 'box', t: 'Halaju orbit satelit', b: ['GMm/r² = mv²/r → v = √(GM/r)', 'Orbit lebih tinggi → v lebih rendah, T lebih panjang', 'Satelit geopegun: T = 24 jam, h ≈ 36 000 km']},
+    {d: 'bar', cap: 'Ketinggian orbit (km)', unit: 'km', data: [['ISS', 420], ['GPS', 20200], ['Geopegun (MEASAT)', 35786]]},
+    '💡 MEASAT ialah satelit komunikasi geopegun Malaysia.'
+  ], [
+    ['Arah daya memusat ialah', ['ke arah pusat bulatan', 'keluar dari pusat', 'searah halaju', 'ke atas'], ''],
+    ['Daya memusat bagi satelit dibekalkan oleh', ['daya graviti', 'geseran', 'tegangan tali', 'daya apungan'], ''],
+    ['Tempoh orbit satelit geopegun ialah', ['24 jam', '1 jam', '12 jam', '365 hari'], ''],
+    ['Rumus pecutan memusat ialah', ['v²/r', 'vr', 'v/r²', 'mv'], ''],
+    ['Jika laju kereta di selekoh digandakan, daya memusat diperlukan menjadi', ['4 kali', '2 kali', 'separuh', 'sama'], 'F ∝ v².'],
+    ['Satelit di orbit lebih tinggi mempunyai halaju', ['lebih rendah', 'lebih tinggi', 'sama', 'sifar'], ''],
+    ['Batu 0.2 kg diputar dalam bulatan jejari 0.5 m pada 3 m/s. Tegangan tali (abaikan graviti) ialah', ['3.6 N', '1.2 N', '0.6 N', '18 N'], 'F = 0.2 × 9 / 0.5.', 1],
+    ['Kereta tergelincir di selekoh jalan basah kerana', ['geseran tidak cukup untuk membekalkan daya memusat', 'graviti bertambah', 'jisim berkurang', 'daya memusat terlalu besar'], '', 1],
+    ['Mengapa satelit TV menggunakan orbit geopegun?', ['kekal di atas lokasi sama, piring tidak perlu digerakkan', 'lebih dekat Bumi', 'lebih murah dilancar', 'tiada graviti'], '', 1],
+    ['Tali putus ketika batu diputar. Batu akan bergerak', ['mengikut tangen bulatan', 'terus ke pusat', 'dalam bulatan', 'ke belakang'], '', 1]
+  ]]
+]});

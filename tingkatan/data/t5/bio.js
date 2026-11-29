@@ -156,3 +156,23 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'bio', {add: [
+  ['Pengelasan Organisma dan Evolusi', [
+    {d: 'table', cap: 'Sistem lima alam (Whittaker)', h: ['Alam', 'Ciri', 'Contoh'], r: [['Monera', 'prokariot, tiada nukleus', 'bakteria'], ['Protista', 'eukariot ringkas', 'Amoeba, alga'], ['Fungi', 'heterotrof, dinding kitin', 'cendawan, yis'], ['Plantae', 'autotrof, klorofil', 'pakis, pokok bunga'], ['Animalia', 'heterotrof, multisel', 'manusia, ikan']]},
+    {d: 'box', t: 'Penamaan binomial', b: ['Genus + spesies, condong / bergaris', 'Homo sapiens (manusia)', 'Panthera tigris (harimau)', 'Rafflesia arnoldii (bunga pakma)']},
+    {d: 'flow', cap: 'Pemilihan semula jadi (Darwin)', items: ['Variasi dalam populasi', 'Persaingan sumber', 'Individu sesuai hidup', 'Membiak & wariskan ciri', 'Populasi berubah']},
+    {d: 'icons', cap: 'Bukti evolusi', items: [['🦴', 'Fosil'], ['🧬', 'DNA'], ['🦇', 'Organ homologus'], ['🧫', 'Rintangan antibiotik']]},
+    '💡 Bakteria tahan antibiotik ialah contoh pemilihan semula jadi yang pantas — habiskan antibiotik mengikut preskripsi.'
+  ], [
+    ['Bakteria tergolong dalam alam', ['Monera', 'Fungi', 'Protista', 'Plantae'], ''],
+    ['Nama saintifik manusia ialah', ['Homo sapiens', 'Panthera tigris', 'Felis catus', 'Rafflesia arnoldii'], ''],
+    ['Dalam nama binomial, perkataan pertama ialah', ['genus', 'spesies', 'famili', 'order'], ''],
+    ['Cendawan tergolong dalam alam', ['Fungi', 'Plantae', 'Monera', 'Animalia'], ''],
+    ['Teori pemilihan semula jadi dikemukakan oleh', ['Charles Darwin', 'Gregor Mendel', 'Louis Pasteur', 'Isaac Newton'], ''],
+    ['Organisma prokariot tidak mempunyai', ['nukleus bermembran', 'DNA', 'ribosom', 'membran plasma'], ''],
+    ['Bakteria menjadi tahan antibiotik apabila pesakit tidak menghabiskan ubat kerana', ['bakteria yang paling tahan terus hidup dan membiak', 'antibiotik menjadi lebih kuat', 'bakteria mati semua', 'virus bertukar'], '', 1],
+    ['Lengan manusia dan sayap kelawar mempunyai susunan tulang serupa. Ini bukti', ['organ homologus — nenek moyang sama', 'tiada kaitan', 'pemakanan sama', 'habitat sama'], '', 1],
+    ['Organisma eukariot, autotrof dan multisel dikelaskan dalam alam', ['Plantae', 'Fungi', 'Monera', 'Animalia'], '', 1],
+    ['Kelebihan sistem nama binomial ialah', ['nama seragam di seluruh dunia dan mengelak kekeliruan', 'nama lebih panjang', 'mengikut bahasa tempatan', 'boleh ditukar sesuka hati'], '', 1]
+  ]]
+]});

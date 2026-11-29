@@ -100,3 +100,23 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'sk', {add: [
+  ['Struktur Data: Tindanan dan Baris Gilir', [
+    {d: 'venn', cap: 'Tindanan vs baris gilir', a: 'Tindanan (stack)', b: 'Baris gilir (queue)', ao: 'LIFO; push/pop di atas', ab: 'Struktur data linear', bo: 'FIFO; enqueue belakang, dequeue depan'},
+    {d: 'table', cap: 'Surih tindanan', h: ['Operasi', 'Kandungan (bawah → atas)'], r: [['push(5)', '5'], ['push(8)', '5, 8'], ['push(2)', '5, 8, 2'], ['pop() → 2', '5, 8'], ['push(7)', '5, 8, 7']]},
+    {d: 'box', t: 'Python', b: ['tindanan = []; tindanan.append(5); tindanan.pop()', 'from collections import deque', 'q = deque(); q.append(1); q.popleft()']},
+    {d: 'icons', cap: 'Aplikasi', items: [['↩️', 'Butang Undo (tindanan)'], ['🌐', 'Butang Back pelayar (tindanan)'], ['🖨️', 'Baris cetakan (baris gilir)'], ['🎫', 'Sistem nombor giliran (baris gilir)']]},
+    '💡 LIFO = Last In First Out; FIFO = First In First Out.'
+  ], [
+    ['Tindanan beroperasi secara', ['LIFO', 'FIFO', 'rawak', 'isih'], ''],
+    ['Baris gilir beroperasi secara', ['FIFO', 'LIFO', 'rawak', 'terbalik'], ''],
+    ['Operasi menambah item ke tindanan ialah', ['push', 'pop', 'dequeue', 'sort'], ''],
+    ['Butang "Undo" menggunakan konsep', ['tindanan', 'baris gilir', 'graf', 'pokok'], ''],
+    ['Baris cetakan pencetak menggunakan konsep', ['baris gilir', 'tindanan', 'rekursi', 'isihan'], ''],
+    ['Kaedah Python untuk membuang item depan deque ialah', ['popleft()', 'pop()', 'append()', 'push()'], ''],
+    ['Selepas push(1), push(2), push(3), pop(), push(4), item di atas tindanan ialah', ['4', '3', '2', '1'], '', 1],
+    ['Baris gilir: enqueue A, B, C; dequeue; enqueue D. Item di hadapan ialah', ['B', 'A', 'C', 'D'], '', 1],
+    ['Pelayar web menyimpan halaman dilawati supaya butang Back kembali ke halaman terakhir. Struktur paling sesuai ialah', ['tindanan', 'baris gilir', 'senarai isih', 'jadual cincang'], '', 1],
+    ['Sistem nombor giliran di klinik sesuai menggunakan baris gilir kerana', ['pesakit yang datang dahulu dilayan dahulu', 'pesakit terakhir dilayan dahulu', 'rawak', 'mengikut umur sahaja'], '', 1]
+  ]]
+]});

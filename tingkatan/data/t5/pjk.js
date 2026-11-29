@@ -80,3 +80,23 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'pjk', {add: [
+  ['Latihan Rintangan dan Program Kekuatan', [
+    {d: 'table', cap: 'Pembolehubah latihan rintangan', h: ['Matlamat', 'Beban (% 1RM)', 'Ulangan', 'Set', 'Rehat'], r: [['Kekuatan maksimum', '80–90%', '3–6', '3–5', '2–3 min'], ['Hipertrofi (saiz otot)', '65–80%', '8–12', '3–4', '60–90 s'], ['Daya tahan otot', '< 60%', '15–20', '2–3', '30–60 s']]},
+    {d: 'box', t: '1RM', b: ['1RM = beban maksimum untuk satu ulangan', 'Remaja: guna anggaran berdasarkan 10RM', 'Utamakan teknik sebelum menambah beban']},
+    {d: 'icons', cap: 'Latihan berat badan', items: [['💪', 'Tekan tubi'], ['🦵', 'Cangkung (squat)'], ['🧘', 'Plank'], ['🏋️', 'Lunges'], ['🔝', 'Pull-up']]},
+    {d: 'line', cap: 'Contoh beban squat (kg) dalam 8 minggu', xl: 'Minggu', yl: 'kg', xr: [0, 8], yr: [20, 50], series: [{n: 'Beban', p: [[0, 25], [2, 30], [4, 35], [6, 40], [8, 45]]}]},
+    '💡 Prinsip lebihan beban progresif: naikkan beban secara beransur (≈ 5–10%) apabila sasaran ulangan mudah dicapai.'
+  ], [
+    ['1RM bermaksud', ['beban maksimum untuk satu ulangan', 'satu minit rehat', 'satu set', 'satu larian'], ''],
+    ['Untuk daya tahan otot, ulangan yang sesuai ialah', ['15–20', '1–3', '3–6', '0'], ''],
+    ['Latihan untuk membesarkan otot (hipertrofi) menggunakan ulangan', ['8–12', '1–2', '25–30', '50'], ''],
+    ['Contoh latihan berat badan untuk otot kaki ialah', ['cangkung', 'tekan tubi', 'plank', 'pull-up'], ''],
+    ['Prinsip menambah beban secara beransur ialah', ['lebihan beban progresif', 'kebolehbalikan', 'kekhususan', 'rehat'], ''],
+    ['Faktor paling penting bagi remaja yang baru mula latihan beban ialah', ['teknik yang betul', 'beban maksimum', 'tiada rehat', 'latihan setiap hari tanpa henti'], ''],
+    ['Berdasarkan graf, purata pertambahan beban setiap 2 minggu ialah', ['5 kg', '10 kg', '2 kg', '20 kg'], '', 1],
+    ['Atlet mahu meningkatkan kekuatan maksimum. Program paling sesuai ialah', ['beban 85% 1RM, 4 ulangan, 4 set, rehat 3 minit', '40% 1RM, 20 ulangan, rehat 20 s', 'tiada beban', '100% setiap hari'], '', 1],
+    ['Mengapa otot memerlukan rehat 48 jam selepas latihan berat?', ['untuk pemulihan dan pembinaan semula tisu otot', 'otot tidak berubah', 'untuk menambah lemak', 'tiada sebab'], '', 1],
+    ['Pelari jarak jauh memerlukan latihan rintangan terutamanya untuk', ['daya tahan otot dan mencegah kecederaan', 'membesar badan maksimum', 'mengurangkan kelajuan', 'meningkatkan berat'], '', 1]
+  ]]
+]});

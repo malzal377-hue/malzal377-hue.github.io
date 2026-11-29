@@ -81,3 +81,23 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'rc', {add: [
+  ['Pembentangan dan Pitching Reka Cipta', [
+    '**Pitching** ialah pembentangan ringkas dan meyakinkan kepada juri, pelabur atau pelanggan.',
+    {d: 'flow', cap: 'Struktur pitch 3 minit', items: ['Masalah (30 s)', 'Penyelesaian / reka cipta (45 s)', 'Demo prototaip (45 s)', 'Pasaran & kelebihan (30 s)', 'Permintaan / penutup (30 s)']},
+    {d: 'table', cap: 'Kriteria pertandingan reka cipta (contoh)', h: ['Kriteria', 'Wajaran'], r: [['Keaslian & kreativiti', '25%'], ['Fungsi & keberkesanan', '25%'], ['Potensi pengkomersialan', '20%'], ['Impak sosial / alam', '15%'], ['Pembentangan', '15%']]},
+    {d: 'icons', cap: 'Bahan pembentangan', items: [['📊', 'Slaid ringkas'], ['🧰', 'Prototaip berfungsi'], ['🖼️', 'Poster A1'], ['📓', 'Buku log / portfolio'], ['🎬', 'Video 1 minit']]},
+    '💡 Mulakan dengan masalah yang dikenali juri — buat mereka mengangguk dalam 10 saat pertama.'
+  ], [
+    ['Pitching ialah', ['pembentangan ringkas yang meyakinkan', 'proses mematenkan', 'ujian makmal', 'lakaran teknikal'], ''],
+    ['Bahagian pertama pitch yang baik ialah', ['masalah', 'harga', 'penutup', 'senarai rujukan'], ''],
+    ['Dokumen yang merekod proses reka cipta ialah', ['buku log / portfolio', 'resit', 'kad pengenalan', 'tiket'], ''],
+    ['Berdasarkan jadual, kriteria dengan wajaran tertinggi ialah', ['keaslian dan fungsi', 'pembentangan', 'impak sosial', 'harga'], ''],
+    ['Demo prototaip berfungsi penting kerana', ['membuktikan reka cipta benar-benar berfungsi', 'menambah masa', 'tidak penting', 'menggantikan slaid'], ''],
+    ['Pitch yang baik menggunakan slaid yang', ['ringkas dan visual', 'penuh teks kecil', 'tiada gambar', '50 halaman'], ''],
+    ['Juri bertanya soalan yang tidak dapat dijawab. Respons paling profesional ialah', ['mengakui dan berjanji mendapatkan maklumat lanjut', 'mereka jawapan', 'mengabaikan soalan', 'marah'], '', 1],
+    ['Reka cipta mendapat 80% pada fungsi tetapi 40% pada pengkomersialan. Penambahbaikan terbaik ialah', ['kurangkan kos pengeluaran dan kenal pasti pasaran sasaran', 'tukar warna produk', 'tambah lebih banyak slaid', 'buang prototaip'], '', 1],
+    ['Video 1 minit berguna dalam pitch kerana', ['menunjukkan produk digunakan dalam situasi sebenar', 'memanjangkan masa', 'menggantikan semua penerangan', 'tiada fungsi'], '', 1],
+    ['Penutup pitch yang paling berkesan ialah', ['permintaan jelas, cth. "Kami memerlukan RM10 000 untuk 100 unit pertama"', '"Itu sahaja."', 'membaca semula slaid pertama', 'senyap'], '', 1]
+  ]]
+]});

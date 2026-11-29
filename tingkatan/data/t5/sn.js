@@ -99,3 +99,23 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'sn', {add: [
+  ['Perubahan Iklim dan Pemuliharaan Alam', [
+    {d: 'flow', cap: 'Kesan rumah hijau dipertingkat', items: ['Pembakaran bahan api fosil & penebangan hutan', 'CO₂, CH₄ bertambah', 'Lebih banyak haba terperangkap', 'Pemanasan global', 'Perubahan iklim']},
+    {d: 'table', cap: 'Gas rumah hijau', h: ['Gas', 'Sumber utama'], r: [['Karbon dioksida', 'pembakaran, kenderaan, kilang'], ['Metana', 'sawah padi, ternakan, tapak pelupusan'], ['Nitrus oksida', 'baja nitrogen'], ['CFC', 'peti sejuk & penyembur lama']]},
+    {d: 'icons', cap: 'Kesan perubahan iklim', items: [['🌊', 'Paras laut naik'], ['🔥', 'Gelombang haba'], ['🌧️', 'Banjir lebih kerap'], ['🪸', 'Pelunturan terumbu karang'], ['🌾', 'Hasil tanaman terjejas']]},
+    {d: 'table', cap: 'Perjanjian antarabangsa', h: ['Perjanjian', 'Tahun', 'Matlamat'], r: [['Protokol Montreal', '1987', 'hentikan bahan penipis ozon'], ['Protokol Kyoto', '1997', 'kurangkan gas rumah hijau'], ['Perjanjian Paris', '2015', 'had pemanasan < 2°C (sasaran 1.5°C)']]},
+    '💡 Malaysia menyasarkan sifar bersih pelepasan gas rumah hijau seawal 2050.'
+  ], [
+    ['Gas rumah hijau yang dibebaskan dari sawah padi ialah', ['metana', 'oksigen', 'nitrogen', 'argon'], ''],
+    ['Perjanjian yang menghentikan bahan penipis ozon ialah', ['Protokol Montreal', 'Perjanjian Paris', 'Protokol Kyoto', 'Perjanjian Pangkor'], ''],
+    ['Perjanjian Paris menyasarkan had pemanasan', ['bawah 2°C', 'bawah 10°C', 'tiada had', '5°C'], ''],
+    ['Kesan pemanasan global terhadap terumbu karang ialah', ['pelunturan', 'pertumbuhan pantas', 'tiada kesan', 'bertukar menjadi pasir emas'], ''],
+    ['Sumber utama CO₂ ialah', ['pembakaran bahan api fosil', 'fotosintesis', 'hujan', 'angin'], ''],
+    ['Malaysia menyasarkan sifar bersih pelepasan seawal', ['2050', '2020', '2100', '2030'], ''],
+    ['Kesan kenaikan paras laut kepada Malaysia ialah', ['hakisan pantai dan banjir di kawasan rendah', 'lebih banyak tanah', 'cuaca lebih sejuk', 'tiada kesan'], '', 1],
+    ['Langkah individu paling berkesan mengurangkan jejak karbon ialah', ['menggunakan pengangkutan awam dan menjimatkan elektrik', 'membakar sampah', 'membiarkan lampu menyala', 'membeli lebih banyak plastik'], '', 1],
+    ['Mengapa penanaman semula hutan membantu mengurangkan pemanasan global?', ['pokok menyerap CO₂ melalui fotosintesis', 'pokok menghasilkan metana', 'pokok memanaskan bumi', 'pokok menghalang hujan'], '', 1],
+    ['Lapisan ozon dan kesan rumah hijau berbeza kerana', ['ozon menapis UV, gas rumah hijau memerangkap haba', 'kedua-duanya sama', 'ozon memanaskan bumi', 'gas rumah hijau menapis UV'], '', 1]
+  ]]
+]});

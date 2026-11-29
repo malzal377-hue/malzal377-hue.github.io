@@ -79,3 +79,22 @@ add: [
   ]]
 ]
 });
+GT.more(5, 'ba', {add: [
+  ['الرَّسَائِلُ (Penulisan Surat)', [
+    {d: 'flow', v: 1, cap: 'Format surat tidak rasmi', items: [['Alamat & tarikh', 'كوالا لمبور، ٥ مايو ٢٠٢٦'], ['Panggilan', 'عَزِيزِي أَحْمَد،'], ['Salam', 'السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ'], ['Isi', 'berita & tujuan'], ['Penutup', 'وَالسَّلَامُ'], ['Nama', 'صَدِيقُكَ الْمُخْلِصُ، ...']]},
+    {d: 'table', cap: 'Ungkapan surat', h: ['Arab', 'Maksud'], r: [['كَيْفَ حَالُكَ؟', 'Apa khabar?'], ['أَرْجُو أَنْ تَكُونَ بِخَيْرٍ', 'Saya harap kamu sihat'], ['أُرِيدُ أَنْ أُخْبِرَكَ', 'Saya ingin memberitahu kamu'], ['بَلِّغْ سَلَامِي إِلَى ...', 'Sampaikan salam saya kepada ...'], ['إِلَى اللِّقَاءِ', 'Jumpa lagi']]},
+    {d: 'table', cap: 'Panggilan', h: ['Penerima', 'Panggilan'], r: [['Kawan lelaki', 'عَزِيزِي'], ['Kawan perempuan', 'عَزِيزَتِي'], ['Ibu', 'أُمِّي الْعَزِيزَةُ'], ['Guru', 'أُسْتَاذِي الْفَاضِلُ']]},
+    '💡 Penutup: صَدِيقُكَ (kawanmu – lelaki), صَدِيقَتُكِ (kawanmu – perempuan).'
+  ], [
+    ['عَزِيزِي digunakan untuk menulis kepada', ['kawan lelaki', 'kawan perempuan', 'syarikat', 'kerajaan'], ''],
+    ['كَيْفَ حَالُكَ؟ bermaksud', ['Apa khabar?', 'Di mana kamu?', 'Bila kamu datang?', 'Siapa kamu?'], ''],
+    ['إِلَى اللِّقَاءِ bermaksud', ['Jumpa lagi', 'Selamat pagi', 'Terima kasih', 'Maaf'], ''],
+    ['Panggilan kepada guru lelaki ialah', ['أُسْتَاذِي الْفَاضِلُ', 'عَزِيزَتِي', 'أُمِّي', 'صَدِيقِي'], ''],
+    ['"Saya harap kamu sihat" ialah', ['أَرْجُو أَنْ تَكُونَ بِخَيْرٍ', 'كَيْفَ حَالُكَ؟', 'إِلَى اللِّقَاءِ', 'وَالسَّلَامُ'], ''],
+    ['Ungkapan penutup surat ialah', ['وَالسَّلَامُ', 'بِسْمِ اللهِ', 'أَهْلًا', 'شُكْرًا'], ''],
+    ['Fatimah menulis surat kepada kawan perempuannya. Panggilan yang betul ialah', ['عَزِيزَتِي زَيْنَب', 'عَزِيزِي زَيْنَب', 'أُسْتَاذِي زَيْنَب', 'صَدِيقُكَ زَيْنَب'], '', 1],
+    ['Penutup surat Ali kepada kawan lelakinya ialah', ['صَدِيقُكَ الْمُخْلِصُ، عَلِيٌّ', 'صَدِيقَتُكِ، عَلِيٌّ', 'أُمُّكَ، عَلِيٌّ', 'أُسْتَاذُكَ، عَلِيٌّ'], '', 1],
+    ['"Sampaikan salam saya kepada keluargamu" ialah', ['بَلِّغْ سَلَامِي إِلَى أُسْرَتِكَ', 'أُرِيدُ أَنْ أُخْبِرَكَ', 'كَيْفَ أُسْرَتُكَ', 'إِلَى اللِّقَاءِ يَا أُسْرَةُ'], '', 1],
+    ['Susunan surat yang betul ialah', ['alamat → panggilan → salam → isi → penutup', 'isi → alamat → salam', 'penutup → isi → panggilan', 'salam → penutup → alamat'], '', 1]
+  ]]
+]});
