@@ -81,3 +81,23 @@ add: [
   ]]
 ]
 });
+GT.more(3, 'pjk', {add: [
+  ['Pertolongan Cemas dan Resusitasi Kardiopulmonari (CPR)', [
+    {d: 'flow', cap: 'Rantai kelangsungan hidup', items: ['Kenal pasti & panggil 999', 'CPR awal', 'Defibrilasi (AED)', 'Rawatan lanjutan', 'Pemulihan']},
+    {d: 'box', t: 'CPR dewasa', b: ['Letak tumit tangan di tengah dada', 'Tekan 5–6 cm, kadar 100–120 kali/min', '30 tekanan : 2 hembusan', 'Teruskan hingga bantuan tiba / AED']},
+    {d: 'table', cap: 'Rawatan kecemasan', h: ['Keadaan', 'Rawatan awal'], r: [['Tercekik (sedar)', 'tepukan belakang 5 kali, hentakan abdomen (Heimlich) 5 kali'], ['Pendarahan', 'tekan terus luka, tinggikan anggota'], ['Pengsan', 'baringkan, angkat kaki, longgarkan pakaian'], ['Hidung berdarah', 'condong ke depan, picit hidung 10 min'], ['Patah tulang', 'jangan gerakkan, sokong dengan anduh/belat']]},
+    {d: 'icons', cap: 'Kandungan peti pertolongan cemas', items: [['🩹', 'Plaster'], ['🧻', 'Kain kasa'], ['✂️', 'Gunting'], ['🧤', 'Sarung tangan'], ['🧴', 'Antiseptik'], ['🩼', 'Anduh']]},
+    '💡 Pastikan kawasan selamat sebelum membantu mangsa (Danger).'
+  ], [
+    ['Nombor kecemasan di Malaysia ialah', ['999', '911', '112 sahaja', '100'], ''],
+    ['Nisbah CPR dewasa (tekanan : hembusan) ialah', ['30 : 2', '15 : 1', '5 : 1', '2 : 30'], ''],
+    ['Kadar tekanan dada CPR ialah', ['100–120 kali seminit', '20 kali seminit', '200 kali seminit', '60 kali sejam'], ''],
+    ['Rawatan hidung berdarah ialah', ['condong ke depan dan picit hidung', 'dongak ke belakang', 'baring telentang', 'tiup hidung kuat'], ''],
+    ['AED digunakan untuk', ['memulihkan rentak jantung dengan kejutan elektrik', 'mengukur suhu', 'membalut luka', 'mengukur gula darah'], ''],
+    ['Rawatan awal pendarahan ialah', ['tekan terus pada luka', 'basuh dengan air panas', 'biarkan', 'sapu minyak'], ''],
+    ['Rakan tercekik makanan dan tidak boleh bercakap tetapi masih sedar. Tindakan pertama ialah', ['tepukan belakang dan hentakan abdomen', 'beri minum air', 'baringkan dan tunggu', 'suruh dia tidur'], '', 1],
+    ['Mengapa CPR perlu dimulakan segera?', ['otak boleh rosak selepas 4–6 minit tanpa oksigen', 'supaya mangsa cepat tidur', 'tidak penting', 'untuk mengurangkan suhu'], '', 1],
+    ['Mangsa kemalangan jalan raya disyaki patah tulang belakang. Tindakan terbaik ialah', ['jangan gerakkan mangsa dan hubungi 999', 'angkat mangsa ke kereta', 'suruh mangsa berjalan', 'urut belakang mangsa'], '', 1],
+    ['Sebelum membantu mangsa renjatan elektrik, langkah pertama ialah', ['putuskan bekalan elektrik', 'sentuh mangsa terus', 'siram air', 'tarik dengan tangan basah'], '', 1]
+  ]]
+]});

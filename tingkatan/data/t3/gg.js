@@ -102,3 +102,23 @@ add: [
   ]]
 ]
 });
+GT.more(3, 'gg', {add: [
+  ['Perindustrian di Malaysia', [
+    {d: 'table', cap: 'Jenis industri', h: ['Jenis', 'Ciri', 'Contoh'], r: [['Industri berat', 'modal besar, bahan mentah berat', 'besi keluli, kereta (Proton)'], ['Industri ringan', 'produk kecil', 'elektronik, pakaian'], ['Industri berasaskan pertanian', 'proses hasil tani', 'minyak sawit, sarung tangan getah'], ['Industri kecil & sederhana (IKS)', 'pekerja < 200', 'kerepek, batik']]},
+    {d: 'icons', cap: 'Faktor lokasi kilang', items: [['🧱', 'Bahan mentah'], ['👷', 'Tenaga buruh'], ['🚚', 'Pengangkutan'], ['🛒', 'Pasaran'], ['⚡', 'Bekalan tenaga & air'], ['🏛️', 'Dasar kerajaan']]},
+    {d: 'table', cap: 'Kawasan perindustrian', h: ['Kawasan', 'Industri utama'], r: [['Bayan Lepas (Pulau Pinang)', 'elektrik & elektronik'], ['Kerteh (Terengganu)', 'petrokimia'], ['Gebeng (Pahang)', 'kimia'], ['Iskandar (Johor)', 'pelbagai']]},
+    {d: 'flow', cap: 'Kesan perindustrian', items: ['Peluang pekerjaan', 'Pendapatan negara meningkat', 'Pembandaran', 'Pencemaran (perlu kawalan)']},
+    '💡 Sektor E&E menyumbang lebih kurang 40% eksport Malaysia.'
+  ], [
+    ['Kawasan perindustrian elektronik terkenal di Pulau Pinang ialah', ['Bayan Lepas', 'Kerteh', 'Gebeng', 'Senai'], ''],
+    ['Industri petrokimia tertumpu di', ['Kerteh', 'Cameron Highlands', 'Langkawi', 'Kuching'], ''],
+    ['Contoh industri berasaskan pertanian ialah', ['pemprosesan minyak sawit', 'pembuatan kereta', 'cip komputer', 'kapal'], ''],
+    ['IKS mempunyai pekerja kurang daripada', ['200 orang', '10 orang', '1000 orang', '5000 orang'], ''],
+    ['Faktor lokasi bagi industri yang menggunakan bahan mentah berat ialah', ['dekat sumber bahan mentah', 'dekat pantai peranginan', 'di puncak gunung', 'jauh dari jalan raya'], ''],
+    ['Industri berat memerlukan', ['modal besar', 'modal sangat kecil', 'tiada pekerja', 'tiada tenaga'], ''],
+    ['Mengapa banyak kilang elektronik dibina berhampiran lapangan terbang?', ['produk ringan dan bernilai tinggi dieksport melalui udara', 'kerana bising', 'bahan mentah berat', 'tiada sebab'], '', 1],
+    ['Kesan negatif perindustrian yang paling ketara terhadap sungai ialah', ['pencemaran sisa toksik', 'air lebih jernih', 'ikan bertambah', 'banjir berkurang'], '', 1],
+    ['Langkah kerajaan menarik pelabur asing ialah', ['insentif cukai dan infrastruktur yang baik', 'menaikkan cukai', 'menutup pelabuhan', 'mengurangkan jalan raya'], '', 1],
+    ['Pembinaan kilang di kawasan luar bandar membantu', ['mengurangkan penghijrahan desa ke bandar', 'meningkatkan kesesakan bandar', 'mengurangkan pekerjaan', 'tiada kesan'], '', 1]
+  ]]
+]});

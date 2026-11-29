@@ -114,3 +114,23 @@ add: [
   ]]
 ]
 });
+GT.more(3, 'bi', {add: [
+  ['Narrative Writing: Plot, Characters and Dialogue', [
+    {d: 'flow', cap: 'Story mountain', items: ['Opening', 'Build-up', 'Problem', 'Climax', 'Resolution', 'Ending']},
+    {d: 'table', cap: 'Show, don\'t tell', h: ['Telling', 'Showing'], r: [['She was nervous.', 'Her hands trembled as she gripped the microphone.'], ['It was hot.', 'Sweat trickled down his neck as the sun blazed.'], ['He was angry.', 'He slammed the door so hard the windows rattled.']]},
+    {d: 'box', t: 'Punctuating dialogue', b: ['"Where are you going?" asked Mum.', '"To the library," I replied.', 'New speaker → new line', 'Punctuation goes inside the quotation marks']},
+    {d: 'icons', cap: 'Story hooks', items: [['💬', 'Dialogue'], ['❓', 'Question'], ['🔊', 'Sound effect'], ['⚡', 'Action']]},
+    '💡 Use a variety of sentence lengths: short sentences build tension.'
+  ], [
+    ['The most exciting part of a story is the', ['climax', 'opening', 'ending', 'title'], ''],
+    ['"Show, don\'t tell" means', ['describing actions and details instead of stating feelings', 'writing shorter', 'using only dialogue', 'telling the ending first'], ''],
+    ['Which dialogue is punctuated correctly?', ['"I\'m tired," said Ali.', '"I\'m tired", said Ali.', 'I\'m tired, "said Ali."', '"I\'m tired" said Ali'], ''],
+    ['When a new character speaks, you should', ['start a new line', 'continue on the same line', 'use brackets', 'stop the story'], ''],
+    ['A story opening with "Crash!" uses a', ['sound effect hook', 'question hook', 'summary', 'moral'], ''],
+    ['The part where the problem is solved is the', ['resolution', 'climax', 'build-up', 'opening'], ''],
+    ['Which sentence best SHOWS fear?', ['My heart pounded and I froze as footsteps crept closer.', 'I was very scared.', 'I felt fear.', 'It was a scary night.'], '', 1],
+    ['Short sentences such as "Silence. Then a scream." are used to', ['build tension', 'slow the story down', 'explain facts', 'list items'], '', 1],
+    ['Which is the most engaging opening?', ['"Don\'t open that box!" Grandpa shouted, but it was too late.', 'One day I went to Grandpa\'s house.', 'This story is about a box.', 'I will tell you a story.'], '', 1],
+    ['A good ending for a story about honesty should', ['show what the character learned', 'introduce a new problem', 'stop mid-sentence', 'repeat the opening exactly'], '', 1]
+  ]]
+]});

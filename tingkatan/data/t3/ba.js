@@ -78,3 +78,23 @@ add: [
   ]]
 ]
 });
+GT.more(3, 'ba', {add: [
+  ['التَّعْلِيمُ وَالْمُسْتَقْبَلُ (Pendidikan dan Cita-cita)', [
+    {d: 'icons', cap: 'Pekerjaan', items: [['👨‍⚕️', 'طَبِيبٌ', 'doktor'], ['👩‍🏫', 'مُدَرِّسَةٌ', 'guru (pr)'], ['👷', 'مُهَنْدِسٌ', 'jurutera'], ['✈️', 'طَيَّارٌ', 'juruterbang'], ['👮', 'شُرْطِيٌّ', 'polis'], ['🧑‍🌾', 'فَلَّاحٌ', 'petani']]},
+    {d: 'table', cap: 'Ungkapan cita-cita', h: ['Arab', 'Maksud'], r: [['مَاذَا تُرِيدُ أَنْ تَكُونَ؟', 'Apa yang kamu mahu jadi?'], ['أُرِيدُ أَنْ أَكُونَ طَبِيبًا', 'Saya mahu menjadi doktor'], ['لِأَنِّي أُحِبُّ مُسَاعَدَةَ النَّاسِ', 'kerana saya suka membantu orang'], ['الْجَامِعَةُ', 'universiti']]},
+    'Selepas كَانَ / أَكُونَ, khabar menjadi **mansub**: أَكُونَ طَبِيبًا (bukan طَبِيبٌ).',
+    {d: 'table', cap: 'Mata pelajaran', h: ['Arab', 'Maksud'], r: [['الرِّيَاضِيَّاتُ', 'Matematik'], ['الْعُلُومُ', 'Sains'], ['التَّارِيخُ', 'Sejarah'], ['اللُّغَةُ الْعَرَبِيَّةُ', 'Bahasa Arab']]},
+    '💡 مَادَّتِي الْمُفَضَّلَةُ هِيَ ... = Mata pelajaran kegemaran saya ialah ...'
+  ], [
+    ['مُهَنْدِسٌ bermaksud', ['jurutera', 'doktor', 'polis', 'petani'], ''],
+    ['الرِّيَاضِيَّاتُ bermaksud', ['Matematik', 'Sains', 'Sejarah', 'Geografi'], ''],
+    ['"Saya mahu menjadi guru (lelaki)" ialah', ['أُرِيدُ أَنْ أَكُونَ مُدَرِّسًا', 'أُرِيدُ أَنْ أَكُونَ مُدَرِّسٌ', 'أَنَا طَبِيبٌ', 'مُدَرِّسَةٌ'], 'Khabar كَانَ mansub.'],
+    ['طَيَّارٌ bermaksud', ['juruterbang', 'pemandu', 'nelayan', 'tukang masak'], ''],
+    ['لِأَنَّ bermaksud', ['kerana', 'tetapi', 'dan', 'atau'], ''],
+    ['الْجَامِعَةُ bermaksud', ['universiti', 'sekolah rendah', 'perpustakaan', 'pejabat'], ''],
+    ['Pilih ayat yang betul:', ['أُرِيدُ أَنْ أَكُونَ مُهَنْدِسًا', 'أُرِيدُ أَنْ أَكُونَ مُهَنْدِسٌ', 'أُرِيدُ أَنْ أَكُونَ مُهَنْدِسٍ', 'أُرِيدُ أَكُونُ مُهَنْدِسٌ'], '', 1],
+    ['Seseorang yang suka membantu pesakit sesuai bercita-cita menjadi', ['طَبِيبٌ', 'فَلَّاحٌ', 'طَيَّارٌ', 'شُرْطِيٌّ'], '', 1],
+    ['"Mata pelajaran kegemaran saya Sains" ialah', ['مَادَّتِي الْمُفَضَّلَةُ هِيَ الْعُلُومُ', 'مَادَّتِي الْمُفَضَّلَةُ هِيَ التَّارِيخُ', 'أُحِبُّ الرِّيَاضَةَ', 'الْعُلُومُ صَعْبَةٌ'], '', 1],
+    ['Jawapan sesuai bagi مَاذَا تُرِيدُ أَنْ تَكُونَ؟ ialah', ['أُرِيدُ أَنْ أَكُونَ شُرْطِيًّا', 'أَنَا فِي الْفَصْلِ', 'السَّاعَةُ الثَّالِثَةُ', 'هَذَا كِتَابٌ'], '', 1]
+  ]]
+]});

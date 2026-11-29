@@ -120,3 +120,23 @@ add: [
   ]]
 ]
 });
+GT.more(3, 'bm', {add: [
+  ['Penulisan Ulasan Karya', [
+    '**Ulasan** ialah penilaian terhadap karya (novel, filem, buku) yang mengandungi sinopsis dan pandangan penulis.',
+    {d: 'flow', cap: 'Struktur ulasan novel', items: ['Pengenalan (judul, pengarang, penerbit)', 'Sinopsis ringkas', 'Tema & persoalan', 'Watak & perwatakan', 'Gaya bahasa', 'Nilai & pengajaran', 'Penilaian & cadangan']},
+    {d: 'table', cap: 'Bahasa penilaian', h: ['Positif', 'Kritikan membina'], r: [['Jalan cerita yang mencengkam', 'Plot agak perlahan pada bab awal'], ['Watak yang hidup dan meyakinkan', 'Sesetengah watak kurang dikembangkan'], ['Gaya bahasa indah dan puitis', 'Terdapat istilah yang sukar difahami']]},
+    {d: 'icons', cap: 'Ciri ulasan baik', items: [['⚖️', 'Seimbang'], ['📌', 'Bukti/contoh'], ['🎯', 'Tepat tajuk'], ['🙂', 'Bahasa sopan']]},
+    '💡 Jangan dedahkan pengakhiran cerita dalam sinopsis — biarkan pembaca tertanya-tanya.'
+  ], [
+    ['Ulasan karya mesti mengandungi', ['sinopsis dan penilaian', 'resipi', 'jadual waktu', 'alamat penerima'], ''],
+    ['Bahagian yang menerangkan ringkasan cerita ialah', ['sinopsis', 'penilaian', 'tema', 'pengenalan'], ''],
+    ['Ciri ulasan yang baik ialah', ['seimbang antara pujian dan kritikan', 'hanya kritikan', 'tiada bukti', 'mendedahkan semua pengakhiran'], ''],
+    ['Maklumat dalam pengenalan ulasan ialah', ['judul, pengarang dan penerbit', 'pengajaran', 'gaya bahasa', 'kesimpulan'], ''],
+    ['Kritikan membina menggunakan bahasa', ['sopan dan bernas', 'kasar', 'mengejek', 'emosi'], ''],
+    ['Penilaian yang disokong bukti bermaksud', ['memetik contoh daripada karya', 'pendapat tanpa sebab', 'mengulang tajuk', 'menulis panjang'], ''],
+    ['Ayat ulasan yang paling seimbang ialah', ['Walaupun plotnya perlahan pada awal, kemuncak cerita sangat mendebarkan.', 'Novel ini membosankan.', 'Novel ini paling hebat di dunia.', 'Saya tidak baca novel ini.'], '', 1],
+    ['Mengapa pengakhiran cerita tidak didedahkan dalam ulasan?', ['supaya pembaca tetap berminat membaca karya', 'kerana tiada ruang', 'kerana tidak penting', 'peraturan ejaan'], '', 1],
+    ['Kenyataan penilaian yang disokong bukti ialah', ['Watak Aina digambarkan tabah apabila dia terus belajar walaupun kehilangan ibunya.', 'Aina watak yang baik.', 'Novel ini bagus.', 'Saya suka Aina.'], '', 1],
+    ['Penutup ulasan yang sesuai ialah', ['Novel ini wajar dibaca oleh remaja kerana sarat dengan nilai ketabahan.', 'Sekian.', 'Bab 1 bermula di kampung.', 'Pengarang lahir pada 1970.'], '', 1]
+  ]]
+]});

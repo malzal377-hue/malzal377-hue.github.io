@@ -82,3 +82,24 @@ add: [
   ]]
 ]
 });
+GT.more(3, 'rbt', {add: [
+  ['Robotik Asas', [
+    '**Robot** ialah mesin yang boleh diprogram untuk melakukan tugasan secara automatik.',
+    {d: 'flow', cap: 'Komponen sistem robot', items: [['Sensor', 'input: ultrasonik, IR, cahaya'], ['Pengawal', 'otak: mikropengawal'], ['Penggerak', 'output: motor DC, servo'], ['Bekalan kuasa', 'bateri']]},
+    {d: 'table', cap: 'Jenis motor', h: ['Motor', 'Ciri', 'Kegunaan'], r: [['DC', 'berputar berterusan', 'roda robot'], ['Servo', 'putar ke sudut tepat (0–180°)', 'lengan robot'], ['Stepper', 'langkah tepat', 'pencetak 3D']]},
+    {d: 'box', t: 'Algoritma robot mengelak halangan', b: ['ULANG selamanya:', '  baca jarak (sensor ultrasonik)', '  JIKA jarak < 15 cm: berhenti, pusing kanan', '  JIKA TIDAK: bergerak ke hadapan']},
+    {d: 'icons', cap: 'Aplikasi robot', items: [['🏭', 'Kilang kereta'], ['🏥', 'Pembedahan'], ['🧹', 'Pembersih vakum'], ['🚀', 'Penerokaan angkasa'], ['🌾', 'Pertanian']]},
+    '💡 Pertandingan robotik sekolah membina kemahiran STEM dan kerja berpasukan.'
+  ], [
+    ['Komponen robot yang bertindak sebagai "otak" ialah', ['mikropengawal', 'bateri', 'roda', 'sensor'], ''],
+    ['Sensor untuk mengesan jarak halangan ialah', ['ultrasonik', 'LDR', 'termistor', 'mikrofon'], ''],
+    ['Motor yang berputar ke sudut tepat ialah', ['servo', 'DC', 'kipas', 'penjana'], ''],
+    ['Roda robot biasanya digerakkan oleh motor', ['DC', 'servo sahaja', 'stepper sahaja', 'tiada'], ''],
+    ['Contoh penggerak (output) ialah', ['motor', 'sensor cahaya', 'bateri', 'suis'], ''],
+    ['Robot pembersih vakum menggunakan sensor untuk', ['mengelak halangan dan dinding', 'memasak', 'menyanyi', 'mengecas telefon'], ''],
+    ['Robot terlanggar dinding walaupun ada sensor. Punca paling mungkin ialah', ['nilai jarak dalam atur cara terlalu kecil atau sensor tidak berfungsi', 'warna robot', 'roda terlalu cantik', 'bateri penuh'], '', 1],
+    ['Lengan robot memindahkan barang ke sudut 90°. Motor paling sesuai ialah', ['servo', 'DC tanpa kawalan', 'kipas', 'penjana'], '', 1],
+    ['Kelebihan robot dalam kilang kereta ialah', ['kerja berulang lebih tepat, laju dan selamat', 'kos permulaan rendah', 'tidak perlu penyelenggaraan', 'boleh berfikir seperti manusia'], '', 1],
+    ['Robot pengikut garisan menggunakan sensor', ['inframerah untuk membezakan garisan hitam dan permukaan putih', 'suhu', 'bunyi', 'tekanan udara'], '', 1]
+  ]]
+]});

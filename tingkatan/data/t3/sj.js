@@ -121,3 +121,23 @@ add: [
   ]]
 ]
 });
+GT.more(3, 'sj', {add: [
+  ['Ekonomi Zaman British: Bijih Timah dan Getah', [
+    {d: 'line', cap: 'Pengeluaran bijih timah Tanah Melayu (ribu tan, anggaran)', xl: 'Tahun', yl: 'ribu tan', xr: [1870, 1940], yr: [0, 80], xticks: [1870, 1890, 1910, 1930, 1940], series: [{n: 'Bijih timah', p: [[1870, 5], [1880, 15], [1895, 50], [1904, 51], [1920, 35], [1929, 70], [1932, 30], [1940, 80]]}]},
+    {d: 'table', cap: 'Kaedah melombong bijih timah', h: ['Kaedah', 'Ciri'], r: [['Mendulang', 'tradisional, dulang kayu'], ['Lombong dedah', 'pekerja ramai, cangkul'], ['Pam kelikir', 'semburan air tekanan tinggi'], ['Kapal korek', 'sejak 1912, modal besar Eropah']]},
+    {d: 'timeline', cap: 'Perkembangan getah', items: [['1877', 'Benih getah dibawa ke Singapura & Kuala Kangsar'], ['1888', 'H.N. Ridley memperkenalkan teknik torehan ibidem'], ['1896', 'Ladang getah komersial pertama (Tan Chay Yan, Melaka)'], ['1920-an', 'Tanah Melayu pengeluar getah terbesar dunia']]},
+    {d: 'flow', cap: 'Kesan ekonomi kolonial', items: ['Permintaan dunia (tin, tayar)', 'Kemasukan buruh Cina & India', 'Pembinaan jalan kereta api', 'Bandar baharu (Ipoh, KL)', 'Ekonomi dualisme']},
+    '💡 Jalan kereta api pertama (1885): Taiping – Port Weld untuk mengangkut bijih timah.'
+  ], [
+    ['Jalan kereta api pertama di Tanah Melayu menghubungkan', ['Taiping dan Port Weld', 'KL dan Johor', 'Ipoh dan Penang', 'Melaka dan Seremban'], ''],
+    ['Teknik torehan getah diperkenalkan oleh', ['H.N. Ridley', 'Francis Light', 'Stamford Raffles', 'J.W.W. Birch'], ''],
+    ['Kapal korek diperkenalkan pada tahun', ['1912', '1800', '1957', '1874'], ''],
+    ['Buruh lombong bijih timah kebanyakannya dari', ['China', 'India', 'Jawa', 'Eropah'], ''],
+    ['Buruh ladang getah kebanyakannya dari', ['India Selatan', 'China', 'Jepun', 'Arab'], ''],
+    ['Bandar yang berkembang kerana bijih timah ialah', ['Ipoh', 'Kota Bharu', 'Kuala Terengganu', 'Alor Setar'], ''],
+    ['Berdasarkan graf, pengeluaran bijih timah merosot sekitar 1932 kerana', ['Kemelesetan Ekonomi Dunia', 'Perang Dunia Kedua', 'kemerdekaan', 'banjir besar'], '', 1],
+    ['Ekonomi dualisme bermaksud', ['wujud sektor moden (Eropah) dan tradisional (tempatan) yang berbeza', 'dua mata wang', 'dua negara', 'dua jenis cukai'], '', 1],
+    ['Kesan sosial kemasukan buruh asing ialah', ['wujud masyarakat majmuk', 'penduduk berkurang', 'bahasa Melayu pupus', 'tiada bandar'], '', 1],
+    ['Mengapa British membina jalan kereta api dari lombong ke pelabuhan?', ['memudahkan eksport bijih timah dengan cepat dan murah', 'untuk pelancongan', 'untuk sekolah', 'untuk menghalang pedagang'], '', 1]
+  ]]
+]});

@@ -101,3 +101,23 @@ add: [
   ]]
 ]
 });
+GT.more(3, 'pi', {add: [
+  ['Akhlak: Aurat dan Batas Pergaulan', [
+    '**Aurat** ialah bahagian tubuh yang wajib ditutup. Menutup aurat menjaga maruah dan kehormatan.',
+    {d: 'table', cap: 'Batas aurat', h: ['', 'Lelaki', 'Perempuan'], r: [['Dalam solat & dengan bukan mahram', 'pusat hingga lutut', 'seluruh badan kecuali muka & tapak tangan'], ['Dengan mahram', 'pusat hingga lutut', 'antara pusat dan lutut (pendapat masyhur) — tetap sopan']]},
+    {d: 'icons', cap: 'Syarat pakaian menutup aurat', items: [['🧥', 'Tidak jarang'], ['👗', 'Tidak ketat'], ['🚫', 'Tidak menyerupai lawan jantina'], ['✨', 'Tidak berlebihan/menunjuk-nunjuk']]},
+    {d: 'table', cap: 'Adab pergaulan', h: ['Amalan', 'Penerangan'], r: [['Menundukkan pandangan', 'an-Nur 30–31'], ['Elak khalwat', 'berdua-duaan di tempat sunyi'], ['Berbicara sopan', 'bertujuan dan tidak menggoda'], ['Pergaulan dalam kumpulan', 'aktiviti berfaedah']]},
+    '💡 Media sosial juga ruang pergaulan — jaga gambar dan perkataan yang dikongsi.'
+  ], [
+    ['Aurat lelaki ialah antara', ['pusat dan lutut', 'kepala dan kaki', 'leher dan lutut', 'bahu dan pinggang'], ''],
+    ['Aurat perempuan dengan bukan mahram ialah', ['seluruh badan kecuali muka dan tapak tangan', 'kepala sahaja', 'pusat hingga lutut', 'tiada'], ''],
+    ['Syarat pakaian menutup aurat ialah', ['tidak jarang dan tidak ketat', 'berwarna terang', 'mahal', 'berjenama'], ''],
+    ['Khalwat bermaksud', ['berdua-duaan lelaki dan perempuan bukan mahram di tempat sunyi', 'solat berjemaah', 'belajar dalam kumpulan', 'bersukan'], ''],
+    ['Surah yang memerintahkan menundukkan pandangan ialah', ['an-Nur', 'al-Fil', 'al-Kautsar', 'al-Ikhlas'], ''],
+    ['Hikmah menutup aurat ialah', ['menjaga maruah dan mengelak fitnah', 'menambah kecantikan untuk dipamer', 'mengikut fesyen', 'tiada hikmah'], ''],
+    ['Rakan mengajak keluar berdua dengan bukan mahram ke tempat sunyi. Tindakan terbaik ialah', ['menolak dan mencadangkan aktiviti berkumpulan', 'bersetuju secara senyap', 'merahsiakan daripada ibu bapa', 'berbohong'], '', 1],
+    ['Memuat naik gambar tanpa menutup aurat di media sosial memberi kesan', ['gambar kekal tersebar dan boleh disalah guna', 'menambah pahala', 'tiada kesan', 'melindungi maruah'], '', 1],
+    ['Projek kumpulan melibatkan murid lelaki dan perempuan. Adab terbaik ialah', ['berbincang secara profesional di tempat terbuka', 'berbual hal peribadi', 'bergurau melampau', 'berdua-duaan di bilik kosong'], '', 1],
+    ['Pakaian sukan yang menepati syariat bagi muslimah ialah', ['longgar, menutup aurat dan tidak jarang', 'ketat dan pendek', 'jarang', 'menyerupai lelaki'], '', 1]
+  ]]
+]});

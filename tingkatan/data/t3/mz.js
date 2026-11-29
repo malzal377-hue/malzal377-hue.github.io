@@ -79,3 +79,24 @@ add: [
   ]]
 ]
 });
+GT.more(3, 'mz', {add: [
+  ['Iringan Kord dan Improvisasi', [
+    '**Kord** ialah gabungan tiga not atau lebih yang dibunyikan serentak. **Improvisasi** ialah mencipta muzik secara spontan.',
+    {d: 'table', cap: 'Kord primer dalam C major', h: ['Darjah', 'Kord', 'Not'], r: [['I', 'C', 'C – E – G'], ['IV', 'F', 'F – A – C'], ['V', 'G', 'G – B – D']]},
+    {d: 'table', cap: 'Contoh iringan "Burung Kakak Tua" (C major)', h: ['Bar', '1', '2', '3', '4'], r: [['Kord', 'C', 'G', 'G', 'C']]},
+    {d: 'box', t: 'Memilih kord', b: ['Lihat not melodi pada detik kuat', 'Pilih kord yang mengandungi not itu', 'Not E → kord C; not D → kord G; not A → kord F']},
+    {d: 'icons', cap: 'Teknik improvisasi', items: [['🎵', 'Guna skala pentatonik'], ['🔁', 'Ulang & ubah motif'], ['🎶', 'Panggilan & jawapan'], ['🥁', 'Ubah irama']]},
+    '💡 Skala pentatonik C (C–D–E–G–A) hampir tiada bunyi sumbang — sesuai untuk pemula improvisasi.'
+  ], [
+    ['Kord C major mengandungi not', ['C – E – G', 'C – F – A', 'G – B – D', 'D – F – A'], ''],
+    ['Kord dominan (V) dalam C major ialah', ['G', 'F', 'C', 'D'], ''],
+    ['Improvisasi bermaksud', ['mencipta muzik secara spontan', 'menghafal lagu', 'membaca skor', 'menala alat'], ''],
+    ['Skala pentatonik mempunyai', ['5 not', '7 not', '12 not', '3 not'], ''],
+    ['Kord subdominan (IV) dalam C major ialah', ['F', 'G', 'C', 'A'], ''],
+    ['Teknik "panggilan dan jawapan" melibatkan', ['satu frasa dijawab oleh frasa lain', 'menyanyi seorang diri tanpa henti', 'diam', 'menala gitar'], ''],
+    ['Not melodi pada detik kuat ialah A. Kord paling sesuai ialah', ['F', 'G', 'C', 'Dm tiada'], 'F mengandungi A.', 1],
+    ['Lagu biasanya berakhir dengan kord', ['I (tonik)', 'V', 'IV', 'mana-mana'], 'Memberi rasa selesai.', 1],
+    ['Not melodi pada detik kuat ialah B. Kord primer paling sesuai ialah', ['G', 'C', 'F', 'tiada'], 'G mengandungi B.', 1],
+    ['Murid baharu mahu improvisasi tanpa bunyi sumbang di atas kord C. Nasihat terbaik ialah', ['gunakan skala pentatonik C', 'tekan semua kekunci hitam', 'main not rawak', 'jangan dengar iringan'], '', 1]
+  ]]
+]});

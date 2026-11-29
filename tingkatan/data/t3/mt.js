@@ -184,3 +184,23 @@ add: [
   ]]
 ]
 });
+GT.more(3, 'mt', {add: [
+  ['Angka Bererti dan Penganggaran', [
+    {d: 'table', cap: 'Peraturan angka bererti (a.b.)', h: ['Peraturan', 'Contoh', 'Bil. a.b.'], r: [['Digit bukan sifar bererti', '4 528', '4'], ['Sifar di antara digit bukan sifar', '3 005', '4'], ['Sifar di awal tidak bererti', '0.0072', '2'], ['Sifar di akhir perpuluhan bererti', '2.50', '3'], ['Sifar di akhir nombor bulat (bergantung konteks)', '4 500', '2, 3 atau 4']]},
+    {d: 'box', t: 'Bundarkan', b: ['48 762 kepada 2 a.b. → 49 000', '0.004 736 kepada 3 a.b. → 0.004 74', '3.1415 kepada 3 a.b. → 3.14']},
+    {d: 'box', t: 'Penganggaran', b: ['49.8 × 21.2 ≈ 50 × 20 = 1000', 'Nilai tepat = 1055.76', 'Ralat = |anggaran − tepat|']},
+    {d: 'table', cap: 'Ralat dalam pengukuran', h: ['Istilah', 'Maksud'], r: [['Ralat mutlak', '|nilai ukur − nilai sebenar|'], ['Ralat relatif (%)', 'ralat mutlak ÷ nilai sebenar × 100%']]},
+    '💡 Jawapan akhir biasanya dibundarkan kepada bilangan a.b. paling kecil dalam data.'
+  ], [
+    ['Bilangan angka bererti dalam 3 005 ialah', ['4', '2', '3', '1'], ''],
+    ['Bilangan angka bererti dalam 0.0072 ialah', ['2', '4', '5', '3'], ''],
+    ['48 762 dibundarkan kepada 2 a.b. ialah', ['49 000', '48 000', '48 800', '50 000'], ''],
+    ['0.004 736 kepada 3 a.b. ialah', ['0.004 74', '0.005', '0.004 7', '0.0047 36'], ''],
+    ['2.50 mempunyai', ['3 a.b.', '2 a.b.', '1 a.b.', '4 a.b.'], ''],
+    ['Anggaran terbaik bagi 49.8 × 21.2 ialah', ['1000', '100', '10 000', '500'], ''],
+    ['Panjang sebenar 50 cm diukur 48 cm. Ralat relatif ialah', ['4%', '2%', '48%', '0.4%'], '2 ÷ 50 × 100%.', 1],
+    ['Penduduk sebuah bandar 1 847 352 orang. Laporan berita paling sesuai menyatakan', ['kira-kira 1.8 juta orang', '1 847 352.000 orang', '2 orang', '1 juta tepat'], '', 1],
+    ['Kos 3 barang RM19.90, RM5.05 dan RM24.95. Anggaran terbaik jumlah ialah', ['RM50', 'RM40', 'RM60', 'RM45'], '20 + 5 + 25.', 1],
+    ['Hasil 2.4 × 3.15 (masing-masing 2 dan 3 a.b.) sepatutnya dinyatakan sebagai', ['7.6', '7.56', '7.560', '8'], 'Ikut a.b. paling kecil (2).', 1]
+  ]]
+]});

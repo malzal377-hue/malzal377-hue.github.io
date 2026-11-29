@@ -77,3 +77,23 @@ add: [
   ]]
 ]
 });
+GT.more(3, 'pm', {add: [
+  ['Patriotisme dan Cinta Akan Negara', [
+    '**Patriotisme** ialah perasaan cinta, setia dan sanggup berkorban demi negara.',
+    {d: 'icons', cap: 'Amalan patriotik pelajar', items: [['🇲🇾', 'Menghormati Jalur Gemilang'], ['🎵', 'Menyanyikan Negaraku dengan bangga'], ['📚', 'Belajar bersungguh-sungguh'], ['🛍️', 'Menyokong produk tempatan'], ['🤝', 'Menjaga perpaduan']]},
+    {d: 'timeline', cap: 'Tarikh penting negara', items: [['31 Ogos 1957', 'Hari Kebangsaan'], ['16 Sept 1963', 'Hari Malaysia'], ['31 Ogos 1970', 'Rukun Negara diisytiharkan'], ['31 Ogos 1997', 'Jalur Gemilang dinamakan']]},
+    {d: 'table', cap: 'Wira negara', h: ['Tokoh', 'Sumbangan'], r: [['Tunku Abdul Rahman', 'Bapa Kemerdekaan'], ['Leftenan Adnan', 'Pertempuran Bukit Candu 1942'], ['Kanang anak Langkau', 'wira anti-pengganas, Sarawak'], ['Datuk Mohd Nor Che Kob', 'pejuang menentang komunis']]},
+    '💡 Patriotisme zaman moden: membayar cukai, mengundi, menjaga nama baik negara di media sosial.'
+  ], [
+    ['Patriotisme bermaksud', ['cinta dan setia kepada negara', 'cinta kepada diri sendiri', 'membenci negara lain', 'tidak peduli'], ''],
+    ['Hari Malaysia disambut pada', ['16 September', '31 Ogos', '1 Mei', '1 Januari'], ''],
+    ['Bapa Kemerdekaan ialah', ['Tunku Abdul Rahman', 'Tun Razak', 'Tun Hussein Onn', 'Leftenan Adnan'], ''],
+    ['Leftenan Adnan terkenal dalam pertempuran', ['Bukit Candu', 'Bukit Kepong', 'Pasir Salak', 'Bukit Kayu Hitam'], ''],
+    ['Contoh amalan patriotik pelajar ialah', ['belajar bersungguh-sungguh', 'merosakkan harta awam', 'menghina bendera', 'ponteng sekolah'], ''],
+    ['Rukun Negara diisytiharkan pada tahun', ['1970', '1957', '1963', '1997'], ''],
+    ['Pelajar mengibarkan Jalur Gemilang yang koyak dan pudar. Tindakan sepatutnya ialah', ['menggantikannya dengan bendera yang elok', 'membiarkannya', 'menulis di atasnya', 'membuangnya ke tanah'], '', 1],
+    ['Patriotisme dalam media sosial boleh ditunjukkan dengan', ['berkongsi kejayaan negara dan tidak menyebar fitnah', 'menghina negara', 'menyebar berita palsu', 'menghasut perkauman'], '', 1],
+    ['Membeli produk tempatan menunjukkan patriotisme kerana', ['membantu ekonomi dan peluang kerja rakyat', 'produk luar haram', 'lebih mahal', 'tiada sebab'], '', 1],
+    ['Kesan jika rakyat tiada semangat patriotik ialah', ['negara mudah dipengaruhi anasir luar dan berpecah', 'negara lebih kuat', 'ekonomi meningkat', 'perpaduan bertambah'], '', 1]
+  ]]
+]});

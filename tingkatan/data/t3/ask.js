@@ -85,3 +85,24 @@ add: [
   ]]
 ]
 });
+GT.more(3, 'ask', {add: [
+  ['Pembangunan Aplikasi Mudah Alih', [
+    'Aplikasi mudah alih boleh dibina menggunakan platform blok seperti **MIT App Inventor** atau **Thunkable**.',
+    {d: 'venn', cap: 'Bahagian App Inventor', a: 'Designer', b: 'Blocks', ao: 'butang, label, imej, susun atur', ab: 'Aplikasi lengkap', bo: 'logik, acara, pemboleh ubah'},
+    {d: 'table', cap: 'Komponen biasa', h: ['Komponen', 'Fungsi'], r: [['Button', 'pengguna menekan'], ['Label', 'paparkan teks'], ['TextBox', 'input teks'], ['Image', 'paparkan gambar'], ['TinyDB', 'simpan data dalam peranti']]},
+    {d: 'box', t: 'Pengaturcaraan berasaskan acara', b: ['when Button1.Click', '  set Label1.Text to (TextBox1.Text × 2)', 'Acara (event) mencetuskan tindakan']},
+    {d: 'flow', cap: 'Kitaran pembangunan aplikasi', items: ['Kenal pasti masalah', 'Reka antara muka', 'Kod blok', 'Uji pada telefon', 'Maklum balas pengguna', 'Tambah baik']},
+    '💡 Reka antara muka yang mudah: butang besar, teks jelas, warna kontras.'
+  ], [
+    ['Bahagian App Inventor untuk menyusun butang dan label ialah', ['Designer', 'Blocks', 'Emulator', 'Database'], ''],
+    ['Komponen untuk pengguna menaip teks ialah', ['TextBox', 'Label', 'Image', 'Button'], ''],
+    ['Pengaturcaraan berasaskan acara bermaksud', ['kod dijalankan apabila sesuatu acara berlaku', 'kod tidak pernah berjalan', 'kod berjalan sekali sahaja', 'kod berjalan rawak'], ''],
+    ['Komponen untuk menyimpan data dalam peranti ialah', ['TinyDB', 'Label', 'Button', 'Canvas'], ''],
+    ['Label digunakan untuk', ['memaparkan teks', 'menerima input', 'menyimpan data', 'mengambil gambar'], ''],
+    ['Langkah selepas mengekod blok ialah', ['menguji pada telefon', 'menjual aplikasi', 'memadam projek', 'menukar komputer'], ''],
+    ['Pengguna input 7 dan kod "set Label1.Text to TextBox1.Text × 2". Paparan ialah', ['14', '7', '72', '9'], '', 1],
+    ['Aplikasi kuiz kehilangan markah apabila ditutup. Penyelesaian terbaik ialah', ['simpan markah menggunakan TinyDB', 'tambah butang', 'tukar warna', 'kurangkan soalan'], '', 1],
+    ['Warga emas sukar menggunakan aplikasi. Penambahbaikan terbaik ialah', ['membesarkan butang dan teks', 'menambah animasi laju', 'menggunakan fon kecil', 'menyembunyikan menu'], '', 1],
+    ['Maklum balas pengguna penting kerana', ['membantu mengenal pasti masalah dan menambah baik aplikasi', 'tidak berguna', 'melambatkan projek', 'menambah kos sahaja'], '', 1]
+  ]]
+]});

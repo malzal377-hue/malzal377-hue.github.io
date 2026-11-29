@@ -194,3 +194,25 @@ add: [
   ]]
 ]
 });
+GT.more(3, 'sn', {add: [
+  ['Homeostasis dan Sistem Ekskresi', [
+    '**Homeostasis** ialah pengekalan persekitaran dalam badan yang stabil (suhu, air, gula darah).',
+    {d: 'table', cap: 'Organ ekskresi', h: ['Organ', 'Bahan dikumuhkan'], r: [['Ginjal', 'urea, air, garam (air kencing)'], ['Kulit', 'peluh: air, garam, sedikit urea'], ['Paru-paru', 'karbon dioksida, wap air'], ['Hati', 'menghasilkan urea, pigmen hempedu']]},
+    {d: 'flow', cap: 'Laluan air kencing', items: ['Ginjal (penurasan)', 'Ureter', 'Pundi kencing', 'Uretra']},
+    {d: 'flow', cap: 'Kawal atur suhu (suap balik negatif)', items: ['Suhu badan naik', 'Hipotalamus mengesan', 'Berpeluh & salur darah mengembang', 'Haba hilang', 'Suhu kembali 37°C']},
+    {d: 'line', cap: 'Aras glukosa darah selepas makan', xl: 'Jam selepas makan', yl: 'mmol/L', xr: [0, 4], yr: [3, 10], series: [{n: 'Normal', p: [[0, 5], [0.5, 7.5], [1, 7], [2, 5.5], [3, 5], [4, 5]]}, {n: 'Diabetes', p: [[0, 7], [0.5, 9.5], [1, 9.8], [2, 9.5], [3, 9], [4, 8.5]]}]},
+    '**Insulin** (dari pankreas) menurunkan glukosa darah; kekurangan insulin menyebabkan diabetes.',
+    '💡 Minum 6–8 gelas air sehari membantu ginjal berfungsi dengan baik.'
+  ], [
+    ['Homeostasis bermaksud', ['pengekalan persekitaran dalam badan yang stabil', 'pembiakan sel', 'pencernaan makanan', 'pergerakan otot'], ''],
+    ['Organ yang menghasilkan air kencing ialah', ['ginjal', 'hati', 'paru-paru', 'jantung'], ''],
+    ['Hormon yang menurunkan aras glukosa darah ialah', ['insulin', 'adrenalina', 'tiroksina', 'estrogen'], ''],
+    ['Paru-paru mengkumuhkan', ['karbon dioksida', 'urea', 'garam', 'hempedu'], ''],
+    ['Urutan laluan air kencing ialah', ['ginjal → ureter → pundi kencing → uretra', 'uretra → ginjal → ureter', 'pundi kencing → ginjal → uretra', 'ureter → uretra → ginjal'], ''],
+    ['Bahagian otak yang mengawal suhu badan ialah', ['hipotalamus', 'serebelum', 'medula', 'serebrum'], ''],
+    ['Berdasarkan graf, individu diabetes mempunyai', ['aras glukosa kekal tinggi selepas makan', 'glukosa turun cepat', 'glukosa sangat rendah', 'aras sama seperti normal'], '', 1],
+    ['Semasa hari panas, isi padu air kencing berkurang kerana', ['lebih banyak air hilang melalui peluh', 'ginjal berhenti berfungsi', 'kurang minum garam', 'suhu badan menurun'], '', 1],
+    ['Gaya hidup terbaik mencegah diabetes jenis 2 ialah', ['mengurangkan gula dan bersenam', 'minum minuman manis', 'tidur sepanjang hari', 'makan makanan segera'], '', 1],
+    ['Pesakit kegagalan ginjal memerlukan dialisis kerana', ['urea dan sisa tidak dapat disingkirkan dari darah', 'jantung lemah', 'paru-paru rosak', 'kulit tidak berpeluh'], '', 1]
+  ]]
+]});

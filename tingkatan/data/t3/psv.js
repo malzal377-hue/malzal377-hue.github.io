@@ -81,3 +81,24 @@ add: [
   ]]
 ]
 });
+GT.more(3, 'psv', {add: [
+  ['Seni Grafik: Poster dan Iklan', [
+    'Poster menyampaikan mesej secara visual dengan pantas — mesti dibaca dalam **3 saat**.',
+    {d: 'flow', v: 1, cap: 'Hierarki visual poster', items: [['Tajuk utama', 'paling besar & kontras'], ['Imej utama', 'tarik perhatian'], ['Maklumat sokongan', 'tarikh, tempat'], ['Logo / hubungi', 'paling kecil']]},
+    {d: 'table', cap: 'Prinsip reka letak poster', h: ['Prinsip', 'Aplikasi'], r: [['Kontras', 'teks gelap atas latar cerah'], ['Penjajaran', 'teks sejajar kiri/tengah'], ['Ruang negatif', 'ruang kosong memberi fokus'], ['Kesatuan', '2–3 warna, 2 jenis fon']]},
+    {d: 'icons', cap: 'Teknik iklan', items: [['😢', 'Emosi'], ['⭐', 'Testimoni'], ['❗', 'Desakan masa'], ['😂', 'Humor'], ['🔁', 'Ulangan slogan']]},
+    {d: 'box', t: 'Formula AIDA', b: ['A – Attention (perhatian)', 'I – Interest (minat)', 'D – Desire (keinginan)', 'A – Action (tindakan)']},
+    '💡 Gunakan maksimum dua jenis fon dalam satu poster.'
+  ], [
+    ['Elemen poster yang paling besar biasanya ialah', ['tajuk utama', 'logo', 'alamat', 'nombor telefon'], ''],
+    ['Ruang kosong dalam reka letak dipanggil', ['ruang negatif', 'ruang positif', 'jalinan', 'garisan'], ''],
+    ['Huruf "A" pertama dalam AIDA bermaksud', ['Attention', 'Action', 'Art', 'Ad'], ''],
+    ['Bilangan jenis fon yang disyorkan dalam poster ialah', ['maksimum dua', 'lima', 'sepuluh', 'satu untuk setiap perkataan'], ''],
+    ['Iklan yang menggunakan kata-kata pengguna terkenal ialah teknik', ['testimoni', 'humor', 'desakan masa', 'emosi'], ''],
+    ['"Tawaran tamat esok!" ialah teknik', ['desakan masa', 'testimoni', 'humor', 'ulangan'], ''],
+    ['Poster kempen derma darah sukar dibaca dari jauh. Pembaikan terbaik ialah', ['membesarkan tajuk dan meningkatkan kontras warna', 'menambah lebih banyak teks kecil', 'menggunakan lima fon', 'membuang imej'], '', 1],
+    ['Poster dengan teks kuning di atas latar putih bermasalah kerana', ['kontras rendah, sukar dibaca', 'terlalu cantik', 'terlalu ringkas', 'tiada imej'], '', 1],
+    ['Untuk kempen anti-buli, teknik paling berkesan menyentuh hati ialah', ['emosi melalui imej mangsa yang sedih', 'humor jenaka', 'desakan masa', 'harga diskaun'], '', 1],
+    ['Langkah "Action" dalam poster kempen kitar semula ialah', ['"Asingkan sampah anda hari ini di tong biru!"', 'gambar bumi', 'tajuk besar', 'logo sekolah'], '', 1]
+  ]]
+]});
