@@ -50,6 +50,7 @@
   /* ---------------- data sources ---------------- */
   function demoSource() {
     var m = DemoNet.model();
+    m.devices = m.devices.map(function (d) { return Object.assign({}, d); }); // copies, so equipment edits never change the simulator
     return { kind: 'demo', label: 'Simulated network', model: m, live: true,
       cur: function (id) { return DemoNet.cur(id, Date.now()); },
       curAt: function (id, t) { return DemoNet.cur(id, t); },
@@ -219,8 +220,38 @@
   function buildSource() {
     SRC = cfg.mode === 'demo' ? demoSource() : storeSource(stores[cfg.mode], cfg.mode);
     IDX = { dev: {}, iface: {} };
+    applyEquipment(SRC.model);
     SRC.model.devices.forEach(function (d) { IDX.dev[d.id] = d; d.ifaces.forEach(function (f) { IDX.iface[f.id] = f; }); });
+    // drop links and spans that touch a device hidden with the equipment editor
+    SRC.model.links = (SRC.model.links || []).filter(function (L) { return IDX.iface[L.a] && (L.b ? IDX.iface[L.b] : IDX.dev[L.bDev]); });
+    SRC.model.spans = (SRC.model.spans || []).filter(function (x) { return IDX.dev[x.a] && IDX.dev[x.b]; });
     $('#demoTag').hidden = cfg.mode !== 'demo';
+  }
+
+  /* ---------------- equipment register ----------------
+     Operators add, edit or hide equipment here. Saved per data source in this browser and applied on
+     top of what the demo or collector reports, so edits survive every poll. A device added before the
+     collector reports it shows as "Not reporting"; once the collector sends the same name, the live
+     data attaches to it automatically. */
+  var EQ_FIELDS = ['type', 'site', 'ip', 'vendor', 'model', 'notes'];
+  var EQ = { added: [], edits: {}, removed: [] };
+  function eqKey() { return 'noc.equipment.' + cfg.mode; }
+  function loadEq() { var e = lsGet(eqKey(), {}) || {}; EQ = { added: e.added || [], edits: e.edits || {}, removed: e.removed || [] }; }
+  function saveEq() { return lsSet(eqKey(), EQ); }
+  function pickEq(o) { var r = {}; EQ_FIELDS.forEach(function (k) { if (o[k] != null) r[k] = String(o[k]); }); return r; }
+  function applyEquipment(model) {
+    loadEq();
+    var byId = {}; model.devices.forEach(function (d) { byId[d.id] = d; });
+    Object.keys(EQ.edits).forEach(function (id) { if (byId[id]) { Object.assign(byId[id], pickEq(EQ.edits[id])); byId[id].edited = true; } });
+    EQ.added.forEach(function (a) {
+      var d = byId[a.name];
+      if (d) { Object.assign(d, pickEq(a)); d.registered = true; return; } // now reporting: live data attaches
+      d = Object.assign({ id: a.name, name: a.name, ifaces: [], pending: true, registered: true }, pickEq(a));
+      d.channels = d.type === 'DWDM' || d.type === 'CWDM' ? [] : null;
+      d.site = d.site || 'Unassigned';
+      model.devices.push(d); byId[d.id] = d;
+    });
+    if (EQ.removed.length) model.devices = model.devices.filter(function (d) { return EQ.removed.indexOf(d.id) < 0; });
   }
 
   /* ---------------- derived metrics ---------------- */
@@ -247,12 +278,13 @@
     return { in: tin, out: tout, maxU: maxU, maxF: maxF, down: down };
   }
   function devStatus(d) {
+    if (d.pending) return 'unknown';
     var h = SRC.health(d.id);
     if (h && h.reach === false) return 'down';
     var worst = 0; ALARMS.active.forEach(function (a) { if (a.dev === d.id) worst = Math.max(worst, SEV_RANK[a.sev]); });
     return worst === 3 ? 'critical' : worst === 2 ? 'major' : worst === 1 ? 'warning' : 'ok';
   }
-  function devLabel(st) { return st === 'ok' ? 'Normal' : st === 'down' ? 'Unreachable' : SEV_LABEL[st]; }
+  function devLabel(st) { return st === 'ok' ? 'Normal' : st === 'down' ? 'Unreachable' : st === 'unknown' ? 'Not reporting' : SEV_LABEL[st]; }
 
   /* ---------------- alarm engine ---------------- */
   var ALARMS = { active: [], log: [], acks: {} };
@@ -263,6 +295,7 @@
     var T = cfg.thr, out = [];
     function add(sev, dev, obj, type, text, value) { out.push({ key: dev + '|' + obj + '|' + type, sev: sev, dev: dev, obj: obj, type: type, text: text, value: value }); }
     SRC.model.devices.forEach(function (d) {
+      if (d.pending) return; // registered but not reporting yet: no alarms until it is commissioned
       var h = snap ? SRC.healthAt(d.id, t) : SRC.health(d.id);
       if (h && h.reach === false) { add('critical', d.id, 'device', 'unreachable', 'Device unreachable (SNMP/ICMP timeout)'); return; }
       if (h && h.cpu != null) { if (h.cpu >= T.cpuCrit) add('major', d.id, 'device', 'cpu', 'CPU ' + h.cpu.toFixed(0) + '% ≥ ' + T.cpuCrit + '%', h.cpu); else if (h.cpu >= T.cpuWarn) add('warning', d.id, 'device', 'cpu', 'CPU ' + h.cpu.toFixed(0) + '% ≥ ' + T.cpuWarn + '%', h.cpu); }
@@ -386,7 +419,7 @@
     },
     update: function (full) {
       if (!$('#kpis')) return;
-      var devs = SRC.model.devices, up = 0, tot = 0, hot = 0, ifs = [], och = 0, ochBad = 0;
+      var devs = SRC.model.devices.filter(function (d) { return !d.pending; }), pend = SRC.model.devices.length - devs.length, up = 0, tot = 0, hot = 0, ifs = [], och = 0, ochBad = 0;
       var coreIn = 0;
       devs.forEach(function (d) {
         var h = SRC.health(d.id); if (!h || h.reach !== false) up++;
@@ -401,7 +434,7 @@
       var bySev = { critical: 0, major: 0, warning: 0 }; ALARMS.active.forEach(function (a) { bySev[a.sev] = (bySev[a.sev] || 0) + 1; });
       var kpi = function (href, lbl, val, small, foot) { return '<div class="card kpi"><a class="kpi-link" href="' + href + '"><div class="lbl">' + lbl + '</div><div class="val">' + val + (small ? '<small>' + small + '</small>' : '') + '</div><div class="foot">' + foot + '</div></a></div>'; };
       $('#kpis').innerHTML =
-        kpi('#/devices', 'Devices reachable', up, '/ ' + devs.length, devs.length - up ? stDot('critical', (devs.length - up) + ' unreachable') : stDot('ok', 'All reachable')) +
+        kpi('#/devices', 'Devices reachable', up, '/ ' + devs.length, (devs.length - up ? stDot('critical', (devs.length - up) + ' unreachable') : stDot('ok', 'All reachable')) + (pend ? stDot('unknown', pend + ' not reporting yet') : '')) +
         kpi('#/traffic', 'Core router throughput', fmtBps(coreIn).split(' ')[0], fmtBps(coreIn).split(' ')[1] || '', 'Σ ingress on core router ports') +
         kpi('#/alarms', 'Active alarms', ALARMS.active.length, '', stDot('critical', bySev.critical + ' critical') + stDot('major', bySev.major + ' major') + stDot('warning', bySev.warning + ' warning')) +
         kpi('#/optical', 'Optical channels', och, ochBad ? '· ' + ochBad + ' degraded' : '', hot + ' interfaces ≥ ' + cfg.thr.utilWarn + '% utilisation');
@@ -450,7 +483,7 @@
       TYPES.forEach(function (t, li) {
         sites.forEach(function (s, si) {
           var g = devs.filter(function (d) { return d.type === t && d.site === s; });
-          g.forEach(function (d, k) { pos[d.id] = { x: 110 + si * colW + colW / 2 + (k - (g.length - 1) / 2) * 76, y: 40 + li * laneH + laneH / 2 - 10 + (g.length > 1 ? (k % 2) * 18 - 9 : 0) }; });
+          g.forEach(function (d, k) { pos[d.id] = { x: 110 + si * colW + colW / 2 + (k - (g.length - 1) / 2) * Math.min(112, (colW - 20) / g.length), y: 40 + li * laneH + laneH / 2 - 10 + (g.length > 1 ? (k % 2) * 18 - 9 : 0) }; });
         });
       });
       function ucol(u, down) { return down ? 'var(--crit)' : u >= cfg.thr.utilCrit ? 'var(--crit)' : u >= cfg.thr.utilWarn ? 'var(--warn)' : 'var(--good)'; }
@@ -490,8 +523,8 @@
       });
       devs.forEach(function (d) {
         var p = pos[d.id]; if (!p) return; var st = devStatus(d);
-        var ring = st === 'ok' ? 'var(--good)' : st === 'warning' ? 'var(--warn)' : st === 'major' ? 'var(--serious)' : 'var(--crit)';
-        svg += '<g class="node" data-dev="' + esc(d.id) + '" tabindex="0" role="link" aria-label="' + esc(d.name + ', ' + devLabel(st)) + '"><rect x="' + (p.x - 34) + '" y="' + (p.y - 11) + '" width="68" height="22" rx="6" fill="var(' + TYPE_COLOR[d.type] + ')"/>' +
+        var ring = st === 'ok' ? 'var(--good)' : st === 'warning' ? 'var(--warn)' : st === 'major' ? 'var(--serious)' : st === 'unknown' ? 'var(--ink-3)' : 'var(--crit)';
+        svg += '<g class="node" data-dev="' + esc(d.id) + '" tabindex="0" role="link" aria-label="' + esc(d.name + ', ' + devLabel(st)) + '"' + (d.pending ? ' opacity=".55"' : '') + '><rect x="' + (p.x - 34) + '" y="' + (p.y - 11) + '" width="68" height="22" rx="6" fill="var(' + (TYPE_COLOR[d.type] || '--ink-3') + ')"' + (d.pending ? ' stroke-dasharray="4 3" style="stroke:var(--ink)"' : '') + '/>' +
           '<circle cx="' + (p.x + 30) + '" cy="' + (p.y - 9) + '" r="5" fill="' + ring + '" stroke="var(--surface)" stroke-width="2"/>' +
           '<text x="' + p.x + '" y="' + (p.y + 24) + '" text-anchor="middle">' + esc(d.name) + '</text>' +
           '<text x="' + p.x + '" y="' + (p.y + 4) + '" text-anchor="middle" style="font-size:10px;font-weight:700;fill:#0b0b0b">' + d.type + '</text></g>';
@@ -508,8 +541,10 @@
   var Devices = {
     title: 'Devices',
     render: function (el) {
-      if (!SRC.model.devices.length) { el.innerHTML = noData(); return; }
-      el.innerHTML = '<div class="card"><div class="toolbar"><div class="chips" id="typeChips"></div><span class="grow"></span><input type="search" id="devQ" placeholder="Filter by name, site, IP, model…" aria-label="Filter devices" value="' + esc(devFilter.q) + '"></div><div class="tbl-wrap" id="devTbl"></div></div>';
+      el.innerHTML = '<div class="card"><div class="toolbar"><div class="chips" id="typeChips"></div><span class="grow"></span><input type="search" id="devQ" placeholder="Filter by name, site, IP, model…" aria-label="Filter devices" value="' + esc(devFilter.q) + '"><button class="btn primary" id="eqAdd">+ Add equipment</button></div><div class="tbl-wrap" id="devTbl"></div><div id="eqHidden"></div></div>';
+      $('#eqAdd').onclick = function () { equipDialog(null); };
+      $('#eqHidden').innerHTML = EQ.removed.length ? '<p class="note" style="margin-top:12px">Hidden from the NOC: ' + EQ.removed.map(function (n) { return '<button class="chip" data-restore="' + esc(n) + '">' + esc(n) + ' · Restore</button>'; }).join(' ') + '</p>' : '';
+      $$('[data-restore]', el).forEach(function (b) { b.onclick = function () { EQ.removed = EQ.removed.filter(function (n) { return n !== b.dataset.restore; }); eqChanged(); }; });
       var chips = [''].concat(TYPES);
       $('#typeChips').innerHTML = chips.map(function (t) { var n = SRC.model.devices.filter(function (d) { return !t || d.type === t; }).length; return '<button class="chip' + (devFilter.type === t ? ' on' : '') + '" data-t="' + t + '">' + (t ? '<i class="sw" style="background:var(' + TYPE_COLOR[t] + ')"></i>' + TYPE_LABEL[t] : 'All') + ' <span class="muted">' + n + '</span></button>'; }).join('');
       $$('#typeChips .chip').forEach(function (c) { c.onclick = function () { devFilter.type = c.dataset.t; Devices.render(el); }; });
@@ -526,12 +561,13 @@
         return { d: d, name: d.name, type: d.type, site: d.site, st: st, stR: st === 'down' ? 4 : SEV_RANK[st] || 0, cpu: h.cpu, temp: h.temp, tput: s.in, maxU: s.maxU, al: al, ports: d.ifaces.length };
       });
       var ss = sortState.dev || { key: 'stR', dir: -1 }; sorter(rows, ss.key, ss.dir);
-      tb.innerHTML = rows.length ? '<table><thead><tr>' + th('dev', 'stR', 'Status') + th('dev', 'name', 'Device') + th('dev', 'type', 'Type') + th('dev', 'site', 'Site') + '<th>Model</th>' + th('dev', 'cpu', 'CPU', 'num') + th('dev', 'temp', 'Temp', 'num') + th('dev', 'tput', 'Throughput', 'num') + th('dev', 'maxU', 'Peak port', '') + th('dev', 'al', 'Alarms', 'num') + '<th>Last hour</th></tr></thead><tbody>' +
+      tb.innerHTML = rows.length ? '<table><thead><tr>' + th('dev', 'stR', 'Status') + th('dev', 'name', 'Device') + th('dev', 'type', 'Type') + th('dev', 'site', 'Site') + '<th>Model</th>' + th('dev', 'cpu', 'CPU', 'num') + th('dev', 'temp', 'Temp', 'num') + th('dev', 'tput', 'Throughput', 'num') + th('dev', 'maxU', 'Peak port', '') + th('dev', 'al', 'Alarms', 'num') + '<th>Last hour</th><th></th></tr></thead><tbody>' +
         rows.map(function (r) {
           var ids = r.d.ifaces.filter(counted).map(function (f) { return f.id; }), sp = sumHist(ids, rt).map(function (p) { return p.in; });
-          return '<tr class="click" data-href="#/device/' + encodeURIComponent(r.d.id) + '"><td>' + stDot(r.st, devLabel(r.st)) + '</td><td><b>' + esc(r.name) + '</b><div class="note mono">' + esc(r.d.ip || '') + '</div></td><td>' + typeTag(r.type) + '</td><td>' + esc(r.site) + '</td><td class="muted">' + esc([r.d.vendor, r.d.model].filter(Boolean).join(' ')) + '</td><td class="num">' + fmtPct(r.cpu) + '</td><td class="num">' + (r.temp == null ? '—' : r.temp.toFixed(0) + ' °C') + '</td><td class="num">' + fmtBps(r.tput) + '</td><td style="min-width:140px">' + utilCell(r.maxU) + '</td><td class="num">' + (r.al || '—') + '</td><td>' + Charts.spark(sp, TYPE_COLOR[r.type]) + '</td></tr>';
+          return '<tr class="click" data-href="#/device/' + encodeURIComponent(r.d.id) + '"><td>' + stDot(r.st, devLabel(r.st)) + '</td><td><b>' + esc(r.name) + '</b>' + (r.d.registered || r.d.edited ? ' <span class="tag" title="Added or edited in the equipment register">edited</span>' : '') + '<div class="note mono">' + esc(r.d.ip || '') + '</div></td><td>' + typeTag(r.type) + '</td><td>' + esc(r.site) + '</td><td class="muted">' + esc([r.d.vendor, r.d.model].filter(Boolean).join(' ')) + '</td><td class="num">' + fmtPct(r.cpu) + '</td><td class="num">' + (r.temp == null ? '—' : r.temp.toFixed(0) + ' °C') + '</td><td class="num">' + fmtBps(r.tput) + '</td><td style="min-width:140px">' + utilCell(r.maxU) + '</td><td class="num">' + (r.al || '—') + '</td><td>' + Charts.spark(sp, TYPE_COLOR[r.type] || '--ink-3') + '</td><td><button class="btn sm" data-edit="' + esc(r.d.id) + '" aria-label="Edit ' + esc(r.d.name) + '">Edit</button></td></tr>';
         }).join('') + '</tbody></table>' : emptyState('No devices match the filter.');
       bindSort(tb, function () { Devices.update(); }); bindHrefRows(tb);
+      $$('[data-edit]', tb).forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); equipDialog(b.dataset.edit); }; });
     }
   };
 
@@ -542,14 +578,22 @@
       var d = IDX.dev[arg]; if (!d) { el.innerHTML = emptyState('Device not found. <a href="#/devices">Back to devices</a>'); return; }
       this.d = d; this.sel = this.sel && this.sel.indexOf(d.id + '|') === 0 ? this.sel : '';
       $('#pageTitle').textContent = d.name;
+      if (d.pending) {
+        el.innerHTML = '<div class="toolbar"><a class="btn sm" href="#/devices">← Devices</a>' + stDot('unknown', 'Not reporting') + typeTag(d.type) + '<span class="grow"></span><button class="btn" id="eqEdit">Edit equipment</button></div>' +
+          '<div class="card"><h2>Waiting for live data</h2><p class="sub">This equipment is in the register but ' + (cfg.mode === 'demo' ? 'is not part of the simulated network.' : 'the collector has not reported it yet.') + '</p>' + eqDetails(d) +
+          '<p class="note" style="margin-top:12px">To bring it live, add it to the collector config (<span class="mono">devices.json</span>) with <b>exactly</b> the name <span class="mono">' + esc(d.name) + '</span>, its management IP and SNMP credentials. ' + (d.type === 'DWDM' || d.type === 'CWDM' ? 'For per-channel optics also set <span class="mono">optics_cmd</span> (for example the Huawei or Nokia script in <span class="mono">tools/optics/</span>). ' : '') + 'Its traffic, status and alarms appear here from the first poll, and the details you entered are kept.</p></div>';
+        $('#eqEdit').onclick = function () { equipDialog(d.id); };
+        return;
+      }
       var opt = !!d.channels;
-      el.innerHTML = '<div class="toolbar"><a class="btn sm" href="#/devices">← Devices</a><span id="devSt"></span>' + typeTag(d.type) + '<span class="muted">' + esc(d.site) + ' · ' + esc([d.vendor, d.model].filter(Boolean).join(' ')) + ' · <span class="mono">' + esc(d.ip || '') + '</span></span></div>' +
+      el.innerHTML = '<div class="toolbar"><a class="btn sm" href="#/devices">← Devices</a><span id="devSt"></span>' + typeTag(d.type) + '<span class="muted">' + esc(d.site) + ' · ' + esc([d.vendor, d.model].filter(Boolean).join(' ')) + ' · <span class="mono">' + esc(d.ip || '') + '</span></span><span class="grow"></span><button class="btn sm" id="eqEdit">Edit equipment</button></div>' + (d.notes ? '<p class="note" style="margin:-4px 0 12px">' + esc(d.notes) + '</p>' : '') +
         '<div class="grid g4" id="devKpi"></div>' +
         '<div class="card" style="margin-top:16px"><div class="card-head"><div class="grow"><h2>Traffic</h2><p class="sub" id="trSub"></p></div><select id="ifSel" aria-label="Interface"><option value="">All ' + (opt ? 'client ' : '') + 'ports (Σ)</option>' + d.ifaces.map(function (f) { return '<option value="' + esc(f.id) + '"' + (Device.sel === f.id ? ' selected' : '') + '>' + esc(f.name + (f.desc ? ' — ' + f.desc : '')) + '</option>'; }).join('') + '</select></div>' + legend([{ name: 'In', color: '--s1' }, { name: 'Out', color: '--s2' }]) + '<div class="chart" id="devCh"></div></div>' +
         (opt ? '<div class="card" style="margin-top:16px"><div class="card-head"><div class="grow"><h2>Channel Rx power</h2><p class="sub">' + esc(d.grid || (d.type === 'DWDM' ? 'C-band channels' : 'CWDM wavelengths')) + ' · bar per lit channel and direction · dashed lines are the warning and critical thresholds</p></div></div><div class="chart" id="specCh"></div></div>' +
           '<div class="card" style="margin-top:16px"><h2>Optical channels</h2><p class="sub">Per-wavelength optics and carried traffic</p><div class="tbl-wrap" id="chTbl"></div></div>' : '') +
         '<div class="card" style="margin-top:16px"><h2>Interfaces</h2><p class="sub">' + d.ifaces.length + ' ports</p><div class="tbl-wrap" id="ifTbl"></div></div>' +
         '<div class="card" style="margin-top:16px"><h2>Alarms on this device</h2><div id="devAl"></div></div>';
+      $('#eqEdit').onclick = function () { equipDialog(d.id); };
       $('#ifSel').onchange = function (e) { Device.sel = e.target.value; Device.chart.set(Device.chartOpts()); };
       this.chart = newChart($('#devCh'), Charts.LineChart, this.chartOpts());
       if (opt) this.spec = newChart($('#specCh'), Charts.BarChart, this.specOpts());
@@ -584,7 +628,7 @@
       $('#ifTbl').innerHTML = '<table><thead><tr>' + th('ifs', 'oper', 'Oper') + th('ifs', 'name', 'Interface') + '<th>Description</th><th>Role</th><th class="num">Speed</th>' + th('ifs', 'in', 'In', 'num') + th('ifs', 'out', 'Out', 'num') + th('ifs', 'u', 'Utilisation') + th('ifs', 'err', 'Errors/s', 'num') + '<th>Peer</th></tr></thead><tbody>' +
         rows.map(function (r) {
           var peer = r.f.peer && IDX.iface[r.f.peer];
-          return '<tr class="click" data-href="#/traffic/' + encodeURIComponent(r.f.id) + '"><td>' + stDot(r.oper === 'up' ? 'ok' : r.oper === 'down' ? 'down' : 'unknown', r.oper === 'up' ? 'Up' : r.oper === 'down' ? 'Down' : 'Unknown') + '</td><td class="mono">' + esc(r.name) + '</td><td class="muted">' + esc(r.f.desc || '') + '</td><td>' + esc(r.f.role || '') + '</td><td class="num">' + fmtSpeed(r.f.speed) + '</td><td class="num">' + fmtBps(r.in) + '</td><td class="num">' + fmtBps(r.out) + '</td><td style="min-width:140px">' + utilCell(r.u) + '</td><td class="num">' + (r.err || '0') + '</td><td>' + (peer ? '<a href="#/device/' + encodeURIComponent(peer.dev) + '">' + esc(peer.dev) + '</a> <span class="mono muted">' + esc(peer.name) + '</span>' : '<span class="muted">—</span>') + '</td></tr>';
+          return '<tr class="click" data-href="#/traffic/' + encodeURIComponent(r.f.id) + '"><td>' + stDot(r.oper === 'up' ? 'ok' : r.oper === 'down' ? 'down' : 'unknown', r.oper === 'up' ? 'Up' : r.oper === 'down' ? 'Down' : r.oper === 'unused' ? 'Not in service' : 'Unknown') + '</td><td class="mono">' + esc(r.name) + '</td><td class="muted">' + esc(r.f.desc || '') + '</td><td>' + esc(r.f.role || '') + '</td><td class="num">' + fmtSpeed(r.f.speed) + '</td><td class="num">' + fmtBps(r.in) + '</td><td class="num">' + fmtBps(r.out) + '</td><td style="min-width:140px">' + utilCell(r.u) + '</td><td class="num">' + (r.err || '0') + '</td><td>' + (peer ? '<a href="#/device/' + encodeURIComponent(peer.dev) + '">' + esc(peer.dev) + '</a> <span class="mono muted">' + esc(peer.name) + '</span>' : '<span class="muted">—</span>') + '</td></tr>';
         }).join('') + '</tbody></table>';
       bindSort($('#ifTbl'), function () { Device.update(); }); bindHrefRows($('#ifTbl'));
       if (d.channels) {
@@ -715,6 +759,62 @@
       (this.specs || []).forEach(function (s) { Device.d = s.d; s.c.set(Object.assign(Device.specOpts(), { height: 170 })); });
     }
   };
+
+  /* ---- Equipment editor ---- */
+  var VENDORS = ['Huawei', 'Nokia', 'Cisco', 'Juniper', 'Ciena', 'ZTE', 'Infinera', 'Fiberhome', 'FS', 'Arista'];
+  function eqDetails(d) {
+    return '<dl class="kv"><dt>Name</dt><dd class="mono">' + esc(d.name) + '</dd><dt>Type</dt><dd>' + esc(TYPE_LABEL[d.type] || d.type || '—') + '</dd><dt>Site</dt><dd>' + esc(d.site || '—') + '</dd><dt>Management IP</dt><dd class="mono">' + esc(d.ip || '—') + '</dd><dt>Vendor / model</dt><dd>' + esc([d.vendor, d.model].filter(Boolean).join(' ') || '—') + '</dd>' + (d.notes ? '<dt>Notes</dt><dd>' + esc(d.notes) + '</dd>' : '') + '</dl>';
+  }
+  function eqChanged(goto) {
+    saveEq() || alert('Browser storage is full or blocked; the change may not be kept.');
+    buildSource(); initAlarms();
+    if (goto) location.hash = goto; route();
+  }
+  function equipDialog(id) {
+    var d = id ? IDX.dev[id] : null, isNew = !d;
+    var added = d && EQ.added.filter(function (a) { return a.name === d.id; })[0];
+    var v = d ? { type: d.type, site: d.site === '—' ? '' : d.site, ip: d.ip || '', vendor: d.vendor || '', model: d.model || '', notes: d.notes || '' } : { type: 'DWDM', site: '', ip: '', vendor: '', model: '', notes: '' };
+    var sites = []; SRC.model.devices.forEach(function (x) { if (x.site && x.site !== '—' && sites.indexOf(x.site) < 0) sites.push(x.site); });
+    var field = function (k, label, inner, hint) { return '<div class="form-row"><label for="eq_' + k + '">' + label + '</label><div>' + inner + (hint ? '<div class="note">' + hint + '</div>' : '') + '</div></div>'; };
+    var inp = function (k, extra) { return '<input type="text" id="eq_' + k + '" value="' + esc(v[k]) + '" style="width:100%"' + (extra || '') + '>'; };
+    $('#dlgBody').innerHTML = '<h3>' + (isNew ? 'Add equipment' : 'Edit ' + esc(d.name)) + '</h3>' +
+      (isNew ? '' : d.pending ? '<p class="note">Not reporting yet. It goes live when the collector reports this name.</p>' : '<p class="note">Live device. Your changes are shown instead of the reported values and are kept across polls.</p>') +
+      field('name', 'Name', '<input type="text" id="eq_name" value="' + esc(d ? d.name : '') + '" style="width:100%" maxlength="64" placeholder="e.g. DWDM-LMT-03"' + (isNew ? '' : ' disabled') + '>', isNew ? 'Use exactly the name the collector will report (the <span class="mono">name</span> in devices.json).' : 'The name links this entry to live data, so it can’t be changed.') +
+      field('type', 'Type', '<select id="eq_type" style="width:100%">' + TYPES.map(function (t) { return '<option value="' + t + '"' + (v.type === t ? ' selected' : '') + '>' + TYPE_LABEL[t] + '</option>'; }).join('') + '</select>') +
+      field('site', 'Site', inp('site', ' list="eq_sites" placeholder="e.g. LMT"') + '<datalist id="eq_sites">' + sites.map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>') +
+      field('ip', 'Management IP', inp('ip', ' placeholder="e.g. 10.10.0.4" inputmode="decimal"')) +
+      field('vendor', 'Vendor', inp('vendor', ' list="eq_vendors"') + '<datalist id="eq_vendors">' + VENDORS.map(function (x) { return '<option value="' + x + '">'; }).join('') + '</datalist>') +
+      field('model', 'Model', inp('model', ' placeholder="e.g. 1830 PSS-16II"')) +
+      field('notes', 'Notes', '<textarea id="eq_notes" rows="2" style="width:100%" placeholder="Rack, circuit ID, commissioning date…">' + esc(v.notes) + '</textarea>') +
+      '<p class="note" id="eq_err" role="alert" style="color:var(--crit)"></p>' +
+      '<div class="dlg-actions">' + (isNew ? '' : '<button class="btn danger" id="eq_del" style="margin-right:auto">' + (d.pending ? 'Delete' : 'Hide from NOC') + '</button>') +
+      (d && d.edited && !added ? '<button class="btn" id="eq_reset">Reset to reported values</button>' : '') +
+      '<button class="btn" id="eq_cancel">Cancel</button><button class="btn primary" id="eq_save">' + (isNew ? 'Add' : 'Save') + '</button></div>';
+    var dlg = $('#dlg'); dlg.showModal(); (isNew ? $('#eq_name') : $('#eq_site')).focus();
+    $('#eq_cancel').onclick = function () { dlg.close(); };
+    $('#eq_save').onclick = function () {
+      var vals = {}; EQ_FIELDS.forEach(function (k) { vals[k] = $('#eq_' + k).value.trim(); });
+      if (vals.ip && !/^[0-9a-fA-F:.]+$/.test(vals.ip)) { $('#eq_err').textContent = 'Management IP must be an IPv4 or IPv6 address.'; return; }
+      if (isNew) {
+        var name = $('#eq_name').value.trim();
+        if (!/^[\w.:\/-][\w .:\/-]{0,63}$/.test(name)) { $('#eq_err').textContent = 'Name: 1–64 letters, digits, spaces or . _ - : /'; return; }
+        if (IDX.dev[name] || EQ.added.some(function (a) { return a.name === name; })) { $('#eq_err').textContent = name + ' already exists.'; return; }
+        EQ.removed = EQ.removed.filter(function (n) { return n !== name; });
+        EQ.added.push(Object.assign({ name: name }, vals));
+        dlg.close(); eqChanged('#/device/' + encodeURIComponent(name)); return;
+      }
+      if (added) Object.assign(added, vals); else EQ.edits[d.id] = vals;
+      dlg.close(); eqChanged();
+    };
+    if (!isNew) $('#eq_del').onclick = function () {
+      if (!confirm(d.pending ? 'Delete ' + d.name + ' from the equipment register?' : 'Hide ' + d.name + ' from the NOC? Its data is not deleted, and you can restore it from the Devices page.')) return;
+      EQ.added = EQ.added.filter(function (a) { return a.name !== d.id; });
+      delete EQ.edits[d.id];
+      if (!d.pending) EQ.removed.push(d.id);
+      dlg.close(); eqChanged('#/devices');
+    };
+    if ($('#eq_reset')) $('#eq_reset').onclick = function () { delete EQ.edits[d.id]; dlg.close(); eqChanged(); };
+  }
 
   /* ---- Alarms ---- */
   var almState = { tab: 'active', sev: '', q: '' };

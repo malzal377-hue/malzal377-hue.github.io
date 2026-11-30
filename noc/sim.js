@@ -41,6 +41,7 @@
   dev('DWDM-LMT-01', 'DWDM', 'LMT', '10.10.0.2', 'Huawei', 'OptiX OSN 9800', { grid: '100 GHz C-band', chMax: 40 });
   dev('CWDM-MKL-01', 'CWDM', 'MKL', '10.20.0.1', 'FS', 'CWDM 8ch OADM', { grid: 'ITU-T G.694.2 20 nm', chMax: 8 });
   dev('CWDM-LMT-01', 'CWDM', 'LMT', '10.20.0.2', 'FS', 'CWDM 8ch OADM', { grid: 'ITU-T G.694.2 20 nm', chMax: 8 });
+  dev('DWDM-LMT-02', 'DWDM', 'LMT', '10.10.0.3', 'Nokia', '1830 PSS-16II', { grid: '50 GHz C-band (flexgrid capable)', chMax: 96 });
   dev('EDGE-MKL-01', 'EDGE', 'MKL', '10.30.0.1', 'Cisco', 'NCS 540');
   dev('EDGE-LMT-01', 'EDGE', 'LMT', '10.30.0.2', 'Juniper', 'ACX7100');
 
@@ -120,6 +121,20 @@
   stub('CR-MKL-01', 'et-0/1/0', 100 * G, 0.52, 'peering', 'Data centre core switch', 0.6);
   stub('CR-MKL-01', 'xe-1/1/0', 10 * G, 0.48, 'transit', 'Internet gateway (via firewall)', 0.3);
   stub('CR-LMT-01', 'et-0/1/0', 100 * G, 0.31, 'peering', 'Base campus core switch', 0.6);
+  /* Nokia 1830 at Lumut: a second transport system beside the Huawei node. It is joined by
+     100G client handoffs to the Lumut core router and to the Huawei node. Its line ports are
+     not connected yet (far end not configured), so they report no traffic and raise no alarms. */
+  function handoff(a, aName, b, bName, speed, base, asym) {
+    var fa = iface(devById[a], aName, speed, devById[a].type === 'ROUTER' ? 'core' : 'client', 'Client handoff to ' + b + ' ' + bName);
+    var fb = iface(devById[b], bName, speed, devById[b].type === 'ROUTER' ? 'core' : 'client', 'Client handoff to ' + a + ' ' + aName);
+    var L = { id: fa.id + '=' + fb.id, a: fa.id, b: fb.id, speed: speed, base: base, path: [], wl: null, seed: hash(fa.id + fb.id), asym: asym };
+    fa.link = L.id; fb.link = L.id; fa.peer = fb.id; fb.peer = fa.id; fa.dir = 1; fb.dir = -1;
+    links.push(L); services.push(L); return L;
+  }
+  handoff('CR-LMT-01', 'et-0/1/1', 'DWDM-LMT-02', '1/2/C1', 100 * G, 0.36, 0.7);
+  handoff('DWDM-LMT-01', 'CLIENT-HO1', 'DWDM-LMT-02', '1/2/C2', 100 * G, 0.22, 0.8);
+  ['1/1/L1', '1/1/L2'].forEach(function (n, i) { var f = iface(devById['DWDM-LMT-02'], n, 0, 'line', 'Line port ' + (i + 1) + ': far end not configured yet'); f.unused = true; });
+
   var ACCESS = { 'EDGE-MKL-01': ['Building A LAN', 'Operations room', 'CCTV and access control', 'Admin Wi-Fi'],
     'EDGE-LMT-01': ['Base HQ LAN', 'Jetty area LAN', 'CCTV and access control', 'Accommodation Wi-Fi'] };
   Object.keys(ACCESS).forEach(function (d) {
@@ -165,6 +180,7 @@
   }
   function cur(ifid, t) {
     var f = ifById[ifid]; if (!f) return null;
+    if (f.unused) return { in: null, out: null, oper: 'unused', errIn: 0, errOut: 0 };
     var D = devById[f.dev];
     if (f.link) {
       var L = linksById[f.link], r = linkRate(L, t);
