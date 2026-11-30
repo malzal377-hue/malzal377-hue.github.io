@@ -15,7 +15,7 @@ It is an installable web app (PWA) with no external dependencies: everything run
 - **Settings**: warning and critical thresholds for every metric, plus the theme and default time range.
 
 ## Data sources
-1. **Demo network** (the default): a simulated Malaysian backbone, labelled *Demo data*.
+1. **Demo network** (the default): a simulated two-site network, Mindef KL and Pangkalan TLDM Lumut, with a core router, DWDM node, CWDM mux and edge router at each site, joined by a 210 km DWDM span. It is labelled *Demo data*; all names, addresses and readings are made up.
 2. **Live collector feed**: the page polls a JSON URL. Use `tools/noc_collector.py`:
    ```bash
    sudo apt install snmp

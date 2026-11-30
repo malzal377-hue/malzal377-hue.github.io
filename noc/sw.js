@@ -1,5 +1,5 @@
 /* NOC service worker: caches the app shell for offline use; never caches cross-origin or collector feed requests. */
-var VERSION = 'noc-1';
+var VERSION = 'noc-2';
 var SHELL = ['./', 'index.html', 'app.css', 'app.js', 'charts.js', 'sim.js', 'manifest.webmanifest', 'icons/icon.svg'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
