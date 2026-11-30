@@ -96,7 +96,11 @@ def poll(dev, timeout):
     if dev.get('optics_cmd'):
         try:
             out = subprocess.run(dev['optics_cmd'], shell=True, capture_output=True, text=True, timeout=60)
+            if out.returncode != 0:
+                raise RuntimeError(out.stderr.strip() or 'optics_cmd exited with %d' % out.returncode)
             rec['channels'] = json.loads(out.stdout)
+            if out.stderr.strip():
+                rec['optics_warning'] = out.stderr.strip()[:300]
         except Exception as e:
             rec['optics_error'] = str(e)[:200]
     return rec
