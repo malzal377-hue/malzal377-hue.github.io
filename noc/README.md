@@ -15,7 +15,7 @@ It is an installable web app (PWA) with no external dependencies: everything run
 - **Settings**: warning and critical thresholds for every metric, plus the theme and default time range.
 
 ## Data sources
-1. **Demo network** (the default): a simulated Malaysian backbone, labelled *Demo data*.
+1. **Demo network** (the default): a simulated two-site network, Mindef KL and Pangkalan TLDM Lumut, with a core router, DWDM node, CWDM mux and edge router at each site, joined by a 210 km DWDM span. It is labelled *Demo data*; all names, addresses and readings are made up.
 2. **Live collector feed**: the page polls a JSON URL. Use `tools/noc_collector.py`:
    ```bash
    sudo apt install snmp
@@ -34,6 +34,35 @@ Channel optics (Tx/Rx power, OSNR, BER) are vendor-specific. For each device, se
 ```
 The script can wrap NETCONF, gNMI, TL1, REST or a vendor NMS northbound API.
 An Rx reading at or below −35 dBm counts as loss of signal (LOS).
+
+#### Huawei and Nokia DWDM scripts
+`tools/optics/` has ready-made scripts for **Huawei OptiX** (`huawei_dwdm_optics.py`) and **Nokia 1830** (`nokia_dwdm_optics.py`). Each script can read a node in two ways:
+
+- **NETCONF with the OpenConfig optical models.** This works on nodes where `openconfig-terminal-device` and/or `openconfig-channel-monitor` are enabled.
+  - Transponder line ports give Tx/Rx power, pre-FEC BER and Q-factor.
+  - ROADM channel monitors (OCM) give per-channel power.
+  - OSNR is reported only when the node exposes it.
+  - Install the dependency with `pip install ncclient`.
+  - Put credentials in `NOC_NETCONF_USER` / `NOC_NETCONF_PASSWORD`, or pass an SSH key with `--key`. Don't put them on the command line.
+  ```bash
+  NOC_NETCONF_USER=noc NOC_NETCONF_PASSWORD=... python3 tools/optics/huawei_dwdm_optics.py 10.10.0.1
+  ```
+- **An NMS performance export** (CSV), for networks where the NOC can't reach the nodes directly. This covers Huawei NCE/U2000 and Nokia WaveSuite/NFM-T exports.
+  - Wide exports (one row per channel) and long exports (one row per counter) are both detected automatically.
+  - When a counter appears several times, the newest value is used.
+  ```bash
+  python3 tools/optics/nokia_dwdm_optics.py --from-csv wavesuite-pm.csv --ne ROADM-PEN-01
+  ```
+
+Other options:
+- `--port-map ports.json` renames node ports to the line-port names used in the NOC (for example `{"1-3-L1": "LINE-IPH"}`). Keys that start with `^` are treated as regular expressions.
+- `--port-filter REGEX` limits the output to the ports that match.
+- `--from-xml` parses saved NETCONF replies, which is useful for checking a node's output offline.
+
+Frequencies are converted to ITU channel labels: `C34` is 193.4 THz on the 100 GHz grid, `C34.5` is on the 50 GHz grid, and anything else is shown as its frequency.
+
+The scripts were tested against the sample files in `tools/optics/samples/`; those layouts are illustrative, not real captures. Vendor releases differ in which OpenConfig paths they support and in how NMS exports name their columns. Before relying on a script, run it once by hand against each node type and check the output. If no channels are found, or an export has no port column, the script says so on stderr, and the collector shows that message as `optics_error` / `optics_warning` in the feed.
+Run the tests with `cd tools/optics && python3 -m unittest test_optics`.
 
 ## Storage
 Settings, acknowledgements, imported data and feed history are kept only in this browser's localStorage, up to 4000 points per interface.

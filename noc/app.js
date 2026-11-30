@@ -20,6 +20,7 @@
   function saveCfg() { lsSet('noc.cfg', cfg); }
 
   var TYPES = ['ROUTER', 'DWDM', 'CWDM', 'EDGE'];
+  var SITE_NAMES = window.DemoNet ? DemoNet.sites : {};
   var TYPE_LABEL = { ROUTER: 'Core routers', DWDM: 'DWDM', CWDM: 'CWDM', EDGE: 'Edge' };
   var TYPE_COLOR = { ROUTER: '--s1', DWDM: '--s2', CWDM: '--s3', EDGE: '--s4' };
   var RANGES = { '1h': { ms: 3600000, n: 120 }, '24h': { ms: 86400000, n: 288 }, '7d': { ms: 7 * 86400000, n: 336 } };
@@ -224,7 +225,7 @@
 
   /* ---------------- derived metrics ---------------- */
   function util(c, f) { if (!c || !f || !f.speed || c.in == null) return null; return Math.max(c.in || 0, c.out || 0) / f.speed * 100; }
-  function counted(f) { var d = IDX.dev[f.dev]; if (d.type === 'DWDM' || d.type === 'CWDM') return f.role !== 'line'; return true; }
+  function counted(f) { return f.role !== 'line'; } // line ports carry the same traffic as the client/service ports
   function rangeTimes() { var R = RANGES[cfg.range], t1 = SRC.kind === 'demo' ? Date.now() : (SRC.kind === 'feed' ? Date.now() : (SRC.lastUpdate() || Date.now())); return { t0: t1 - R.ms, t1: t1, n: R.n }; }
   function sumHist(ifids, rt, pick) {
     var acc = null;
@@ -442,10 +443,10 @@
     update: function () {
       var box = $('#topo'); if (!box) return;
       var devs = SRC.model.devices, sites = [];
-      var siteOrder = ['PEN', 'IPH', 'KUL', 'SHA', 'PJ', 'JHB'];
+      var siteOrder = ['MKL', 'LMT'];
       devs.forEach(function (d) { if (sites.indexOf(d.site) < 0) sites.push(d.site); });
       sites.sort(function (a, b) { var x = siteOrder.indexOf(a), y = siteOrder.indexOf(b); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); });
-      var colW = 170, W = Math.max(760, sites.length * colW + 120), laneH = 110, H = TYPES.length * laneH + 30, pos = {};
+      var colW = Math.max(170, Math.floor((Math.max(760, box.clientWidth || 760) - 120) / Math.max(1, sites.length))), W = sites.length * colW + 120, laneH = 110, H = TYPES.length * laneH + 30, pos = {};
       TYPES.forEach(function (t, li) {
         sites.forEach(function (s, si) {
           var g = devs.filter(function (d) { return d.type === t && d.site === s; });
@@ -455,7 +456,7 @@
       function ucol(u, down) { return down ? 'var(--crit)' : u >= cfg.thr.utilCrit ? 'var(--crit)' : u >= cfg.thr.utilWarn ? 'var(--warn)' : 'var(--good)'; }
       var svg = '<svg class="topo" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" role="img" aria-label="Network topology">';
       TYPES.forEach(function (t, li) { svg += '<rect class="lanebg" x="0" y="' + (20 + li * laneH) + '" width="' + W + '" height="' + (laneH - 8) + '" rx="10" opacity=".5"/><text class="lane" x="12" y="' + (40 + li * laneH) + '">' + TYPE_LABEL[t] + '</text>'; });
-      sites.forEach(function (s, si) { svg += '<text class="lane" x="' + (110 + si * colW + colW / 2) + '" y="14" text-anchor="middle">' + esc(s) + '</text>'; });
+      sites.forEach(function (s, si) { svg += '<text class="lane" x="' + (110 + si * colW + colW / 2) + '" y="14" text-anchor="middle">' + esc((cfg.mode === 'demo' && SITE_NAMES[s]) || s) + '</text>'; });
       var tipData = [];
       // transport riding (dashed)
       (SRC.model.links || []).forEach(function (L) {
@@ -472,6 +473,7 @@
         if (!pos[a] || !pos[b]) return;
         var c = SRC.cur(f.id), u = util(c, f) || 0, down = c && c.oper === 'down';
         var x1 = pos[a].x, y1 = pos[a].y, x2 = pos[b].x, y2 = pos[b].y, mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - (bend || 0);
+        if (bend != null && bend !== 0 && Math.abs(x1 - x2) < 5) { mx = (x1 + x2) / 2 + (x1 < W / 2 ? -1 : 1) * (40 + bend); my = (y1 + y2) / 2; } // same-site vertical links curve sideways
         var wdt = f.speed >= 1e12 ? 6 : f.speed >= 1e11 ? 4 : 2.5;
         tipData.push('<div class="t">' + esc(label) + '</div><div class="r"><span>Utilisation</span><b>' + (down ? 'DOWN' : fmtPct(u)) + '</b></div><div class="r"><span>In / Out</span><b>' + fmtBps(c && c.in) + ' / ' + fmtBps(c && c.out) + '</b></div><div class="r"><span>Capacity</span><b>' + fmtSpeed(f.speed) + '</b></div>');
         svg += '<path class="lk" data-tip="' + (tipData.length - 1) + '" d="M' + x1 + ' ' + y1 + ' Q' + mx + ' ' + my + ' ' + x2 + ' ' + y2 + '" stroke="' + ucol(u, down) + '" stroke-width="' + wdt + '"' + (down ? ' stroke-dasharray="6 5"' : '') + '/>';
@@ -482,7 +484,8 @@
       (SRC.model.links || []).forEach(function (L) {
         var fa = IDX.iface[L.a]; if (!fa) return; var bd = L.b ? IDX.iface[L.b].dev : L.bDev; if (!bd) return;
         var k = [fa.dev, bd].sort().join('~'); pairCount[k] = (pairCount[k] || 0) + 1;
-        var bend = (pairCount[k] - 1) * 26 + (IDX.dev[fa.dev].type === IDX.dev[bd].type && Math.abs(pos[fa.dev].x - pos[bd].x) > colW ? 46 : 0);
+        var vertical = Math.abs(pos[fa.dev].x - pos[bd].x) < 5;
+        var bend = (pairCount[k] - 1) * 26 + (vertical ? 1 : 0) + (IDX.dev[fa.dev].type === IDX.dev[bd].type && Math.abs(pos[fa.dev].x - pos[bd].x) > colW ? 46 : 0);
         drawLink(fa.dev, bd, fa, fa.dev + ' ' + fa.name + ' ↔ ' + bd + (L.ch ? ' · λ ' + L.ch : ''), bend);
       });
       devs.forEach(function (d) {
@@ -795,7 +798,7 @@
     render: function (el) {
       var mode = function (m, t, d) { return '<label class="card" style="display:flex;gap:10px;cursor:pointer;' + (cfg.mode === m ? 'border-color:var(--accent)' : '') + '"><input type="radio" name="mode" value="' + m + '"' + (cfg.mode === m ? ' checked' : '') + '><span><b>' + t + '</b><br><span class="note">' + d + '</span></span></label>'; };
       var nI = Object.keys(stores.import.devs).length, nF = Object.keys(stores.feed.devs).length;
-      el.innerHTML = '<div class="grid g3">' + mode('demo', 'Demo network', 'Simulated Malaysian backbone: 4 core routers, 4 DWDM ROADMs, 3 CWDM muxes, 7 edge routers. Clearly marked as demo data.') +
+      el.innerHTML = '<div class="grid g3">' + mode('demo', 'Demo network', 'Simulated two-site network, Mindef KL and Pangkalan TLDM Lumut: a core router, DWDM node, CWDM mux and edge router at each site. Clearly marked as demo data.') +
         mode('feed', 'Live collector feed', 'Polls a JSON snapshot from the SNMP collector (tools/noc_collector.py) or any system that writes the same format. ' + nF + ' devices stored.') +
         mode('import', 'Imported files', 'Traffic history CSV and JSON snapshots loaded from files on this device. ' + nI + ' devices stored.') + '</div>' +
         '<div class="grid g2" style="margin-top:16px">' +
@@ -807,9 +810,9 @@
         '<div class="toolbar"><input type="file" id="fFile" accept=".csv,.json,.txt" multiple aria-label="Choose files"></div>' +
         '<div class="toolbar"><a class="btn sm" href="samples/traffic-sample.csv" download>Sample CSV</a><a class="btn sm" href="samples/feed-sample.json" download>Sample JSON snapshot</a><span class="grow"></span><button class="btn danger sm" id="iClear">Delete imported data</button></div><p class="note" id="impMsg"></p></div></div>' +
         (cfg.mode === 'demo' ? '<div class="card" style="margin-top:16px"><h2>Incident simulator</h2><p class="sub">Inject a fault into the demo network to see alarms, LOS on the optical layer and traffic shifting to surviving paths.</p><div class="toolbar">' +
-          '<select id="incT"><option value="fibercut|ROADM-IPH-01~ROADM-PEN-01">Fibre cut: Ipoh ↔ Penang DWDM span</option><option value="fibercut|ROADM-KUL-01~ROADM-JHB-01">Fibre cut: KL ↔ Johor DWDM span</option><option value="fibercut|CWDM-KUL-01~CWDM-PJ-01">Fibre cut: KL ↔ PJ CWDM spur</option><option value="unreach|EDGE-SHA-02">Power failure: EDGE-SHA-02</option><option value="portdown|CR-PEN-01|HundredGigE0/1/0/0">Port down: CR-PEN-01 CDN link</option></select>' +
+          '<select id="incT"><option value="fibercut|DWDM-MKL-01~DWDM-LMT-01">Fibre cut: Mindef KL ↔ Lumut DWDM span</option><option value="portdown|CR-MKL-01|et-0/0/2=CR-LMT-01|et-0/0/2">Wavelength C35 down (traffic moves to C34/C42)</option><option value="fibercut|CWDM-LMT-01~EDGE-LMT-01">Fibre cut: Lumut CWDM spur</option><option value="unreach|EDGE-LMT-01">Power failure: EDGE-LMT-01</option><option value="portdown|CR-MKL-01|et-0/1/0">Port down: CR-MKL-01 data centre link</option></select>' +
           '<select id="incM"><option value="10">10 min</option><option value="30" selected>30 min</option><option value="120">2 h</option></select><button class="btn primary" id="incGo">Inject</button><button class="btn" id="incClr">Restore all</button></div><div id="incList"></div></div>' : '') +
-        '<div class="card" style="margin-top:16px"><h2>Feed format</h2><p class="sub">What the collector writes. Rates are bits per second; optics in dBm/dB.</p><pre class="code">' + esc(JSON.stringify({ ts: '2026-11-30T08:00:00Z', devices: [{ name: 'CR-KUL-01', type: 'ROUTER', site: 'KUL', ip: '10.0.0.1', vendor: 'Juniper', model: 'MX960', reachable: true, cpu: 31, mem: 58, temp: 41, interfaces: [{ name: 'et-0/0/2', desc: 'to CR-PEN-01', speed: 100e9, oper: 'up', in_bps: 41.2e9, out_bps: 57.9e9, in_errors: 0, peer: 'CR-PEN-01:HundredGigE0/0/0/1' }] }, { name: 'ROADM-KUL-01', type: 'DWDM', site: 'KUL', interfaces: [{ name: 'LINE-IPH', role: 'line', speed: 400e9, in_bps: 1.2e11, out_bps: 1.6e11 }], channels: [{ port: 'LINE-IPH', channel: 'C34', lambda_nm: 1550.12, tx_dbm: 0.9, rx_dbm: -10.4, osnr_db: 22.1, pre_fec_ber: 2e-6, in_bps: 41e9, out_bps: 58e9 }] }] }, null, 2)) + '</pre></div>';
+        '<div class="card" style="margin-top:16px"><h2>Feed format</h2><p class="sub">What the collector writes. Rates are bits per second; optics in dBm/dB.</p><pre class="code">' + esc(JSON.stringify({ ts: '2026-11-30T08:00:00Z', devices: [{ name: 'CR-MKL-01', type: 'ROUTER', site: 'MKL', ip: '10.0.0.1', vendor: 'Juniper', model: 'MX960', reachable: true, cpu: 31, mem: 58, temp: 41, interfaces: [{ name: 'et-0/0/2', desc: 'to CR-LMT-01', speed: 100e9, oper: 'up', in_bps: 41.2e9, out_bps: 57.9e9, in_errors: 0, peer: 'CR-LMT-01:et-0/0/1' }] }, { name: 'DWDM-MKL-01', type: 'DWDM', site: 'MKL', interfaces: [{ name: 'LINE-LMT', role: 'line', speed: 400e9, in_bps: 1.2e11, out_bps: 1.6e11 }], channels: [{ port: 'LINE-LMT', channel: 'C34', lambda_nm: 1550.12, tx_dbm: 0.9, rx_dbm: -10.4, osnr_db: 22.1, pre_fec_ber: 2e-6, in_bps: 41e9, out_bps: 58e9 }] }] }, null, 2)) + '</pre></div>';
       $$('input[name=mode]').forEach(function (r) { r.onchange = function () { setMode(r.value); }; });
       $('#fSave').onclick = function () { cfg.feedUrl = $('#fUrl').value.trim(); cfg.feedSec = Math.max(5, +$('#fSec').value || 30); saveCfg(); setMode('feed'); };
       $('#fNow').onclick = function () { pollFeed(); };
@@ -832,7 +835,7 @@
       };
       if ($('#incGo')) {
         var showInc = function () { var now = Date.now(), l = DemoNet.incidents().filter(function (x) { return x.to > now; }); $('#incList').innerHTML = l.length ? '<table><tbody>' + l.map(function (x) { return '<tr><td>' + sevTag('critical') + '</td><td>' + esc(x.label) + '</td><td class="note">ends in ' + dur(x.to - now) + '</td></tr>'; }).join('') + '</tbody></table>' : '<p class="note">No incidents running.</p>'; };
-        $('#incGo').onclick = function () { var v = $('#incT').value.split('|'), tgt = v.slice(1).join('|'); if (v[0] === 'portdown') tgt = v[1] + '|' + v[2]; DemoNet.addIncident(v[0], tgt, +$('#incM').value, $('#incT').selectedOptions[0].textContent); tick(); showInc(); };
+        $('#incGo').onclick = function () { var v = $('#incT').value.split('|'), tgt = v.slice(1).join('|'); DemoNet.addIncident(v[0], tgt, +$('#incM').value, $('#incT').selectedOptions[0].textContent); tick(); showInc(); };
         $('#incClr').onclick = function () { DemoNet.clearIncidents(); tick(); showInc(); };
         showInc();
       }

@@ -1,0 +1,10 @@
+<!-- Illustrative OpenConfig channel-monitor reply from a ROADM OCM. Not captured from a real node. -->
+<rpc-reply xmlns="urn:ietf:params:xml:ns:netconf:base:1.0" message-id="2"><data>
+ <channel-monitors xmlns="http://openconfig.net/yang/channel-monitor">
+  <channel-monitor><name>OCM-1-8-1</name><state><name>OCM-1-8-1</name><monitor-port>1-8-LINE-IN</monitor-port></state>
+   <channels>
+    <channel><lower-frequency>193375000</lower-frequency><upper-frequency>193425000</upper-frequency><state><lower-frequency>193375000</lower-frequency><upper-frequency>193425000</upper-frequency><power><instant>-11.2</instant></power></state></channel>
+    <channel><lower-frequency>193475000</lower-frequency><upper-frequency>193525000</upper-frequency><state><lower-frequency>193475000</lower-frequency><upper-frequency>193525000</upper-frequency><power><instant>-40.0</instant></power></state></channel>
+   </channels></channel-monitor>
+ </channel-monitors>
+</data></rpc-reply>
