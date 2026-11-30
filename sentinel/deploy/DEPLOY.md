@@ -18,6 +18,7 @@ ATM Nightwatch (code name Sentinel) is a security monitoring and encryption app 
 | Component | What it does |
 |---|---|
 | **Web app** (static files served by nginx) | Security operations console:<br>• overview with KPI trends<br>• offline **asset map** of your sites<br>• live event stream<br>• alert triage<br>• assets and data sources<br>• security tools: **encryption** (messages and files, passphrase or public-key), device audit, password check, URL scanner and file integrity |
+| **sentinel-soc** (Python standard library + SQLite) | Central SOC: syslog / API / file log collection, detection rules, shared alerts and cases, roles, audit trail, shift reports |
 | **sentinel-monitor** (one Python file, standard library only) | Checks targets around the clock and emails alerts. Targets can be HTTPS URLs (status code, response time, page keyword, certificate expiry) or TCP ports (any service) |
 
 ## 1. Server requirements
@@ -26,6 +27,7 @@ ATM Nightwatch (code name Sentinel) is a security monitoring and encryption app 
 - A DNS name for the server (e.g. `sentinel.<your-domain>`) and a **TLS certificate for it from your internal CA**. Browsers only allow the encryption features on HTTPS pages.
 - Firewall:
   - inbound 443 (and 80, which only redirects to 443) from user networks
+  - inbound 5514 UDP/TCP (syslog to the SOC service) from the devices that send logs
   - outbound from the server to the targets you monitor, and to the mail relay (usually port 25)
 
 Docker is optional (see section 8).
@@ -146,7 +148,78 @@ High and critical findings become alerts, unless they are `blocked` (already sto
 
 **Demo workspace** (also under Data sources) shows simulated data for presentations and training. It is labelled **DEMO DATA** everywhere, and turning it off returns to the real feeds.
 
-## 8. Using the encryption features
+## 8. SOC service: central logs, shared cases, roles, rules, reports
+`sentinel-soc` (`/opt/sentinel/bin/socd.py`, Python standard library + SQLite) turns the console into a working SOC tool. The installer enables it. The web app finds it automatically and adds the **SOC** menu.
+
+**1. Central log collection**
+- **Syslog** on port **5514**, UDP and TCP. Formats: RFC 3164, RFC 5424, octet-counted TCP, and JSON inside syslog.
+  - Point firewalls, servers, VPN concentrators and IDS appliances at `sentinel-server:5514`.
+  - On Linux hosts, add to rsyslog: `*.* @@sentinel-server:5514`.
+  - **To receive on the standard port 514**, redirect it:
+    - firewalld: `firewall-cmd --permanent --add-forward-port=port=514:proto=udp:toport=5514` (repeat with `proto=tcp`)
+    - iptables: `iptables -t nat -A PREROUTING -p udp --dport 514 -j REDIRECT --to-port 5514`
+  - Allow the port only from your management networks.
+- **Ingest API** for scripts and agents: `POST https://sentinel-server/api/ingest` with `Authorization: Bearer <token>`. The body is JSON lines in the same format as the log import, or raw syslog lines. Up to 4 MB per request.
+  - The token is in `SOC_INGEST_TOKENS` in `/etc/sentinel/soc.env`.
+  - Example: `curl -H "Authorization: Bearer $TOKEN" --data-binary @events.jsonl https://sentinel-server/api/ingest`
+- **File tail:** set `SOC_TAIL=/var/log/remote/fw.log,...` to follow files that rsyslog writes.
+- **Recognised automatically:** sign-in failures and successes (sshd, PAM, Windows-style wording), firewall DROP/DENY/BLOCK with the source IP, sudo and privilege changes (with the user), malware/IDS keywords, and cleared logs.
+- **Clock handling:** timestamps more than 10 minutes in the future are replaced with the time received. RFC 3164 has no time zone, so this guards against devices set to local time.
+
+**2. Shared alerts and cases**
+- Alerts from rules and from the 24/7 monitor are stored centrally, so every analyst sees the same state.
+- Each alert can be **taken** or **assigned**, acknowledged, resolved, reopened, commented on and re-graded.
+- The case view shows the full **timeline** and the **related events**.
+- New alerts at or above `SOC_EMAIL_MIN` (default `high`) are emailed using the SMTP settings in `sentinel.env`, and written to `ALERT_LOG` / syslog for your SIEM.
+
+**3. Users and roles**
+- Logins come from nginx (`sentinel-add-user`). Roles come from `/etc/sentinel/roles.json`, e.g. `{"analyst1": "analyst"}`. Signed-in users who aren't listed get `SOC_DEFAULT_ROLE` (default `viewer`).
+
+  | Role | Can do |
+  |---|---|
+  | viewer | Read everything (e.g. commanders) |
+  | analyst | Take, acknowledge, resolve and comment on alerts; write handover notes |
+  | supervisor | Everything an analyst can, plus assign to anyone, reopen, change severity, and view the audit trail |
+  | admin | Everything a supervisor can, plus tune detection rules |
+
+- **Audit trail (append-only):** every alert action, rule change, handover note, report view and each user's first sign-in of the day is recorded. It's visible to supervisors and admins on the **Audit trail** page, and copied to `/var/log/sentinel/audit.jsonl` for the SIEM.
+- **Protections:**
+  - The service listens on localhost only.
+  - nginx passes the signed-in user together with a **shared secret** (`/etc/nginx/sentinel-soc-proxy.conf`, generated from `SOC_PROXY_SECRET`), so other local processes can't impersonate users.
+  - Requests that change data need a custom header and a same-origin `Origin` (CSRF protection).
+- **For production:** replace basic auth with your directory or SSO in nginx (LDAP, Kerberos or client certificates). The service only needs nginx to set `$remote_user`.
+
+**4. Detection rules**
+- Each rule matches events (by type, outcome, minimum severity, message regex or asset regex) and fires when **N events occur within W seconds**, counted per group (source IP, asset, user).
+- Defaults:
+  - brute-force sign-ins (5 in 2 min per asset + source)
+  - password spraying (20 in 10 min per source)
+  - scan bursts (30 blocked in 5 min per source)
+  - any critical event
+  - high-severity detections
+  - privilege changes
+  - cleared audit logs
+- Admins can switch rules on and off, change severity and tune thresholds on the **Detection rules** page; changes are audited.
+- New rules go in `/var/lib/sentinel/rules.json` (same format as `/opt/sentinel/bin/rules.default.json`). Run `systemctl restart sentinel-soc` afterwards.
+
+**5. Shift handover and reports**
+- **Reports & handover** covers the last 12 hours, 24 hours, 7 days or 30 days. It includes:
+  - new, resolved and open alerts
+  - **mean time to acknowledge** and **mean time to resolve**
+  - alerts by severity, top alert sources and most-affected assets
+  - events by type and top threat origins
+  - open alerts with their assignees
+  - shift handover notes
+- **Print / PDF** gives a clean A4 report for commanders. **JSON** exports the data.
+
+**Running it:**
+- Status and logs: `systemctl status sentinel-soc`, and `journalctl -u sentinel-soc -f` for alerts as they're raised.
+- Check the configuration: `sudo -u sentinel python3 /opt/sentinel/bin/socd.py --check-config` (with `soc.env` loaded).
+- **Data location:** SQLite at `/var/lib/sentinel/soc.db`. Back it up with `/etc/sentinel`.
+- **Retention:** raw events are kept for `SOC_RETENTION_DAYS` (default 30). Alerts, cases and the audit trail are kept.
+- **Upgrading:** if the installer reports that it kept your `sentinel.conf`, merge `sentinel.conf.new` into it. The `/api/` routes are required.
+
+## 9. Using the encryption features
 Open **Encryption** in the app. Everything happens inside the user's browser, and nothing is uploaded to the server.
 - **Passphrase mode:** encrypt a message or file with a shared passphrase. Send the encrypted block or `.sntl` file one way, and the passphrase another way (in person, or by phone).
 - **Public-key mode:**
@@ -157,7 +230,7 @@ Open **Encryption** in the app. Everything happens inside the user's browser, an
 - **Where keys live:** private keys are stored in the browser only in encrypted form, and stay unlocked in memory for at most 10 minutes. **Clearing browser data deletes the key pair.** Users should export a backup (Settings → Data → Export backup; the private key inside stays encrypted) and keep it somewhere safe.
 - Files up to 512 MB.
 
-## 9. Docker option
+## 10. Docker option
 On a machine with internet access:
 ```sh
 docker pull nginx:1.27-alpine && docker pull python:3.12-alpine
@@ -173,23 +246,25 @@ HTPASSWD=etc/htpasswd sh ../add-user.sh alice
 docker compose up -d
 ```
 
-## 10. Operations
+## 11. Operations
 - **Upgrade:** unpack the new bundle and run `sudo sh deploy/install.sh` again.
-- **Backup:** `/etc/sentinel` (configuration, users, certificates) and `/var/lib/sentinel/status.json`. Users' encryption keys live in their own browsers and are not on the server.
+- **Backup:** `/etc/sentinel` (configuration, users, roles, certificates), `/var/lib/sentinel/soc.db` (cases, events, audit) and `/var/lib/sentinel/status.json`. For a consistent copy of the database while it's running, use `sqlite3 /var/lib/sentinel/soc.db ".backup /backup/soc.db"`. Users' encryption keys live in their own browsers and are not on the server.
 - **Uninstall:**
   ```sh
-  systemctl disable --now sentinel-monitor
+  systemctl disable --now sentinel-monitor sentinel-soc
   rm -rf /opt/sentinel /etc/sentinel /var/lib/sentinel /var/log/sentinel \
-         /etc/systemd/system/sentinel-monitor.service /etc/nginx/conf.d/sentinel.conf /etc/nginx/sentinel-headers.conf
+         /etc/systemd/system/sentinel-monitor.service /etc/systemd/system/sentinel-soc.service \
+         /etc/nginx/conf.d/sentinel.conf /etc/nginx/sentinel-headers.conf /etc/nginx/sentinel-soc-proxy.conf
   userdel sentinel
   ```
 
-## 11. Security notes for this proof of concept
+## 12. Security notes for this proof of concept
 - **This is a proof of concept.** It has not been through security accreditation or penetration testing. Do not use it for classified or official-secret material until it has passed your organisation's approval process.
 - **Logins** use HTTP basic authentication over TLS. For production, integrate with your directory or SSO (for example nginx with LDAP/Kerberos, or client certificates/PKI cards) and enforce MFA.
 - **Crypto validation:** the encryption runs on the browser's native Web Crypto. If you need FIPS 140-validated or nationally certified cryptography, run browsers and operating systems in their validated modes, and have the design reviewed by your crypto authority.
 - **Browser monitors** (Assets page, "Browser monitors" section) run only while the app is open and are stored per device. The **24/7 server monitor** is the authoritative source.
-- **Alert triage is per device.** Acknowledging, resolving and adding notes is stored in each operator's browser and is not yet shared between operators. Server alerts still resolve automatically when the service recovers, and every alert is emailed and logged to the SIEM. A shared triage service is the next step for production.
+- **Shared triage needs the SOC service.** With `sentinel-soc` running, alerts, cases and notes are shared and audited. Without it, as on the public demo, triage is stored in each operator's browser.
+- **Capacity:** the SOC service is sized for a proof of concept, up to roughly a few hundred events per second into a single SQLite database. Load-test with your real log volume before production. For high volumes, put a dedicated SIEM or log pipeline in front and forward only security-relevant events.
 - **What is logged:**
   - the web server keeps standard nginx access logs
   - the event log stays in each user's browser

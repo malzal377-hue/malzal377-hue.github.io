@@ -13,7 +13,8 @@ for f in index.html app.js crypto.js map.js geo-land.js demo.js app.css sw.js ma
 cp "$SRC"/icons/* "$B/www/icons/"
 mkdir -p "$B/www/fonts" && cp "$SRC"/fonts/* "$B/www/fonts/"
 cp "$SRC/cloud/check.py" "$B/bin/check.py"
-(cd "$SRC/deploy" && cp -R config.json monitors.example.json sentinel.env.example install.sh add-user.sh \
+cp "$SRC/server/socd.py" "$SRC/server/rules.default.json" "$B/bin/"
+(cd "$SRC/deploy" && cp -R config.json monitors.example.json sentinel.env.example soc.env.example roles.example.json install.sh add-user.sh \
   make-selfsigned-cert.sh test-email.sh nginx systemd docker "$B/deploy/")
 rm -rf "$B/deploy/docker/etc/tls"/* 2>/dev/null || true
 cp "$SRC/deploy/DEPLOY.md" "$B/DEPLOY.md"
