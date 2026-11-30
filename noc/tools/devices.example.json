@@ -1,0 +1,15 @@
+{
+  "workers": 16,
+  "devices": [
+    { "name": "CR-KUL-01", "type": "ROUTER", "site": "KUL", "host": "10.0.0.1", "vendor": "Juniper", "model": "MX960",
+      "snmp_args": "-v3 -l authPriv -u noc -a SHA -A <auth-pass> -x AES -X <priv-pass>",
+      "interfaces": ["et-0/0/1", "et-0/0/2", "et-0/1/0"],
+      "peers": { "et-0/0/2": "CR-PEN-01:HundredGigE0/0/0/1" } },
+    { "name": "EDGE-PJ-01", "type": "EDGE", "site": "PJ", "host": "10.30.0.3", "community": "<community>" },
+    { "name": "ROADM-KUL-01", "type": "DWDM", "site": "KUL", "host": "10.10.0.1", "community": "<community>",
+      "roles": { "LINE-IPH": "line" },
+      "optics_cmd": "python3 /opt/noc/optics/roadm_channels.py 10.10.0.1" },
+    { "name": "CWDM-KUL-01", "type": "CWDM", "site": "KUL", "host": "10.20.0.1", "community": "<community>",
+      "optics_cmd": "cat /var/lib/noc/cwdm-kul-01-dom.json" }
+  ]
+}

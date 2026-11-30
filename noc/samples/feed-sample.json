@@ -1,0 +1,141 @@
+{
+ "ts": "2026-11-30T00:00:00Z",
+ "devices": [
+  {
+   "name": "P-KUL-01",
+   "type": "ROUTER",
+   "site": "KUL",
+   "ip": "10.1.0.1",
+   "vendor": "Juniper",
+   "model": "MX480",
+   "reachable": true,
+   "cpu": 34,
+   "mem": 61,
+   "temp": 42,
+   "interfaces": [
+    {
+     "name": "xe-1/0/9",
+     "desc": "to PE-KCH-01",
+     "speed": 10000000000.0,
+     "oper": "up",
+     "in_bps": 2400000000.0,
+     "out_bps": 5600000000.0,
+     "in_errors": 0,
+     "peer": "PE-KCH-01:xe-0/0/1"
+    },
+    {
+     "name": "et-0/0/0",
+     "desc": "Transit",
+     "speed": 100000000000.0,
+     "oper": "up",
+     "in_bps": 48000000000.0,
+     "out_bps": 21000000000.0,
+     "in_errors": 0
+    }
+   ]
+  },
+  {
+   "name": "PE-KCH-01",
+   "type": "EDGE",
+   "site": "KCH",
+   "ip": "10.1.1.1",
+   "vendor": "Cisco",
+   "model": "NCS 540",
+   "reachable": true,
+   "cpu": 18,
+   "mem": 44,
+   "temp": 39,
+   "interfaces": [
+    {
+     "name": "xe-0/0/1",
+     "desc": "uplink to P-KUL-01",
+     "speed": 10000000000.0,
+     "oper": "up",
+     "in_bps": 5600000000.0,
+     "out_bps": 2400000000.0,
+     "peer": "P-KUL-01:xe-1/0/9"
+    }
+   ]
+  },
+  {
+   "name": "DWDM-KCH-OLT1",
+   "type": "DWDM",
+   "site": "KCH",
+   "ip": "10.1.2.1",
+   "vendor": "Huawei",
+   "model": "OSN 9800",
+   "reachable": true,
+   "cpu": 12,
+   "temp": 45,
+   "interfaces": [
+    {
+     "name": "LINE-KUL",
+     "role": "line",
+     "speed": 200000000000.0,
+     "oper": "up",
+     "in_bps": 61000000000.0,
+     "out_bps": 44000000000.0
+    },
+    {
+     "name": "CLIENT-C33",
+     "role": "client",
+     "speed": 100000000000.0,
+     "oper": "up",
+     "in_bps": 40000000000.0,
+     "out_bps": 31000000000.0
+    }
+   ],
+   "channels": [
+    {
+     "port": "LINE-KUL",
+     "channel": "C33",
+     "lambda_nm": 1550.92,
+     "tx_dbm": 1.1,
+     "rx_dbm": -11.8,
+     "osnr_db": 21.4,
+     "pre_fec_ber": 3e-06,
+     "in_bps": 40000000000.0,
+     "out_bps": 31000000000.0
+    },
+    {
+     "port": "LINE-KUL",
+     "channel": "C34",
+     "lambda_nm": 1550.12,
+     "tx_dbm": 0.9,
+     "rx_dbm": -19.2,
+     "osnr_db": 15.1,
+     "pre_fec_ber": 0.00016,
+     "in_bps": 21000000000.0,
+     "out_bps": 13000000000.0
+    }
+   ]
+  },
+  {
+   "name": "CWDM-BKI-01",
+   "type": "CWDM",
+   "site": "BKI",
+   "reachable": true,
+   "interfaces": [
+    {
+     "name": "CH-1511",
+     "role": "client",
+     "speed": 10000000000.0,
+     "oper": "up",
+     "in_bps": 6100000000.0,
+     "out_bps": 2200000000.0
+    }
+   ],
+   "channels": [
+    {
+     "port": "COM",
+     "channel": "1511 nm",
+     "lambda_nm": 1511,
+     "tx_dbm": 2.1,
+     "rx_dbm": -9.4,
+     "in_bps": 6100000000.0,
+     "out_bps": 2200000000.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https: http:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>NOC Transport Monitor</title>
+<meta name="description" content="Network operations console for DWDM, CWDM, edge and router monitoring: live traffic, optical power and OSNR, topology and alarms.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Main navigation">
+    <a class="brand" href="#/overview"><img src="icons/icon.svg" alt="" width="30" height="30"><span>NOC Monitor</span></a>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <div id="feedStat" class="feedstat" aria-live="polite"></div>
+      <div class="clock" id="clock"></div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="main-col">
+    <header class="top">
+      <button class="icon-btn" id="menuBtn" aria-label="Toggle navigation">&#9776;</button>
+      <h1 id="pageTitle">Overview</h1>
+      <div class="top-right">
+        <span class="demo-tag" id="demoTag" hidden title="Simulated network. Switch to your own data under Data sources.">Demo data</span>
+        <div class="seg" id="rangeSeg" role="group" aria-label="Time range">
+          <button data-r="1h">1h</button><button data-r="24h">24h</button><button data-r="7d">7d</button>
+        </div>
+        <button class="icon-btn" id="alarmBtn" aria-label="Active alarms" title="Active alarms">&#128276;<i class="badge" id="alarmBadge" hidden></i></button>
+        <button class="icon-btn" id="themeBtn" aria-label="Switch theme" title="Switch theme">&#9788;</button>
+      </div>
+    </header>
+    <main id="view" tabindex="-1"></main>
+  </div>
+</div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+<script src="sim.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
