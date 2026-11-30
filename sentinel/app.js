@@ -253,17 +253,21 @@
   var DEMO = null;
   var demoPreview = new URLSearchParams(location.search).get('demo') === '1';
   function demoOn() { return (demoPreview || !!S.settings.demo) && !!window.SentinelDemo; }
+  function updatePageTitle() {
+    var context = demoOn() ? 'POC APN' : CFG.orgName;
+    document.title = (CFG.appName || 'ATM Nightwatch') + (context ? ' · ' + context : '');
+  }
   function demoData() { if (!DEMO) DEMO = window.SentinelDemo.make(Date.now()); return DEMO; }
   function logRecords() { return demoOn() ? demoData().logs : LOGS.records; }
-  function logName() { return demoOn() ? 'Demo workspace' : (LOGS.name || 'Security log'); }
+  function logName() { return demoOn() ? 'POC APN' : (LOGS.name || 'Security log'); }
   function setDemo(on) {
     if (!on && demoPreview) {
       var url = new URL(location.href);
       url.searchParams.delete('demo'); history.replaceState(history.state, '', url.href);
       demoPreview = false;
     }
-    S.settings.demo = !!on; DEMO = null; cloud.data = null; save();
-    logEvent('info', 'System', on ? 'Demo workspace turned on (simulated data)' : 'Demo workspace turned off');
+    S.settings.demo = !!on; DEMO = null; cloud.data = null; save(); updatePageTitle();
+    logEvent('info', 'System', on ? 'POC APN turned on (simulated data)' : 'POC APN turned off');
     loadCloud().then(function () { render(true); });
   }
 
@@ -835,7 +839,7 @@
         '" aria-label="' + label + '"></meter><strong>' + display + '</strong></div>';
     }
     return '<section class="card poc-panel" aria-labelledby="poc-title"><header class="poc-head"><div>' +
-      '<h2 id="poc-title">ATM PoC assessment</h2><p>Availability, alert priority and encrypted transfer evidence</p></div>' +
+      '<h2 id="poc-title">POC APN assessment</h2><p>Availability, alert priority and encrypted transfer evidence</p></div>' +
       '<span class="demo-tag">Sample data only</span></header><div class="poc-grid">' +
       '<section><h3>Availability trend</h3><p><strong class="poc-number">' + (passed / total * 100).toFixed(2) + '%</strong> · ' +
       passed.toLocaleString('en-US') + ' of ' + total.toLocaleString('en-US') + ' checks OK</p>' +
@@ -1178,9 +1182,9 @@
     }
     var yes = function (b, y, n) { return b ? '<span class="ok">● ' + (y || 'Configured') + '</span>' : '<span class="dim">○ ' + (n || 'Not configured') + '</span>'; };
     var demo = demoOn(), lr = LOGS.records;
-    var demoCard = '<div class="card src"><div class="card-head bare"><span class="kpi-ic warn">' + ic('radio') + '</span><h2>Demo workspace</h2><span class="spacer"></span>' + (demo ? '<span class="live warn">Active</span>' : '<span class="live idle">Off</span>') + '</div>' +
+    var demoCard = '<div class="card src"><div class="card-head bare"><span class="kpi-ic warn">' + ic('radio') + '</span><h2>POC APN</h2><span class="spacer"></span>' + (demo ? '<span class="live warn">Active</span>' : '<span class="live idle">Off</span>') + '</div>' +
       '<p class="dim small" style="margin:0 0 12px">Simulated Malaysian sites, monitor results and security-log events for presentations and training. Clearly labelled <b>DEMO</b> while on; real data is not shown or changed.</p>' +
-      '<div class="row">' + (demo ? '<button class="btn ghost" id="demoOff">Turn off demo</button>' : '<button class="btn ghost" id="demoOn">' + ic('radio') + 'Use demo workspace</button>') + '</div></div>';
+      '<div class="row">' + (demo ? '<button class="btn ghost" id="demoOff">Turn off sample data</button>' : '<button class="btn ghost" id="demoOn">' + ic('radio') + 'Use POC APN sample data</button>') + '</div></div>';
     var logCard = '<div class="card src"><div class="card-head bare"><span class="kpi-ic info">' + ic('file') + '</span><h2>Local security log</h2><span class="spacer"></span>' +
       (logWatch.handle ? '<span class="live ok">Watching</span>' : lr.length ? '<span class="live ok">' + lr.length.toLocaleString() + ' events</span>' : '<span class="live idle">None</span>') + '</div>' +
       '<p class="dim small" style="margin:0 0 12px">Import newline-delimited JSON (JSONL) exported from a firewall, IDS, VPN or authentication system, or watch a file so new lines appear live while this page is open. Logs stay in this browser.</p>' +
@@ -1214,8 +1218,8 @@
   }
 
   function bindSources() {
-    var on = $('#demoOn'); if (on) on.onclick = function () { setDemo(true); toast('Demo workspace on — simulated data'); };
-    var off = $('#demoOff'); if (off) off.onclick = function () { setDemo(false); toast('Demo workspace off'); };
+    var on = $('#demoOn'); if (on) on.onclick = function () { setDemo(true); toast('POC APN on — simulated data'); };
+    var off = $('#demoOff'); if (off) off.onclick = function () { setDemo(false); toast('POC APN off'); };
     $('#logImport').onclick = function () { $('#logFile').click(); };
     var w = $('#logWatch'); if (w) w.onclick = watchLog;
     var st = $('#logStop'); if (st) st.onclick = function () { stopWatch(); toast('File watch stopped'); render(true); };
@@ -1268,7 +1272,7 @@
     $('#monStat').innerHTML = '<div class="ms-head">' + ic('radio') + 'Monitor status</div><div class="beats">' + bars + '</div><div class="ms-foot"><i class="dotst ' + (ls.cls === 'ok' ? 'up' : ls.cls === 'warn' ? 'slow' : 'pending') + '"></i>' + esc(msg) + '</div>';
     var op = S.settings.operator || 'Operator', wds = op.trim().split(/\s+/), ini = (wds.length > 1 ? wds[0][0] + wds[1][0] : op.trim().slice(0, 2)).toUpperCase();
     $('#operator').innerHTML = '<span class="avatar">' + esc(ini) + '</span><span class="op-t"><b>' + esc(op) + '</b><span>' + esc(S.settings.role || (CFG.mode === 'selfhosted' ? 'Operator' : 'Demo session')) + '</span></span><a href="#/settings" class="icon-btn" aria-label="Operator settings">' + ic('gear') + '</a>';
-    $('#wsName').textContent = demoOn() ? 'Demo workspace' : CFG.orgName || (CFG.mode === 'selfhosted' ? 'Private network' : 'Public workspace');
+    $('#wsName').textContent = demoOn() ? 'POC APN' : CFG.orgName || (CFG.mode === 'selfhosted' ? 'Private network' : 'Public workspace');
     $('#appName').textContent = CFG.appName || 'ATM Nightwatch';
     $('#demoTag').hidden = !demoOn();
     var unseen = openAlerts().filter(function (a) { return (a.severity === 'critical' || a.severity === 'high') && a.t > (S.settings.bellSeen || 0); }).length;
@@ -1769,7 +1773,7 @@
   fetch('config.json', { cache: 'no-store', credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
     .then(function (c) {
       Object.keys(c || {}).forEach(function (k) { if (k in CFG) CFG[k] = c[k]; });
-      document.title = (CFG.appName || 'ATM Nightwatch') + (CFG.orgName ? ' · ' + CFG.orgName : '');
+      updatePageTitle();
       if (demoOn()) loadCloud();
       render(true); if (!demoOn()) loadCloud();
     });
@@ -1784,7 +1788,7 @@
     if (demoData().logs.length > 4000) demoData().logs.pop();
     var r = route(); if (r === '' || r === 'events' || r === 'map') render(); else refreshChrome();
   }, 20000);
-  render(true); updateTop(); tick();
+  updatePageTitle(); render(true); updateTop(); tick();
   setInterval(function () { tick(); updateTop(); }, 1000);
   setInterval(function () { var r = route(); if (r === '' || r === 'assets' || r === 'map' || r === 'events') render(); }, 30000);
   setInterval(loadCloud, 60000);
