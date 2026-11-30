@@ -7,6 +7,12 @@ It is an installable web app (PWA) with no external dependencies: everything run
 - **Overview**: KPI cards for devices reachable, core throughput, active alarms by severity and optical channel health. It also has one card per layer (Core routers, DWDM, CWDM, Edge), a traffic-by-layer chart (1 h / 24 h / 7 d), active alarms and the busiest interfaces.
 - **Topology**: a layered map with routers, DWDM, CWDM and edge devices placed by site. Links are coloured by utilisation, and dashed lines show which transport carries an IP link. Hover a link for in/out traffic, utilisation and capacity.
 - **Devices**: an inventory you can filter and sort, with status, CPU, temperature, throughput, peak port, alarms and a 1-hour sparkline.
+- **Equipment register**: add, edit or hide equipment from the Devices page or any device page, in demo, live-feed or import mode.
+  - Fields: name, type (Router, DWDM, CWDM, Edge), site, management IP, vendor, model and notes.
+  - Equipment you add before it is live shows as *Not reporting*: no alarms, a dashed outline on the topology, and a page explaining how to bring it live.
+  - When the collector starts reporting the same name, its live traffic, status and alarms attach automatically, and your details are kept.
+  - Edits to a live device override the reported values across polls. *Reset to reported values* undoes them, and hidden devices can be restored from the Devices page.
+  - The register is saved per data source in this browser only.
 - **Device detail**: a traffic chart for one port or the sum of all ports, and an interface table (oper status, speed, in/out, utilisation, errors, peer). DWDM and CWDM devices also get a per-channel Rx power chart and a channel table (λ, frequency, Tx/Rx, OSNR, pre-FEC BER, carried traffic).
 - **Traffic**: an explorer for any interface. It shows current, average, peak and **95th percentile** traffic, the volume moved, and has CSV export. It also ranks every interface by average, 95th-percentile and peak utilisation.
 - **Optical layer**: an Rx spectrum for each transport node, and every channel sorted by its margin to the critical threshold, worst first.
@@ -15,7 +21,7 @@ It is an installable web app (PWA) with no external dependencies: everything run
 - **Settings**: warning and critical thresholds for every metric, plus the theme and default time range.
 
 ## Data sources
-1. **Demo network** (the default): a simulated two-site network, Mindef KL and Pangkalan TLDM Lumut, with a core router, DWDM node, CWDM mux and edge router at each site, joined by a 210 km DWDM span. It is labelled *Demo data*; all names, addresses and readings are made up.
+1. **Demo network** (the default): a simulated two-site network, Mindef KL and Pangkalan TLDM Lumut, with a core router, DWDM node, CWDM mux and edge router at each site, joined by a 210 km DWDM span. Lumut also has a Nokia 1830 DWDM node beside the Huawei node, joined by 100G client handoffs to the Lumut core router and to the Huawei node. Its line ports are shown as *Not in service* until a far end is configured. It is labelled *Demo data*; all names, addresses and readings are made up.
 2. **Live collector feed**: the page polls a JSON URL. Use `tools/noc_collector.py`:
    ```bash
    sudo apt install snmp
