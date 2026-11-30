@@ -235,27 +235,14 @@ def run(config, prev, now):
     return out, incidents[:INCIDENTS_KEEP], alerts, events[-EVENTS_KEEP:]
 
 
-def send_email(alerts, dashboard, test=False):
+def smtp_send(subject, body):
+    """Send one plain-text email using the SMTP_* / ALERT_EMAIL_* settings. Returns True on success or dry-run."""
     to = [a.strip() for a in os.environ.get('ALERT_EMAIL_TO', '').split(',') if a.strip()]
     user, pw = os.environ.get('SMTP_USERNAME', ''), os.environ.get('SMTP_PASSWORD', '')
     explicit_server = os.environ.get('SMTP_SERVER', '')
     server = explicit_server or 'smtp.gmail.com'
     port = int(os.environ.get('SMTP_PORT') or 465)
     security = (os.environ.get('SMTP_SECURITY') or {465: 'ssl', 25: 'none'}.get(port, 'starttls')).lower()
-    icons = {'down': '🔴', 'still-down': '🔴', 'recovered': '🟢', 'cert': '🟠', 'test': '🧪'}
-    if test:
-        subject = '🧪 Sentinel test alert: email alerts are working'
-    elif len(alerts) == 1:
-        a = alerts[0]
-        sev = f' [{a["severity"].upper()}]' if a.get('severity') and a['kind'] in ('down', 'still-down') else ''
-        subject = f'{icons.get(a["kind"], "⚠️")} {"RECOVERED" if a["kind"] == "recovered" else "SSL" if a["kind"] == "cert" else "DOWN"}{sev}: {a["name"]}'
-    else:
-        downs = sum(a['kind'] in ('down', 'still-down') for a in alerts)
-        subject = f'{"🔴" if downs else "🟢"} Sentinel: {len(alerts)} alerts ({downs} down)'
-    lines = [f'{icons.get(a["kind"], "⚠️")} [{iso(a["t"])}] {a["msg"]}\n   {a["url"]}' for a in alerts]
-    body = ('Sentinel 24/7 monitor\n\n' + '\n\n'.join(lines) +
-            f'\n\nDashboard: {dashboard}\n\nYou receive this because your address is set as an alert recipient '
-            'of the Sentinel monitor (ALERT_EMAIL_TO).\n')
     if not (to and (user or explicit_server)):
         print('[dry-run] mail server / recipients not set; email not sent.\nSubject:', subject, '\n' + body)
         return True
@@ -278,6 +265,24 @@ def send_email(alerts, dashboard, test=False):
     except Exception as e:
         print(f'::error::Failed to send alert email via {server}:{port}: {e}')
         return False
+
+
+def send_email(alerts, dashboard, test=False):
+    icons = {'down': '🔴', 'still-down': '🔴', 'recovered': '🟢', 'cert': '🟠', 'test': '🧪'}
+    if test:
+        subject = '🧪 ATM Nightwatch test alert: email alerts are working'
+    elif len(alerts) == 1:
+        a = alerts[0]
+        sev = f' [{a["severity"].upper()}]' if a.get('severity') and a['kind'] in ('down', 'still-down') else ''
+        subject = f'{icons.get(a["kind"], "⚠️")} {"RECOVERED" if a["kind"] == "recovered" else "SSL" if a["kind"] == "cert" else "DOWN"}{sev}: {a["name"]}'
+    else:
+        downs = sum(a['kind'] in ('down', 'still-down') for a in alerts)
+        subject = f'{"🔴" if downs else "🟢"} ATM Nightwatch: {len(alerts)} alerts ({downs} down)'
+    lines = [f'{icons.get(a["kind"], "⚠️")} [{iso(a["t"])}] {a["msg"]}\n   {a["url"]}' for a in alerts]
+    body = ('ATM Nightwatch 24/7 monitor\n\n' + '\n\n'.join(lines) +
+            f'\n\nDashboard: {dashboard}\n\nYou receive this because your address is set as an alert recipient '
+            'of the ATM Nightwatch monitor (ALERT_EMAIL_TO).\n')
+    return smtp_send(subject, body)
 
 
 _syslog = None

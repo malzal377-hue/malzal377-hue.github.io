@@ -18,6 +18,14 @@ Sentinel runs in two ways:
 - **Event stream**: server monitor events, imported security-log events and this device's activity in one stream. Filter by severity, source, event type or text, browse 40 per page, click any event for full details, and export as CSV or JSON.
 - **Security-log import**: load a JSONL export from a firewall, IDS, VPN or authentication system, or **watch a file live** (desktop Chrome/Edge). Logs become events, high and critical findings become alerts, assets are listed, and blocked threats appear on the map as routes from `origin` to `city`. Use **Download sample** under Data sources for the format.
 - **Threat map**: your sites and their health, plus threat origins and routes taken from blocked events in the logs.
+- **SOC service** (self-hosted, `server/socd.py`):
+  - central log collection (syslog UDP/TCP, a token-protected ingest API, file tail)
+  - a detection rules engine
+  - **shared alerts and cases** with assignees, timelines and comments
+  - **roles** (viewer, analyst, supervisor, admin) with an append-only **audit trail**
+  - **shift reports and handover** with time-to-acknowledge and time-to-resolve, printable as PDF
+
+  The web app finds the service automatically and adds the SOC pages. See `deploy/DEPLOY.md` §8.
 - **Demo workspace**: simulated Malaysian sites, monitor results and log events for presentations. It is clearly marked **DEMO DATA** and never mixes with real data; turn it on or off under Data sources.
 - **Detail popups**: click an alert or event to see every field, then acknowledge, resolve or add a note.
 - **KPI cards** link to the matching filtered list.
@@ -79,6 +87,7 @@ Without the secrets, the workflow still runs and records status but sends no ema
 | `index.html`, `app.js`, `crypto.js`, `map.js`, `geo-land.js`, `demo.js`, `app.css`, `sw.js`, `fonts/` | The web app. `crypto.js` is the encryption engine (Web Crypto only). `map.js` is the offline map renderer, with its list of known places. `geo-land.js` is the land outline data. `demo.js` generates the demo workspace. `fonts/` holds Inter (SIL Open Font License, licence file included) |
 | `tools/land.js` | Regenerates `geo-land.js` from world-atlas (Natural Earth) |
 | `config.json` | Deployment settings for the public demo. A self-hosted server uses `/etc/sentinel/config.json` instead |
+| `server/socd.py`, `server/rules.default.json` | The SOC service and its default detection rules |
 | `cloud/check.py` | The 24/7 monitor, using only Python's standard library. Used by GitHub Actions and by the self-hosted service |
 | `monitors.json` | Targets for the public demo's GitHub Actions monitor |
 | `deploy/` | Self-hosted kit: installer, nginx and systemd configs, Docker option, bundle builder and `DEPLOY.md` |

@@ -9,11 +9,14 @@ services:
     ports:
       - "443:443"
       - "80:80"
+      - "5514:5514/udp"   # syslog -> SOC service (shares this container's network)
+      - "5514:5514/tcp"
     volumes:
       - ../../www:/opt/sentinel/www:ro
       - ../nginx/sentinel.conf:/etc/nginx/conf.d/default.conf:ro
       - ../nginx/sentinel-headers.conf:/etc/nginx/sentinel-headers.conf:ro
       - ./etc:/etc/sentinel:ro
+      - ./etc/sentinel-soc-proxy.conf:/etc/nginx/sentinel-soc-proxy.conf:ro
       - status:/var/lib/sentinel:ro
     depends_on: [monitor]
     security_opt: ["no-new-privileges:true"]
@@ -29,6 +32,27 @@ services:
       - ./etc:/etc/sentinel:ro
       - status:/var/lib/sentinel
       - logs:/var/log/sentinel
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  soc:
+    image: python:3.12-alpine
+    restart: unless-stopped
+    network_mode: "service:web"   # reachable by nginx on 127.0.0.1:8088, syslog on the web container's port 5514
+    command: ["python3", "-u", "/opt/sentinel/bin/socd.py"]
+    env_file: [./etc/sentinel.env, ./etc/soc.env]
+    environment:
+      SOC_ROLES: /etc/sentinel/roles.json
+      SOC_STATUS: /var/lib/sentinel/status.json
+    volumes:
+      - ../../bin/socd.py:/opt/sentinel/bin/socd.py:ro
+      - ../../bin/check.py:/opt/sentinel/bin/check.py:ro
+      - ../../bin/rules.default.json:/opt/sentinel/bin/rules.default.json:ro
+      - ./etc:/etc/sentinel:ro
+      - status:/var/lib/sentinel
+      - logs:/var/log/sentinel
+    depends_on: [web]
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]

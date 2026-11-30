@@ -1,0 +1,47 @@
+[Unit]
+Description=ATM Nightwatch SOC service (log collection, detection rules, shared alerts, audit)
+Documentation=file:///opt/sentinel/DEPLOY.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sentinel
+Group=sentinel
+EnvironmentFile=-/etc/sentinel/sentinel.env
+EnvironmentFile=-/etc/sentinel/soc.env
+ExecStart=/usr/bin/python3 /opt/sentinel/bin/socd.py
+Restart=always
+RestartSec=5
+
+StateDirectory=sentinel
+StateDirectoryMode=0755
+LogsDirectory=sentinel
+LogsDirectoryMode=0750
+UMask=0027
+
+# Hardening: network listeners + its own state/log directories only
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadOnlyPaths=/etc/sentinel
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

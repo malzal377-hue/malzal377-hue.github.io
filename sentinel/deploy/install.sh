@@ -42,6 +42,8 @@ rm -rf "$DEST/opt/sentinel/www.old"
 mv "$DEST/opt/sentinel/www.new" "$DEST/opt/sentinel/www"
 rm -rf "$DEST/opt/sentinel/www.old"
 install -m 755 "$ROOT/bin/check.py" "$DEST/opt/sentinel/bin/check.py"
+install -m 755 "$ROOT/bin/socd.py" "$DEST/opt/sentinel/bin/socd.py"
+install -m 644 "$ROOT/bin/rules.default.json" "$DEST/opt/sentinel/bin/rules.default.json"
 install -m 644 "$ROOT/DEPLOY.md" "$DEST/opt/sentinel/DEPLOY.md" 2>/dev/null || true
 install -m 644 "$ROOT/VERSION" "$DEST/opt/sentinel/VERSION" 2>/dev/null || true
 install -m 755 "$HERE/add-user.sh" "$DEST/opt/sentinel/bin/sentinel-add-user"
@@ -55,6 +57,17 @@ keep() { # keep <src> <dst> <mode>
 keep "$HERE/config.json"            "$DEST/etc/sentinel/config.json"   644
 keep "$HERE/monitors.example.json"  "$DEST/etc/sentinel/monitors.json" 644
 keep "$HERE/sentinel.env.example"   "$DEST/etc/sentinel/sentinel.env"  600
+keep "$HERE/soc.env.example"        "$DEST/etc/sentinel/soc.env"       600
+keep "$HERE/roles.example.json"     "$DEST/etc/sentinel/roles.json"    644
+
+# SOC service secrets: generated once, never overwritten
+gen_secret() { python3 -c 'import secrets; print(secrets.token_urlsafe(32))'; }
+if ! grep -q '^SOC_PROXY_SECRET=..*' "$DEST/etc/sentinel/soc.env"; then
+  sed -i "s|^SOC_PROXY_SECRET=.*|SOC_PROXY_SECRET=$(gen_secret)|" "$DEST/etc/sentinel/soc.env"; echo "    generated SOC proxy secret"
+fi
+if ! grep -q '^SOC_INGEST_TOKENS=..*' "$DEST/etc/sentinel/soc.env"; then
+  sed -i "s|^SOC_INGEST_TOKENS=.*|SOC_INGEST_TOKENS=$(gen_secret)|" "$DEST/etc/sentinel/soc.env"; echo "    generated ingest token (see /etc/sentinel/soc.env)"
+fi
 [ -e "$DEST/etc/sentinel/htpasswd" ] || { install -m 640 /dev/null "$DEST/etc/sentinel/htpasswd"; echo "    created  $DEST/etc/sentinel/htpasswd (empty — add users!)"; }
 [ -z "$DEST" ] && chgrp "$NGINX_GROUP" /etc/sentinel/htpasswd && chmod 640 /etc/sentinel/htpasswd
 chmod 700 "$DEST/etc/sentinel/tls"
@@ -63,9 +76,14 @@ if [ "$HAVE_NGINX" = 1 ] || [ -n "$DEST" ]; then
   say "nginx site"
   install -d "$DEST/etc/nginx/conf.d"
   install -m 644 "$HERE/nginx/sentinel-headers.conf" "$DEST/etc/nginx/sentinel-headers.conf"
+  # shared secret header nginx adds when proxying /api/ to the SOC service (rewritten from soc.env every install)
+  SECRET=$(sed -n 's/^SOC_PROXY_SECRET=//p' "$DEST/etc/sentinel/soc.env" | head -n1)
+  ( umask 027; printf 'proxy_set_header X-Proxy-Secret "%s";\n' "$SECRET" > "$DEST/etc/nginx/sentinel-soc-proxy.conf" )
+  [ -z "$DEST" ] && chgrp "$NGINX_GROUP" /etc/nginx/sentinel-soc-proxy.conf
   if [ -e "$DEST/etc/nginx/conf.d/sentinel.conf" ] && ! cmp -s "$HERE/nginx/sentinel.conf" "$DEST/etc/nginx/conf.d/sentinel.conf"; then
     install -m 644 "$HERE/nginx/sentinel.conf" "$DEST/etc/nginx/conf.d/sentinel.conf.new"
-    echo "    kept your /etc/nginx/conf.d/sentinel.conf; the new version is sentinel.conf.new"
+    warn "kept your /etc/nginx/conf.d/sentinel.conf (it has local changes). The new version is sentinel.conf.new -"
+    warn "merge it in (it adds the /api/ routes for the SOC service): diff -u /etc/nginx/conf.d/sentinel.conf /etc/nginx/conf.d/sentinel.conf.new"
   else
     install -m 644 "$HERE/nginx/sentinel.conf" "$DEST/etc/nginx/conf.d/sentinel.conf"
   fi
@@ -93,9 +111,10 @@ command -v systemctl >/dev/null 2>&1 || die "systemd not found — use the Docke
 
 say "monitor service"
 install -m 644 "$HERE/systemd/sentinel-monitor.service" /etc/systemd/system/sentinel-monitor.service
+install -m 644 "$HERE/systemd/sentinel-soc.service" /etc/systemd/system/sentinel-soc.service
 systemctl daemon-reload
-systemctl enable sentinel-monitor >/dev/null 2>&1
-systemctl restart sentinel-monitor
+systemctl enable sentinel-monitor sentinel-soc >/dev/null 2>&1
+systemctl restart sentinel-monitor sentinel-soc
 if [ -d /var/lib/sentinel ] && command -v selinuxenabled >/dev/null 2>&1 && selinuxenabled; then restorecon -R /var/lib/sentinel 2>/dev/null || true; fi
 
 if [ "$HAVE_NGINX" = 1 ]; then
@@ -115,5 +134,7 @@ Sentinel $(cat "$ROOT/VERSION" 2>/dev/null || true) installed.
          2. edit /etc/sentinel/sentinel.env    (mail relay + recipients), then: systemctl restart sentinel-monitor
          3. test email:  /opt/sentinel/bin/sentinel-test-email
          4. open https://<server-name>/
-  Status: systemctl status sentinel-monitor ; journalctl -u sentinel-monitor -f
+         5. SOC service: give people roles in /etc/sentinel/roles.json (logins from sentinel-add-user),
+            point devices' syslog at this server port 5514 (see DEPLOY.md), then: systemctl restart sentinel-soc
+  Status: systemctl status sentinel-monitor sentinel-soc ; journalctl -u sentinel-soc -f
 MSG
