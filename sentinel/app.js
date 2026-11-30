@@ -1240,7 +1240,7 @@
 
   // ---------- shell: navigation, breadcrumbs, monitor status, search, notifications ----------
   var NAV = [
-    { group: 'Monitoring', items: [['', 'Overview', 'grid'], ['map', 'Threat map', 'globe'], ['events', 'Event stream', 'activity'], ['alerts', 'Alerts', 'bell']] },
+    { group: 'Monitoring', items: [['', 'Overview', 'grid'], ['map', 'Threat map', 'globe'], ['traffic', 'Traffic and packets', 'activity'], ['events', 'Event stream', 'activity'], ['alerts', 'Alerts', 'bell']] },
     { group: 'Workspace', items: [['assets', 'Assets', 'server'], ['sources', 'Data sources', 'plug']] },
     { group: 'Security tools', items: [['encrypt', 'Encryption', 'lock'], ['audit', 'Device audit', 'shieldCheck'], ['password', 'Password check', 'key'], ['url', 'URL scanner', 'link'], ['integrity', 'File integrity', 'file']] },
     { group: '', items: [['settings', 'Settings', 'gear']] }
@@ -1706,10 +1706,69 @@
     });
   }
 
+
+  // POC APN traffic fixtures are generated locally. Do not read network, imports or monitor state here.
+  var trafficChoice = { minutes: 60, link: 'all', protocol: 'all' };
+  function trafficFixture(minutes, choice) {
+    var links = [{id:'a',name:'Lab Gateway A', peer:'Lab Gateway B', scale:1}, {id:'b',name:'Lab Gateway B', peer:'Lab Gateway C', scale:.62}];
+    var selected = links.filter(function (l) { return choice === 'all' || l.id === choice; });
+    var step = minutes / 12, points = [], rows = [];
+    var profile = [38,52,48,63,70,61,86,69,74,57,66,58];
+    var protocols = ['TCP', 'UDP', 'ICMP'];
+    for (var i = 0; i < profile.length; i++) {
+      var rx = 0, tx = 0, packets = 0, dropped = 0;
+      selected.forEach(function (link,j) {
+        var inRate = Math.round(profile[i] * link.scale * (minutes === 15 ? .81 : 1));
+        var outRate = Math.round(inRate * (.39 + (i % 3) * .08));
+        var seen = Math.round((inRate + outRate) * 1e6 * step * 60 / (8 * 850));
+        rx += inRate; tx += outRate; packets += seen;
+        dropped += Math.floor(seen * (i === 6 ? .0012 : .00025));
+        if (i >= 6) rows.push({ago:(11-i)*step,protocol:protocols[(i+j+(link.id==='b'?1:0))%3],
+          src:i%2?link.name:link.peer,dst:i%2?link.peer:link.name,
+          dir:i%2?'Egress':'Ingress',size:[128,384,768,1200,1400,96][i-6],status:i===6?'Dropped':'Forwarded'});
+      });
+      points.push({rx:rx,tx:tx,packets:packets,dropped:dropped});
+    }
+    var totals = points.reduce(function (a,p) {
+      a.packets+=p.packets; a.dropped+=p.dropped; a.rx+=p.rx; a.tx+=p.tx;
+      a.peak=Math.max(a.peak,p.rx+p.tx); return a;
+    }, {packets:0,dropped:0,rx:0,tx:0,peak:0});
+    totals.rx/=points.length; totals.tx/=points.length;
+    return {points:points, totals:totals, rows:rows.reverse()};
+  }
+  function trafficPage() {
+    if (!demoOn()) return '<div class="page-head"><div><h1>Traffic &amp; packets</h1><p class="lead">No traffic source is connected.</p></div></div><div class="card"><p>No packet capture is running.</p><a class="btn" href="?demo=1#/traffic">Open simulated POC APN traffic</a></div>';
+    var f=trafficFixture(trafficChoice.minutes,trafficChoice.link), t=f.totals;
+    var rows=f.rows.filter(function (r) { return trafficChoice.protocol==='all'||r.protocol===trafficChoice.protocol; });
+    var max=Math.ceil(t.peak/25)*25;
+    function poly(key) { return f.points.map(function (p,i) { return (12+i*30)+','+(128-110*p[key]/max).toFixed(1); }).join(' '); }
+    function opt(value,label,selected) { return '<option value="'+value+'"'+(String(value)===String(selected)?' selected':'')+'>'+label+'</option>'; }
+    var cards=[['Average ingress',t.rx.toFixed(1)+' Mbps'],['Average egress',t.tx.toFixed(1)+' Mbps'],['Packets seen',t.packets.toLocaleString()],['Packets dropped',(100*t.dropped/t.packets).toFixed(2)+'%']];
+    return '<div class="page-head"><div><h1>Traffic &amp; packets</h1><p class="lead">POC APN lab examples. No packet capture is running.</p></div><span class="live warn">Simulated data</span></div>'+
+      '<div class="card traffic-tools"><label>Sample window <select id="trafficMinutes">'+opt(15,'15 minutes',trafficChoice.minutes)+opt(60,'60 minutes',trafficChoice.minutes)+'</select></label>'+
+      '<label>Lab link <select id="trafficLink">'+opt('all','All lab links',trafficChoice.link)+opt('a','Gateway A ↔ B',trafficChoice.link)+opt('b','Gateway B ↔ C',trafficChoice.link)+'</select></label></div>'+
+      '<div class="traffic-kpis">'+cards.map(function(k){return '<div class="card"><span class="dim small">'+k[0]+'</span><strong>'+k[1]+'</strong></div>';}).join('')+'</div>'+
+      '<section class="card traffic-block"><h2>Traffic trend</h2><p class="dim small">Ingress and egress, Mbps. Peak combined: '+t.peak+' Mbps.</p>'+
+      '<div class="traffic-legend"><span>Ingress</span><span>Egress</span><span class="dim">Scale: 0–'+max+' Mbps</span></div>'+
+      '<svg viewBox="0 0 355 138" role="img" aria-label="Simulated ingress and egress trend in megabits per second"><path class="traffic-grid" d="M12 18H343 M12 73H343 M12 128H343"/>'+
+      '<polyline class="traffic-rx" points="'+poly('rx')+'"/><polyline class="traffic-tx" points="'+poly('tx')+'"/></svg><div class="traffic-time dim small"><span>Window start</span><span>Window end</span></div></section>'+
+      '<section class="card traffic-block"><div class="traffic-tools"><div><h2>Packet summary</h2><p class="dim small">Illustrative records only. No payloads or real addresses. Not a full trace.</p></div>'+
+      '<label>Protocol <select id="trafficProtocol">'+opt('all','All protocols',trafficChoice.protocol)+['TCP','UDP','ICMP'].map(function(p){return opt(p,p,trafficChoice.protocol);}).join('')+'</select></label></div>'+
+      '<p class="dim small" id="trafficRowsCount">'+rows.length+' example records</p><div class="traffic-table" tabindex="0" role="region" aria-label="Simulated packet records"><table><thead><tr><th>Offset</th><th>Source → destination</th><th>Protocol</th><th>Direction</th><th>Size</th><th>Action</th></tr></thead><tbody>'+
+      rows.map(function(r){return '<tr><td>'+r.ago+' min ago</td><td>'+r.src+' → '+r.dst+'</td><td>'+r.protocol+'</td><td>'+r.dir+'</td><td>'+r.size+' B</td><td>'+r.status+'</td></tr>';}).join('')+'</tbody></table></div></section>';
+  }
+  function bindTraffic() {
+    [['trafficMinutes','minutes'],['trafficLink','link'],['trafficProtocol','protocol']].forEach(function(pair){
+      var field=$('#'+pair[0]); if(!field)return;
+      field.onchange=function(){trafficChoice[pair[1]]=pair[1]==='minutes'?Number(this.value):this.value;render(true);$('#'+pair[0]).focus({preventScroll:true});};
+    });
+  }
+  views.traffic = trafficPage;
+
   var binders = {
     '': function (keep) { bindRange(); if (!keep) bindMap(false); },
     map: function (keep) { bindRange(); if (!keep) bindMap(true); },
-    events: bindEvents, alerts: bindAlerts, assets: bindAssets, sources: bindSources,
+    traffic: bindTraffic, events: bindEvents, alerts: bindAlerts, assets: bindAssets, sources: bindSources,
     audit: bindAudit, password: bindPassword, url: bindUrl, integrity: bindIntegrity, encrypt: bindEncrypt, settings: bindSettings
   };
   var ALIASES = { monitors: 'assets', log: 'events' };
