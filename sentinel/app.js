@@ -160,6 +160,7 @@
     return fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 't=' + Math.floor(Date.now() / 60000), { cache: 'no-store', credentials: same ? 'same-origin' : 'omit', referrerPolicy: 'no-referrer' })
       .then(function (r) { if (r.status === 404) throw new Error('no-data'); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (d) {
+        if (demoOn()) return;
         var prevGen = cloud.data ? cloud.data.generated : 0, same = prevGen === d.generated;
         cloud.data = d; cloud.err = ''; cloud.loaded = Date.now();
         if (prevGen) (d.events || []).forEach(function (e) {
@@ -168,7 +169,7 @@
         if (same) { refreshChrome(); return; }
         if (['', 'map', 'assets', 'events', 'alerts', 'sources'].indexOf(route()) >= 0) render(); else refreshChrome();
       })
-      .catch(function (e) { cloud.err = e.message; if (route() === 'assets' || route() === 'sources') render(); else refreshChrome(); });
+      .catch(function (e) { if (demoOn()) return; cloud.err = e.message; if (route() === 'assets' || route() === 'sources') render(); else refreshChrome(); });
   }
   function cloudStale() { return cloud.data && Date.now() / 1000 - cloud.data.generated > 30 * 60; }
 
@@ -250,14 +251,19 @@
     }).catch(function (e) { if (e && e.name !== 'AbortError') { stopWatch(); logError = e.name === 'SecurityError' ? 'This browser view cannot watch files. Use Import log instead.' : e.message; render(true); } });
   }
   var DEMO = null;
-  function demoOn() { return !!S.settings.demo && !!window.SentinelDemo; }
+  var demoPreview = new URLSearchParams(location.search).get('demo') === '1';
+  function demoOn() { return (demoPreview || !!S.settings.demo) && !!window.SentinelDemo; }
+  function updatePageTitle() {
+    var context = demoOn() ? 'POC APN' : CFG.orgName;
+    document.title = (CFG.appName || 'ATM Nightwatch') + (context ? ' · ' + context : '');
+  }
   function demoData() { if (!DEMO) DEMO = window.SentinelDemo.make(Date.now()); return DEMO; }
   function logRecords() {
     if (demoOn()) return demoData().logs;
     if (socOn()) return LOGS.records.length ? SOC.events.concat(LOGS.records).sort(function (a, b) { return b.t - a.t; }) : SOC.events;
     return LOGS.records;
   }
-  function logName() { return demoOn() ? 'Demo workspace' : socOn() ? 'SOC collector' : (LOGS.name || 'Security log'); }
+  function logName() { return demoOn() ? 'POC APN' : socOn() ? 'SOC collector' : (LOGS.name || 'Security log'); }
 
   // ---------- SOC service (self-hosted socd): shared alerts & cases, central events, roles, rules, audit, reports ----------
   var SOC = { on: false, me: null, alerts: [], events: [], total: 0, truncated: false, loaded: 0, err: '', busy: false };
@@ -299,8 +305,13 @@
     return api('alerts/' + a.socId + '/action', body).then(function () { toast(okMsg); return loadSoc(); }).catch(function (e) { toast(e.message); });
   }
   function setDemo(on) {
-    S.settings.demo = !!on; DEMO = null; cloud.data = null; save();
-    logEvent('info', 'System', on ? 'Demo workspace turned on (simulated data)' : 'Demo workspace turned off');
+    if (!on && demoPreview) {
+      var url = new URL(location.href);
+      url.searchParams.delete('demo'); history.replaceState(history.state, '', url.href);
+      demoPreview = false;
+    }
+    S.settings.demo = !!on; DEMO = null; cloud.data = null; save(); updatePageTitle();
+    logEvent('info', 'System', on ? 'POC APN turned on (simulated data)' : 'POC APN turned off');
     loadCloud().then(function () { render(true); });
   }
 
@@ -566,7 +577,7 @@
         group: m.group || '', site: siteOf(m), history: m.history, hourly: [] };
     });
   }
-  function allAssets() { return serverAssets().concat(browserAssets()); }
+  function allAssets() { return serverAssets().concat(demoOn() ? [] : browserAssets()); }
 
   // alerts: server incidents + certificate warnings + alerts raised on this device; triage state is per device
   function titleFor(err) {
@@ -597,7 +608,7 @@
           end: a.cert != null && a.cert > e.days + 14 ? a.checked : null, source: 'Server monitor' });
       });
     }
-    (S.alerts || []).forEach(function (a) { out.push(Object.assign({ source: 'This device' }, a)); });
+    if (!demoOn()) (S.alerts || []).forEach(function (a) { out.push(Object.assign({ source: 'This device' }, a)); });
     if (socOn()) SOC.alerts.forEach(function (a) {
       out.push({ id: 'soc:' + a.id, socId: a.id, soc: true, title: a.title, detail: a.detail, severity: SEV_ORDER[a.severity] != null ? a.severity : 'low', asset: a.asset,
         t: a.first_seen, last: a.last_seen, count: a.count, assignee: a.assignee, rule: a.rule, statusSrv: a.status,
@@ -611,6 +622,7 @@
     });
     var st = S.alertState || {};
     out.forEach(function (a) {
+      if (demoOn()) a.id = 'demo:' + a.id;
       var s = st[a.id];
       a.status = a.soc ? a.statusSrv : a.end ? 'resolved' : s ? s.status : 'open';
       a.triage = a.soc ? null : s || null;
@@ -660,7 +672,7 @@
     if (cloud.data) (cloud.data.events || []).forEach(function (e) {
       out.push({ t: e.t * 1000, sev: e.sev, title: e.title || e.kind, sub: e.name, msg: e.msg, kind: e.kind, src: 'Server monitor' });
     });
-    S.events.forEach(function (e) {
+    if (!demoOn()) S.events.forEach(function (e) {
       var k = kindOf(e);
       out.push({ t: e.t, sev: e.sev, title: e.msg, sub: e.src, msg: e.msg, kind: k, src: 'This device' });
     });
@@ -692,7 +704,7 @@
       if (r === '1h' || !a.hourly.length) a.history.forEach(addPoint);
       else a.hourly.forEach(function (h) { add(h[0] * 1000 + 1800000, h[1], h[2], h[3], h[4]); });
     });
-    S.monitors.forEach(function (m) { m.history.forEach(addPoint); });
+    if (!demoOn()) S.monitors.forEach(function (m) { m.history.forEach(addPoint); });
     allAlerts().forEach(function (a) { if (a.t >= start && a.t < end) al[Math.floor((a.t - start) / b.step)]++; });
     logRecords().forEach(function (r) { if (r.t >= start && r.t < end) { var i = Math.floor((r.t - start) / b.step); lg[i] += r.count; if (r.type === 'blocked') bl[i] += r.count; } });
     return { n: n, f: f, ms: ms, msn: msn, alerts: al, logs: lg, blocked: bl, start: start, end: end, step: b.step };
@@ -726,6 +738,7 @@
       '<path d="' + d + 'L' + W + ' ' + H + 'L0 ' + H + 'Z" fill="url(#' + gid + ')"/><path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="1.8" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
   }
   function liveState() {
+    if (demoOn()) return { cls: 'warn', label: 'Demo' };
     if (!cloud.data) return { cls: 'idle', label: cloud.err === 'not-configured' ? 'Not connected' : 'No data' };
     if (cloudStale()) return { cls: 'warn', label: 'Stale' };
     return { cls: 'ok', label: 'Live' };
@@ -824,7 +837,7 @@
   }
   function mapCard(full) {
     var ls = liveState(), sg = siteGroups();
-    return '<div class="card flush map-card' + (full ? ' full' : '') + '"><div class="card-head">' + ic('globe') + '<h2>' + (full ? 'Network activity' : 'Threat map') + '</h2><span class="spacer"></span><span class="live ' + ls.cls + '">' + ls.label + '</span></div>' +
+    return '<div class="card flush map-card' + (full ? ' full' : '') + '"><div class="card-head">' + ic('globe') + '<h2>' + (full ? 'Network activity' : demoOn() ? 'Global threat map' : 'Threat map') + '</h2><span class="spacer"></span><span class="live ' + ls.cls + '">' + ls.label + '</span></div>' +
       '<div class="map-wrap"><div class="map" id="mapEl"></div><div class="map-empty"' + (sg.sites.length ? ' hidden' : '') + '><b>No sites placed yet</b><span>Add <code>"site": "Kuala Lumpur"</code> (or any town, or <code>lat</code>/<code>lon</code>) to a monitor in <code>monitors.json</code>, or set a site on a browser monitor.</span></div></div>' +
       '<div class="card-foot"><span class="lg"><i class="dotst up"></i>Up</span><span class="lg"><i class="dotst slow"></i>Degraded</span><span class="lg"><i class="dotst down"></i>Down</span>' + (hubNode() ? '<span class="lg"><i class="dotst hub"></i>Hub</span>' : '') + (sg.routes.length ? '<span class="lg"><i class="dotst threat"></i>Threat origin</span>' : '') +
       '<span class="spacer"></span>' + scopeSeg(sg) + (full ? '<button class="icon-btn sq" id="mapOut" aria-label="Zoom out">' + ic('minus') + '</button><button class="icon-btn sq" id="mapIn" aria-label="Zoom in">' + ic('plus') + '</button><button class="icon-btn sq" id="mapFit" aria-label="Fit all sites">' + ic('target') + '</button>'
@@ -879,8 +892,41 @@
     }).join('');
   }
 
+  // The availability and IPsec entries are illustrative fixtures, never live measurements.
+  function pocAssessment(oa, start) {
+    var checks = [240, 240, 228, 234, 240, 240], total = checks.length * 240, passed = sum(checks);
+    var levels = ['critical', 'high', 'medium', 'low', 'info'];
+    var current = oa.filter(function (alert) { return alert.t >= start; });
+    function bar(label, value, max, display) {
+      return '<div class="poc-stat"><span>' + label + '</span><meter min="0" max="' + max + '" value="' + value +
+        '" aria-label="' + label + '"></meter><strong>' + display + '</strong></div>';
+    }
+    return '<section class="card poc-panel" aria-labelledby="poc-title"><header class="poc-head"><div>' +
+      '<h2 id="poc-title">POC APN assessment</h2><p>Availability, alert priority and encrypted transfer evidence</p></div>' +
+      '<span class="demo-tag">Sample data only</span></header><div class="poc-grid">' +
+      '<section><h3>Availability trend</h3><p><strong class="poc-number">' + (passed / total * 100).toFixed(2) + '%</strong> · ' +
+      passed.toLocaleString('en-US') + ' of ' + total.toLocaleString('en-US') + ' checks OK</p>' +
+      '<p class="poc-note">24-hour fixture · MYT · independent of the time filter</p>' +
+      checks.map(function (n, i) {
+        var label = String(i * 4).padStart(2, '0') + '–' + String((i + 1) * 4).padStart(2, '0') + ' MYT';
+        return bar(label, n, 240, (n / 240 * 100).toFixed(1) + '%');
+      }).join('') + '</section>' +
+      '<section><h3>Alerts by severity</h3><p>' + current.length + ' active demo alert' + (current.length === 1 ? '' : 's') + ' in this period</p>' +
+      levels.map(function (level) {
+        var n = current.filter(function (alert) { return alert.severity === level; }).length;
+        return bar(level.charAt(0).toUpperCase() + level.slice(1), n, Math.max(current.length, 1), n);
+      }).join('') + '</section>' +
+      '<section><h3>Encryption evidence</h3><p><strong class="poc-number">3 / 3</strong> · simulated checks passed</p>' +
+      '<ul><li>Encrypted transfer completed</li><li>Source and destination hashes matched</li>' +
+      '<li>Transfer blocked with IPsec off</li></ul><p class="poc-note">Lab A ↔ Lab B · AES-GCM example only. No encryption test was run by this dashboard.</p></section>' +
+      '</div><footer class="poc-analysis"><h3>What to investigate</h3>' +
+      '<p>Review critical and high alerts first. Verify whether the activity was expected.</p>' +
+      '<p>' + (total - passed) + ' sample checks failed between 08:00 and 16:00 MYT. Review service logs before assigning a cause. ' +
+      'The no-fallback example applies only to the test scenario.</p></footer></section>';
+  }
+
   views[''] = function () {
-    var r = range(), cur = series(r, 0), prev = series(r, 1), assets = allAssets(), oa = openAlerts();
+    var r = range(), cur = series(r, 0), prev = series(r, 1), assets = allAssets(), oa = openAlerts(), demo = demoOn();
     var hasLogs = logRecords().length > 0, logEv = sum(cur.logs), blocked = sum(cur.blocked);
     var checks = sum(cur.n), fails = sum(cur.f), hi = oa.filter(function (a) { return a.severity === 'critical' || a.severity === 'high'; }).length;
     var down = assets.filter(function (a) { return a.status === 'down'; }).length, reporting = assets.filter(function (a) { return a.status === 'up' || a.status === 'slow'; }).length;
@@ -895,7 +941,7 @@
     var c = getComputedStyle(document.documentElement);
     var col = function (v) { return c.getPropertyValue(v).trim(); };
     var evs = allEvents();
-    return pageHead('Security overview', 'A live view of your monitored assets, alerts and security activity.', true) +
+    return pageHead('Security overview', demo ? 'Review simulated events, alerts and PoC evidence.' : 'A live view of your monitored assets, alerts and security activity.', true) +
       '<div class="kpis">' +
         (hasLogs ? kpi('activity', 'ok', 'Events monitored', (logEv + checks).toLocaleString(), delta(logEv + checks, sum(prev.logs) + sum(prev.n), prev.start, null), sparkSvg(cur.logs.map(function (x, i) { return x + cur.n[i]; }), col('--ok')), '#/events')
           : kpi('activity', 'ok', 'Health checks run', checks.toLocaleString(), delta(checks, sum(prev.n), prev.start, null), sparkSvg(cur.n, col('--ok')), '#/assets')) +
@@ -904,20 +950,20 @@
         kpi('alert', 'warn', 'Active alerts', String(oa.length), '<span class="delta ' + (hi ? 'warn' : 'dim') + '">● ' + hi + ' high priority</span>', sparkSvg(cur.alerts, col('--warn')), '#/alerts') +
         kpi('server', 'info', 'Monitored assets', String(assets.length + extraAssets), '<span class="delta info">● ' + reporting + ' reporting' + (down ? '</span> <span class="delta bad">· ' + down + ' down' : '') + '</span>' +
           (extraAssets ? '<span class="dim"> · ' + extraAssets + ' from logs</span>' : availNow != null ? '<span class="dim"> · ' + availNow.toFixed(availNow === 100 ? 0 : 2) + '% available</span>' : ''), sparkSvg(avail, col('--info'), { floor: Math.min.apply(null, avail.concat([99])) - 1, min: 100 }), '#/assets') +
-      '</div>' +
+      '</div>' + (demo ? pocAssessment(oa, cur.start) : '') +
       '<div class="split">' + mapCard(false) +
         '<div class="card flush"><div class="card-head">' + ic('activity') + '<h2>Live event feed</h2><span class="spacer"></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>' +
-          feedList(evs, 6) + '<a class="card-link" href="#/events">View event stream</a></div>' +
+          feedList(evs, demo ? 5 : 6) + '<a class="card-link" href="#/events">View event stream</a></div>' +
       '</div>' +
       '<div class="card flush"><div class="card-head">' + ic('alert') + '<h2>Recent alerts</h2><span class="count">' + oa.length + '</span><span class="spacer"></span><a class="btn sm ghost" href="#/alerts">View all alerts</a></div>' +
         (allAlerts().length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Alert name</th><th>Severity</th><th>Asset</th><th>Detected' + tzLabel() + '</th><th>Status</th>' + (socOn() ? '<th>Assignee</th>' : '') + '</tr></thead><tbody>' + alertRows(allAlerts().slice(0, 6), false) + '</tbody></table></div>'
           : '<p class="empty">No alerts. Everything monitored is healthy.</p>') + '</div>' +
-      '<div class="split even">' +
+      (demo ? '' : '<div class="split even">' +
         '<div class="card"><div class="card-head bare">' + ic('shieldCheck') + '<h2>Device posture</h2><span class="spacer"></span><a class="btn sm ghost" href="#/audit">Audit</a></div>' + postureBlock() + '</div>' +
         '<div class="card"><div class="card-head bare">' + ic('lock') + '<h2>Security tools</h2></div><div class="tools">' +
           [['encrypt', 'lock', 'Encrypt', 'Messages & files'], ['url', 'link', 'URL scanner', 'Check suspicious links'], ['password', 'key', 'Password check', 'Strength & breaches'], ['integrity', 'file', 'File integrity', 'Detect tampering']]
             .map(function (t) { return '<a class="tool" href="#/' + t[0] + '">' + ic(t[1]) + '<b>' + t[2] + '</b><span>' + t[3] + '</span></a>'; }).join('') + '</div></div>' +
-      '</div>';
+      '</div>');
   };
   function postureBlock() {
     var a = lastAudit;
@@ -1261,9 +1307,9 @@
     }
     var yes = function (b, y, n) { return b ? '<span class="ok">● ' + (y || 'Configured') + '</span>' : '<span class="dim">○ ' + (n || 'Not configured') + '</span>'; };
     var demo = demoOn(), lr = LOGS.records;
-    var demoCard = '<div class="card src"><div class="card-head bare"><span class="kpi-ic warn">' + ic('radio') + '</span><h2>Demo workspace</h2><span class="spacer"></span>' + (demo ? '<span class="live warn">Active</span>' : '<span class="live idle">Off</span>') + '</div>' +
+    var demoCard = '<div class="card src"><div class="card-head bare"><span class="kpi-ic warn">' + ic('radio') + '</span><h2>POC APN</h2><span class="spacer"></span>' + (demo ? '<span class="live warn">Active</span>' : '<span class="live idle">Off</span>') + '</div>' +
       '<p class="dim small" style="margin:0 0 12px">Simulated Malaysian sites, monitor results and security-log events for presentations and training. Clearly labelled <b>DEMO</b> while on; real data is not shown or changed.</p>' +
-      '<div class="row">' + (demo ? '<button class="btn ghost" id="demoOff">Turn off demo</button>' : '<button class="btn ghost" id="demoOn">' + ic('radio') + 'Use demo workspace</button>') + '</div></div>';
+      '<div class="row">' + (demo ? '<button class="btn ghost" id="demoOff">Turn off sample data</button>' : '<button class="btn ghost" id="demoOn">' + ic('radio') + 'Use POC APN sample data</button>') + '</div></div>';
     var logCard = '<div class="card src"><div class="card-head bare"><span class="kpi-ic info">' + ic('file') + '</span><h2>Local security log</h2><span class="spacer"></span>' +
       (logWatch.handle ? '<span class="live ok">Watching</span>' : lr.length ? '<span class="live ok">' + lr.length.toLocaleString() + ' events</span>' : '<span class="live idle">None</span>') + '</div>' +
       '<p class="dim small" style="margin:0 0 12px">Import newline-delimited JSON (JSONL) exported from a firewall, IDS, VPN or authentication system, or watch a file so new lines appear live while this page is open. Logs stay in this browser.</p>' +
@@ -1304,8 +1350,8 @@
   }
 
   function bindSources() {
-    var on = $('#demoOn'); if (on) on.onclick = function () { setDemo(true); toast('Demo workspace on — simulated data'); };
-    var off = $('#demoOff'); if (off) off.onclick = function () { setDemo(false); toast('Demo workspace off'); };
+    var on = $('#demoOn'); if (on) on.onclick = function () { setDemo(true); toast('POC APN on — simulated data'); };
+    var off = $('#demoOff'); if (off) off.onclick = function () { setDemo(false); toast('POC APN off'); };
     $('#logImport').onclick = function () { $('#logFile').click(); };
     var w = $('#logWatch'); if (w) w.onclick = watchLog;
     var st = $('#logStop'); if (st) st.onclick = function () { stopWatch(); toast('File watch stopped'); render(true); };
@@ -1461,7 +1507,7 @@
 
   // ---------- shell: navigation, breadcrumbs, monitor status, search, notifications ----------
   var NAV = [
-    { group: 'Monitoring', items: [['', 'Overview', 'grid'], ['map', 'Threat map', 'globe'], ['events', 'Event stream', 'activity'], ['alerts', 'Alerts', 'bell']] },
+    { group: 'Monitoring', items: [['', 'Overview', 'grid'], ['map', 'Threat map', 'globe'], ['traffic', 'Traffic and packets', 'activity'], ['events', 'Event stream', 'activity'], ['alerts', 'Alerts', 'bell']] },
     { group: 'Workspace', items: [['assets', 'Assets', 'server'], ['sources', 'Data sources', 'plug']] },
     { group: 'SOC', items: [['reports', 'Reports & handover', 'clipboard'], ['rules', 'Detection rules', 'sliders', 'soc'], ['audit-trail', 'Audit trail', 'layers', 'audit']] },
     { group: 'Security tools', items: [['encrypt', 'Encryption', 'lock'], ['audit', 'Device audit', 'shieldCheck'], ['password', 'Password check', 'key'], ['url', 'URL scanner', 'link'], ['integrity', 'File integrity', 'file']] },
@@ -1496,7 +1542,7 @@
     $('#monStat').innerHTML = '<div class="ms-head">' + ic('radio') + 'Monitor status</div><div class="beats">' + bars + '</div><div class="ms-foot"><i class="dotst ' + (ls.cls === 'ok' ? 'up' : ls.cls === 'warn' ? 'slow' : 'pending') + '"></i>' + esc(msg) + '</div>';
     var op = SOC.me && socOn() ? SOC.me.user : S.settings.operator || 'Operator', wds = op.trim().split(/\s+/), ini = (wds.length > 1 ? wds[0][0] + wds[1][0] : op.trim().slice(0, 2)).toUpperCase();
     $('#operator').innerHTML = '<span class="avatar">' + esc(ini) + '</span><span class="op-t"><b>' + esc(op) + '</b><span>' + esc(SOC.me && socOn() ? SOC.me.role.charAt(0).toUpperCase() + SOC.me.role.slice(1) + ' · signed in' : S.settings.role || (CFG.mode === 'selfhosted' ? 'Operator' : 'Demo session')) + '</span></span><a href="#/settings" class="icon-btn" aria-label="Operator settings">' + ic('gear') + '</a>';
-    $('#wsName').textContent = demoOn() ? 'Demo workspace' : CFG.orgName || (CFG.mode === 'selfhosted' ? 'Private network' : 'Public workspace');
+    $('#wsName').textContent = demoOn() ? 'POC APN' : CFG.orgName || (CFG.mode === 'selfhosted' ? 'Private network' : 'Public workspace');
     $('#appName').textContent = CFG.appName || 'ATM Nightwatch';
     $('#demoTag').hidden = !demoOn();
     var unseen = openAlerts().filter(function (a) { return (a.severity === 'critical' || a.severity === 'high') && a.t > (S.settings.bellSeen || 0); }).length;
@@ -1930,10 +1976,69 @@
     });
   }
 
+
+  // POC APN traffic fixtures are generated locally. Do not read network, imports or monitor state here.
+  var trafficChoice = { minutes: 60, link: 'all', protocol: 'all' };
+  function trafficFixture(minutes, choice) {
+    var links = [{id:'a',name:'Lab Gateway A', peer:'Lab Gateway B', scale:1}, {id:'b',name:'Lab Gateway B', peer:'Lab Gateway C', scale:.62}];
+    var selected = links.filter(function (l) { return choice === 'all' || l.id === choice; });
+    var step = minutes / 12, points = [], rows = [];
+    var profile = [38,52,48,63,70,61,86,69,74,57,66,58];
+    var protocols = ['TCP', 'UDP', 'ICMP'];
+    for (var i = 0; i < profile.length; i++) {
+      var rx = 0, tx = 0, packets = 0, dropped = 0;
+      selected.forEach(function (link,j) {
+        var inRate = Math.round(profile[i] * link.scale * (minutes === 15 ? .81 : 1));
+        var outRate = Math.round(inRate * (.39 + (i % 3) * .08));
+        var seen = Math.round((inRate + outRate) * 1e6 * step * 60 / (8 * 850));
+        rx += inRate; tx += outRate; packets += seen;
+        dropped += Math.floor(seen * (i === 6 ? .0012 : .00025));
+        if (i >= 6) rows.push({ago:(11-i)*step,protocol:protocols[(i+j+(link.id==='b'?1:0))%3],
+          src:i%2?link.name:link.peer,dst:i%2?link.peer:link.name,
+          dir:i%2?'Egress':'Ingress',size:[128,384,768,1200,1400,96][i-6],status:i===6?'Dropped':'Forwarded'});
+      });
+      points.push({rx:rx,tx:tx,packets:packets,dropped:dropped});
+    }
+    var totals = points.reduce(function (a,p) {
+      a.packets+=p.packets; a.dropped+=p.dropped; a.rx+=p.rx; a.tx+=p.tx;
+      a.peak=Math.max(a.peak,p.rx+p.tx); return a;
+    }, {packets:0,dropped:0,rx:0,tx:0,peak:0});
+    totals.rx/=points.length; totals.tx/=points.length;
+    return {points:points, totals:totals, rows:rows.reverse()};
+  }
+  function trafficPage() {
+    if (!demoOn()) return '<div class="page-head"><div><h1>Traffic &amp; packets</h1><p class="lead">No traffic source is connected.</p></div></div><div class="card"><p>No packet capture is running.</p><a class="btn" href="?demo=1#/traffic">Open simulated POC APN traffic</a></div>';
+    var f=trafficFixture(trafficChoice.minutes,trafficChoice.link), t=f.totals;
+    var rows=f.rows.filter(function (r) { return trafficChoice.protocol==='all'||r.protocol===trafficChoice.protocol; });
+    var max=Math.ceil(t.peak/25)*25;
+    function poly(key) { return f.points.map(function (p,i) { return (12+i*30)+','+(128-110*p[key]/max).toFixed(1); }).join(' '); }
+    function opt(value,label,selected) { return '<option value="'+value+'"'+(String(value)===String(selected)?' selected':'')+'>'+label+'</option>'; }
+    var cards=[['Average ingress',t.rx.toFixed(1)+' Mbps'],['Average egress',t.tx.toFixed(1)+' Mbps'],['Packets seen',t.packets.toLocaleString()],['Packets dropped',(100*t.dropped/t.packets).toFixed(2)+'%']];
+    return '<div class="page-head"><div><h1>Traffic &amp; packets</h1><p class="lead">POC APN lab examples. No packet capture is running.</p></div><span class="live warn">Simulated data</span></div>'+
+      '<div class="card traffic-tools"><label>Sample window <select id="trafficMinutes">'+opt(15,'15 minutes',trafficChoice.minutes)+opt(60,'60 minutes',trafficChoice.minutes)+'</select></label>'+
+      '<label>Lab link <select id="trafficLink">'+opt('all','All lab links',trafficChoice.link)+opt('a','Gateway A ↔ B',trafficChoice.link)+opt('b','Gateway B ↔ C',trafficChoice.link)+'</select></label></div>'+
+      '<div class="traffic-kpis">'+cards.map(function(k){return '<div class="card"><span class="dim small">'+k[0]+'</span><strong>'+k[1]+'</strong></div>';}).join('')+'</div>'+
+      '<section class="card traffic-block"><h2>Traffic trend</h2><p class="dim small">Ingress and egress, Mbps. Peak combined: '+t.peak+' Mbps.</p>'+
+      '<div class="traffic-legend"><span>Ingress</span><span>Egress</span><span class="dim">Scale: 0–'+max+' Mbps</span></div>'+
+      '<svg viewBox="0 0 355 138" role="img" aria-label="Simulated ingress and egress trend in megabits per second"><path class="traffic-grid" d="M12 18H343 M12 73H343 M12 128H343"/>'+
+      '<polyline class="traffic-rx" points="'+poly('rx')+'"/><polyline class="traffic-tx" points="'+poly('tx')+'"/></svg><div class="traffic-time dim small"><span>Window start</span><span>Window end</span></div></section>'+
+      '<section class="card traffic-block"><div class="traffic-tools"><div><h2>Packet summary</h2><p class="dim small">Illustrative records only. No payloads or real addresses. Not a full trace.</p></div>'+
+      '<label>Protocol <select id="trafficProtocol">'+opt('all','All protocols',trafficChoice.protocol)+['TCP','UDP','ICMP'].map(function(p){return opt(p,p,trafficChoice.protocol);}).join('')+'</select></label></div>'+
+      '<p class="dim small" id="trafficRowsCount">'+rows.length+' example records</p><div class="traffic-table" tabindex="0" role="region" aria-label="Simulated packet records"><table><thead><tr><th>Offset</th><th>Source → destination</th><th>Protocol</th><th>Direction</th><th>Size</th><th>Action</th></tr></thead><tbody>'+
+      rows.map(function(r){return '<tr><td>'+r.ago+' min ago</td><td>'+r.src+' → '+r.dst+'</td><td>'+r.protocol+'</td><td>'+r.dir+'</td><td>'+r.size+' B</td><td>'+r.status+'</td></tr>';}).join('')+'</tbody></table></div></section>';
+  }
+  function bindTraffic() {
+    [['trafficMinutes','minutes'],['trafficLink','link'],['trafficProtocol','protocol']].forEach(function(pair){
+      var field=$('#'+pair[0]); if(!field)return;
+      field.onchange=function(){trafficChoice[pair[1]]=pair[1]==='minutes'?Number(this.value):this.value;render(true);$('#'+pair[0]).focus({preventScroll:true});};
+    });
+  }
+  views.traffic = trafficPage;
+
   var binders = {
     '': function (keep) { bindRange(); if (!keep) bindMap(false); },
     map: function (keep) { bindRange(); if (!keep) bindMap(true); },
-    events: bindEvents, alerts: bindAlerts, assets: bindAssets, sources: bindSources, reports: bindReports, rules: bindRules, 'audit-trail': bindAuditTrail,
+    traffic: bindTraffic, events: bindEvents, alerts: bindAlerts, assets: bindAssets, sources: bindSources, reports: bindReports, rules: bindRules, 'audit-trail': bindAuditTrail,
     audit: bindAudit, password: bindPassword, url: bindUrl, integrity: bindIntegrity, encrypt: bindEncrypt, settings: bindSettings
   };
   var ALIASES = { monitors: 'assets', log: 'events' };
@@ -1997,8 +2102,10 @@
   fetch('config.json', { cache: 'no-store', credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
     .then(function (c) {
       Object.keys(c || {}).forEach(function (k) { if (k in CFG) CFG[k] = c[k]; });
-      document.title = (CFG.appName || 'ATM Nightwatch') + (CFG.orgName ? ' · ' + CFG.orgName : '');
-      render(true); loadCloud(); socProbe();
+      updatePageTitle();
+      if (demoOn()) loadCloud();
+      render(true); if (!demoOn()) loadCloud();
+      socProbe();
     });
   setInterval(function () { if (SOC.on) loadSoc(); }, 15000);
   $('#logFile').onchange = function () {
@@ -2012,7 +2119,7 @@
     if (demoData().logs.length > 4000) demoData().logs.pop();
     var r = route(); if (r === '' || r === 'events' || r === 'map') render(); else refreshChrome();
   }, 20000);
-  render(true); updateTop(); tick();
+  updatePageTitle(); render(true); updateTop(); tick();
   setInterval(function () { tick(); updateTop(); }, 1000);
   setInterval(function () { var r = route(); if (r === '' || r === 'assets' || r === 'map' || r === 'events') render(); }, 30000);
   setInterval(loadCloud, 60000);
