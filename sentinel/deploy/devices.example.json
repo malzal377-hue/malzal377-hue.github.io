@@ -1,0 +1,8 @@
+{
+  "_comment": "Which devices are which. Installed as /etc/sentinel/devices.json. List the addresses your encryptors, Asperiq management system and IQ Connect gateway send syslog / SNMP from (single IPs or networks). Matching by sender address is the most reliable way to recognise them; hostnames such as iqn-*, iqs-*, iqm-* are also recognised. 'names' gives a friendly asset name to a sender IP. Changes are picked up within 10 seconds, no restart needed.",
+  "asperiq": {
+    "peers": [],
+    "names": {},
+    "snmp_oid_prefix": []
+  }
+}

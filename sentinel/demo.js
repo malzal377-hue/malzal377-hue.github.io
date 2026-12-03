@@ -19,8 +19,11 @@
     ['Eastern gateway', 'gateway-03', 'network', 'high', 'Kuantan', 'Regional sites', 'tcp://10.3.0.1:443'],
     ['Borneo gateway', 'gateway-04', 'network', 'high', 'Kuching', 'Regional sites', 'tcp://10.4.0.1:443'],
     ['Sabah gateway', 'gateway-05', 'network', 'medium', 'Kota Kinabalu', 'Regional sites', 'tcp://10.5.0.1:443'],
-    ['Southern gateway', 'gateway-06', 'firewall', 'high', 'Johor Bahru', 'Regional sites', 'tcp://10.6.0.1:443']
+    ['Southern gateway', 'gateway-06', 'firewall', 'high', 'Johor Bahru', 'Regional sites', 'tcp://10.6.0.1:443'],
+    ['Core link encryptor', 'iqn-kl-01', 'encryptor', 'critical', 'Kuala Lumpur', 'Encryption', 'tcp://10.0.0.40:443'],
+    ['Borneo link encryptor', 'iqn-kch-01', 'encryptor', 'critical', 'Kuching', 'Encryption', 'tcp://10.4.0.40:443']
   ];
+  var CRYPTO = ['iqn-kl-01', 'iqn-kch-01'];
   var ORIGINS = ['Frankfurt', 'Amsterdam', 'Ashburn', 'Sao Paulo', 'Hong Kong', 'Seoul', 'Mumbai', 'Johannesburg', 'Stockholm'];
   var TITLES = {
     blocked: ['Malicious connection blocked', 'Port scan blocked', 'Brute-force source blocked', 'Known-bad domain blocked'],
@@ -28,10 +31,12 @@
     detection: ['Unusual traffic detected', 'Suspicious DNS request', 'Unexpected outbound connection'],
     health: ['Endpoint health check', 'Agent heartbeat received'],
     policy: ['Firewall policy updated', 'Access rule changed'],
-    traffic: ['Network session recorded', 'VPN session established']
+    traffic: ['Network session recorded', 'VPN session established'],
+    crypto: ['Encrypted tunnel established', 'Session keys renewed', 'Cryptographic self-test passed']
   };
   var ALERTS = [
     ['Suspicious outbound connection', 'critical', 'detection', 'gateway-01'],
+    ['Encrypted tunnel down: peer Kuala Lumpur', 'high', 'crypto', 'iqn-kch-01'],
     ['Repeated authentication failures', 'high', 'detection', 'vpn-node-01'],
     ['Unusual network traffic', 'high', 'detection', 'web-prod-01'],
     ['Endpoint policy violation', 'medium', 'policy', 'gateway-03'],
@@ -90,6 +95,7 @@
         var at = now - d * D - Math.round(r() * D);
         if (at > now) continue;
         var kind = kinds[Math.floor(r() * kinds.length)], mi = Math.floor(r() * MON.length), mm = MON[mi];
+        if (kind === 'crypto') mm = MON.filter(function (m) { return m[1] === CRYPTO[j % 2]; })[0];
         var sev = kind === 'blocked' ? 'high' : kind === 'detection' ? 'medium' : 'info';
         logs.push({ id: 'DEMO-' + (++seq), t: at * 1000, title: TITLES[kind][Math.floor(r() * TITLES[kind].length)], asset: mm[1], type: kind, severity: sev, alert: false,
           city: mm[4], origin: kind === 'blocked' ? ORIGINS[Math.floor(r() * ORIGINS.length)] : '', count: kind === 'blocked' ? 8 + Math.round(r() * 60) : 20 + Math.round(r() * 700) });
@@ -106,7 +112,8 @@
   }
   var liveSeq = 0;
   function live(nowMs) {
-    var kinds = ['traffic', 'auth', 'blocked', 'health', 'detection', 'policy'], k = kinds[liveSeq % kinds.length], m = MON[(liveSeq * 5) % MON.length];
+    var kinds = ['traffic', 'auth', 'blocked', 'health', 'detection', 'policy', 'crypto'], k = kinds[liveSeq % kinds.length], m = MON[(liveSeq * 5) % MON.length];
+    if (k === 'crypto') m = MON[MON.length - 2];
     liveSeq++;
     return { id: 'DEMO-L' + nowMs, t: nowMs, title: TITLES[k][liveSeq % TITLES[k].length], asset: m[1], type: k, severity: k === 'blocked' ? 'high' : k === 'detection' ? 'medium' : 'info',
       alert: false, city: m[4], origin: k === 'blocked' ? ORIGINS[liveSeq % ORIGINS.length] : '', count: k === 'blocked' ? 12 : 40 };

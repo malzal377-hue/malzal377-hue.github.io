@@ -69,6 +69,14 @@
       "criticality": "medium",
       "group": "Regional sites",
       "enabled": false
+    },
+    {
+      "name": "Link encryptor (management port)",
+      "tcp": "192.0.2.10:443",
+      "site": "Kuala Lumpur",
+      "type": "encryptor",
+      "criticality": "critical",
+      "group": "Encryption"
     }
   ]
 }

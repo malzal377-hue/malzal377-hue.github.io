@@ -179,7 +179,7 @@
   var logWatch = { handle: null, stamp: '', timer: 0, busy: false }, logError = '';
   function saveLogs() { try { localStorage.setItem(LOG_KEY, JSON.stringify(LOGS)); return true; } catch (e) { return false; } }
   var LOG_TYPES = { blocked: ['Threat blocked', 'shieldX', 'bad'], auth: ['Authentication', 'user', 'ok'], detection: ['Detection', 'alert', 'warn'],
-    health: ['Health check', 'pulse', 'info'], policy: ['Policy update', 'sliders', 'violet'], traffic: ['Network event', 'router', 'info'] };
+    health: ['Health check', 'pulse', 'info'], policy: ['Policy update', 'sliders', 'violet'], traffic: ['Network event', 'router', 'info'], crypto: ['Encryption', 'lock', 'violet'] };
   var LOG_SEV = { crit: 'critical', critical: 'critical', emergency: 'critical', alert: 'critical', high: 'high', error: 'high', err: 'high',
     warning: 'medium', warn: 'medium', medium: 'medium', low: 'low', notice: 'low', info: 'info', informational: 'info', debug: 'info' };
   function hashStr(v) { var h = 2166136261; for (var i = 0; i < v.length; i++) h = Math.imul(h ^ v.charCodeAt(i), 16777619); return (h >>> 0).toString(36); }
@@ -282,7 +282,7 @@
   function can(p) { return !!(SOC.me && SOC.me.perms && SOC.me.perms.indexOf(p) >= 0); }
   function socEv(e) {
     return { id: 'EV-' + e.id, t: e.t, title: e.message, asset: e.asset, type: LOG_TYPES[e.type] ? e.type : 'traffic', severity: e.severity, alert: false,
-      city: e.city || '', origin: e.origin || '', count: e.count || 1, src_ip: e.src_ip, user: e.user, outcome: e.outcome, source: e.source };
+      city: e.city || '', origin: e.origin || '', count: e.count || 1, src_ip: e.src_ip, user: e.user, outcome: e.outcome, source: e.source, vendor: e.vendor, product: e.product };
   }
   function socProbe() {
     return api('me').then(function (m) { SOC.on = true; SOC.me = m; logEvent('info', 'SOC', 'Connected to the SOC service as ' + m.user + ' (' + m.role + ')'); return loadSoc(); })
@@ -297,7 +297,9 @@
       SOC.alerts = r[0].alerts; SOC.events = r[1].events.map(socEv); SOC.total = r[1].total; SOC.truncated = r[1].truncated; SOC.me = r[2];
       SOC.loaded = Date.now(); SOC.err = '';
       if (before != null) SOC.alerts.forEach(function (a) { if (a.id > before && (a.severity === 'critical' || a.severity === 'high')) notify((CFG.appName || 'ATM Nightwatch') + ' · ' + a.severity.toUpperCase(), a.title); });
-      var rt = route(); if (['', 'map', 'events', 'alerts', 'assets', 'sources'].indexOf(rt) >= 0) render(); else refreshChrome();
+      var rt = route();
+      if (rt === 'sources') return api('devices?unmapped=30').then(function (d) { SOC.devices = d; }, function () { SOC.devices = null; }).then(function () { if (route() === 'sources') render(); });
+      if (['', 'map', 'events', 'alerts', 'assets'].indexOf(rt) >= 0) render(); else refreshChrome();
     }).catch(function (e) { SOC.err = e.message; if (e.status === 401) SOC.on = false; refreshChrome(); })
       .then(function () { SOC.busy = false; });
   }
@@ -529,7 +531,7 @@
     }).join('');
     return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + parts + '</svg>';
   }
-  var TYPE_ICON = { web: 'globe', server: 'server', database: 'db', directory: 'user', mail: 'mail', dns: 'globe', network: 'router', firewall: 'shield', endpoint: 'monitor', service: 'pulse', vpn: 'lock' };
+  var TYPE_ICON = { web: 'globe', server: 'server', database: 'db', directory: 'user', mail: 'mail', dns: 'globe', network: 'router', firewall: 'shield', endpoint: 'monitor', service: 'pulse', vpn: 'lock', encryptor: 'lock', mobile: 'radio', management: 'server' };
 
   // ---------- unified data model ----------
   var RANGES = { '1h': 3600000, '24h': 86400000, '7d': 604800000 };
@@ -664,7 +666,7 @@
     return 'system';
   }
   var EV_STYLE = { 'log-blocked': ['shieldX', 'bad'], 'log-auth': ['user', 'ok'], 'log-detection': ['alert', 'warn'], 'log-health': ['pulse', 'info'],
-    'log-policy': ['sliders', 'violet'], 'log-traffic': ['router', 'info'], down: ['shieldX', 'bad'], 'still-down': ['shieldX', 'bad'], recovered: ['check', 'ok'], normal: ['check', 'ok'], slow: ['alert', 'warn'],
+    'log-policy': ['sliders', 'violet'], 'log-traffic': ['router', 'info'], 'log-crypto': ['lock', 'violet'], down: ['shieldX', 'bad'], 'still-down': ['shieldX', 'bad'], recovered: ['check', 'ok'], normal: ['check', 'ok'], slow: ['alert', 'warn'],
     cert: ['lock', 'warn'], start: ['pulse', 'info'], key: ['key', 'violet'], file: ['file', 'info'], shield: ['shieldCheck', 'ok'], wifi: ['wifi', 'info'],
     link: ['link', 'info'], system: ['sliders', 'violet'] };
   function allEvents() {
@@ -1318,17 +1320,32 @@
       '<div class="row" style="margin-top:12px"><button class="btn ghost" id="logImport">' + ic('download') + 'Import log</button>' +
         (logWatch.handle ? '<button class="btn ghost" id="logStop">Stop watching</button>' : '<button class="btn ghost" id="logWatch">' + ic('radio') + 'Watch file</button>') +
         '<button class="btn sm ghost" id="logSample">Download sample</button>' + (lr.length ? '<button class="btn sm danger" id="logClear">Remove log</button>' : '') + '</div></div>';
-    var fmt = '<div class="card flush"><div class="card-head">' + ic('file') + '<h2>Log format</h2></div><div class="pad"><p class="dim small">One JSON object per line. <code>timestamp</code> and <code>message</code> are required; add <code>asset</code>, <code>severity</code> (critical, high, medium, low, info), <code>type</code> (blocked, auth, detection, health, policy, traffic), <code>city</code> (a site name for the map), <code>origin</code> (where a blocked threat came from) and <code>count</code>. High and critical findings become alerts. Up to 4 MB / 4,000 events.</p>' +
+    var fmt = '<div class="card flush"><div class="card-head">' + ic('file') + '<h2>Log format</h2></div><div class="pad"><p class="dim small">One JSON object per line. <code>timestamp</code> and <code>message</code> are required; add <code>asset</code>, <code>severity</code> (critical, high, medium, low, info), <code>type</code> (blocked, auth, detection, health, policy, traffic, crypto), <code>city</code> (a site name for the map), <code>origin</code> (where a blocked threat came from) and <code>count</code>. High and critical findings become alerts. Up to 4 MB / 4,000 events.</p>' +
       '<pre class="code">' + esc(JSON.stringify({ timestamp: '2026-11-29T08:15:00Z', message: 'Repeated sign-in failures', asset: 'vpn-node-01', severity: 'high', type: 'detection', city: 'Kuala Lumpur' })) + '\n' +
       esc(JSON.stringify({ timestamp: '2026-11-29T08:15:20Z', message: 'Port scan blocked', asset: 'edge-fw-01', severity: 'medium', type: 'blocked', city: 'Kuala Lumpur', origin: 'Frankfurt', count: 42 })) + '</pre></div></div>';
     var co = SOC.me && SOC.me.collector;
     var socCard = card('radio', 'ok', 'SOC collector', socOn() ? '<span class="live ok">Connected</span>' : SOC.on ? '<span class="live warn">Paused (demo)</span>' : '<span class="live idle">Not connected</span>', socOn() && co ? [
-        ['Signed in as', esc(SOC.me.user) + ' · ' + esc(SOC.me.role)], ['Syslog', co.syslog ? '<span class="mono">' + esc(co.syslog) + '</span> (UDP + TCP)' : 'Off'],
+        ['Signed in as', esc(SOC.me.user) + ' · ' + esc(SOC.me.role)], ['Syslog', co.syslog ? '<span class="mono">' + esc(co.syslog) + '</span> (UDP + TCP)' : 'Off'], ['SNMP traps', co.snmp ? '<span class="mono">' + esc(co.snmp) + '</span> (v1 / v2c, UDP)' : 'Off'],
         ['Ingest API', co.ingest ? '<span class="ok">● Enabled</span> <span class="mono small">POST /api/ingest</span>' : '<span class="dim">○ No token configured</span>'],
         ['File tail', co.tail && co.tail.length ? co.tail.map(esc).join('<br>') : '—'], ['Received', co.received.toLocaleString() + ' events since ' + ago(co.started)], ['Rejected', String(co.rejected)],
         ['In view', SOC.total.toLocaleString() + ' events' + (SOC.truncated ? ' (latest 8,000 loaded)' : '')]]
       : [['Status', 'The SOC service runs on a self-hosted server (sentinel-soc). It collects syslog and agent logs centrally, shares alerts and cases across the team, applies detection rules and keeps an audit trail.']]);
-    return pageHead('Data sources', 'What feeds ' + esc(CFG.appName || 'ATM Nightwatch') + ', and whether each source is healthy.', false) + '<div class="src-grid">' + socCard + demoCard + logCard +
+    var dv = socOn() && SOC.devices, devCard = '';
+    if (dv) {
+      var profs = dv.profiles || [], unm = dv.unmapped || [];
+      devCard = '<div class="card flush src-wide"><div class="card-head">' + ic('lock') + '<h2>Connected devices</h2><span class="spacer"></span><span class="dim small">' +
+        esc(profs.map(function (p) { return p.vendor + (p.networks.length ? ' · ' + p.networks.length + ' sender network' + (p.networks.length > 1 ? 's' : '') : ' · no sender IPs listed'); }).join(' · ') || 'No device profiles') + '</span></div>' +
+        (dv.devices.length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Device</th><th>Vendor</th><th>Product</th><th>Via</th><th>Events (7 days)</th><th>Unmapped</th><th>Last seen</th></tr></thead><tbody>' +
+          dv.devices.map(function (x) {
+            return '<tr><td><b>' + esc(x.asset) + '</b></td><td>' + esc(x.vendor) + '</td><td>' + esc(x.product || '—') + '</td><td>' + esc(x.source) + '</td><td>' + Number(x.events).toLocaleString() + '</td><td>' +
+              (x.unmapped ? '<span class="warn">' + x.unmapped + '</span>' : '<span class="dim">0</span>') + '</td><td>' + ago(x.last) + '</td></tr>';
+          }).join('') + '</tbody></table></div>'
+          : '<p class="empty">No vendor devices have sent events yet. Point their syslog at this server (port ' + esc(((co && co.syslog) || ':5514').split(':').pop()) + ') and SNMP traps at port ' + esc(((co && co.snmp) || ':1162').split(':').pop()) + ', and list their addresses in <code>/etc/sentinel/devices.json</code>.</p>') +
+        (unm.length ? '<div class="pad"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Unmapped events</h3><button class="btn sm ghost" id="unmCopy">' + ic('clipboard') + 'Copy for tuning</button></div>' +
+          '<p class="dim small">Messages from recognised devices that the mapping does not understand yet. They are stored and shown as raw text; send them to whoever maintains <code>profiles.json</code> so patterns can be added.</p>' +
+          '<pre class="code" id="unmList">' + unm.map(function (x) { return esc(new Date(x.t).toISOString().slice(0, 19) + ' ' + x.asset + ' [' + x.source + '] ' + x.raw); }).join('\n') + '</pre></div>' : '') + '</div>';
+    }
+    return pageHead('Data sources', 'What feeds ' + esc(CFG.appName || 'ATM Nightwatch') + ', and whether each source is healthy.', false) + '<div class="src-grid">' + socCard + devCard + demoCard + logCard +
       card('server', 'ok', esc(CFG.serverMonitorLabel), '<span class="live ' + ls.cls + '">' + ls.label + '</span>', d ? [
         ['Runs on', esc(src.host || (CFG.mode === 'selfhosted' ? 'Monitoring server' : 'GitHub Actions'))], ['Last run', ago(d.generated * 1000)], ['Interval', 'every ' + (d.interval_min || 5) + ' min'],
         ['Targets', d.monitors.length + ''], ['Email alerts', src.email == null ? (d.email === 'failed' ? '<span class="bad">● Failing</span>' : '<span class="dim">unknown</span>') : d.email === 'failed' ? '<span class="bad">● Failing</span>' : yes(src.email)],
@@ -1350,6 +1367,8 @@
   }
 
   function bindSources() {
+    var uc = $('#unmCopy');
+    if (uc) uc.onclick = function () { navigator.clipboard.writeText($('#unmList').textContent).then(function () { toast('Copied'); }, function () { toast('Copy failed'); }); };
     var on = $('#demoOn'); if (on) on.onclick = function () { setDemo(true); toast('POC APN on — simulated data'); };
     var off = $('#demoOff'); if (off) off.onclick = function () { setDemo(false); toast('POC APN off'); };
     $('#logImport').onclick = function () { $('#logFile').click(); };

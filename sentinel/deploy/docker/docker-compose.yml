@@ -11,6 +11,7 @@ services:
       - "80:80"
       - "5514:5514/udp"   # syslog -> SOC service (shares this container's network)
       - "5514:5514/tcp"
+      - "1162:1162/udp"   # SNMP traps -> SOC service (encryptors, e.g. Asperiq)
     volumes:
       - ../../www:/opt/sentinel/www:ro
       - ../nginx/sentinel.conf:/etc/nginx/conf.d/default.conf:ro
@@ -49,6 +50,7 @@ services:
       - ../../bin/socd.py:/opt/sentinel/bin/socd.py:ro
       - ../../bin/check.py:/opt/sentinel/bin/check.py:ro
       - ../../bin/rules.default.json:/opt/sentinel/bin/rules.default.json:ro
+      - ../../bin/profiles.default.json:/opt/sentinel/bin/profiles.default.json:ro
       - ./etc:/etc/sentinel:ro
       - status:/var/lib/sentinel
       - logs:/var/log/sentinel

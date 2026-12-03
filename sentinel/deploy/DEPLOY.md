@@ -28,6 +28,7 @@ ATM Nightwatch (code name Sentinel) is a security monitoring and encryption app 
 - Firewall:
   - inbound 443 (and 80, which only redirects to 443) from user networks
   - inbound 5514 UDP/TCP (syslog to the SOC service) from the devices that send logs
+  - inbound 1162 UDP (SNMP traps to the SOC service) from encryptors and network devices
   - outbound from the server to the targets you monitor, and to the mail relay (usually port 25)
 
 Docker is optional (see section 8).
@@ -201,6 +202,7 @@ High and critical findings become alerts, unless they are `blocked` (already sto
   - cleared audit logs
 - Admins can switch rules on and off, change severity and tune thresholds on the **Detection rules** page; changes are audited.
 - New rules go in `/var/lib/sentinel/rules.json` (same format as `/opt/sentinel/bin/rules.default.json`). Run `systemctl restart sentinel-soc` afterwards.
+- On upgrade, new default rules are **added** to your `rules.json` automatically; your own changes are kept.
 
 **5. Shift handover and reports**
 - **Reports & handover** covers the last 12 hours, 24 hours, 7 days or 30 days. It includes:
@@ -218,6 +220,52 @@ High and critical findings become alerts, unless they are `blocked` (already sto
 - **Data location:** SQLite at `/var/lib/sentinel/soc.db`. Back it up with `/etc/sentinel`.
 - **Retention:** raw events are kept for `SOC_RETENTION_DAYS` (default 30). Alerts, cases and the audit trail are kept.
 - **Upgrading:** if the installer reports that it kept your `sentinel.conf`, merge `sentinel.conf.new` into it. The `/api/` routes are required.
+
+## 8a. Asperiq encryptors and other encryption equipment
+The SOC service has a **device profile** for Asperiq equipment: IQN network encryptors (e.g. IQN-4500 / IQN-4700), the IQS series, the central management system and IQ Connect (mobile). It recognises the devices, maps their messages to events and raises encryptor-specific alerts.
+
+> **Draft mapping.** Asperiq's log formats are not public, so the patterns were written from common encryptor wording, without real samples. Messages that are not understood are **kept as raw text** and listed under **Data sources → Connected devices → Unmapped events**. Use **Copy for tuning**, and send those lines so the patterns can be refined. Nothing is lost while the mapping is tuned.
+
+**Steps**
+1. **Tell Nightwatch which devices are which.** Edit `/etc/sentinel/devices.json` and list the addresses the devices send from (single IPs or networks):
+   ```json
+   {"asperiq": {"peers": ["192.0.2.10", "192.0.2.64/28"], "names": {"192.0.2.10": "iqn-hq-01"}}}
+   ```
+   - Sender address is the most reliable match. Hostnames starting `iqn-`, `iqs-`, `iqm-`, `iqc-` and messages mentioning Asperiq / IQN / IQS / IQ Connect are also recognised.
+   - Changes are picked up within 10 seconds; no restart needed.
+2. **Syslog:** on each encryptor and on the management system, set the remote syslog server to `sentinel-server`, port `5514` (UDP or TCP). Include security / audit / alarm categories.
+3. **SNMP traps:**
+   - Set `SOC_SNMP_COMMUNITIES=<community>` in `/etc/sentinel/soc.env` and restart `sentinel-soc`. Traps with any other community are dropped and counted as rejected.
+   - On the devices, send **SNMP v2c** (or v1) traps to `sentinel-server`, port `1162`.
+   - If a device can only send to port 162, redirect it: `firewall-cmd --permanent --add-forward-port=port=162:proto=udp:toport=1162`.
+   - Standard traps are understood: coldStart / warmStart (restart), linkDown / linkUp and authenticationFailure. Vendor-specific traps are stored with their OID and values (unmapped) until the vendor MIB is mapped.
+   - **SNMPv3 is not supported** by this receiver. Keep v2c on the management network only, or rely on syslog.
+4. **Check:** open **Data sources**. The devices appear under **Connected devices** with product, protocol, event count and unmapped count.
+
+**Alerts raised for encryptors** (all tunable on the **Detection rules** page)
+
+| Rule | Severity | Fires on |
+|---|---|---|
+| Encryptor tamper / zeroise | critical | tamper, enclosure open, keys zeroised or erased |
+| Encryption bypass / plaintext mode | critical | bypass or clear-text mode, encryption disabled |
+| Cryptographic self-test failure | critical | KAT / RNG / integrity / FIPS self-test failed |
+| Encrypted tunnel down | high | tunnel / peer / SA down, lost, unreachable, dead-peer timeout |
+| Repeated key-exchange failures | high | 3 key-exchange or rekey failures within 10 min |
+| Mobile secure client compromised | high | IQ Connect device lost, stolen, wiped, revoked, rooted or jailbroken |
+| Hardware fault | high | fan, temperature, PSU, HSM or battery fault |
+| Interface down (SNMP) | high | linkDown trap |
+| Certificate problem on encryptor | medium | certificate expiring, invalid or revoked; CRL failure |
+| Encryptor configuration change | medium | configuration, policy or firmware change: confirm it was approved |
+| Security device restarted | medium | reboot, power loss, cold/warm start |
+
+- Admin sign-in failures on the devices feed the normal brute-force rules.
+- Routine messages (tunnel up, rekey done, self-test passed) are recorded as **Encryption** events without alerts.
+
+**Tuning the mapping**
+- The shipped profile is `/opt/sentinel/bin/profiles.default.json` (replaced on upgrade).
+- Put your version in **`/etc/sentinel/profiles.json`** (same format). A profile with the same `id` (`asperiq`) replaces the shipped one. It's reloaded within 10 seconds.
+- Each rule is a case-insensitive regular expression with a `type` (crypto, detection, auth, policy, health), an `outcome` (used by the detection rules) and a `severity`. Rules are tried in order and the first match wins. Named groups `(?P<user>...)`, `(?P<src_ip>...)` and `(?P<peer>...)` fill those fields.
+- To recognise vendor SNMP traps, add the enterprise OID under `snmp_oid_prefix` (in the profile or in `devices.json`), then add rules matching the trap OID or values.
 
 ## 9. Using the encryption features
 Open **Encryption** in the app. Everything happens inside the user's browser, and nothing is uploaded to the server.
