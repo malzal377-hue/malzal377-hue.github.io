@@ -1,0 +1,129 @@
+{
+ "_comment": "Device profiles. DRAFT mapping for Asperiq equipment, written without sample logs: tune the patterns with real log lines (Data sources > Unmapped events). Override in /etc/sentinel/profiles.json (same format, a profile with the same id replaces this one). List your devices' sender IPs in /etc/sentinel/devices.json.",
+ "profiles": [
+  {
+   "id": "asperiq",
+   "vendor": "Asperiq",
+   "asset_type": "encryptor",
+   "match": {
+    "host": "(^|[-_.])(iq[nsmc]|iqconnect|asperiq)",
+    "app": "asperiq|^iq[nsmc][-_]?|^iqconnect",
+    "message": "asperiq|\\bIQ[NS][- ]?\\d{3,4}\\b|\\bIQ ?Connect\\b",
+    "snmp_oid_prefix": []
+   },
+   "products": {
+    "iqn|iq ?n[- ]?4[57]00": "IQN network encryptor",
+    "iqs": "IQS series",
+    "iqc|iq ?connect|mobile|handset": "IQ Connect (mobile)",
+    "iqm|manage|central|cms": "Central management"
+   },
+   "rules": [
+    {
+     "name": "tamper",
+     "pattern": "tamper|zeroi[sz](e|ed|ation)|key ?erase|enclosure (open|breach)",
+     "type": "detection",
+     "outcome": "tamper",
+     "severity": "critical"
+    },
+    {
+     "name": "bypass",
+     "pattern": "bypass|plain ?text mode|clear ?text mode|encryption (disabled|off)",
+     "type": "crypto",
+     "outcome": "bypass",
+     "severity": "critical"
+    },
+    {
+     "name": "selftest-fail",
+     "pattern": "self[- ]?test.*(fail|error)|(KAT|known answer|integrity|entropy|rng|fips).*(fail|error)",
+     "type": "crypto",
+     "outcome": "selftest-failure",
+     "severity": "critical"
+    },
+    {
+     "name": "selftest-ok",
+     "pattern": "self[- ]?test.*(pass|ok|success)",
+     "type": "crypto",
+     "outcome": "selftest-ok",
+     "severity": "info"
+    },
+    {
+     "name": "mobile-compromise",
+     "pattern": "(device|handset|phone|client).*(lost|stolen|wiped|revoked|rooted|jailbr)|(root|jailbreak) detected|remote wipe",
+     "type": "detection",
+     "outcome": "mobile-compromise",
+     "severity": "high"
+    },
+    {
+     "name": "key-failure",
+     "pattern": "(key|ike|kem|pqc|rekey|key exchange|handshake|sa ).*(fail|error|timeout|mismatch|reject)",
+     "type": "crypto",
+     "outcome": "key-failure",
+     "severity": "high"
+    },
+    {
+     "name": "rekey",
+     "pattern": "rekey(ed|ing)?|key (rollover|renew|update)|new (sa|session key)|key exchange (complete|ok|success)",
+     "type": "crypto",
+     "outcome": "rekey",
+     "severity": "info"
+    },
+    {
+     "name": "cert",
+     "pattern": "certificate.*(expir|invalid|revoked|untrusted|fail)|crl.*(fail|expir)|(cert|crl) (error|problem)",
+     "type": "crypto",
+     "outcome": "cert-problem",
+     "severity": "medium"
+    },
+    {
+     "name": "tunnel-down",
+     "pattern": "(tunnel|peer|link|sa|vpn|channel)\\b.*\\b(down|lost|closed|unreachable|timeout|dead)|peer (?P<peer>[0-9a-fA-F.:]{7,39}) (down|unreachable)",
+     "type": "crypto",
+     "outcome": "tunnel-down",
+     "severity": "high"
+    },
+    {
+     "name": "tunnel-up",
+     "pattern": "(tunnel|peer|link|sa|vpn|channel)\\b.*\\b(up|established|connected|restored)",
+     "type": "crypto",
+     "outcome": "tunnel-up",
+     "severity": "info"
+    },
+    {
+     "name": "admin-fail",
+     "pattern": "(login|logon|authentication|sign[- ]?in).*(fail|denied|invalid|reject)(.*(user|operator)[ =:]+(?P<user>[\\w.@-]+))?",
+     "type": "auth",
+     "outcome": "failure",
+     "severity": "medium"
+    },
+    {
+     "name": "admin-ok",
+     "pattern": "(login|logon|authentication|sign[- ]?in).*(success|accepted|ok)(.*(user|operator)[ =:]+(?P<user>[\\w.@-]+))?",
+     "type": "auth",
+     "outcome": "success",
+     "severity": "info"
+    },
+    {
+     "name": "config-change",
+     "pattern": "config(uration)?.*(change|modif|updat|commit|import|load)|policy (change|updat)|firmware (upgrade|update)",
+     "type": "policy",
+     "outcome": "config-change",
+     "severity": "medium"
+    },
+    {
+     "name": "restart",
+     "pattern": "reboot|restart|power (on|up|loss|fail)|cold ?start|warm ?start|boot(ed|ing)",
+     "type": "health",
+     "outcome": "restart",
+     "severity": "medium"
+    },
+    {
+     "name": "hw-fault",
+     "pattern": "(fan|temperature|psu|power supply|disk|battery|hsm).*(fail|fault|alarm|high|critical)",
+     "type": "health",
+     "outcome": "hardware-fault",
+     "severity": "high"
+    }
+   ]
+  }
+ ]
+}

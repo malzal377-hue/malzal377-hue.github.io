@@ -6,4 +6,6 @@ Put the deployment configuration here (this folder is mounted read-only as /etc/
   tls/sentinel.crt + tls/sentinel.key   from your internal CA
   soc.env          copy of ../../soc.env.example, with SOC_PROXY_SECRET and SOC_INGEST_TOKENS filled in
   roles.json       copy of ../../roles.example.json, edited (who is viewer / analyst / supervisor / admin)
+  devices.json     copy of ../../devices.example.json, with the addresses of your encryptors (optional)
+  profiles.json    your tuned device profiles (optional; same format as ../../../bin/profiles.default.json)
   sentinel-soc-proxy.conf   one line:  proxy_set_header X-Proxy-Secret "<same value as SOC_PROXY_SECRET>";

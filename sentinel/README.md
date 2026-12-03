@@ -19,7 +19,8 @@ Sentinel runs in two ways:
 - **Security-log import**: load a JSONL export from a firewall, IDS, VPN or authentication system, or **watch a file live** (desktop Chrome/Edge). Logs become events, high and critical findings become alerts, assets are listed, and blocked threats appear on the map as routes from `origin` to `city`. Use **Download sample** under Data sources for the format.
 - **Threat map**: your sites and their health, plus threat origins and routes taken from blocked events in the logs.
 - **SOC service** (self-hosted, `server/socd.py`):
-  - central log collection (syslog UDP/TCP, a token-protected ingest API, file tail)
+  - central log collection (syslog UDP/TCP, SNMP v1/v2c traps, a token-protected ingest API, file tail)
+  - **device profiles** for encryption equipment: Asperiq IQN / IQS encryptors, central management and IQ Connect (draft mapping; tamper, bypass, self-test, tunnel and key-exchange alerts). See `deploy/DEPLOY.md` §8a
   - a detection rules engine
   - **shared alerts and cases** with assignees, timelines and comments
   - **roles** (viewer, analyst, supervisor, admin) with an append-only **audit trail**
@@ -88,6 +89,7 @@ Without the secrets, the workflow still runs and records status but sends no ema
 | `tools/land.js` | Regenerates `geo-land.js` from world-atlas (Natural Earth) |
 | `config.json` | Deployment settings for the public demo. A self-hosted server uses `/etc/sentinel/config.json` instead |
 | `server/socd.py`, `server/rules.default.json` | The SOC service and its default detection rules |
+| `server/profiles.default.json` | Device profiles: vendor log mapping (Asperiq encryptors, draft) |
 | `cloud/check.py` | The 24/7 monitor, using only Python's standard library. Used by GitHub Actions and by the self-hosted service |
 | `monitors.json` | Targets for the public demo's GitHub Actions monitor |
 | `deploy/` | Self-hosted kit: installer, nginx and systemd configs, Docker option, bundle builder and `DEPLOY.md` |

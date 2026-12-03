@@ -13,14 +13,14 @@
 It listens on 127.0.0.1 only; nginx authenticates users and proxies /api/ to it (see deploy/nginx).
 Configuration comes from environment variables (see deploy/soc.env.example).
 """
-import argparse, collections, datetime as dt, hmac, json, os, re, socket, socketserver, sqlite3, sys, threading, time
+import argparse, collections, datetime as dt, hmac, ipaddress, json, os, re, socket, socketserver, sqlite3, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit, parse_qs
 
 VERSION = '1.0'
 SEVS = ['info', 'low', 'medium', 'high', 'critical']
 SEV_RANK = {s: i for i, s in enumerate(SEVS)}
-TYPES = ('blocked', 'auth', 'detection', 'health', 'policy', 'traffic')
+TYPES = ('blocked', 'auth', 'detection', 'health', 'policy', 'traffic', 'crypto')
 ROLES = ['viewer', 'analyst', 'supervisor', 'admin']
 PERMS = {
     'viewer': [],
@@ -72,6 +72,10 @@ class Store:
             self.db.execute('PRAGMA journal_mode=WAL')
             self.db.execute('PRAGMA synchronous=NORMAL')
             self.db.executescript(SCHEMA)
+            cols = {r[1] for r in self.db.execute('PRAGMA table_info(events)').fetchall()}
+            for c in ('vendor', 'product', 'raw'):  # added for device profiles (Asperiq etc.)
+                if c not in cols:
+                    self.db.execute(f'ALTER TABLE events ADD COLUMN {c} TEXT')
 
     def q(self, sql, args=()):
         with self.lock:
@@ -106,6 +110,102 @@ def _clip(v, n):
     return None if v is None else str(v)[:n]
 
 
+# ---------------------------------------------------------------- device profiles (vendor-specific mapping, e.g. Asperiq)
+class DeviceProfiles:
+    """Recognise a vendor's devices (by sender IP, hostname, program, message or SNMP enterprise OID) and map their
+    messages to event type / outcome / severity with regex rules. Profiles live in JSON so they can be tuned without
+    code changes: the shipped defaults (profiles.default.json), an optional override (/etc/sentinel/profiles.json,
+    same format, profiles replaced by id) and the sender IPs / names of your devices (/etc/sentinel/devices.json)."""
+
+    def __init__(self, default_path, override_path, devices_path):
+        self.paths = [default_path, override_path, devices_path]
+        self.stamp = None
+        self.checked = 0
+        self.profiles = []
+        self.lock = threading.Lock()
+        self.reload(force=True)
+
+    def _mtimes(self):
+        out = []
+        for p in self.paths:
+            try:
+                out.append(os.path.getmtime(p))
+            except OSError:
+                out.append(None)
+        return tuple(out)
+
+    def reload(self, force=False):
+        if not force and time.time() - self.checked < 10:
+            return
+        self.checked = time.time()
+        st = self._mtimes()
+        if not force and st == self.stamp:
+            return
+        self.stamp = st
+        byid = {}
+        for p in self.paths[:2]:
+            try:
+                with open(p, encoding='utf-8') as f:
+                    for pr in json.load(f).get('profiles', []):
+                        byid[pr['id']] = pr
+            except (OSError, ValueError, KeyError) as e:
+                if os.path.exists(p):
+                    log(f'WARNING: cannot read device profiles from {p}: {e}')
+        try:
+            with open(self.paths[2], encoding='utf-8') as f:
+                devices = json.load(f)
+        except (OSError, ValueError):
+            devices = {}
+        compiled = []
+        for pid, pr in byid.items():
+            try:
+                m = pr.get('match', {})
+                dv = devices.get(pid, {}) if isinstance(devices.get(pid, {}), dict) else {'peers': devices.get(pid)}
+                nets = []
+                for x in (dv.get('peers') or []):
+                    try:
+                        nets.append(ipaddress.ip_network(str(x), strict=False))
+                    except ValueError:
+                        log(f'WARNING: devices.json {pid}: "{x}" is not an IP address or network')
+                compiled.append({
+                    'id': pid, 'vendor': pr.get('vendor', pid), 'asset_type': pr.get('asset_type', ''),
+                    'host': re.compile(m['host'], re.I) if m.get('host') else None,
+                    'app': re.compile(m['app'], re.I) if m.get('app') else None,
+                    'message': re.compile(m['message'], re.I) if m.get('message') else None,
+                    'oids': [o.strip('.') for o in (m.get('snmp_oid_prefix') or []) + (dv.get('snmp_oid_prefix') or []) if o and '<' not in o],
+                    'nets': nets, 'names': dv.get('names') or {},
+                    'products': [(re.compile(k, re.I), v) for k, v in (pr.get('products') or {}).items()],
+                    'rules': [dict(r, rx=re.compile(r['pattern'], re.I)) for r in pr.get('rules', [])],
+                })
+            except (re.error, KeyError) as e:
+                log(f'WARNING: device profile {pid} skipped: {e}')
+        with self.lock:
+            self.profiles = compiled
+        log(f'device profiles loaded: {", ".join(p["id"] + (f" ({len(p["nets"])} sender networks)" if p["nets"] else "") for p in compiled) or "none"}')
+
+    def identify(self, host, app, msg, peer, oid):
+        ip = None
+        if peer:
+            try:
+                ip = ipaddress.ip_address(peer)
+            except ValueError:
+                ip = None
+        with self.lock:
+            profiles = list(self.profiles)
+        for p in profiles:  # 1) sender address - the most reliable
+            if ip is not None and any(ip in n for n in p['nets']):
+                return p
+        for p in profiles:  # 2) SNMP enterprise OID, hostname, program, message wording
+            if oid and any(oid == o or oid.startswith(o + '.') for o in p['oids']):
+                return p
+            if (p['host'] and host and p['host'].search(host)) or (p['app'] and app and p['app'].search(app)) or (p['message'] and msg and p['message'].search(msg)):
+                return p
+        return None
+
+
+PROFILES = None  # set by SOC.__init__
+
+
 def normalise(obj, source):
     """Turn a dict (JSON line or parsed syslog) into an event row, or raise ValueError."""
     msg = obj.get('message', obj.get('msg', obj.get('title')))
@@ -126,18 +226,37 @@ def normalise(obj, source):
     outcome = obj.get('outcome')
     app = obj.get('app') or obj.get('program') or ''
     ctx = (app + ': ' if app else '') + msg  # classify with the program name, e.g. "sudo: ... COMMAND="
-    for rx, ctype, cout, csev in CLASSIFIERS:
+    vendor = product = asset_type = raw = None
+    groups = {}
+    prof = PROFILES.identify(obj.get('host') or '', app, msg, obj.get('_peer'), obj.get('_oid')) if PROFILES else None
+    if prof:
+        vendor, asset_type = prof['vendor'], prof['asset_type']
+        names = prof['names']
+        if obj.get('_peer') in names:
+            obj['host'] = names[obj['_peer']]
+        key = ' '.join(str(x) for x in (obj.get('host'), app, msg) if x)
+        product = next((v for rx, v in prof['products'] if rx.search(key)), None)
+        hit = next((r for r in prof['rules'] if r['rx'].search(ctx)), None)
+        if hit:
+            typ = typ or (hit.get('type') if hit.get('type') in TYPES else None)
+            outcome = outcome or hit.get('outcome')
+            if hit.get('severity') in SEV_RANK and (sev is None or SEV_RANK[hit['severity']] > SEV_RANK.get(sev, 0)):
+                sev = hit['severity']  # the vendor mapping knows better than a generic syslog priority
+            groups = {k: v for k, v in hit['rx'].search(ctx).groupdict().items() if v}
+        elif not outcome:
+            raw = (obj.get('_raw') or ctx)[:2000]  # unrecognised: keep the raw text so the mapping can be tuned
+    for rx, ctype, cout, csev in ([] if (prof and outcome) else CLASSIFIERS):
         if rx.search(ctx):
             typ = typ or ctype
             outcome = outcome or cout
             if sev is None:
                 sev = csev
             break
-    src = obj.get('src_ip') or obj.get('src') or obj.get('source_ip')
+    src = obj.get('src_ip') or obj.get('src') or obj.get('source_ip') or groups.get('src_ip') or groups.get('peer')
     if not src:
         m = re.search(r'(?:from|SRC=|src=|rhost=|client )\s*' + RX_IP, msg)
         src = m.group(1) if m else None
-    user = obj.get('user') or obj.get('username')
+    user = obj.get('user') or obj.get('username') or groups.get('user')
     if not user:
         m = re.search(r'sudo:\s+([A-Za-z0-9._@-]{1,64}) :', ctx)
         user = m.group(1) if m else None
@@ -155,16 +274,20 @@ def normalise(obj, source):
             'severity': sev or 'info', 'type': typ or 'traffic', 'message': msg.strip()[:1000],
             'city': _clip(obj.get('city') or obj.get('site') or '', 80), 'origin': _clip(obj.get('origin') or '', 80),
             'count': count, 'src_ip': _clip(src, 64), 'user': _clip(user, 64), 'outcome': _clip(outcome, 32),
-            'source': _clip(source, 64), 'app': _clip(obj.get('app') or obj.get('program') or '', 64)}
+            'source': _clip(source, 64), 'app': _clip(obj.get('app') or obj.get('program') or '', 64),
+            'vendor': _clip(vendor or obj.get('vendor'), 40), 'product': _clip(product or obj.get('product') or asset_type, 60), 'raw': raw}
 
 
-def parse_line(line, source, default_host=''):
-    """Parse one syslog or JSON line into an event dict."""
+def parse_line(line, source, default_host='', peer=None):
+    """Parse one syslog or JSON line into an event dict. `peer` is the sending device's IP (syslog / SNMP)."""
     line = line.strip().lstrip('\ufeff')
     if not line:
         raise ValueError('empty')
     if line.startswith('{'):
-        return normalise(json.loads(line), source)
+        o = json.loads(line)
+        if isinstance(o, dict):
+            o['_peer'], o['_raw'] = peer, line
+        return normalise(o, source)
     obj = {}
     m = RX_5424.match(line)
     if m:
@@ -186,18 +309,146 @@ def parse_line(line, source, default_host=''):
             obj = {'host': default_host, 'message': re.sub(r'^<\d{1,3}>', '', line)}
     if pri:
         obj['severity'] = PRI_SEV[int(pri) % 8]
+    obj['_peer'], obj['_raw'] = peer, line
     msg = obj.get('message', '')
     if msg.lstrip().startswith('{'):  # structured payload inside syslog
         try:
             inner = json.loads(msg)
             inner.setdefault('host', obj.get('host'))
             inner.setdefault('timestamp', obj.get('timestamp'))
+            inner['_peer'], inner['_raw'] = peer, line
             return normalise(inner, source)
         except ValueError:
             pass
     if obj.get('severity') in ('low', 'info'):
         obj.pop('severity')  # let the classifiers decide for routine priorities
     return normalise(obj, source)
+
+
+# ---------------------------------------------------------------- SNMP traps (v1 / v2c)
+STD_TRAPS = {  # SNMPv2-MIB / IF-MIB standard notifications -> (name, type, outcome, severity)
+    '1.3.6.1.6.3.1.1.5.1': ('coldStart', 'health', 'restart', 'medium'),
+    '1.3.6.1.6.3.1.1.5.2': ('warmStart', 'health', 'restart', 'medium'),
+    '1.3.6.1.6.3.1.1.5.3': ('linkDown', 'health', 'link-down', 'high'),
+    '1.3.6.1.6.3.1.1.5.4': ('linkUp', 'health', 'link-up', 'info'),
+    '1.3.6.1.6.3.1.1.5.5': ('authenticationFailure', 'auth', 'failure', 'medium'),
+}
+V1_GENERIC = ['1.3.6.1.6.3.1.1.5.1', '1.3.6.1.6.3.1.1.5.2', '1.3.6.1.6.3.1.1.5.3', '1.3.6.1.6.3.1.1.5.4', '1.3.6.1.6.3.1.1.5.5', '1.3.6.1.6.3.1.1.5.6']
+
+
+def _ber(buf, i):
+    """Read one BER TLV at offset i -> (tag, value_bytes, next_offset)."""
+    tag = buf[i]; i += 1
+    ln = buf[i]; i += 1
+    if ln & 0x80:
+        n = ln & 0x7f
+        if n == 0 or n > 4:
+            raise ValueError('bad BER length')
+        ln = int.from_bytes(buf[i:i + n], 'big'); i += n
+    if i + ln > len(buf):
+        raise ValueError('truncated SNMP packet')
+    return tag, buf[i:i + ln], i + ln
+
+
+def _seq(b):
+    out, i = [], 0
+    while i < len(b):
+        t, v, i = _ber(b, i)
+        out.append((t, v))
+    return out
+
+
+def _oid(b):
+    if not b:
+        return ''
+    parts = [str(b[0] // 40), str(b[0] % 40)]
+    n = 0
+    for x in b[1:]:
+        n = (n << 7) | (x & 0x7f)
+        if not x & 0x80:
+            parts.append(str(n)); n = 0
+    return '.'.join(parts)
+
+
+def _val(t, v):
+    if t in (0x02, 0x41, 0x42, 0x43, 0x46):
+        return str(int.from_bytes(v, 'big', signed=(t == 0x02)))
+    if t == 0x04:
+        try:
+            s = v.decode('utf-8')
+            return s if s.isprintable() else v.hex()
+        except UnicodeDecodeError:
+            return v.hex()
+    if t == 0x06:
+        return _oid(v)
+    if t == 0x40 and len(v) == 4:
+        return '.'.join(str(x) for x in v)
+    if t == 0x05:
+        return ''
+    return v.hex()
+
+
+def parse_snmp(data, peer, communities=(), names=None):
+    """Decode an SNMPv1 / v2c trap into an event. SNMPv3 (encrypted) is not supported - use v2c on a management network, or syslog."""
+    t, body, _ = _ber(data, 0)
+    if t != 0x30:
+        raise ValueError('not an SNMP message')
+    parts = _seq(body)
+    version = int.from_bytes(parts[0][1], 'big')
+    if version == 3:
+        raise ValueError('SNMPv3 traps are not supported (use v2c or syslog)')
+    community = parts[1][1].decode('latin-1')
+    if communities and not any(hmac.compare_digest(community, c) for c in communities):
+        raise ValueError('unknown SNMP community')
+    ptag, pdu = parts[2]
+    binds = []
+    if ptag == 0xA4:  # SNMPv1 Trap-PDU
+        f = _seq(pdu)
+        enterprise = _oid(f[0][1]); agent = _val(f[1][0], f[1][1])
+        generic = int.from_bytes(f[2][1], 'big'); specific = int.from_bytes(f[3][1], 'big')
+        trap_oid = V1_GENERIC[generic] if generic < 6 else f'{enterprise}.0.{specific}'
+        vb = f[5][1]
+        peer = peer or agent
+    elif ptag in (0xA7, 0xA6):  # SNMPv2-Trap / InformRequest
+        f = _seq(pdu)
+        vb, trap_oid, enterprise = f[3][1], '', ''
+    else:
+        raise ValueError('not a trap PDU')
+    for vt, v in _seq(vb):
+        kv = _seq(v)
+        oid, val = _oid(kv[0][1]), _val(kv[1][0], kv[1][1])
+        if oid == '1.3.6.1.6.3.1.1.4.1.0':
+            trap_oid = val
+        elif oid != '1.3.6.1.2.1.1.3.0':  # skip sysUpTime
+            binds.append((oid, val))
+    std = STD_TRAPS.get(trap_oid)
+    name = std[0] if std else trap_oid
+    text = '; '.join(f'{o}={v}' for o, v in binds[:12])
+    obj = {'host': peer, 'app': 'snmp', 'message': f'SNMP trap {name}' + (f': {text}' if text else ''), '_peer': peer, '_oid': trap_oid or enterprise,
+           '_snmp': True, '_raw': f'trap={trap_oid} enterprise={enterprise} community-ok varbinds: {text}'}
+    if std:
+        obj.update({'type': std[1], 'outcome': std[2], 'severity': std[3]})
+    for o, v in binds:  # ifDescr / ifName give the interface in link traps
+        if o.startswith('1.3.6.1.2.1.2.2.1.2.') or o.startswith('1.3.6.1.2.1.31.1.1.1.1.'):
+            obj['message'] += f' (interface {v})'
+            break
+    return normalise(obj, 'snmp')
+
+
+def make_snmp_server(soc, host, port):
+    class H(socketserver.BaseRequestHandler):
+        def handle(self):
+            try:
+                soc.ingest(parse_snmp(self.request[0], self.client_address[0], soc.cfg['snmp_communities']))
+            except Exception as e:
+                soc.stats['rejected'] += 1
+                soc.stats['last_reject'] = f'snmp from {self.client_address[0]}: {e}'
+    socketserver.ThreadingUDPServer.allow_reuse_address = True
+    srv = socketserver.ThreadingUDPServer((host, port), H)
+    srv.daemon_threads = True
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    log(f'SNMP traps (v1/v2c) listening on {host}:{port}/udp')
+    return srv
 
 
 # ---------------------------------------------------------------- detection rules
@@ -222,10 +473,28 @@ class Rules:
             r.setdefault('threshold', {'count': 1, 'window': 60, 'group_by': ['asset']})
             r['_rx'] = re.compile(r['match']['message'], re.I) if r.get('match', {}).get('message') else None
             r['_arx'] = re.compile(r['match']['asset'], re.I) if r.get('match', {}).get('asset') else None
+        added = []
+        if src == self.path and os.path.exists(self.default_path):
+            try:
+                with open(self.default_path, encoding='utf-8') as f:
+                    have = {r['id']: r for r in rules}
+                    for r in json.load(f)['rules']:
+                        if r['id'] in have and 'fallback' in r and 'fallback' not in have[r['id']]:
+                            have[r['id']]['fallback'] = r['fallback']; added.append(r['id'] + ' (fallback flag)')
+                        if r['id'] not in have:
+                            r.setdefault('enabled', True)
+                            r.setdefault('threshold', {'count': 1, 'window': 60, 'group_by': ['asset']})
+                            r['_rx'] = re.compile(r['match']['message'], re.I) if r.get('match', {}).get('message') else None
+                            r['_arx'] = re.compile(r['match']['asset'], re.I) if r.get('match', {}).get('asset') else None
+                            rules.append(r); added.append(r['id'])
+            except (OSError, ValueError, KeyError):
+                pass
         with self.lock:
             self.rules = rules
-        if src != self.path:
+        if src != self.path or added:
             self.save()
+            if added:
+                log('new default rules added: ' + ', '.join(added))
 
     def save(self):
         clean = [{k: v for k, v in r.items() if not k.startswith('_')} for r in self.rules]
@@ -256,8 +525,10 @@ class Rules:
         """Return a list of (rule, group_values, total) for every rule whose threshold this event crosses."""
         fired = []
         with self.lock:
+            # 'fallback' rules (generic catch-alls such as critical-event) stay quiet when a specific rule covers the event
+            specific = any(r.get('enabled') and not r.get('fallback') and r.get('match', {}).get('outcome') and self.matches(r, e) for r in self.rules)
             for r in self.rules:
-                if not r.get('enabled') or not self.matches(r, e):
+                if not r.get('enabled') or (specific and r.get('fallback')) or not self.matches(r, e):
                     continue
                 th = r['threshold']
                 gb = th.get('group_by', [])
@@ -289,6 +560,8 @@ class SOC:
         self.cfg = cfg
         self.store = Store(cfg['db'])
         self.rules = Rules(cfg['rules'], cfg['rules_default'])
+        global PROFILES
+        PROFILES = DeviceProfiles(cfg['profiles_default'], cfg['profiles'], cfg['devices'])
         self.roles = {}
         self.roles_mtime = 0
         self.notify_lock = threading.Lock()
@@ -330,8 +603,11 @@ class SOC:
 
     # ---- ingest
     def ingest(self, e):
-        eid = self.store.x('INSERT INTO events (t,asset,severity,type,message,city,origin,count,src_ip,user,outcome,source,app) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',
-                           (e['t'], e['asset'], e['severity'], e['type'], e['message'], e['city'], e['origin'], e['count'], e['src_ip'], e['user'], e['outcome'], e['source'], e['app']))
+        if PROFILES:
+            PROFILES.reload()
+        eid = self.store.x('INSERT INTO events (t,asset,severity,type,message,city,origin,count,src_ip,user,outcome,source,app,vendor,product,raw) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                           (e['t'], e['asset'], e['severity'], e['type'], e['message'], e['city'], e['origin'], e['count'], e['src_ip'], e['user'], e['outcome'], e['source'], e['app'],
+                            e.get('vendor'), e.get('product'), e.get('raw')))
         self.stats['received'] += 1
         for rule, g, total in self.rules.evaluate(e):
             self.raise_alert(rule, e, g, total, eid)
@@ -512,7 +788,7 @@ def make_syslog_servers(soc, host, port):
         if not line.strip():
             return
         try:
-            soc.ingest(parse_line(line, 'syslog', peer))
+            soc.ingest(parse_line(line, 'syslog', peer, peer))
         except Exception:
             soc.stats['rejected'] += 1
 
@@ -627,7 +903,7 @@ def make_handler(soc):
             S = soc.store
             if path == '/api/me':
                 return self.send(200, {'user': user, 'role': role, 'perms': PERMS[role], 'version': VERSION,
-                                       'collector': {'syslog': cfg['syslog'], 'ingest': bool(cfg['tokens']), 'tail': cfg['tail'],
+                                       'collector': {'syslog': cfg['syslog'], 'snmp': cfg['snmp'], 'ingest': bool(cfg['tokens']), 'tail': cfg['tail'],
                                                      'received': soc.stats['received'], 'rejected': soc.stats['rejected'], 'started': soc.stats['started']}})
             if path == '/api/events':
                 since = int(qs.get('since', now_ms() - 86400000)); until = int(qs.get('until', now_ms() + 60000))
@@ -646,6 +922,14 @@ def make_handler(soc):
                     return self.send(404, {'error': 'alert not found'})
                 return self.send(200, {'alert': a[0], 'timeline': S.q('SELECT * FROM timeline WHERE alert_id=? ORDER BY t', (aid,)),
                                        'events': S.q('SELECT e.* FROM events e JOIN alert_events ae ON ae.event_id=e.id WHERE ae.alert_id=? ORDER BY e.t DESC LIMIT 50', (aid,))})
+            if path == '/api/devices':
+                since = now_ms() - 7 * 86400000
+                rows = S.q("SELECT asset, vendor, product, source, COUNT(*) events, MAX(t) last, SUM(CASE WHEN raw IS NOT NULL THEN 1 ELSE 0 END) unmapped "
+                           "FROM events WHERE t>=? AND vendor IS NOT NULL GROUP BY asset, vendor, product, source ORDER BY last DESC LIMIT 500", (since,))
+                unm = S.q('SELECT id, t, asset, vendor, source, raw FROM events WHERE raw IS NOT NULL ORDER BY t DESC LIMIT ?', (max(1, min(int(qs.get('unmapped', 50)), 500)),))
+                profs = [{'id': p['id'], 'vendor': p['vendor'], 'networks': [str(n) for n in p['nets']], 'rules': len(p['rules'])} for p in (PROFILES.profiles if PROFILES else [])]
+                return self.send(200, {'devices': rows, 'unmapped': unm, 'profiles': profs,
+                                       'snmp': cfg['snmp'], 'last_reject': soc.stats.get('last_reject')})
             if path == '/api/rules':
                 hits = {r['rule']: r for r in S.q('SELECT rule, COUNT(*) n, MAX(first_seen) last FROM alerts WHERE first_seen>=? GROUP BY rule', (now_ms() - 7 * 86400000,))}
                 rules = soc.rules.public()
@@ -744,6 +1028,10 @@ def config_from_env():
         'rules': env('SOC_RULES', '/var/lib/sentinel/rules.json'), 'rules_default': env('SOC_RULES_DEFAULT', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rules.default.json')),
         'tokens': [t.strip() for t in env('SOC_INGEST_TOKENS').split(',') if len(t.strip()) >= 16],
         'tail': [p.strip() for p in env('SOC_TAIL').split(',') if p.strip()],
+        'snmp': env('SOC_SNMP', '0.0.0.0:1162'),
+        'snmp_communities': [c.strip() for c in env('SOC_SNMP_COMMUNITIES').split(',') if c.strip()],
+        'profiles': env('SOC_PROFILES', '/etc/sentinel/profiles.json'), 'devices': env('SOC_DEVICES', '/etc/sentinel/devices.json'),
+        'profiles_default': env('SOC_PROFILES_DEFAULT', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'profiles.default.json')),
         'retention_days': int(env('SOC_RETENTION_DAYS', '30') or 30), 'status': env('SOC_STATUS', '/var/lib/sentinel/status.json'),
         'email_min': env('SOC_EMAIL_MIN', 'high') if env('SOC_EMAIL_MIN', 'high') in SEVS else 'high',
         'audit_log': env('SOC_AUDIT_LOG', '/var/log/sentinel/audit.jsonl'), 'proxy_secret': env('SOC_PROXY_SECRET'),
@@ -759,11 +1047,16 @@ def main():
     if a.check_config:
         soc.role_of('')
         print(json.dumps({'rules': [r['id'] for r in soc.rules.rules], 'roles': soc.roles,
+                          'device_profiles': [{'id': p['id'], 'networks': [str(n) for n in p['nets']], 'oids': p['oids'], 'rules': len(p['rules'])} for p in PROFILES.profiles],
+                          'snmp': cfg['snmp'], 'snmp_communities': len(cfg['snmp_communities']),
                           'listen': cfg['listen'], 'syslog': cfg['syslog'], 'ingest_tokens': len(cfg['tokens']), 'tail': cfg['tail']}, indent=2))
         return
     if cfg['syslog']:
         h, _, p = cfg['syslog'].rpartition(':')
         make_syslog_servers(soc, h or '0.0.0.0', int(p))
+    if cfg['snmp']:
+        h, _, p = cfg['snmp'].rpartition(':')
+        make_snmp_server(soc, h or '0.0.0.0', int(p))
     if cfg['tail']:
         threading.Thread(target=tail_files, args=(soc, cfg['tail']), daemon=True).start()
         log('tailing ' + ', '.join(cfg['tail']))

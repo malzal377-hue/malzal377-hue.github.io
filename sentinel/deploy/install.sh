@@ -44,6 +44,7 @@ rm -rf "$DEST/opt/sentinel/www.old"
 install -m 755 "$ROOT/bin/check.py" "$DEST/opt/sentinel/bin/check.py"
 install -m 755 "$ROOT/bin/socd.py" "$DEST/opt/sentinel/bin/socd.py"
 install -m 644 "$ROOT/bin/rules.default.json" "$DEST/opt/sentinel/bin/rules.default.json"
+install -m 644 "$ROOT/bin/profiles.default.json" "$DEST/opt/sentinel/bin/profiles.default.json"
 install -m 644 "$ROOT/DEPLOY.md" "$DEST/opt/sentinel/DEPLOY.md" 2>/dev/null || true
 install -m 644 "$ROOT/VERSION" "$DEST/opt/sentinel/VERSION" 2>/dev/null || true
 install -m 755 "$HERE/add-user.sh" "$DEST/opt/sentinel/bin/sentinel-add-user"
@@ -59,6 +60,7 @@ keep "$HERE/monitors.example.json"  "$DEST/etc/sentinel/monitors.json" 644
 keep "$HERE/sentinel.env.example"   "$DEST/etc/sentinel/sentinel.env"  600
 keep "$HERE/soc.env.example"        "$DEST/etc/sentinel/soc.env"       600
 keep "$HERE/roles.example.json"     "$DEST/etc/sentinel/roles.json"    644
+keep "$HERE/devices.example.json"   "$DEST/etc/sentinel/devices.json"  644
 
 # SOC service secrets: generated once, never overwritten
 gen_secret() { python3 -c 'import secrets; print(secrets.token_urlsafe(32))'; }
@@ -136,5 +138,7 @@ Sentinel $(cat "$ROOT/VERSION" 2>/dev/null || true) installed.
          4. open https://<server-name>/
          5. SOC service: give people roles in /etc/sentinel/roles.json (logins from sentinel-add-user),
             point devices' syslog at this server port 5514 (see DEPLOY.md), then: systemctl restart sentinel-soc
+         6. Asperiq / encryptors: list their addresses in /etc/sentinel/devices.json, set SOC_SNMP_COMMUNITIES
+            in /etc/sentinel/soc.env, send syslog to port 5514 and SNMP traps to port 1162 (DEPLOY.md section 8a)
   Status: systemctl status sentinel-monitor sentinel-soc ; journalctl -u sentinel-soc -f
 MSG

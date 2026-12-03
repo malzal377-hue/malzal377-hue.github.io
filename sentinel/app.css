@@ -249,6 +249,8 @@ select.inline { width: auto; margin: 0; }
 
 /* data sources */
 .src-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.src-grid > .src-wide { grid-column: 1 / -1; min-width: 0; }
+.src-wide pre.code { max-height: 260px; overflow: auto; white-space: pre-wrap; word-break: break-all; }
 .src h2 { font-size: 15px; }
 .src dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 16px; margin: 0; font-size: 14px; }
 .src dt { color: var(--dim); }
