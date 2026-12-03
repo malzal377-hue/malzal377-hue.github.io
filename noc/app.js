@@ -12,7 +12,7 @@
     dwdmRxWarn: -18, dwdmRxCrit: -22, cwdmRxWarn: -18, cwdmRxCrit: -23, osnrWarn: 16, osnrCrit: 13, berWarn: 1e-4, berCrit: 2e-3 };
   var cfg = lsGet('noc.cfg', {});
   cfg.thr = Object.assign({}, DEF_THR, cfg.thr || {});
-  cfg.mode = cfg.mode || 'demo';
+  if (cfg.mode !== 'feed' && cfg.mode !== 'import') cfg.mode = 'feed'; // the demo network was removed
   cfg.range = cfg.range || '24h';
   cfg.feedUrl = cfg.feedUrl || '';
   cfg.feedSec = cfg.feedSec || 30;
@@ -20,7 +20,8 @@
   function saveCfg() { lsSet('noc.cfg', cfg); }
 
   var TYPES = ['ROUTER', 'DWDM', 'CWDM', 'EDGE'];
-  var SITE_NAMES = window.DemoNet ? DemoNet.sites : {};
+  var BASE_EQ = window.NOC_EQUIPMENT || { sites: {}, devices: [] };
+  var SITE_NAMES = BASE_EQ.sites || {};
   var TYPE_LABEL = { ROUTER: 'Core routers', DWDM: 'DWDM', CWDM: 'CWDM', EDGE: 'Edge' };
   var TYPE_COLOR = { ROUTER: '--s1', DWDM: '--s2', CWDM: '--s3', EDGE: '--s4' };
   var RANGES = { '1h': { ms: 3600000, n: 120 }, '24h': { ms: 86400000, n: 288 }, '7d': { ms: 7 * 86400000, n: 336 } };
@@ -48,18 +49,6 @@
   function sevTag(s) { return '<span class="sev ' + s + '">' + SEV_LABEL[s] + '</span>'; }
 
   /* ---------------- data sources ---------------- */
-  function demoSource() {
-    var m = DemoNet.model();
-    return { kind: 'demo', label: 'Simulated network', model: m, live: true,
-      cur: function (id) { return DemoNet.cur(id, Date.now()); },
-      curAt: function (id, t) { return DemoNet.cur(id, t); },
-      hist: function (id, t0, t1, n) { return DemoNet.hist(id, t0, t1, n); },
-      health: function (d) { return DemoNet.health(d, Date.now()); },
-      healthAt: function (d, t) { return DemoNet.health(d, t); },
-      optics: function (d) { return DemoNet.optics(d, Date.now()); },
-      opticsAt: function (d, t) { return DemoNet.optics(d, t); },
-      lastUpdate: function () { return Date.now(); } };
-  }
 
   /* Store for imported files and live collector feed. */
   var MAXPTS = 4000;
@@ -217,16 +206,47 @@
   var stores = { import: new Store('noc.data.import'), feed: new Store('noc.data.feed') };
   var SRC, IDX;
   function buildSource() {
-    SRC = cfg.mode === 'demo' ? demoSource() : storeSource(stores[cfg.mode], cfg.mode);
+    SRC = storeSource(stores[cfg.mode], cfg.mode);
     IDX = { dev: {}, iface: {} };
+    applyEquipment(SRC.model);
     SRC.model.devices.forEach(function (d) { IDX.dev[d.id] = d; d.ifaces.forEach(function (f) { IDX.iface[f.id] = f; }); });
-    $('#demoTag').hidden = cfg.mode !== 'demo';
+    // drop links and spans that touch a device hidden with the equipment editor
+    SRC.model.links = (SRC.model.links || []).filter(function (L) { return IDX.iface[L.a] && (L.b ? IDX.iface[L.b] : IDX.dev[L.bDev]); });
+    SRC.model.spans = (SRC.model.spans || []).filter(function (x) { return IDX.dev[x.a] && IDX.dev[x.b]; });
+  }
+
+  /* ---------------- equipment register ----------------
+     Operators add, edit or hide equipment here. Saved per data source in this browser and applied on
+     top of what the collector or imported files report, so edits survive every poll. A device added before the
+     collector reports it shows as "Not reporting"; once the collector sends the same name, the live
+     data attaches to it automatically. */
+  var EQ_FIELDS = ['type', 'site', 'ip', 'vendor', 'model', 'notes'];
+  var EQ = { added: [], edits: {}, removed: [] };
+  function eqKey() { return 'noc.equipment.' + cfg.mode; }
+  function loadEq() { var e = lsGet(eqKey(), {}) || {}; EQ = { added: e.added || [], edits: e.edits || {}, removed: e.removed || [] }; }
+  function saveEq() { return lsSet(eqKey(), EQ); }
+  function pickEq(o) { var r = {}; EQ_FIELDS.forEach(function (k) { if (o[k] != null) r[k] = String(o[k]); }); return r; }
+  function applyEquipment(model) {
+    loadEq();
+    var byId = {}; model.devices.forEach(function (d) { byId[d.id] = d; });
+    var register = function (a, baseline) {
+      var d = byId[a.name];
+      if (d) { if (!baseline) Object.assign(d, pickEq(a)); d.registered = true; d.baseline = baseline; return; } // reporting: live data attaches
+      d = Object.assign({ id: a.name, name: a.name, ifaces: [], pending: true, registered: true, baseline: baseline }, pickEq(a));
+      d.channels = d.type === 'DWDM' || d.type === 'CWDM' ? [] : null;
+      d.site = d.site || 'Unassigned';
+      model.devices.push(d); byId[d.id] = d;
+    };
+    (BASE_EQ.devices || []).forEach(function (a) { register(a, true); });   // shipped in equipment.js
+    EQ.added.forEach(function (a) { register(a, false); });                 // added in this browser
+    Object.keys(EQ.edits).forEach(function (id) { if (byId[id]) { Object.assign(byId[id], pickEq(EQ.edits[id])); byId[id].edited = true; } });
+    if (EQ.removed.length) model.devices = model.devices.filter(function (d) { return EQ.removed.indexOf(d.id) < 0; });
   }
 
   /* ---------------- derived metrics ---------------- */
   function util(c, f) { if (!c || !f || !f.speed || c.in == null) return null; return Math.max(c.in || 0, c.out || 0) / f.speed * 100; }
   function counted(f) { return f.role !== 'line'; } // line ports carry the same traffic as the client/service ports
-  function rangeTimes() { var R = RANGES[cfg.range], t1 = SRC.kind === 'demo' ? Date.now() : (SRC.kind === 'feed' ? Date.now() : (SRC.lastUpdate() || Date.now())); return { t0: t1 - R.ms, t1: t1, n: R.n }; }
+  function rangeTimes() { var R = RANGES[cfg.range], t1 = SRC.kind === 'feed' ? Date.now() : (SRC.lastUpdate() || Date.now()); return { t0: t1 - R.ms, t1: t1, n: R.n }; }
   function sumHist(ifids, rt, pick) {
     var acc = null;
     ifids.forEach(function (id) {
@@ -247,12 +267,13 @@
     return { in: tin, out: tout, maxU: maxU, maxF: maxF, down: down };
   }
   function devStatus(d) {
+    if (d.pending) return 'unknown';
     var h = SRC.health(d.id);
     if (h && h.reach === false) return 'down';
     var worst = 0; ALARMS.active.forEach(function (a) { if (a.dev === d.id) worst = Math.max(worst, SEV_RANK[a.sev]); });
     return worst === 3 ? 'critical' : worst === 2 ? 'major' : worst === 1 ? 'warning' : 'ok';
   }
-  function devLabel(st) { return st === 'ok' ? 'Normal' : st === 'down' ? 'Unreachable' : SEV_LABEL[st]; }
+  function devLabel(st) { return st === 'ok' ? 'Normal' : st === 'down' ? 'Unreachable' : st === 'unknown' ? 'Not reporting' : SEV_LABEL[st]; }
 
   /* ---------------- alarm engine ---------------- */
   var ALARMS = { active: [], log: [], acks: {} };
@@ -263,6 +284,7 @@
     var T = cfg.thr, out = [];
     function add(sev, dev, obj, type, text, value) { out.push({ key: dev + '|' + obj + '|' + type, sev: sev, dev: dev, obj: obj, type: type, text: text, value: value }); }
     SRC.model.devices.forEach(function (d) {
+      if (d.pending) return; // registered but not reporting yet: no alarms until it is commissioned
       var h = snap ? SRC.healthAt(d.id, t) : SRC.health(d.id);
       if (h && h.reach === false) { add('critical', d.id, 'device', 'unreachable', 'Device unreachable (SNMP/ICMP timeout)'); return; }
       if (h && h.cpu != null) { if (h.cpu >= T.cpuCrit) add('major', d.id, 'device', 'cpu', 'CPU ' + h.cpu.toFixed(0) + '% ≥ ' + T.cpuCrit + '%', h.cpu); else if (h.cpu >= T.cpuWarn) add('warning', d.id, 'device', 'cpu', 'CPU ' + h.cpu.toFixed(0) + '% ≥ ' + T.cpuWarn + '%', h.cpu); }
@@ -307,14 +329,8 @@
   }
   function initAlarms() {
     loadAlarms();
-    if (cfg.mode === 'demo') {
-      // rebuild 24 h of demo alarm history from the deterministic simulation
-      ALARMS.log = []; var now = Date.now();
-      for (var t = now - 86400000; t < now; t += 300000) applyEval(evaluate(t, true), t);
-    } else {
-      // reopen alarms that were active when the page was closed
-      ALARMS.log.forEach(function (e) { if (!e.cleared) ALARMS.open[e.key] = e; });
-    }
+    // reopen alarms that were active when the page was closed
+    ALARMS.log.forEach(function (e) { if (!e.cleared) ALARMS.open[e.key] = e; });
     applyEval(evaluate(Date.now(), false), Date.now());
   }
   function isAck(a) { return !!ALARMS.acks[a.id]; }
@@ -336,8 +352,8 @@
   function renderChrome() {
     var n = ALARMS.active.filter(function (a) { return !isAck(a); }).length, b = $('#alarmBadge');
     b.hidden = !n; b.textContent = n > 99 ? '99+' : n;
-    var lu = SRC.lastUpdate(), live = SRC.kind === 'demo' || (SRC.kind === 'feed' && lu && Date.now() - lu < cfg.feedSec * 3000);
-    $('#feedStat').innerHTML = '<span class="dot-live' + (live ? '' : ' off') + '"></span>' + esc(SRC.label) + (SRC.kind !== 'demo' ? '<br><span class="muted">' + (lu ? 'Updated ' + ago(lu) : 'No data yet') + '</span>' : '');
+    var lu = SRC.lastUpdate(), live = SRC.kind === 'feed' && lu && Date.now() - lu < cfg.feedSec * 3000;
+    $('#feedStat').innerHTML = '<span class="dot-live' + (live ? '' : ' off') + '"></span><span>' + esc(SRC.label) + '<br><span class="muted">' + (lu ? 'Updated ' + ago(lu) : 'No data yet') + '</span></span>';
     $$('#rangeSeg button').forEach(function (b) { b.classList.toggle('on', b.dataset.r === cfg.range); });
   }
   function tickClock() { var d = new Date(); $('#clock').textContent = d.toLocaleTimeString([], { hour12: false }) + ' MYT/local'; }
@@ -350,7 +366,7 @@
   function th(tbl, key, label, cls) { var s = sortState[tbl] || {}; return '<th class="sortable ' + (cls || '') + '" data-tbl="' + tbl + '" data-key="' + key + '">' + label + (s.key === key ? (s.dir > 0 ? ' ▲' : ' ▼') : '') + '</th>'; }
   function bindSort(root, cb) { $$('th.sortable', root).forEach(function (h) { h.onclick = function () { var s = sortState[h.dataset.tbl] || {}; sortState[h.dataset.tbl] = { key: h.dataset.key, dir: s.key === h.dataset.key ? -s.dir : -1 }; cb(); }; }); }
   function emptyState(msg) { return '<div class="empty">' + msg + '</div>'; }
-  function noData() { return emptyState('No devices yet. Open <a href="#/data">Data sources</a> to connect the collector feed, import a file, or turn on the demo network.'); }
+  function noData() { return emptyState('No devices yet. Open <a href="#/data">Data sources</a> to connect the collector feed or import a file.'); }
 
   function legend(items) { return '<div class="legend">' + items.map(function (i) { return '<span><i class="ln' + (i.dash ? ' dash' : '') + '" style="background:var(' + i.color + ');color:var(' + i.color + ')"></i>' + esc(i.name) + '</span>'; }).join('') + '</div>'; }
   function seriesTable(times, series, fmt) {
@@ -364,6 +380,15 @@
     title: 'Overview',
     render: function (el) {
       if (!SRC.model.devices.length) { el.innerHTML = noData(); return; }
+      var waiting = SRC.model.devices.filter(function (d) { return d.pending; });
+      if (waiting.length === SRC.model.devices.length) {
+        el.innerHTML = '<div class="card"><h2>Waiting for live data</h2><p class="sub">' + waiting.length + ' device' + (waiting.length > 1 ? 's are' : ' is') + ' registered. Nothing has reported yet, so there is no traffic, optics or alarms to show.</p>' +
+          '<div class="tbl-wrap"><table><thead><tr><th>Status</th><th>Device</th><th>Type</th><th>Site</th><th></th></tr></thead><tbody>' + waiting.map(function (d) {
+            return '<tr class="click" data-href="#/device/' + encodeURIComponent(d.id) + '"><td>' + stDot('unknown', 'Not reporting') + '</td><td><b>' + esc(d.name) + '</b></td><td>' + typeTag(d.type) + '</td><td>' + esc(SITE_NAMES[d.site] ? SITE_NAMES[d.site] + ' (' + d.site + ')' : d.site) + '</td><td class="note">' + esc([d.vendor, d.model].filter(Boolean).join(' ')) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+          '<h2 style="margin-top:18px">To bring them live</h2><ol class="note" style="line-height:1.7"><li>On a server inside your management network, copy <span class="mono">tools/devices.example.json</span> to <span class="mono">devices.json</span>. Use exactly these device names, and add each node’s management IP and SNMP login.</li>' +
+          '<li>Run <span class="mono">python3 tools/noc_collector.py --config devices.json --out feed.json --serve 8088</span>.</li><li>Open the app from that server, go to <a href="#/data">Data sources</a> and set the feed URL to <span class="mono">/feed.json</span>.</li></ol></div>';
+        bindHrefRows(el); return;
+      }
       el.innerHTML = '<div class="grid g4" id="kpis"></div>' +
         '<div class="card" style="margin-top:16px"><div class="card-head"><div class="grow"><h2>Network layers</h2><p class="sub">Current ingress throughput, busiest port and alarms per layer</p></div></div><div class="layer-row" id="layers"></div></div>' +
         '<div class="grid g21" style="margin-top:16px"><div class="card"><div class="card-head"><div class="grow"><h2>Traffic by layer</h2><p class="sub">Σ ingress over all counted ports · ' + cfg.range + '</p></div></div><div id="lgLayer"></div><div class="chart" id="chLayer"></div><div id="tblLayer"></div></div>' +
@@ -386,7 +411,7 @@
     },
     update: function (full) {
       if (!$('#kpis')) return;
-      var devs = SRC.model.devices, up = 0, tot = 0, hot = 0, ifs = [], och = 0, ochBad = 0;
+      var devs = SRC.model.devices.filter(function (d) { return !d.pending; }), pend = SRC.model.devices.length - devs.length, up = 0, tot = 0, hot = 0, ifs = [], och = 0, ochBad = 0;
       var coreIn = 0;
       devs.forEach(function (d) {
         var h = SRC.health(d.id); if (!h || h.reach !== false) up++;
@@ -401,7 +426,7 @@
       var bySev = { critical: 0, major: 0, warning: 0 }; ALARMS.active.forEach(function (a) { bySev[a.sev] = (bySev[a.sev] || 0) + 1; });
       var kpi = function (href, lbl, val, small, foot) { return '<div class="card kpi"><a class="kpi-link" href="' + href + '"><div class="lbl">' + lbl + '</div><div class="val">' + val + (small ? '<small>' + small + '</small>' : '') + '</div><div class="foot">' + foot + '</div></a></div>'; };
       $('#kpis').innerHTML =
-        kpi('#/devices', 'Devices reachable', up, '/ ' + devs.length, devs.length - up ? stDot('critical', (devs.length - up) + ' unreachable') : stDot('ok', 'All reachable')) +
+        kpi('#/devices', 'Devices reachable', up, '/ ' + devs.length, (devs.length - up ? stDot('critical', (devs.length - up) + ' unreachable') : stDot('ok', 'All reachable')) + (pend ? stDot('unknown', pend + ' not reporting yet') : '')) +
         kpi('#/traffic', 'Core router throughput', fmtBps(coreIn).split(' ')[0], fmtBps(coreIn).split(' ')[1] || '', 'Σ ingress on core router ports') +
         kpi('#/alarms', 'Active alarms', ALARMS.active.length, '', stDot('critical', bySev.critical + ' critical') + stDot('major', bySev.major + ' major') + stDot('warning', bySev.warning + ' warning')) +
         kpi('#/optical', 'Optical channels', och, ochBad ? '· ' + ochBad + ' degraded' : '', hot + ' interfaces ≥ ' + cfg.thr.utilWarn + '% utilisation');
@@ -450,13 +475,13 @@
       TYPES.forEach(function (t, li) {
         sites.forEach(function (s, si) {
           var g = devs.filter(function (d) { return d.type === t && d.site === s; });
-          g.forEach(function (d, k) { pos[d.id] = { x: 110 + si * colW + colW / 2 + (k - (g.length - 1) / 2) * 76, y: 40 + li * laneH + laneH / 2 - 10 + (g.length > 1 ? (k % 2) * 18 - 9 : 0) }; });
+          g.forEach(function (d, k) { pos[d.id] = { x: 110 + si * colW + colW / 2 + (k - (g.length - 1) / 2) * Math.min(112, (colW - 20) / g.length), y: 40 + li * laneH + laneH / 2 - 10 + (g.length > 1 ? (k % 2) * 18 - 9 : 0) }; });
         });
       });
       function ucol(u, down) { return down ? 'var(--crit)' : u >= cfg.thr.utilCrit ? 'var(--crit)' : u >= cfg.thr.utilWarn ? 'var(--warn)' : 'var(--good)'; }
       var svg = '<svg class="topo" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" role="img" aria-label="Network topology">';
       TYPES.forEach(function (t, li) { svg += '<rect class="lanebg" x="0" y="' + (20 + li * laneH) + '" width="' + W + '" height="' + (laneH - 8) + '" rx="10" opacity=".5"/><text class="lane" x="12" y="' + (40 + li * laneH) + '">' + TYPE_LABEL[t] + '</text>'; });
-      sites.forEach(function (s, si) { svg += '<text class="lane" x="' + (110 + si * colW + colW / 2) + '" y="14" text-anchor="middle">' + esc((cfg.mode === 'demo' && SITE_NAMES[s]) || s) + '</text>'; });
+      sites.forEach(function (s, si) { svg += '<text class="lane" x="' + (110 + si * colW + colW / 2) + '" y="14" text-anchor="middle">' + esc(SITE_NAMES[s] ? SITE_NAMES[s] + ' (' + s + ')' : s) + '</text>'; });
       var tipData = [];
       // transport riding (dashed)
       (SRC.model.links || []).forEach(function (L) {
@@ -490,8 +515,8 @@
       });
       devs.forEach(function (d) {
         var p = pos[d.id]; if (!p) return; var st = devStatus(d);
-        var ring = st === 'ok' ? 'var(--good)' : st === 'warning' ? 'var(--warn)' : st === 'major' ? 'var(--serious)' : 'var(--crit)';
-        svg += '<g class="node" data-dev="' + esc(d.id) + '" tabindex="0" role="link" aria-label="' + esc(d.name + ', ' + devLabel(st)) + '"><rect x="' + (p.x - 34) + '" y="' + (p.y - 11) + '" width="68" height="22" rx="6" fill="var(' + TYPE_COLOR[d.type] + ')"/>' +
+        var ring = st === 'ok' ? 'var(--good)' : st === 'warning' ? 'var(--warn)' : st === 'major' ? 'var(--serious)' : st === 'unknown' ? 'var(--ink-3)' : 'var(--crit)';
+        svg += '<g class="node" data-dev="' + esc(d.id) + '" tabindex="0" role="link" aria-label="' + esc(d.name + ', ' + devLabel(st)) + '"' + (d.pending ? ' opacity=".55"' : '') + '><rect x="' + (p.x - 34) + '" y="' + (p.y - 11) + '" width="68" height="22" rx="6" fill="var(' + (TYPE_COLOR[d.type] || '--ink-3') + ')"' + (d.pending ? ' stroke-dasharray="4 3" style="stroke:var(--ink)"' : '') + '/>' +
           '<circle cx="' + (p.x + 30) + '" cy="' + (p.y - 9) + '" r="5" fill="' + ring + '" stroke="var(--surface)" stroke-width="2"/>' +
           '<text x="' + p.x + '" y="' + (p.y + 24) + '" text-anchor="middle">' + esc(d.name) + '</text>' +
           '<text x="' + p.x + '" y="' + (p.y + 4) + '" text-anchor="middle" style="font-size:10px;font-weight:700;fill:#0b0b0b">' + d.type + '</text></g>';
@@ -508,8 +533,10 @@
   var Devices = {
     title: 'Devices',
     render: function (el) {
-      if (!SRC.model.devices.length) { el.innerHTML = noData(); return; }
-      el.innerHTML = '<div class="card"><div class="toolbar"><div class="chips" id="typeChips"></div><span class="grow"></span><input type="search" id="devQ" placeholder="Filter by name, site, IP, model…" aria-label="Filter devices" value="' + esc(devFilter.q) + '"></div><div class="tbl-wrap" id="devTbl"></div></div>';
+      el.innerHTML = '<div class="card"><div class="toolbar"><div class="chips" id="typeChips"></div><span class="grow"></span><input type="search" id="devQ" placeholder="Filter by name, site, IP, model…" aria-label="Filter devices" value="' + esc(devFilter.q) + '"><button class="btn primary" id="eqAdd">+ Add equipment</button></div><div class="tbl-wrap" id="devTbl"></div><div id="eqHidden"></div></div>';
+      $('#eqAdd').onclick = function () { equipDialog(null); };
+      $('#eqHidden').innerHTML = EQ.removed.length ? '<p class="note" style="margin-top:12px">Hidden from the NOC: ' + EQ.removed.map(function (n) { return '<button class="chip" data-restore="' + esc(n) + '">' + esc(n) + ' · Restore</button>'; }).join(' ') + '</p>' : '';
+      $$('[data-restore]', el).forEach(function (b) { b.onclick = function () { EQ.removed = EQ.removed.filter(function (n) { return n !== b.dataset.restore; }); eqChanged(); }; });
       var chips = [''].concat(TYPES);
       $('#typeChips').innerHTML = chips.map(function (t) { var n = SRC.model.devices.filter(function (d) { return !t || d.type === t; }).length; return '<button class="chip' + (devFilter.type === t ? ' on' : '') + '" data-t="' + t + '">' + (t ? '<i class="sw" style="background:var(' + TYPE_COLOR[t] + ')"></i>' + TYPE_LABEL[t] : 'All') + ' <span class="muted">' + n + '</span></button>'; }).join('');
       $$('#typeChips .chip').forEach(function (c) { c.onclick = function () { devFilter.type = c.dataset.t; Devices.render(el); }; });
@@ -526,12 +553,13 @@
         return { d: d, name: d.name, type: d.type, site: d.site, st: st, stR: st === 'down' ? 4 : SEV_RANK[st] || 0, cpu: h.cpu, temp: h.temp, tput: s.in, maxU: s.maxU, al: al, ports: d.ifaces.length };
       });
       var ss = sortState.dev || { key: 'stR', dir: -1 }; sorter(rows, ss.key, ss.dir);
-      tb.innerHTML = rows.length ? '<table><thead><tr>' + th('dev', 'stR', 'Status') + th('dev', 'name', 'Device') + th('dev', 'type', 'Type') + th('dev', 'site', 'Site') + '<th>Model</th>' + th('dev', 'cpu', 'CPU', 'num') + th('dev', 'temp', 'Temp', 'num') + th('dev', 'tput', 'Throughput', 'num') + th('dev', 'maxU', 'Peak port', '') + th('dev', 'al', 'Alarms', 'num') + '<th>Last hour</th></tr></thead><tbody>' +
+      tb.innerHTML = rows.length ? '<table><thead><tr>' + th('dev', 'stR', 'Status') + th('dev', 'name', 'Device') + th('dev', 'type', 'Type') + th('dev', 'site', 'Site') + '<th>Model</th>' + th('dev', 'cpu', 'CPU', 'num') + th('dev', 'temp', 'Temp', 'num') + th('dev', 'tput', 'Throughput', 'num') + th('dev', 'maxU', 'Peak port', '') + th('dev', 'al', 'Alarms', 'num') + '<th>Last hour</th><th></th></tr></thead><tbody>' +
         rows.map(function (r) {
           var ids = r.d.ifaces.filter(counted).map(function (f) { return f.id; }), sp = sumHist(ids, rt).map(function (p) { return p.in; });
-          return '<tr class="click" data-href="#/device/' + encodeURIComponent(r.d.id) + '"><td>' + stDot(r.st, devLabel(r.st)) + '</td><td><b>' + esc(r.name) + '</b><div class="note mono">' + esc(r.d.ip || '') + '</div></td><td>' + typeTag(r.type) + '</td><td>' + esc(r.site) + '</td><td class="muted">' + esc([r.d.vendor, r.d.model].filter(Boolean).join(' ')) + '</td><td class="num">' + fmtPct(r.cpu) + '</td><td class="num">' + (r.temp == null ? '—' : r.temp.toFixed(0) + ' °C') + '</td><td class="num">' + fmtBps(r.tput) + '</td><td style="min-width:140px">' + utilCell(r.maxU) + '</td><td class="num">' + (r.al || '—') + '</td><td>' + Charts.spark(sp, TYPE_COLOR[r.type]) + '</td></tr>';
+          return '<tr class="click" data-href="#/device/' + encodeURIComponent(r.d.id) + '"><td>' + stDot(r.st, devLabel(r.st)) + '</td><td><b>' + esc(r.name) + '</b>' + (r.d.registered || r.d.edited ? ' <span class="tag" title="Added or edited in the equipment register">edited</span>' : '') + '<div class="note mono">' + esc(r.d.ip || '') + '</div></td><td>' + typeTag(r.type) + '</td><td>' + esc(r.site) + '</td><td class="muted">' + esc([r.d.vendor, r.d.model].filter(Boolean).join(' ')) + '</td><td class="num">' + fmtPct(r.cpu) + '</td><td class="num">' + (r.temp == null ? '—' : r.temp.toFixed(0) + ' °C') + '</td><td class="num">' + fmtBps(r.tput) + '</td><td style="min-width:140px">' + utilCell(r.maxU) + '</td><td class="num">' + (r.al || '—') + '</td><td>' + Charts.spark(sp, TYPE_COLOR[r.type] || '--ink-3') + '</td><td><button class="btn sm" data-edit="' + esc(r.d.id) + '" aria-label="Edit ' + esc(r.d.name) + '">Edit</button></td></tr>';
         }).join('') + '</tbody></table>' : emptyState('No devices match the filter.');
       bindSort(tb, function () { Devices.update(); }); bindHrefRows(tb);
+      $$('[data-edit]', tb).forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); equipDialog(b.dataset.edit); }; });
     }
   };
 
@@ -542,14 +570,22 @@
       var d = IDX.dev[arg]; if (!d) { el.innerHTML = emptyState('Device not found. <a href="#/devices">Back to devices</a>'); return; }
       this.d = d; this.sel = this.sel && this.sel.indexOf(d.id + '|') === 0 ? this.sel : '';
       $('#pageTitle').textContent = d.name;
+      if (d.pending) {
+        el.innerHTML = '<div class="toolbar"><a class="btn sm" href="#/devices">← Devices</a>' + stDot('unknown', 'Not reporting') + typeTag(d.type) + '<span class="grow"></span><button class="btn" id="eqEdit">Edit equipment</button></div>' +
+          '<div class="card"><h2>Waiting for live data</h2><p class="sub">This equipment is in the register but ' + (cfg.mode === 'import' ? 'no imported file contains it yet.' : 'the collector has not reported it yet.') + '</p>' + eqDetails(d) +
+          '<p class="note" style="margin-top:12px">To bring it live, add it to the collector config (<span class="mono">devices.json</span>) with <b>exactly</b> the name <span class="mono">' + esc(d.name) + '</span>, its management IP and SNMP credentials. ' + (d.type === 'DWDM' || d.type === 'CWDM' ? 'For per-channel optics also set <span class="mono">optics_cmd</span> (for example the Huawei or Nokia script in <span class="mono">tools/optics/</span>). ' : '') + 'Its traffic, status and alarms appear here from the first poll, and the details you entered are kept.</p></div>';
+        $('#eqEdit').onclick = function () { equipDialog(d.id); };
+        return;
+      }
       var opt = !!d.channels;
-      el.innerHTML = '<div class="toolbar"><a class="btn sm" href="#/devices">← Devices</a><span id="devSt"></span>' + typeTag(d.type) + '<span class="muted">' + esc(d.site) + ' · ' + esc([d.vendor, d.model].filter(Boolean).join(' ')) + ' · <span class="mono">' + esc(d.ip || '') + '</span></span></div>' +
+      el.innerHTML = '<div class="toolbar"><a class="btn sm" href="#/devices">← Devices</a><span id="devSt"></span>' + typeTag(d.type) + '<span class="muted">' + esc(d.site) + ' · ' + esc([d.vendor, d.model].filter(Boolean).join(' ')) + ' · <span class="mono">' + esc(d.ip || '') + '</span></span><span class="grow"></span><button class="btn sm" id="eqEdit">Edit equipment</button></div>' + (d.notes ? '<p class="note" style="margin:-4px 0 12px">' + esc(d.notes) + '</p>' : '') +
         '<div class="grid g4" id="devKpi"></div>' +
         '<div class="card" style="margin-top:16px"><div class="card-head"><div class="grow"><h2>Traffic</h2><p class="sub" id="trSub"></p></div><select id="ifSel" aria-label="Interface"><option value="">All ' + (opt ? 'client ' : '') + 'ports (Σ)</option>' + d.ifaces.map(function (f) { return '<option value="' + esc(f.id) + '"' + (Device.sel === f.id ? ' selected' : '') + '>' + esc(f.name + (f.desc ? ' — ' + f.desc : '')) + '</option>'; }).join('') + '</select></div>' + legend([{ name: 'In', color: '--s1' }, { name: 'Out', color: '--s2' }]) + '<div class="chart" id="devCh"></div></div>' +
         (opt ? '<div class="card" style="margin-top:16px"><div class="card-head"><div class="grow"><h2>Channel Rx power</h2><p class="sub">' + esc(d.grid || (d.type === 'DWDM' ? 'C-band channels' : 'CWDM wavelengths')) + ' · bar per lit channel and direction · dashed lines are the warning and critical thresholds</p></div></div><div class="chart" id="specCh"></div></div>' +
           '<div class="card" style="margin-top:16px"><h2>Optical channels</h2><p class="sub">Per-wavelength optics and carried traffic</p><div class="tbl-wrap" id="chTbl"></div></div>' : '') +
         '<div class="card" style="margin-top:16px"><h2>Interfaces</h2><p class="sub">' + d.ifaces.length + ' ports</p><div class="tbl-wrap" id="ifTbl"></div></div>' +
         '<div class="card" style="margin-top:16px"><h2>Alarms on this device</h2><div id="devAl"></div></div>';
+      $('#eqEdit').onclick = function () { equipDialog(d.id); };
       $('#ifSel').onchange = function (e) { Device.sel = e.target.value; Device.chart.set(Device.chartOpts()); };
       this.chart = newChart($('#devCh'), Charts.LineChart, this.chartOpts());
       if (opt) this.spec = newChart($('#specCh'), Charts.BarChart, this.specOpts());
@@ -584,7 +620,7 @@
       $('#ifTbl').innerHTML = '<table><thead><tr>' + th('ifs', 'oper', 'Oper') + th('ifs', 'name', 'Interface') + '<th>Description</th><th>Role</th><th class="num">Speed</th>' + th('ifs', 'in', 'In', 'num') + th('ifs', 'out', 'Out', 'num') + th('ifs', 'u', 'Utilisation') + th('ifs', 'err', 'Errors/s', 'num') + '<th>Peer</th></tr></thead><tbody>' +
         rows.map(function (r) {
           var peer = r.f.peer && IDX.iface[r.f.peer];
-          return '<tr class="click" data-href="#/traffic/' + encodeURIComponent(r.f.id) + '"><td>' + stDot(r.oper === 'up' ? 'ok' : r.oper === 'down' ? 'down' : 'unknown', r.oper === 'up' ? 'Up' : r.oper === 'down' ? 'Down' : 'Unknown') + '</td><td class="mono">' + esc(r.name) + '</td><td class="muted">' + esc(r.f.desc || '') + '</td><td>' + esc(r.f.role || '') + '</td><td class="num">' + fmtSpeed(r.f.speed) + '</td><td class="num">' + fmtBps(r.in) + '</td><td class="num">' + fmtBps(r.out) + '</td><td style="min-width:140px">' + utilCell(r.u) + '</td><td class="num">' + (r.err || '0') + '</td><td>' + (peer ? '<a href="#/device/' + encodeURIComponent(peer.dev) + '">' + esc(peer.dev) + '</a> <span class="mono muted">' + esc(peer.name) + '</span>' : '<span class="muted">—</span>') + '</td></tr>';
+          return '<tr class="click" data-href="#/traffic/' + encodeURIComponent(r.f.id) + '"><td>' + stDot(r.oper === 'up' ? 'ok' : r.oper === 'down' ? 'down' : 'unknown', r.oper === 'up' ? 'Up' : r.oper === 'down' ? 'Down' : r.oper === 'unused' ? 'Not in service' : 'Unknown') + '</td><td class="mono">' + esc(r.name) + '</td><td class="muted">' + esc(r.f.desc || '') + '</td><td>' + esc(r.f.role || '') + '</td><td class="num">' + fmtSpeed(r.f.speed) + '</td><td class="num">' + fmtBps(r.in) + '</td><td class="num">' + fmtBps(r.out) + '</td><td style="min-width:140px">' + utilCell(r.u) + '</td><td class="num">' + (r.err || '0') + '</td><td>' + (peer ? '<a href="#/device/' + encodeURIComponent(peer.dev) + '">' + esc(peer.dev) + '</a> <span class="mono muted">' + esc(peer.name) + '</span>' : '<span class="muted">—</span>') + '</td></tr>';
         }).join('') + '</tbody></table>';
       bindSort($('#ifTbl'), function () { Device.update(); }); bindHrefRows($('#ifTbl'));
       if (d.channels) {
@@ -680,8 +716,8 @@
   var Optical = {
     title: 'Optical layer',
     render: function (el) {
-      var od = SRC.model.devices.filter(function (d) { return d.channels; });
-      if (!od.length) { el.innerHTML = emptyState('No DWDM or CWDM devices. Add devices of type DWDM or CWDM with a <code>channels</code> list in the feed.'); return; }
+      var od = SRC.model.devices.filter(function (d) { return d.channels && !d.pending; });
+      if (!od.length) { el.innerHTML = emptyState('No DWDM or CWDM device is reporting yet. Channel optics appear here once the collector sends a <code>channels</code> list for a DWDM or CWDM device.'); return; }
       el.innerHTML = '<div class="grid g4" id="oKpi"></div><div class="grid g2" style="margin-top:16px" id="spans"></div>' +
         '<div class="card" style="margin-top:16px"><div class="card-head"><div class="grow"><h2>All channels</h2><p class="sub">Sorted by worst margin first. Margin = Rx − critical threshold.</p></div><div class="chips" id="oChips"></div></div><div class="tbl-wrap" id="oTbl"></div></div>';
       this.tech = this.tech || '';
@@ -696,7 +732,7 @@
       if (!$('#oTbl')) return;
       var rows = [], cnt = { total: 0, ok: 0, warn: 0, crit: 0 };
       SRC.model.devices.forEach(function (d) {
-        if (!d.channels) return;
+        if (!d.channels || d.pending) return;
         SRC.optics(d.id).forEach(function (c) {
           var st = opticState(d, c); cnt.total++; if (st.r >= 3) cnt.crit++; else if (st.r >= 1) cnt.warn++; else cnt.ok++;
           if (Optical.tech && d.type !== Optical.tech) return;
@@ -715,6 +751,62 @@
       (this.specs || []).forEach(function (s) { Device.d = s.d; s.c.set(Object.assign(Device.specOpts(), { height: 170 })); });
     }
   };
+
+  /* ---- Equipment editor ---- */
+  var VENDORS = ['Huawei', 'Nokia', 'Cisco', 'Juniper', 'Ciena', 'ZTE', 'Infinera', 'Fiberhome', 'FS', 'Arista'];
+  function eqDetails(d) {
+    return '<dl class="kv"><dt>Name</dt><dd class="mono">' + esc(d.name) + '</dd><dt>Type</dt><dd>' + esc(TYPE_LABEL[d.type] || d.type || '—') + '</dd><dt>Site</dt><dd>' + esc(d.site || '—') + '</dd><dt>Management IP</dt><dd class="mono">' + esc(d.ip || '—') + '</dd><dt>Vendor / model</dt><dd>' + esc([d.vendor, d.model].filter(Boolean).join(' ') || '—') + '</dd>' + (d.notes ? '<dt>Notes</dt><dd>' + esc(d.notes) + '</dd>' : '') + '</dl>';
+  }
+  function eqChanged(goto) {
+    saveEq() || alert('Browser storage is full or blocked; the change may not be kept.');
+    buildSource(); initAlarms();
+    if (goto) location.hash = goto; route();
+  }
+  function equipDialog(id) {
+    var d = id ? IDX.dev[id] : null, isNew = !d;
+    var added = d && EQ.added.filter(function (a) { return a.name === d.id; })[0];
+    var v = d ? { type: d.type, site: d.site === '—' ? '' : d.site, ip: d.ip || '', vendor: d.vendor || '', model: d.model || '', notes: d.notes || '' } : { type: 'DWDM', site: '', ip: '', vendor: '', model: '', notes: '' };
+    var sites = []; SRC.model.devices.forEach(function (x) { if (x.site && x.site !== '—' && sites.indexOf(x.site) < 0) sites.push(x.site); });
+    var field = function (k, label, inner, hint) { return '<div class="form-row"><label for="eq_' + k + '">' + label + '</label><div>' + inner + (hint ? '<div class="note">' + hint + '</div>' : '') + '</div></div>'; };
+    var inp = function (k, extra) { return '<input type="text" id="eq_' + k + '" value="' + esc(v[k]) + '" style="width:100%"' + (extra || '') + '>'; };
+    $('#dlgBody').innerHTML = '<h3>' + (isNew ? 'Add equipment' : 'Edit ' + esc(d.name)) + '</h3>' +
+      (isNew ? '' : d.pending ? '<p class="note">Not reporting yet. It goes live when the collector reports this name.</p>' : '<p class="note">Live device. Your changes are shown instead of the reported values and are kept across polls.</p>') +
+      field('name', 'Name', '<input type="text" id="eq_name" value="' + esc(d ? d.name : '') + '" style="width:100%" maxlength="64" placeholder="e.g. DWDM-LMT-03"' + (isNew ? '' : ' disabled') + '>', isNew ? 'Use exactly the name the collector will report (the <span class="mono">name</span> in devices.json).' : 'The name links this entry to live data, so it can’t be changed.') +
+      field('type', 'Type', '<select id="eq_type" style="width:100%">' + TYPES.map(function (t) { return '<option value="' + t + '"' + (v.type === t ? ' selected' : '') + '>' + TYPE_LABEL[t] + '</option>'; }).join('') + '</select>') +
+      field('site', 'Site', inp('site', ' list="eq_sites" placeholder="e.g. LMT"') + '<datalist id="eq_sites">' + sites.map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>') +
+      field('ip', 'Management IP', inp('ip', ' placeholder="e.g. 10.10.0.4" inputmode="decimal"')) +
+      field('vendor', 'Vendor', inp('vendor', ' list="eq_vendors"') + '<datalist id="eq_vendors">' + VENDORS.map(function (x) { return '<option value="' + x + '">'; }).join('') + '</datalist>') +
+      field('model', 'Model', inp('model', ' placeholder="e.g. 1830 PSS-16II"')) +
+      field('notes', 'Notes', '<textarea id="eq_notes" rows="2" style="width:100%" placeholder="Rack, circuit ID, commissioning date…">' + esc(v.notes) + '</textarea>') +
+      '<p class="note" id="eq_err" role="alert" style="color:var(--crit)"></p>' +
+      '<div class="dlg-actions">' + (isNew ? '' : '<button class="btn danger" id="eq_del" style="margin-right:auto">' + (d.pending && !d.baseline ? 'Delete' : 'Hide from NOC') + '</button>') +
+      (d && d.edited && !added ? '<button class="btn" id="eq_reset">Reset to reported values</button>' : '') +
+      '<button class="btn" id="eq_cancel">Cancel</button><button class="btn primary" id="eq_save">' + (isNew ? 'Add' : 'Save') + '</button></div>';
+    var dlg = $('#dlg'); dlg.showModal(); (isNew ? $('#eq_name') : $('#eq_site')).focus();
+    $('#eq_cancel').onclick = function () { dlg.close(); };
+    $('#eq_save').onclick = function () {
+      var vals = {}; EQ_FIELDS.forEach(function (k) { vals[k] = $('#eq_' + k).value.trim(); });
+      if (vals.ip && !/^[0-9a-fA-F:.]+$/.test(vals.ip)) { $('#eq_err').textContent = 'Management IP must be an IPv4 or IPv6 address.'; return; }
+      if (isNew) {
+        var name = $('#eq_name').value.trim();
+        if (!/^[\w.:\/-][\w .:\/-]{0,63}$/.test(name)) { $('#eq_err').textContent = 'Name: 1–64 letters, digits, spaces or . _ - : /'; return; }
+        if (IDX.dev[name] || EQ.added.some(function (a) { return a.name === name; })) { $('#eq_err').textContent = name + ' already exists.'; return; }
+        EQ.removed = EQ.removed.filter(function (n) { return n !== name; });
+        EQ.added.push(Object.assign({ name: name }, vals));
+        dlg.close(); eqChanged('#/device/' + encodeURIComponent(name)); return;
+      }
+      if (added) Object.assign(added, vals); else EQ.edits[d.id] = vals;
+      dlg.close(); eqChanged();
+    };
+    if (!isNew) $('#eq_del').onclick = function () {
+      if (!confirm(d.pending && !d.baseline ? 'Delete ' + d.name + ' from the equipment register?' : 'Hide ' + d.name + ' from the NOC? Its data is not deleted, and you can restore it from the Devices page.')) return;
+      EQ.added = EQ.added.filter(function (a) { return a.name !== d.id; });
+      delete EQ.edits[d.id];
+      if (!d.pending || d.baseline) EQ.removed.push(d.id);
+      dlg.close(); eqChanged('#/devices');
+    };
+    if ($('#eq_reset')) $('#eq_reset').onclick = function () { delete EQ.edits[d.id]; dlg.close(); eqChanged(); };
+  }
 
   /* ---- Alarms ---- */
   var almState = { tab: 'active', sev: '', q: '' };
@@ -798,7 +890,7 @@
     render: function (el) {
       var mode = function (m, t, d) { return '<label class="card" style="display:flex;gap:10px;cursor:pointer;' + (cfg.mode === m ? 'border-color:var(--accent)' : '') + '"><input type="radio" name="mode" value="' + m + '"' + (cfg.mode === m ? ' checked' : '') + '><span><b>' + t + '</b><br><span class="note">' + d + '</span></span></label>'; };
       var nI = Object.keys(stores.import.devs).length, nF = Object.keys(stores.feed.devs).length;
-      el.innerHTML = '<div class="grid g3">' + mode('demo', 'Demo network', 'Simulated two-site network, Mindef KL and Pangkalan TLDM Lumut: a core router, DWDM node, CWDM mux and edge router at each site. Clearly marked as demo data.') +
+      el.innerHTML = '<div class="grid g2">' +
         mode('feed', 'Live collector feed', 'Polls a JSON snapshot from the SNMP collector (tools/noc_collector.py) or any system that writes the same format. ' + nF + ' devices stored.') +
         mode('import', 'Imported files', 'Traffic history CSV and JSON snapshots loaded from files on this device. ' + nI + ' devices stored.') + '</div>' +
         '<div class="grid g2" style="margin-top:16px">' +
@@ -809,9 +901,6 @@
         '<div class="card"><h2>Import files</h2><p class="sub">CSV traffic history (<span class="mono">timestamp, device, interface, in_bps, out_bps</span>, optional <span class="mono">speed_bps, type, site, peer</span>) or a JSON snapshot in the feed format. Several files can be added; data stays in this browser.</p>' +
         '<div class="toolbar"><input type="file" id="fFile" accept=".csv,.json,.txt" multiple aria-label="Choose files"></div>' +
         '<div class="toolbar"><a class="btn sm" href="samples/traffic-sample.csv" download>Sample CSV</a><a class="btn sm" href="samples/feed-sample.json" download>Sample JSON snapshot</a><span class="grow"></span><button class="btn danger sm" id="iClear">Delete imported data</button></div><p class="note" id="impMsg"></p></div></div>' +
-        (cfg.mode === 'demo' ? '<div class="card" style="margin-top:16px"><h2>Incident simulator</h2><p class="sub">Inject a fault into the demo network to see alarms, LOS on the optical layer and traffic shifting to surviving paths.</p><div class="toolbar">' +
-          '<select id="incT"><option value="fibercut|DWDM-MKL-01~DWDM-LMT-01">Fibre cut: Mindef KL ↔ Lumut DWDM span</option><option value="portdown|CR-MKL-01|et-0/0/2=CR-LMT-01|et-0/0/2">Wavelength C35 down (traffic moves to C34/C42)</option><option value="fibercut|CWDM-LMT-01~EDGE-LMT-01">Fibre cut: Lumut CWDM spur</option><option value="unreach|EDGE-LMT-01">Power failure: EDGE-LMT-01</option><option value="portdown|CR-MKL-01|et-0/1/0">Port down: CR-MKL-01 data centre link</option></select>' +
-          '<select id="incM"><option value="10">10 min</option><option value="30" selected>30 min</option><option value="120">2 h</option></select><button class="btn primary" id="incGo">Inject</button><button class="btn" id="incClr">Restore all</button></div><div id="incList"></div></div>' : '') +
         '<div class="card" style="margin-top:16px"><h2>Feed format</h2><p class="sub">What the collector writes. Rates are bits per second; optics in dBm/dB.</p><pre class="code">' + esc(JSON.stringify({ ts: '2026-11-30T08:00:00Z', devices: [{ name: 'CR-MKL-01', type: 'ROUTER', site: 'MKL', ip: '10.0.0.1', vendor: 'Juniper', model: 'MX960', reachable: true, cpu: 31, mem: 58, temp: 41, interfaces: [{ name: 'et-0/0/2', desc: 'to CR-LMT-01', speed: 100e9, oper: 'up', in_bps: 41.2e9, out_bps: 57.9e9, in_errors: 0, peer: 'CR-LMT-01:et-0/0/1' }] }, { name: 'DWDM-MKL-01', type: 'DWDM', site: 'MKL', interfaces: [{ name: 'LINE-LMT', role: 'line', speed: 400e9, in_bps: 1.2e11, out_bps: 1.6e11 }], channels: [{ port: 'LINE-LMT', channel: 'C34', lambda_nm: 1550.12, tx_dbm: 0.9, rx_dbm: -10.4, osnr_db: 22.1, pre_fec_ber: 2e-6, in_bps: 41e9, out_bps: 58e9 }] }] }, null, 2)) + '</pre></div>';
       $$('input[name=mode]').forEach(function (r) { r.onchange = function () { setMode(r.value); }; });
       $('#fSave').onclick = function () { cfg.feedUrl = $('#fUrl').value.trim(); cfg.feedSec = Math.max(5, +$('#fSec').value || 30); saveCfg(); setMode('feed'); };
@@ -833,12 +922,6 @@
           rd.readAsText(file);
         });
       };
-      if ($('#incGo')) {
-        var showInc = function () { var now = Date.now(), l = DemoNet.incidents().filter(function (x) { return x.to > now; }); $('#incList').innerHTML = l.length ? '<table><tbody>' + l.map(function (x) { return '<tr><td>' + sevTag('critical') + '</td><td>' + esc(x.label) + '</td><td class="note">ends in ' + dur(x.to - now) + '</td></tr>'; }).join('') + '</tbody></table>' : '<p class="note">No incidents running.</p>'; };
-        $('#incGo').onclick = function () { var v = $('#incT').value.split('|'), tgt = v.slice(1).join('|'); DemoNet.addIncident(v[0], tgt, +$('#incM').value, $('#incT').selectedOptions[0].textContent); tick(); showInc(); };
-        $('#incClr').onclick = function () { DemoNet.clearIncidents(); tick(); showInc(); };
-        showInc();
-      }
     }
   };
 
@@ -884,7 +967,6 @@
   }
   function refresh() { renderNav(curRoute); renderChrome(); if (view && view.update) view.update(); }
   function tick() {
-    if (SRC.kind === 'demo') { var t = Date.now(); applyEval(evaluate(t, false), t); }
     if (document.querySelector('dialog[open]')) { renderChrome(); return; }
     refresh();
   }
@@ -900,8 +982,7 @@
   var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { charts.forEach(function (c) { c.draw(); }); if (curRoute === 'topology') Topology.update(); }, 150); });
   route(); startFeed(); tickClock();
   setInterval(tick, 5000); setInterval(tickClock, 1000);
-  setInterval(function () { if (SRC.kind === 'demo' && cfg.range !== '1h' && view && view.update && ['overview', 'device', 'traffic'].indexOf(curRoute) >= 0) view.update(true); }, 60000);
-  setInterval(function () { if (SRC.kind !== 'demo') saveAlarms(); }, 30000);
-  window.addEventListener('beforeunload', function () { if (SRC.kind !== 'demo') saveAlarms(); else lsSet(alarmKey(), { log: [], acks: ALARMS.acks }); });
+  setInterval(saveAlarms, 30000);
+  window.addEventListener('beforeunload', saveAlarms);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
 })();

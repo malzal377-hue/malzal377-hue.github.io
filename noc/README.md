@@ -7,16 +7,35 @@ It is an installable web app (PWA) with no external dependencies: everything run
 - **Overview**: KPI cards for devices reachable, core throughput, active alarms by severity and optical channel health. It also has one card per layer (Core routers, DWDM, CWDM, Edge), a traffic-by-layer chart (1 h / 24 h / 7 d), active alarms and the busiest interfaces.
 - **Topology**: a layered map with routers, DWDM, CWDM and edge devices placed by site. Links are coloured by utilisation, and dashed lines show which transport carries an IP link. Hover a link for in/out traffic, utilisation and capacity.
 - **Devices**: an inventory you can filter and sort, with status, CPU, temperature, throughput, peak port, alarms and a 1-hour sparkline.
+- **Equipment register**: add, edit or hide equipment from the Devices page or any device page, in live-feed or import mode.
+  - Fields: name, type (Router, DWDM, CWDM, Edge), site, management IP, vendor, model and notes.
+  - Equipment you add before it is live shows as *Not reporting*: no alarms, a dashed outline on the topology, and a page explaining how to bring it live.
+  - When the collector starts reporting the same name, its live traffic, status and alarms attach automatically, and your details are kept.
+  - Edits to a live device override the reported values across polls. *Reset to reported values* undoes them, and hidden devices can be restored from the Devices page.
+  - The register is saved per data source in this browser only.
 - **Device detail**: a traffic chart for one port or the sum of all ports, and an interface table (oper status, speed, in/out, utilisation, errors, peer). DWDM and CWDM devices also get a per-channel Rx power chart and a channel table (λ, frequency, Tx/Rx, OSNR, pre-FEC BER, carried traffic).
 - **Traffic**: an explorer for any interface. It shows current, average, peak and **95th percentile** traffic, the volume moved, and has CSV export. It also ranks every interface by average, 95th-percentile and peak utilisation.
 - **Optical layer**: an Rx spectrum for each transport node, and every channel sorted by its margin to the critical threshold, worst first.
 - **Alarms**: active and history views. Alarms are raised for device unreachable, interface down, utilisation, input errors, CPU, temperature, Rx power, LOS, OSNR and pre-FEC BER. Each alarm can be acknowledged with a note and shows a runbook hint. The list exports to CSV.
-- **Data sources**: switch between the demo network, the live collector feed and file import (CSV history or JSON snapshot). The demo has an incident simulator for fibre cuts, a power failure or a port going down.
+- **Data sources**: switch between the live collector feed and file import (CSV history or JSON snapshot).
 - **Settings**: warning and critical thresholds for every metric, plus the theme and default time range.
 
+## Equipment
+The app ships with two registered CWDM nodes, defined in `equipment.js`:
+
+| Name | Type | Site |
+|---|---|---|
+| `CWDM-MDF-01` | CWDM | MDF: Mindef, Kuala Lumpur |
+| `CWDM-PTLL-01` | CWDM | PTLL: Pangkalan TLDM Lumut |
+
+Both show as *Not reporting* until the collector reports the same names. There is no simulated data: every reading in the app comes from the collector or from files you import.
+To change the list for everyone, edit `equipment.js`. To change it in one browser only, use *Add equipment* / *Edit equipment* in the app.
+This site is public, so keep management IPs, credentials and circuit details out of `equipment.js`; they belong in the collector's `devices.json` on your server.
+
+**Passive CWDM muxes have no management interface.** If your CWDM nodes are passive filters, SNMP can't poll them. Instead, monitor the coloured CWDM optics in the routers or switches connected to them: interface traffic and status come from IF-MIB, and Tx/Rx power from the optics' DOM readings (via `optics_cmd`). Active CWDM chassis with a management card can be polled directly.
+
 ## Data sources
-1. **Demo network** (the default): a simulated two-site network, Mindef KL and Pangkalan TLDM Lumut, with a core router, DWDM node, CWDM mux and edge router at each site, joined by a 210 km DWDM span. It is labelled *Demo data*; all names, addresses and readings are made up.
-2. **Live collector feed**: the page polls a JSON URL. Use `tools/noc_collector.py`:
+1. **Live collector feed**: the page polls a JSON URL. Use `tools/noc_collector.py`:
    ```bash
    sudo apt install snmp
    cp tools/devices.example.json devices.json   # set hosts and SNMP v2c/v3 credentials
@@ -25,7 +44,7 @@ It is an installable web app (PWA) with no external dependencies: everything run
    Then open `http://<collector>:8088/` and, under Data sources, set the feed URL to `/feed.json`.
    Serving the app from the collector avoids the browser's mixed-content block: an HTTPS page cannot fetch an HTTP feed.
    Traffic rates appear from the second poll onward, because they are worked out from counter differences between polls.
-3. **Imported files**: a CSV with `timestamp,device,interface,in_bps,out_bps[,speed_bps,type,site,peer]`, or a JSON snapshot. There are samples in `samples/`.
+2. **Imported files**: a CSV with `timestamp,device,interface,in_bps,out_bps[,speed_bps,type,site,peer]`, or a JSON snapshot. There are samples in `samples/`.
 
 ### Optical readings
 Channel optics (Tx/Rx power, OSNR, BER) are vendor-specific. For each device, set `optics_cmd` to any script that prints a JSON list:
