@@ -381,24 +381,17 @@
     P.nodes.forEach(function (n) {
       var col = typeColor(n.type), isSel = sel.nodes.has(n.id), iso = d.iso.has(n.id);
       var g = s('g', { class: 'node' + (isSel ? ' sel' : ''), 'data-node': n.id, transform: 'translate(' + n.x + ',' + n.y + ')', opacity: iso ? 0.45 : null });
-      g.appendChild(s('rect', { class: 'hit ui-only', x: -30, y: -30, width: 60, height: 92 }));
-      if (isSel) g.appendChild(s('rect', { x: -33, y: -33, width: 66, height: 66, rx: 16, fill: 'none', stroke: C.accent, 'stroke-width': 2.5, class: 'ui-only' }));
-      if (linkFrom === n.id) g.appendChild(s('rect', { x: -33, y: -33, width: 66, height: 66, rx: 16, fill: 'none', stroke: C.accent, 'stroke-width': 2.5, 'stroke-dasharray': '4 3', class: 'ui-only' }));
-      if (hlNodes.has(n.id)) g.appendChild(s('rect', { x: -31, y: -31, width: 62, height: 62, rx: 15, fill: 'none', stroke: C.good, 'stroke-width': 3, 'stroke-opacity': 0.7 }));
-      g.appendChild(s('rect', { x: -26, y: -26, width: 52, height: 52, rx: 12, fill: C.surface, stroke: n.failed || iso ? C.crit : col, 'stroke-width': 2, 'stroke-dasharray': n.failed ? '4 3' : null }));
-      if (n.type === 'cwdm') {
-        ['#8f3fd1', '#3a6fe0', '#18a8a0', '#46b030', '#e0b000', '#e06a10', '#d03030'].forEach(function (c2, i) {
-          g.appendChild(s('rect', { x: -19 + i * 5.4, y: 15, width: 4.2, height: 4, rx: 1, fill: c2 }));
-        });
-      }
-      g.appendChild(s('g', { transform: 'translate(-13,' + (n.type === 'cwdm' ? -16 : -13) + ') scale(1.083)' }, [
-        s('path', { d: ICON[TYPES[n.type].icon], fill: 'none', stroke: col, 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })
-      ]));
+      g.appendChild(s('rect', { class: 'hit ui-only', x: -30, y: -30, width: 60, height: 98 }));
+      if (isSel) g.appendChild(s('rect', { x: -34, y: -33, width: 68, height: 72, rx: 16, fill: 'none', stroke: C.accent, 'stroke-width': 2.5, class: 'ui-only' }));
+      if (linkFrom === n.id) g.appendChild(s('rect', { x: -34, y: -33, width: 68, height: 72, rx: 16, fill: 'none', stroke: C.accent, 'stroke-width': 2.5, 'stroke-dasharray': '4 3', class: 'ui-only' }));
+      if (hlNodes.has(n.id)) g.appendChild(s('rect', { x: -32, y: -31, width: 64, height: 68, rx: 15, fill: 'none', stroke: C.good, 'stroke-width': 3, 'stroke-opacity': 0.7 }));
+      g.appendChild(deviceArt(n.type, col));
+      if (n.failed || iso) g.appendChild(s('rect', { x: -30, y: -30, width: 60, height: 66, rx: 15, fill: 'none', stroke: C.crit, 'stroke-width': 2, 'stroke-dasharray': n.failed ? '4 3' : null }));
       if (n.failed) g.appendChild(s('path', { d: 'M-20 -20L20 20M20 -20L-20 20', stroke: C.crit, 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.8 }));
-      g.appendChild(stext(n.name || '(unnamed)', { y: 44, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, fill: C.ink, stroke: C.page, 'stroke-width': 3.5, 'paint-order': 'stroke', 'stroke-linejoin': 'round', class: 'lbl' }));
+      g.appendChild(stext(n.name || '(unnamed)', { y: 50, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, fill: C.ink, stroke: C.page, 'stroke-width': 3.5, 'paint-order': 'stroke', 'stroke-linejoin': 'round', class: 'lbl' }));
       var sub = n.model || TYPES[n.type].label;
-      g.appendChild(stext(sub, { y: 58, 'text-anchor': 'middle', 'font-size': 10.5, fill: C.ink2, stroke: C.page, 'stroke-width': 3, 'paint-order': 'stroke', 'stroke-linejoin': 'round', class: 'lbl' }));
-      var hd = s('g', { class: 'handle ui-only', 'data-handle': n.id, transform: 'translate(28,-28)' });
+      g.appendChild(stext(sub, { y: 64, 'text-anchor': 'middle', 'font-size': 10.5, fill: C.ink2, stroke: C.page, 'stroke-width': 3, 'paint-order': 'stroke', 'stroke-linejoin': 'round', class: 'lbl' }));
+      var hd = s('g', { class: 'handle ui-only', 'data-handle': n.id, transform: 'translate(29,-29)' });
       hd.appendChild(s('circle', { r: 9, fill: C.accent, stroke: C.surface, 'stroke-width': 2 }));
       hd.appendChild(s('path', { d: 'M-4 0h8M0 -4v8', stroke: '#fff', 'stroke-width': 2, 'stroke-linecap': 'round' }));
       hd.appendChild(s('title', null, [document.createTextNode('Drag to another device to connect')]));
@@ -651,11 +644,47 @@
   }
 
   /* ---------------- palette ---------------- */
+  /* 3D device art centred on 0,0: routers are glossy cylinders, everything else a raised tile.
+     Uses the shared gradients in #artDefs; a white glyph from the catalogue sits on the front face. */
+  function deviceArt(type, col) {
+    var ty = TYPES[type], d = ICON[ty.icon], g = s('g', { class: 'dev' });
+    function glyph(tx, ty2, sc) {
+      var line = { d: d, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+      return s('g', { transform: 'translate(' + tx + ',' + ty2 + ') scale(' + sc + ')' }, [
+        s('path', Object.assign({ stroke: '#000', 'stroke-opacity': 0.32, 'stroke-width': 2.6, transform: 'translate(0,1.1)' }, line)),
+        s('path', Object.assign({ stroke: '#fff', 'stroke-width': 2.1 }, line))
+      ]);
+    }
+    g.appendChild(s('ellipse', { cx: 0, cy: 34, rx: 31, ry: 7, fill: 'url(#nxDrop)' }));
+    if (ty.icon === 'router') {
+      var body = 'M-28 -13V17A28 10 0 0 0 28 17V-13Z';
+      g.appendChild(s('path', { d: body, fill: col }));
+      g.appendChild(s('path', { d: body, fill: 'url(#nxCyl)' }));
+      g.appendChild(s('ellipse', { cx: 0, cy: -13, rx: 28, ry: 10, fill: col }));
+      g.appendChild(s('ellipse', { cx: 0, cy: -13, rx: 28, ry: 10, fill: '#fff', 'fill-opacity': 0.3, stroke: '#fff', 'stroke-opacity': 0.55, 'stroke-width': 1 }));
+      g.appendChild(s('ellipse', { cx: -7, cy: -16, rx: 13, ry: 3.5, fill: '#fff', 'fill-opacity': 0.45 }));
+      g.appendChild(s('path', { d: 'M-15 -13.5h22l-4-3m4 3-4 3M15 -12.5H-7l4-3m-4 3 4 3', fill: 'none', stroke: '#fff', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.9 }));
+      g.appendChild(glyph(-9.5, -4.5, 0.8));
+    } else {
+      g.appendChild(s('rect', { x: -26, y: -20, width: 52, height: 52, rx: 12, fill: col }));
+      g.appendChild(s('rect', { x: -26, y: -20, width: 52, height: 52, rx: 12, fill: '#000', 'fill-opacity': 0.4 }));
+      g.appendChild(s('rect', { x: -26, y: -26, width: 52, height: 52, rx: 12, fill: col }));
+      g.appendChild(s('rect', { x: -26, y: -26, width: 52, height: 52, rx: 12, fill: 'url(#nxShade)' }));
+      g.appendChild(s('rect', { x: -23, y: -24, width: 46, height: 23, rx: 10, fill: 'url(#nxGloss)' }));
+      g.appendChild(s('rect', { x: -25.5, y: -25.5, width: 51, height: 51, rx: 11.5, fill: 'none', stroke: '#fff', 'stroke-opacity': 0.4, 'stroke-width': 1 }));
+      if (type === 'cwdm') {
+        g.appendChild(s('rect', { x: -21.5, y: 12.5, width: 43, height: 9, rx: 3, fill: '#000', 'fill-opacity': 0.4 }));
+        ['#a35ae8', '#4a82f0', '#22c0b6', '#5cc93e', '#f2c400', '#f07c1c', '#e84040'].forEach(function (c2, i) {
+          g.appendChild(s('rect', { x: -19 + i * 5.4, y: 15, width: 4.2, height: 4, rx: 1, fill: c2 }));
+        });
+      }
+      g.appendChild(glyph(-13, type === 'cwdm' ? -17 : -13, 1.083));
+    }
+    return g;
+  }
   function iconSvg(type, size) {
-    var col = typeColor(type);
-    var el = s('svg', { width: size, height: size, viewBox: '-2 -2 28 28', 'aria-hidden': 'true' });
-    el.appendChild(s('rect', { x: -1, y: -1, width: 26, height: 26, rx: 6, fill: 'none', stroke: col, 'stroke-opacity': 0.5 }));
-    el.appendChild(s('path', { d: ICON[TYPES[type].icon], fill: 'none', stroke: col, 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', transform: 'translate(3,3) scale(.75)' }));
+    var el = s('svg', { width: size, height: size, viewBox: '-34 -32 68 70', 'aria-hidden': 'true' });
+    el.appendChild(deviceArt(type, typeColor(type)));
     return el;
   }
   function renderPalette() {
@@ -665,7 +694,7 @@
       var ty = TYPES[t];
       if (ty.group !== last) { list.appendChild(h('div', { class: 'pal-sec', text: ty.group })); last = ty.group; }
       var b = h('button', { class: 'pal-item', draggable: 'true', title: 'Add ' + ty.label, onclick: function () { var c = viewCenter(); addNode(t, c.x, c.y); },
-        ondragstart: function (e) { e.dataTransfer.setData('text/plain', t); e.dataTransfer.effectAllowed = 'copy'; } }, [iconSvg(t, 26), ty.label]);
+        ondragstart: function (e) { e.dataTransfer.setData('text/plain', t); e.dataTransfer.effectAllowed = 'copy'; } }, [iconSvg(t, 30), ty.label]);
       list.appendChild(b);
     });
   }
@@ -1134,6 +1163,7 @@
     var b = bbox(P.nodes);
     var pad = 20, w = b.x1 - b.x0 + pad * 2, hh = b.y1 - b.y0 + pad * 2 + 30;
     var out = s('svg', { xmlns: SVGNS, width: Math.round(w), height: Math.round(hh), viewBox: (b.x0 - pad) + ' ' + (b.y0 - pad - 30) + ' ' + w + ' ' + hh, 'font-family': 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif' });
+    out.appendChild($('artDefs').cloneNode(true));
     out.appendChild(s('rect', { x: b.x0 - pad, y: b.y0 - pad - 30, width: w, height: hh, fill: C.page }));
     out.appendChild(stext(P.name + ' — NetcomX Network Designer', { x: b.x0, y: b.y0 - pad - 6, fill: C.ink2, 'font-size': 13, 'font-weight': 600 }));
     var g = world.cloneNode(true);

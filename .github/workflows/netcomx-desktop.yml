@@ -117,7 +117,7 @@ jobs:
           notes="Desktop builds of NetcomX Network Designer ${TAG#netcomx-v}.
 
           - Windows 10/11: NetcomX-*-win-x64.exe (installer) or NetcomX-*-portable.exe (runs without installing)
-          - macOS 11+ (Intel and Apple silicon): NetcomX-*-mac-universal.dmg
+          - macOS 12+ (Intel and Apple silicon): NetcomX-*-mac-universal.dmg
           - Linux x64: NetcomX-*-linux-x86_64.AppImage or NetcomX-*-linux-x64.tar.gz
 
           The builds are not code-signed. On Windows choose More info, then Run anyway. On macOS run xattr -cr on the app once after copying it to Applications. See netcomx-desktop/README.md."

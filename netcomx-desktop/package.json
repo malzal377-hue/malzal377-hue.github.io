@@ -1,7 +1,7 @@
 {
   "name": "netcomx-desktop",
   "productName": "NetcomX Network Designer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Desktop edition of NetcomX Network Designer: network topology, optical link budgets, IP plan, resilience and BOM, fully offline.",
   "author": "NetcomX",
   "license": "UNLICENSED",

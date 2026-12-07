@@ -1,1 +1,125 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0e3d7e"/><path d="M18 18 46 18M18 18 18 46M46 18 46 46M18 46 46 46M18 18 46 46" fill="none" stroke="#84b9f3" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="18" r="6" fill="#338ced" stroke="#fff" stroke-width="2"/><circle cx="46" cy="18" r="6" fill="#e76624" stroke="#fff" stroke-width="2"/><circle cx="18" cy="46" r="6" fill="#00a888" stroke="#fff" stroke-width="2"/><circle cx="46" cy="46" r="6" fill="#d28e05" stroke="#fff" stroke-width="2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 100 824 824">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d5bb0"/>
+      <stop offset=".55" stop-color="#0d2f68"/>
+      <stop offset="1" stop-color="#06142e"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="512" cy="540" r="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4fb3ff" stop-opacity=".55"/>
+      <stop offset=".5" stop-color="#2a74d6" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#2a74d6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset=".4" stop-color="#9cc8ff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".35"/>
+    </linearGradient>
+    <linearGradient id="floorFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fc4ff" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#7fc4ff" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#7fc4ff" stop-opacity=".05"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9be7ff"/>
+      <stop offset=".5" stop-color="#3fb6ff"/>
+      <stop offset="1" stop-color="#7ef0d0"/>
+    </linearGradient>
+    <linearGradient id="spoke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6f6ff"/>
+      <stop offset="1" stop-color="#5cc2ff"/>
+    </linearGradient>
+
+    <!-- glossy spheres: light tint, body colour, deep shade -->
+    <radialGradient id="sHub" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#bfe6ff"/><stop offset=".75" stop-color="#3d8fe8"/><stop offset="1" stop-color="#0b3a86"/></radialGradient>
+    <radialGradient id="sBlue" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#d6ecff"/><stop offset=".4" stop-color="#3a95f2"/><stop offset="1" stop-color="#0a3778"/></radialGradient>
+    <radialGradient id="sOrange" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffe0c8"/><stop offset=".4" stop-color="#f07a30"/><stop offset="1" stop-color="#7a2a06"/></radialGradient>
+    <radialGradient id="sTeal" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#c8fff0"/><stop offset=".4" stop-color="#12b994"/><stop offset="1" stop-color="#004a3c"/></radialGradient>
+    <radialGradient id="sAmber" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff0bf"/><stop offset=".4" stop-color="#e5a414"/><stop offset="1" stop-color="#6b4200"/></radialGradient>
+    <radialGradient id="sViolet" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#e9dcff"/><stop offset=".4" stop-color="#8a66f5"/><stop offset="1" stop-color="#2e1478"/></radialGradient>
+    <radialGradient id="spec" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+
+    <filter id="tileShadow" x="-20%" y="-20%" width="140%" height="145%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="22"/>
+      <feOffset dy="20"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <clipPath id="tile"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+
+  </defs>
+
+  <!-- tile -->
+  <g>
+    <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+  </g>
+
+  <g clip-path="url(#tile)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#halo)"/>
+
+    <!-- perspective floor grid -->
+    <g stroke="url(#floorFade)" stroke-width="3" fill="none">
+      <path d="M100 600H924M100 662H924M100 742H924M100 846H924"/>
+      <path d="M512 430V924M512 430 300 924M512 430 724 924M512 430 120 924M512 430 904 924M512 430 100 760M512 430 924 760"/>
+    </g>
+
+    <!-- glowing ring (back half under the hub, front half over it) -->
+    <ellipse cx="512" cy="560" rx="290" ry="132" fill="none" stroke="#3fb6ff" stroke-width="26" opacity=".55" filter="url(#glow)"/>
+    <ellipse cx="512" cy="560" rx="290" ry="132" fill="none" stroke="url(#beam)" stroke-width="13"/>
+    <ellipse cx="512" cy="556" rx="290" ry="132" fill="none" stroke="#fff" stroke-width="3" opacity=".55"/>
+
+    <!-- spokes from the hub -->
+    <g stroke="url(#spoke)" stroke-width="9" stroke-linecap="round" opacity=".9">
+      <path d="M512 470 802 528M512 470 690 676M512 470 334 676M512 470 222 528"/>
+    </g>
+
+    <!-- floor shadows -->
+    <ellipse cx="512" cy="600" rx="96" ry="26" fill="url(#shadow)"/>
+    <ellipse cx="802" cy="582" rx="62" ry="17" fill="url(#shadow)"/>
+    <ellipse cx="222" cy="582" rx="62" ry="17" fill="url(#shadow)"/>
+    <ellipse cx="690" cy="742" rx="76" ry="20" fill="url(#shadow)"/>
+    <ellipse cx="334" cy="742" rx="76" ry="20" fill="url(#shadow)"/>
+
+
+    <!-- side nodes -->
+    <circle cx="802" cy="528" r="50" fill="url(#sOrange)"/>
+    <ellipse cx="785" cy="508" rx="18" ry="11" fill="url(#spec)"/>
+    <circle cx="222" cy="528" r="50" fill="url(#sViolet)"/>
+    <ellipse cx="205" cy="508" rx="18" ry="11" fill="url(#spec)"/>
+
+    <!-- hub, raised above the ring -->
+    <ellipse cx="512" cy="470" rx="104" ry="104" fill="#5cc2ff" opacity=".35" filter="url(#glow)"/>
+    <circle cx="512" cy="470" r="92" fill="url(#sHub)"/>
+    <circle cx="512" cy="470" r="92" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+    <ellipse cx="480" cy="430" rx="38" ry="22" fill="url(#spec)"/>
+    <!-- hub glyph: a small network mark -->
+    <g stroke="#0d3a7e" stroke-width="9" stroke-linecap="round" fill="none" opacity=".85">
+      <path d="M478 494 512 452 546 494Z"/>
+    </g>
+    <g fill="#0d3a7e" opacity=".9">
+      <circle cx="512" cy="452" r="12"/><circle cx="478" cy="494" r="12"/><circle cx="546" cy="494" r="12"/>
+    </g>
+
+    <!-- front half of the ring passes in front of the hub's base -->
+    <path d="M222 560A290 132 0 0 0 802 560" fill="none" stroke="url(#beam)" stroke-width="13"/>
+
+    <!-- front nodes -->
+    <circle cx="690" cy="676" r="60" fill="url(#sTeal)"/>
+    <ellipse cx="670" cy="652" rx="22" ry="13" fill="url(#spec)"/>
+    <circle cx="334" cy="676" r="60" fill="url(#sAmber)"/>
+    <ellipse cx="314" cy="652" rx="22" ry="13" fill="url(#spec)"/>
+
+    <!-- glass sheen across the top -->
+    <path d="M100 100H924V360C760 300 640 286 512 286S264 300 100 360Z" fill="url(#sheen)"/>
+  </g>
+
+  <!-- bevelled rim -->
+  <rect x="102" y="102" width="820" height="820" rx="183" fill="none" stroke="url(#rim)" stroke-width="4"/>
+</svg>
