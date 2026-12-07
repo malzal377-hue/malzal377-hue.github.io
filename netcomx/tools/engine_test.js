@@ -103,7 +103,8 @@ t('network-map JSON converts to a design', function () {
   assert.deepStrictEqual([d.nodes[0].x, d.nodes[0].y, d.nodes[1].x], [100, 200, 5]);
   assert.strictEqual(d.nodes[0].mgmt, '', 'coordinates in the ip field are not an IP');
   assert.strictEqual(d.nodes[1].mgmt, '192.0.2.7');
-  assert.ok(/Lat\/lng: 3\.100000, 101\.500000/.test(d.nodes[0].notes) && /hello/.test(d.nodes[0].notes));
+  assert.deepStrictEqual([d.nodes[0].lat, d.nodes[0].lng, d.nodes[0].location, d.nodes[0].group], [3.1, 101.5, 'Region/Town', 'G'], 'details become editable fields');
+  assert.ok(/hello/.test(d.nodes[0].notes) && !/Lat\/lng|Location:|Group:/.test(d.nodes[0].notes));
   assert.deepStrictEqual(d.links.map(function (l) { return [l.optic, l.rate, l.km]; }), [['circuit', '0.3', 12.35], ['subsea', '10', 0], ['mw', '1', 0]]);
   assert.strictEqual(d.report.unmapped, 1);
   var p = { settings: S, nodes: d.nodes, links: d.links };

@@ -851,14 +851,11 @@
       var nn = jsonNotes(n.notes), lat = num(n.lat, null), lng = num(n.lng, null);
       var lines = [];
       if (srcType) lines.push('Imported type: ' + srcType);
-      if (n.group) lines.push('Group: ' + String(n.group).trim());
-      if (n.location) lines.push('Location: ' + n.location);
-      if (lat != null && lng != null) lines.push('Lat/lng: ' + lat.toFixed(6) + ', ' + lng.toFixed(6));
       if (nn.notes || nn.text) lines.push(String(nn.notes || nn.text));
       if (n.provenance) lines.push('Source: ' + n.provenance);
       var ip = ipToInt(String(n.ip || '').split('/')[0]) != null ? String(n.ip) : '';
       return { id: String(n.id), type: t, name: String(n.name || n.id), x: num(pl ? pl.x : n.x, 0), y: num(pl ? pl.y : n.y, 0),
-        lat: lat, lng: lng, mgmt: ip, site: '', model: '', notes: lines.join('\n') };
+        lat: lat, lng: lng, mgmt: ip, site: '', model: '', location: String(n.location || '').trim(), group: String(n.group || '').trim(), notes: lines.join('\n') };
     });
     var links = o.links.map(function (l) {
       var nn = jsonNotes(l.notes), med = String(l.medium || '').toLowerCase(), optic = 'circuit';
