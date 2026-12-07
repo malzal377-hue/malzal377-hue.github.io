@@ -629,6 +629,7 @@
     else if (e.key === 'l' || e.key === 'L') setTool('link');
     else if (e.key === 'v' || e.key === 'V') setTool('select');
     else if (e.key === 'f' || e.key === 'F') fit();
+    else if (e.key === 'a' || e.key === 'A') showArrange();
     else if (e.key === '+' || e.key === '=') { var r = svg.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1.2); }
     else if (e.key === '-') { var r2 = svg.getBoundingClientRect(); zoomAt(r2.left + r2.width / 2, r2.top + r2.height / 2, 1 / 1.2); }
     else if (e.key.indexOf('Arrow') === 0 && sel.nodes.size) {
@@ -1246,6 +1247,31 @@
     ])]);
   }
 
+  /* Automatic layout: tidy (force-directed) or geographic (from lat/lng). Moves the selection when two or more devices are selected. */
+  function showArrange() {
+    if (P.nodes.length < 2) return toast('Add some devices first.');
+    var ids = sel.nodes.size >= 2 ? Array.from(sel.nodes) : null, count = ids ? ids.length : P.nodes.length;
+    var geo = P.nodes.filter(function (n) { return (!ids || sel.nodes.has(n.id)) && n.lat != null && n.lng != null; }).length;
+    function run(mode) {
+      closeDialog();
+      commit(function () {
+        var pos = E.autoLayout(P.nodes.map(function (n) { return { id: n.id, name: n.name, sub: n.model || TYPES[n.type].label, x: n.x, y: n.y, lat: n.lat, lng: n.lng }; }),
+          P.links, { mode: mode, move: ids, snap: P.settings.snap !== false });
+        P.nodes.forEach(function (n) { var q = pos[n.id]; if (q) { n.x = q.x; n.y = q.y; } });
+      });
+      fit();
+      toast('Arranged ' + count + ' devices. Press Ctrl+Z to undo.');
+    }
+    var item = function (t, sub, fn, off) { return h('button', { class: 'btn', disabled: off, onclick: fn }, [t, h('span', { text: sub })]); };
+    dialog('Arrange devices', [
+      h('p', { class: 'muted', text: (ids ? 'Rearranges the ' + count + ' selected devices; the others stay where they are. ' : 'Rearranges all ' + count + ' devices. ') +
+        'Devices and labels are spread so nothing overlaps, connected devices are kept together and links are kept off other devices. You can undo it.' }),
+      h('div', { class: 'menu-list' }, [
+        item('Tidy layout', 'Untangles the current drawing into a clear tree or mesh. Best for readability.', function () { run('tidy'); }),
+        item('Geographic layout', geo >= 2 ? 'Places devices by their coordinates, like a map (' + geo + ' have lat/lng), then spreads them out.' : 'Needs devices with latitude/longitude, such as an imported network map.', function () { run('geo'); }, geo < 2)
+      ])]);
+  }
+
   function showProjects() {
     saveNow();
     var ix = readIndex();
@@ -1327,7 +1353,7 @@
       }))]);
   }
   function showHelp() {
-    var rows = [['Tap / drag a palette item', 'Add a device'], ['Drag a device\'s + handle onto another', 'Connect them'], ['L / V', 'Link tool / select tool'], ['Shift+drag on empty canvas', 'Box select'],
+    var rows = [['Tap / drag a palette item', 'Add a device'], ['Drag a device\'s + handle onto another', 'Connect them'], ['L / V', 'Link tool / select tool'], ['A', 'Arrange devices (tidy or geographic layout)'], ['Shift+drag on empty canvas', 'Box select'],
       ['Shift+click', 'Add to selection'], ['Drag empty canvas · wheel', 'Pan · zoom'], ['Delete', 'Delete selection'], ['Ctrl+D', 'Duplicate'], ['Ctrl+Z / Ctrl+Shift+Z', 'Undo / redo'],
       ['Arrows (Shift = ×5)', 'Nudge selection'], ['Alt+click a link', 'Simulate a failure'], ['F', 'Fit design'], ['Double-click a device', 'Rename'], ['Ctrl+S', 'Save now']];
     var tb = h('tbody');
@@ -1366,6 +1392,7 @@
     $('zoomIn').onclick = function () { var r = svg.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1.25); };
     $('zoomOut').onclick = function () { var r = svg.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 0.8); };
     $('zoomFit').onclick = fit;
+    $('btnArrange').onclick = showArrange;
     $('clearHl').onclick = clearHighlight;
     $('snapChk').onchange = function () { P.settings.snap = this.checked; scheduleSave(); };
     $('colorBy').onchange = function () { P.settings.linkColor = this.value; renderCanvas(); scheduleSave(); };
