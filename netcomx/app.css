@@ -145,6 +145,16 @@ tr.click:hover td { background: var(--surface-2); }
 dialog { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 20px; width: min(600px, calc(100vw - 32px)); max-height: 85vh; }
 dialog::backdrop { background: rgba(0,0,0,.55); }
 dialog h3 { margin: 0 0 12px; }
+dialog.wide { width: min(1240px, calc(100vw - 32px)); }
+.dev-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 8px 0; }
+.dev-q { flex: 1 1 260px; }
+.dev-wrap { max-height: 58vh; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+.dev-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.dev-tbl th { position: sticky; top: 0; background: var(--surface-2); text-align: left; padding: 6px; z-index: 1; white-space: nowrap; }
+.dev-tbl td { padding: 2px 4px; border-top: 1px solid var(--line); white-space: nowrap; }
+.dev-tbl input { width: 100%; min-width: 90px; padding: 4px 6px; font-size: 13px; }
+.dev-tbl td:nth-child(2) input, .dev-tbl td:nth-child(3) input { min-width: 180px; }
+.dev-tbl tr.dev-miss td:nth-child(6) input, .dev-tbl tr.dev-miss td:nth-child(7) input { border-color: var(--warn, #d08a00); }
 .dlg-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 .menu-list { display: flex; flex-direction: column; gap: 6px; }
 .menu-list button { text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; }

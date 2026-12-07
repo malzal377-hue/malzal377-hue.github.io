@@ -97,6 +97,21 @@
     return null;
   }
 
+  /* Coordinates: a number in range, rounded to 6 decimals (about 10 cm), or null. */
+  function geoNum(v, lim) {
+    if (v == null || String(v).trim() === '') return null;
+    var x = parseFloat(v);
+    return isFinite(x) && Math.abs(x) <= lim ? Math.round(x * 1e6) / 1e6 : null;
+  }
+  /* "4.5684, 101.1029" as copied from Google Maps (also spaces, ; or a N/E suffix) -> [lat, lng] or null. */
+  function parseLatLng(s) {
+    var m = /^\s*(-?\d+(?:\.\d+)?)\s*°?\s*([NS])?\s*[,;\s]\s*(-?\d+(?:\.\d+)?)\s*°?\s*([EW])?\s*$/i.exec(String(s || ''));
+    if (!m) return null;
+    var lat = +m[1] * (/s/i.test(m[2] || '') ? -1 : 1), lng = +m[3] * (/w/i.test(m[4] || '') ? -1 : 1);
+    lat = geoNum(lat, 90); lng = geoNum(lng, 180);
+    return lat == null || lng == null ? null : [lat, lng];
+  }
+
   /* Accepts any JSON and returns a clean project, or throws with a reason. */
   function sanitize(o) {
     if (!o || typeof o !== 'object' || !Array.isArray(o.nodes) || !Array.isArray(o.links)) throw new Error('This file is not a NetcomX design (no nodes/links).');
@@ -118,8 +133,21 @@
       var id = str(n.id, 40) || uid();
       if (ids[id]) id = uid();
       ids[id] = true;
-      p.nodes.push({ id: id, type: n.type, name: str(n.name, 60), x: numOr(n.x, 0), y: numOr(n.y, 0), site: str(n.site, 60), model: str(n.model, 60),
-        mgmt: str(n.mgmt, 45), loopback: str(n.loopback, 45), lat: isFinite(parseFloat(n.lat)) ? +n.lat : null, lng: isFinite(parseFloat(n.lng)) ? +n.lng : null, ports: Math.max(0, Math.round(numOr(n.ports, TYPES[n.type].ports))), notes: str(n.notes, 2000), failed: !!n.failed });
+      var c = { id: id, type: n.type, name: str(n.name, 60), x: numOr(n.x, 0), y: numOr(n.y, 0), site: str(n.site, 60), model: str(n.model, 60),
+        mgmt: str(n.mgmt, 45), loopback: str(n.loopback, 45), location: str(n.location, 160), group: str(n.group, 60),
+        lat: geoNum(n.lat, 90), lng: geoNum(n.lng, 180), ports: Math.max(0, Math.round(numOr(n.ports, TYPES[n.type].ports))), notes: str(n.notes, 2000), failed: !!n.failed };
+      // older imports kept group, location and lat/lng as lines in the notes: move them into their own fields
+      if (/^(Group|Location|Lat\/lng): /m.test(c.notes)) {
+        c.notes = c.notes.split('\n').filter(function (ln) {
+          var m = /^(Group|Location|Lat\/lng): (.*)$/.exec(ln);
+          if (!m) return true;
+          if (m[1] === 'Group') { if (!c.group) c.group = m[2].trim(); }
+          else if (m[1] === 'Location') { if (!c.location) c.location = m[2].trim(); }
+          else if (c.lat == null && c.lng == null) { var ll = parseLatLng(m[2]); if (ll) { c.lat = ll[0]; c.lng = ll[1]; } }
+          return false;
+        }).join('\n');
+      }
+      p.nodes.push(c);
     });
     var lids = {};
     o.links.slice(0, 5000).forEach(function (l) {
@@ -568,6 +596,7 @@
       return;
     }
     if (e.pointerType === 'mouse' && e.button !== 0 && e.button !== 1) return;
+    if (pickFor && e.button === 0) { pointers.delete(e.pointerId); e.preventDefault(); finishPick(e); return; }
     svg.focus({ preventScroll: true });
     var pt = toWorld(e.clientX, e.clientY);
     var hEl = e.target.closest('[data-handle]'), nEl = e.target.closest('[data-node]'), lEl = e.target.closest('[data-link]');
@@ -706,11 +735,13 @@
     if (mod && e.key.toLowerCase() === 'a') { e.preventDefault(); sel.nodes = new Set(P.nodes.map(function (n) { return n.id; })); sel.links = new Set(P.links.map(function (l) { return l.id; })); renderCanvas(); renderInspector(); return; }
     if (mod) return;
     if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); deleteSelection(); }
+    else if (e.key === 'Escape' && pickFor) { stopPick(); toast('Pick on map cancelled.'); }
     else if (e.key === 'Escape') { linkFrom = null; clearOverlay(); if (tool === 'link') setTool('select'); sel.nodes.clear(); sel.links.clear(); hl = null; renderCanvas(); renderInspector(); }
     else if (e.key === 'l' || e.key === 'L') setTool('link');
     else if (e.key === 'v' || e.key === 'V') setTool('select');
     else if (e.key === 'f' || e.key === 'F') fit();
     else if (e.key === 'a' || e.key === 'A') showArrange();
+    else if (e.key === 'd' || e.key === 'D') showDevices(false);
     else if (e.key === '+' || e.key === '=') { var r = svg.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 1.2); }
     else if (e.key === '-') { var r2 = svg.getBoundingClientRect(); zoomAt(r2.left + r2.width / 2, r2.top + r2.height / 2, 1 / 1.2); }
     else if (e.key.indexOf('Arrow') === 0 && sel.nodes.size) {
@@ -872,12 +903,10 @@
     if (!ty.passive) pane.appendChild(field('Mgmt IP', n, 'mgmt', { placeholder: 'e.g. 192.0.2.10' }));
     if (ty.l3) pane.appendChild(field('Loopback', n, 'loopback', { placeholder: 'Assigned from the IP plan' }));
     pane.appendChild(field('Ports', n, 'ports', { type: 'number', min: 0, step: 1, parse: function (v) { return Math.max(0, parseInt(v, 10) || 0); } }));
-    // coordinates place the device on the map (Arrange > Geographic layout); blank = unknown
-    var coord = function (key, lo, hi) { return function (v) { if (String(v).trim() === '') return null; var x = parseFloat(v); return isFinite(x) && x >= lo && x <= hi ? Math.round(x * 1e6) / 1e6 : n[key]; }; };
-    pane.appendChild(h('div', { class: 'row2' }, [
-      field('Latitude', n, 'lat', { type: 'number', step: 'any', min: -90, max: 90, placeholder: 'e.g. 3.1390', parse: coord('lat', -90, 90) }),
-      field('Longitude', n, 'lng', { type: 'number', step: 'any', min: -180, max: 180, placeholder: 'e.g. 101.6869', parse: coord('lng', -180, 180) })
-    ]));
+    pane.appendChild(field('Location', n, 'location', { placeholder: 'e.g. Perak / Ipoh' }));
+    pane.appendChild(field('Group', n, 'group', { placeholder: 'e.g. MINDEFNet' }));
+    pane.appendChild(coordFields(n));
+    pane.appendChild(coordTools(n));
     pane.appendChild(field('Notes', n, 'notes', { type: 'textarea' }));
     pane.appendChild(field('Simulate failure', n, 'failed', { type: 'checkbox' }));
 
@@ -903,6 +932,107 @@
       h('button', { class: 'btn sm', text: 'Centre on canvas', onclick: function () { centerOn(n.x, n.y); } }),
       h('button', { class: 'btn sm danger', text: 'Delete', onclick: deleteSelection })
     ]));
+  }
+
+  /* Latitude/longitude inputs. Blank = unknown. Pasting "lat, lng" (as Google Maps copies it) into either box fills both. */
+  function coordFields(n) {
+    var pair = false;
+    var parse = function (key, lim) {
+      return function (v) {
+        var ll = parseLatLng(v);
+        if (ll) { pair = true; n.lat = ll[0]; n.lng = ll[1]; return ll[key === 'lat' ? 0 : 1]; }
+        if (String(v).trim() === '') return null;
+        var x = geoNum(v, lim);
+        return x == null ? n[key] : x;
+      };
+    };
+    var after = function () { if (pair) { pair = false; setTimeout(function () { endEdit(); renderInspector(); }, 0); } };
+    return h('div', null, [
+      h('div', { class: 'row2' }, [
+        field('Latitude', n, 'lat', { placeholder: 'e.g. 3.139003', parse: parse('lat', 90), after: after }),
+        field('Longitude', n, 'lng', { placeholder: 'e.g. 101.686855', parse: parse('lng', 180), after: after })
+      ]),
+      h('div', { class: 'hint', text: 'Paste "lat, lng" (as copied from Google Maps) into either box to fill both.' })
+    ]);
+  }
+  function coordTools(n) {
+    var has = n.lat != null && n.lng != null, b = [];
+    if (mapProj()) b.push(h('button', { class: 'btn sm', text: 'Pick on map', title: 'Click the map to set this device\'s latitude/longitude and move it there', onclick: function () { startPick(n.id); } }));
+    if (has) b.push(h('a', { class: 'btn sm', text: 'Open in Google Maps', href: 'https://www.google.com/maps/search/?api=1&query=' + n.lat + ',' + n.lng, target: '_blank', rel: 'noopener noreferrer', title: 'Check the location in Google Maps (opens your browser)' }));
+    if (has) b.push(h('button', { class: 'btn sm', text: 'Clear coordinates', onclick: function () { commit(function () { n.lat = null; n.lng = null; }); } }));
+    return h('div', { class: 'btns' }, b);
+  }
+
+  /* Pick on map: the next click on the map sets the device's lat/lng (inverse of the map projection) and moves it there. */
+  var pickFor = null;
+  function startPick(id) {
+    pickFor = id;
+    svg.classList.add('linking');
+    toast('Click the map where ' + (node(id) || {}).name + ' is. Press Esc to cancel.');
+  }
+  function stopPick() { pickFor = null; svg.classList.remove('linking'); }
+  function finishPick(e) {
+    var n = node(pickFor), pr = mapProj();
+    stopPick();
+    if (!n || !pr) return;
+    var pt = toWorld(e.clientX, e.clientY);
+    var lat = geoNum(pr.lat0 - (pt.y - pr.y0) / pr.k, 90), lng = geoNum(pr.lng0 + (pt.x - pr.x0) / (pr.k * Math.cos(pr.lat0 * Math.PI / 180)), 180);
+    if (lat == null || lng == null) return toast('That point is off the map.');
+    commit(function () { n.lat = lat; n.lng = lng; n.x = snapV(pt.x); n.y = snapV(pt.y); sel.nodes = new Set([n.id]); sel.links.clear(); });
+    toast(n.name + ' set to ' + lat.toFixed(5) + ', ' + lng.toFixed(5) + '.');
+  }
+
+  /* Devices table: every device's details in one place, editable in place, with a filter. */
+  function showDevices(onlyMissing) {
+    var q = h('input', { type: 'search', placeholder: 'Filter by name, location, group or IP', spellcheck: 'false', class: 'dev-q' });
+    var miss = h('input', { type: 'checkbox' }); miss.checked = !!onlyMissing;
+    var count = h('span', { class: 'muted' });
+    var tb = h('tbody');
+    var cols = [['name', 'Name', 60], ['location', 'Location', 160], ['group', 'Group', 60], ['site', 'Site', 60], ['lat', 'Latitude', 0], ['lng', 'Longitude', 0], ['mgmt', 'Mgmt IP', 45]];
+    function cell(n, c) {
+      var key = c[0], geo = key === 'lat' || key === 'lng';
+      var inp = h('input', { type: 'text', spellcheck: 'false', class: geo ? 'mono' : null, 'aria-label': c[1] + ' of ' + n.name });
+      inp.value = n[key] == null ? '' : String(n[key]);
+      inp.onchange = function () {
+        var v = inp.value, ll = geo ? parseLatLng(v) : null;
+        commit(function () {
+          if (ll) { n.lat = ll[0]; n.lng = ll[1]; }
+          else if (geo) { var x = String(v).trim() === '' ? null : geoNum(v, key === 'lat' ? 90 : 180); if (x != null || String(v).trim() === '') n[key] = x; }
+          else n[key] = String(v).slice(0, c[2]);
+        });
+        if (geo) { var r = inp.closest('tr'); r.querySelector('[data-k="lat"]').value = n.lat == null ? '' : n.lat; r.querySelector('[data-k="lng"]').value = n.lng == null ? '' : n.lng; r.classList.toggle('dev-miss', n.lat == null || n.lng == null); }
+        else if (key === 'name' && !n.name) inp.value = '';
+      };
+      inp.dataset.k = key;
+      return h('td', null, [inp]);
+    }
+    function draw() {
+      var s = q.value.trim().toLowerCase(), shown = 0, rows = [];
+      tb.textContent = '';
+      P.nodes.forEach(function (n) {
+        var noGeo = n.lat == null || n.lng == null;
+        if (miss.checked && !noGeo) return;
+        if (s && [n.name, n.location, n.group, n.site, n.mgmt, TYPES[n.type].label].join(' ').toLowerCase().indexOf(s) < 0) return;
+        shown++;
+        if (rows.length >= 500) return;
+        rows.push(h('tr', { class: noGeo ? 'dev-miss' : null }, [h('td', { class: 'muted', text: TYPES[n.type].label })].concat(cols.map(function (c) { return cell(n, c); })).concat([
+          h('td', null, [h('button', { class: 'btn sm', text: 'Show', title: 'Select and centre on the canvas', onclick: function () { closeDialog(); selectRef({ node: n.id }); } })])
+        ])));
+      });
+      rows.forEach(function (r) { tb.appendChild(r); });
+      count.textContent = shown + ' of ' + P.nodes.length + ' devices' + (shown > 500 ? ' (first 500 shown, filter to narrow)' : '');
+    }
+    q.oninput = draw; miss.onchange = draw;
+    var noGeo = P.nodes.filter(function (n) { return n.lat == null || n.lng == null; }).length;
+    dialog('Devices', [
+      h('p', { class: 'sub', text: 'Edit any detail in place; changes save when you leave the box and can be undone with Ctrl+Z. Paste "lat, lng" into Latitude or Longitude to fill both.' }),
+      h('div', { class: 'dev-bar' }, [q, h('label', { class: 'chk' }, [miss, ' Missing coordinates only (' + noGeo + ')']), count]),
+      h('div', { class: 'dev-wrap' }, [h('table', { class: 'dev-tbl' }, [h('thead', null, [h('tr', null, [h('th', { text: 'Type' })].concat(cols.map(function (c) { return h('th', { text: c[1] }); })).concat([h('th')]))]), tb])])
+    ]);
+    $('dlg').classList.add('wide');
+    $('dlg').addEventListener('close', function f() { $('dlg').classList.remove('wide'); $('dlg').removeEventListener('close', f); });
+    draw();
+    q.focus();
   }
 
   function renderLink(pane, l) {
@@ -1305,7 +1435,7 @@
       h('ul', { class: 'notes' }, [
         'Positions come from the saved diagram (' + r.positions + ' devices); the rest use their map x/y.',
         'Each link keeps its capacity and straight-line length and is a carrier circuit with no optical budget. Change its medium/optic once the physical route is known.',
-        'Coordinates, group, location and source notes are kept in each device\'s notes.'
+        'Latitude/longitude, location and group become editable device details; source notes go in each device\'s notes.'
       ].map(function (t) { return h('li', { text: t }); }))
     ]);
   }
@@ -1358,7 +1488,7 @@
       if (mode === 'tree' && !ids) { var r = node(root) || null; if (r) { view.k = 0.6; centerOn(r.x, r.y); } else fit(); } else fit();
       var noGeo = mode === 'map' ? P.nodes.filter(function (n) { return (!ids || sel.nodes.has(n.id)) && (n.lat == null || n.lng == null); }) : [];
       toast('Arranged ' + count + ' devices. Press Ctrl+Z to undo.' + (noGeo.length ? ' ' + noGeo.length + ' without latitude/longitude ' + (noGeo.length === 1 ? 'was' : 'were') + ' placed next to a connected device: ' +
-        noGeo.slice(0, 3).map(function (n) { return n.name; }).join(', ') + (noGeo.length > 3 ? '…' : '') + '. Add coordinates in Properties.' : ''));
+        noGeo.slice(0, 3).map(function (n) { return n.name; }).join(', ') + (noGeo.length > 3 ? '…' : '') + '. Add coordinates in Properties or Devices.' : ''));
     }
     var item = function (t, sub, fn, off) { return h('button', { class: 'btn', disabled: off, onclick: fn }, [t, h('span', { text: sub })]); };
     var rootName = root ? node(root).name : '';
@@ -1455,7 +1585,7 @@
   }
   function showHelp() {
     var rows = [['Tap / drag a palette item', 'Add a device'], ['Drag a device\'s + handle onto another', 'Connect them'], ['L / V', 'Link tool / select tool'], ['Shift+drag on empty canvas', 'Box select'],
-      ['Shift+click', 'Add to selection'], ['Drag empty canvas · mouse wheel or pinch', 'Pan · zoom at the pointer'], ['Shift+wheel', 'Pan sideways'], ['A', 'Arrange devices'], ['Delete', 'Delete selection'], ['Ctrl+D', 'Duplicate'], ['Ctrl+Z / Ctrl+Shift+Z', 'Undo / redo'],
+      ['Shift+click', 'Add to selection'], ['Drag empty canvas · mouse wheel or pinch', 'Pan · zoom at the pointer'], ['Shift+wheel', 'Pan sideways'], ['A', 'Arrange devices'], ['D', 'Devices table (edit details, lat/lng)'], ['Delete', 'Delete selection'], ['Ctrl+D', 'Duplicate'], ['Ctrl+Z / Ctrl+Shift+Z', 'Undo / redo'],
       ['Arrows (Shift = ×5)', 'Nudge selection'], ['Alt+click a link', 'Simulate a failure'], ['F', 'Fit design'], ['Double-click a device', 'Rename'], ['Ctrl+S', 'Save now']];
     var tb = h('tbody');
     rows.forEach(function (r) { tb.appendChild(h('tr', null, [h('td', null, [h('span', { class: 'kbd', text: r[0] })]), h('td', { text: r[1] })])); });
@@ -1494,6 +1624,7 @@
     $('zoomOut').onclick = function () { var r = svg.getBoundingClientRect(); zoomAt(r.left + r.width / 2, r.top + r.height / 2, 0.8); };
     $('zoomFit').onclick = fit;
     $('btnArrange').onclick = showArrange;
+    $('btnDevices').onclick = function () { showDevices(false); };
     $('clearHl').onclick = clearHighlight;
     $('snapChk').onchange = function () { P.settings.snap = this.checked; scheduleSave(); };
     $('colorBy').onchange = function () { P.settings.linkColor = this.value; renderCanvas(); scheduleSave(); };
