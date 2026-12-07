@@ -1,7 +1,7 @@
 name: NetcomX desktop build
 
 # Builds the NetcomX Network Designer desktop app for Windows, macOS and Linux.
-# - Every push to main that changes netcomx/ or netcomx-desktop/: installers are attached to the run as artifacts.
+# - Every push to main or pull request that changes netcomx/ or netcomx-desktop/: installers are attached to the run as artifacts.
 # - Pushing a tag like netcomx-v1.0.0: the installers are also published as a GitHub Release.
 # - Can also be started by hand from the Actions tab.
 on:
@@ -10,6 +10,8 @@ on:
     branches: [main]
     paths: ['netcomx/**', 'netcomx-desktop/**', '.github/workflows/netcomx-desktop.yml']
     tags: ['netcomx-v*']
+  pull_request:
+    paths: ['netcomx/**', 'netcomx-desktop/**', '.github/workflows/netcomx-desktop.yml']
 
 permissions:
   contents: read
