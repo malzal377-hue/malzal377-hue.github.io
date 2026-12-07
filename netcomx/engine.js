@@ -513,7 +513,7 @@
     var lats = g.map(function (n) { return +n.lat; }), lngs = g.map(function (n) { return +n.lng; });
     var lat0 = (pct(lats, 0.05) + pct(lats, 0.95)) / 2, lng0 = (pct(lngs, 0.05) + pct(lngs, 0.95)) / 2, cs = Math.cos(lat0 * Math.PI / 180);
     var span = Math.max((pct(lngs, 0.95) - pct(lngs, 0.05)) * cs, pct(lats, 0.95) - pct(lats, 0.05), 0.05);
-    var k = Math.max(300, Math.min(6000, Math.sqrt(g.length) * (opts.edge || 210) * 4.7 / span));
+    var k = Math.max(300, Math.min(6000, Math.sqrt(g.length) * (opts.edge || 210) * 7 / span));
     var c = opts.origin || { x: 0, y: 0 };
     return { lng0: +lng0.toFixed(5), lat0: +lat0.toFixed(5), k: Math.round(k), x0: Math.round(c.x), y0: Math.round(c.y) };
   }
@@ -531,7 +531,7 @@
   function autoLayout(nodes, links, opts) {
     opts = opts || {};
     if (opts.mode === 'tree') return treeLayout(nodes, links, opts);
-    var mode = opts.mode || 'tidy', L = opts.edge || 210, snap = opts.snap !== false;
+    var proj = null, mode = opts.mode || 'tidy', L = opts.edge || 210, snap = opts.snap !== false;
     var N = nodes.length; if (!N) return {};
     var idx = {}, P = nodes.map(function (n, i) {
       idx[n.id] = i;
@@ -557,7 +557,7 @@
 
     // starting positions
     if (mode === 'map') {
-      var proj = opts.proj || mapProjection(movers, { edge: L, origin: c0 });
+      proj = opts.proj || mapProjection(movers, { edge: L, origin: c0 });
       movers.forEach(function (p) { if (p.lat != null && p.lng != null && isFinite(p.lat) && isFinite(p.lng)) { var q = project(proj, +p.lat, +p.lng); p.x = q.x; p.y = q.y; p.geo = true; } });
       for (var pm = 0; pm < 4; pm++) movers.forEach(function (p, i) {
         if (p.geo) return;
@@ -639,9 +639,17 @@
     }
 
     // remove overlaps between device boxes (icon + labels), then push devices off links that cross them
-    var GAP = 18;
-    for (var r = 0; r < (mode === 'map' ? 600 : 260); r++) {
+    var GAP = snap ? 26 : 18;  // room for rounding to the 20 px grid
+    var PASSES = mode === 'map' ? 800 : 260, landPull = mode === 'map' && typeof opts.land === 'function' && proj;
+    var csm = landPull ? Math.cos(proj.lat0 * Math.PI / 180) : 1;
+    for (var r = 0; r < PASSES; r++) {
       var moved = 0, near2 = grid(360);
+      // map: devices pushed into the sea are pulled back towards their real location (others then spread inland)
+      if (landPull && r < PASSES - 300) movers.forEach(function (p) {
+        if (!p.geo) return;
+        var lng = proj.lng0 + (p.x - proj.x0) / (proj.k * csm), lat = proj.lat0 - (p.y - proj.y0) / proj.k;
+        if (Math.hypot(p.x - p.ax, p.y - p.ay) > 30 && !opts.land(lng, lat)) { p.x += (p.ax - p.x) * 0.3; p.y += (p.ay - p.y) * 0.3; moved++; }
+      });
       for (var i2 = 0; i2 < N; i2++) {
         var a = P[i2];
         near2(a, function (j) {

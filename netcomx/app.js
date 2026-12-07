@@ -375,6 +375,20 @@
       g.appendChild(s('circle', { cx: Math.round(q.x), cy: Math.round(q.y), r: 5, fill: col.dot }));
     });
   }
+  // true when lng/lat is on land in the base map (used to keep spread-out devices off the sea)
+  function onLand(lng, lat) {
+    var M = window.NX_BASEMAP; if (!M) return true;
+    return Object.keys(M.countries).some(function (c) {
+      return M.countries[c].some(function (f) {
+        var inside = false;
+        for (var i = 0, j = f.length - 2; i < f.length; j = i, i += 2) {
+          var xi = f[i], yi = f[i + 1], xj = f[j], yj = f[j + 1];
+          if ((yi > lat) !== (yj > lat) && lng < (xj - xi) * (lat - yi) / (yj - yi) + xi) inside = !inside;
+        }
+        return inside;
+      });
+    });
+  }
   function syncMapUi() {
     var st = P.settings;
     $('mapLbl').hidden = !(st.mapK > 0 && window.NX_BASEMAP);
@@ -858,7 +872,12 @@
     if (!ty.passive) pane.appendChild(field('Mgmt IP', n, 'mgmt', { placeholder: 'e.g. 192.0.2.10' }));
     if (ty.l3) pane.appendChild(field('Loopback', n, 'loopback', { placeholder: 'Assigned from the IP plan' }));
     pane.appendChild(field('Ports', n, 'ports', { type: 'number', min: 0, step: 1, parse: function (v) { return Math.max(0, parseInt(v, 10) || 0); } }));
-    if (n.lat != null && n.lng != null) pane.appendChild(h('div', { class: 'fld' }, [h('span', { text: 'Lat / lng' }), h('span', { class: 'mono', text: n.lat.toFixed(5) + ', ' + n.lng.toFixed(5) })]));
+    // coordinates place the device on the map (Arrange > Geographic layout); blank = unknown
+    var coord = function (key, lo, hi) { return function (v) { if (String(v).trim() === '') return null; var x = parseFloat(v); return isFinite(x) && x >= lo && x <= hi ? Math.round(x * 1e6) / 1e6 : n[key]; }; };
+    pane.appendChild(h('div', { class: 'row2' }, [
+      field('Latitude', n, 'lat', { type: 'number', step: 'any', min: -90, max: 90, placeholder: 'e.g. 3.1390', parse: coord('lat', -90, 90) }),
+      field('Longitude', n, 'lng', { type: 'number', step: 'any', min: -180, max: 180, placeholder: 'e.g. 101.6869', parse: coord('lng', -180, 180) })
+    ]));
     pane.appendChild(field('Notes', n, 'notes', { type: 'textarea' }));
     pane.appendChild(field('Simulate failure', n, 'failed', { type: 'checkbox' }));
 
@@ -1331,13 +1350,15 @@
             : E.mapProjection(list.filter(function (n) { return !ids || sel.nodes.has(n.id); }), { origin: viewCenter() });
           st.mapK = proj.k; st.mapLng0 = proj.lng0; st.mapLat0 = proj.lat0; st.mapX0 = proj.x0; st.mapY0 = proj.y0; st.basemap = 'my';
         } else if (!ids) { st.basemap = ''; st.mapK = 0; }
-        var pos = E.autoLayout(list, P.links, { mode: mode, move: ids, root: root, proj: proj, snap: st.snap !== false });
+        var pos = E.autoLayout(list, P.links, { mode: mode, move: ids, root: root, proj: proj, land: mode === 'map' ? onLand : null, snap: st.snap !== false });
         P.nodes.forEach(function (n) { var q = pos[n.id]; if (q) { n.x = q.x; n.y = q.y; } });
         st.linkStyle = mode === 'tree' ? 'elbow' : 'straight';
       });
       $('linkStyle').value = P.settings.linkStyle; syncMapUi();
       if (mode === 'tree' && !ids) { var r = node(root) || null; if (r) { view.k = 0.6; centerOn(r.x, r.y); } else fit(); } else fit();
-      toast('Arranged ' + count + ' devices. Press Ctrl+Z to undo.');
+      var noGeo = mode === 'map' ? P.nodes.filter(function (n) { return (!ids || sel.nodes.has(n.id)) && (n.lat == null || n.lng == null); }) : [];
+      toast('Arranged ' + count + ' devices. Press Ctrl+Z to undo.' + (noGeo.length ? ' ' + noGeo.length + ' without latitude/longitude ' + (noGeo.length === 1 ? 'was' : 'were') + ' placed next to a connected device: ' +
+        noGeo.slice(0, 3).map(function (n) { return n.name; }).join(', ') + (noGeo.length > 3 ? '…' : '') + '. Add coordinates in Properties.' : ''));
     }
     var item = function (t, sub, fn, off) { return h('button', { class: 'btn', disabled: off, onclick: fn }, [t, h('span', { text: sub })]); };
     var rootName = root ? node(root).name : '';
