@@ -1,0 +1,62 @@
+# NetcomX Network Designer: desktop app
+
+The desktop edition of [NetcomX](../netcomx/) runs as a normal Windows, macOS or Linux application, with no browser or website needed.
+
+It is the same designer as the web version: topology, optical link budgets, IP plan, resilience, BOM, and import/export, including network-map JSON. It is packaged with Electron and locked down for offline use:
+- the app only loads its own bundled files, and every internet request is blocked;
+- the page has no access to Node.js or to the file system, apart from the normal Import and Export file dialogs;
+- designs are stored on this computer only, in the app's data folder (*Help → About NetcomX* shows where).
+
+This makes it suitable for sensitive network data that must not go near a public website.
+
+## Download
+GitHub Actions builds the installers (`.github/workflows/netcomx-desktop.yml`):
+- **Every push to `main`** that changes `netcomx/` or `netcomx-desktop/`: open the run in the **Actions** tab and download the artifacts (`NetcomX-Windows`, `NetcomX-macOS`, `NetcomX-Linux`).
+- **Releases**: push a tag such as `netcomx-v1.0.0` and the installers are published on the repository's **Releases** page.
+
+| System | File | Notes |
+|---|---|---|
+| Windows 10/11 (x64) | `NetcomX-<version>-win-x64.exe` | Installer, per user; you choose the folder |
+| Windows 10/11 (x64) | `NetcomX-<version>-portable.exe` | Runs without installing, for example from a USB stick |
+| macOS 11+ (Intel and Apple silicon) | `NetcomX-<version>-mac-universal.dmg` | Drag to Applications |
+| Linux (x64) | `NetcomX-<version>-linux-x86_64.AppImage` | `chmod +x` it, then run it |
+| Linux (x64) | `NetcomX-<version>-linux-x64.tar.gz` | Unpack and run `netcomx-desktop` |
+
+### Opening unsigned builds
+The builds are not code-signed with a paid certificate, so the operating system warns the first time you open them:
+- **Windows**: SmartScreen says "Windows protected your PC". Click **More info → Run anyway**.
+- **macOS**: if macOS says the app can't be opened, or that it is damaged, run this once in Terminal after copying the app to Applications:
+  ```bash
+  xattr -cr "/Applications/NetcomX Network Designer.app"
+  ```
+  Alternatively, right-click the app, choose **Open**, then confirm.
+
+Add a code-signing certificate later (CSC_LINK / CSC_KEY_PASSWORD secrets for Windows, Apple Developer ID and notarisation for macOS) to remove these warnings.
+
+## Moving designs between the web and desktop apps
+Both apps keep designs in their own storage. To move one, use **Export → Design file (JSON)** in one app and **Import** in the other.
+
+## Build it yourself
+Requirements: Node.js 20 or later.
+```bash
+cd netcomx-desktop
+npm ci
+npm start        # run in development
+npm run dist     # build installers for the current OS into dist/
+```
+`npm run copy-app` copies the web app from `../netcomx` into `app/` before every start or build. The desktop app therefore always ships the same code as the site, and there is nothing to keep in sync by hand. Each OS builds its own installers: Windows on Windows, macOS on a Mac. The workflow does all three.
+
+| File | Purpose |
+|---|---|
+| `main.js` | Electron main process: `app://` scheme for the bundled files, security lock-down, menu, window state |
+| `scripts/copy-app.js` | Copies `../netcomx` into `app/` |
+| `build/icon.png` | Application icon (1024 px), converted per OS at build time |
+| `package.json` | Version, dependencies and electron-builder settings |
+
+To release a new version, bump `version` in `package.json`, merge to `main`, then push a tag:
+```bash
+git tag netcomx-v1.0.1
+```
+```bash
+git push origin netcomx-v1.0.1
+```

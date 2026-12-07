@@ -1,0 +1,74 @@
+name: NetcomX desktop build
+
+# Builds the NetcomX Network Designer desktop app for Windows, macOS and Linux.
+# - Every push to main that changes netcomx/ or netcomx-desktop/: installers are attached to the run as artifacts.
+# - Pushing a tag like netcomx-v1.0.0: the installers are also published as a GitHub Release.
+# - Can also be started by hand from the Actions tab.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['netcomx/**', 'netcomx-desktop/**', '.github/workflows/netcomx-desktop.yml']
+    tags: ['netcomx-v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: netcomx-desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: netcomx-desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: netcomx-desktop/package-lock.json
+      - name: Engine tests
+        run: node ../netcomx/tools/engine_test.js
+      - run: npm ci
+      - name: Build installers
+        run: npm run dist
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NetcomX-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            netcomx-desktop/dist/*.exe
+            netcomx-desktop/dist/*.dmg
+            netcomx-desktop/dist/*.AppImage
+            netcomx-desktop/dist/*.tar.gz
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/netcomx-v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --title "NetcomX Network Designer ${TAG#netcomx-v}" \
+            --notes "Desktop builds of NetcomX Network Designer. Windows: NetcomX-*-win-x64.exe installer or NetcomX-*-portable.exe (no install). macOS: .dmg (universal). Linux: .AppImage or .tar.gz. The builds are not code-signed: see netcomx-desktop/README.md for how to open them."
