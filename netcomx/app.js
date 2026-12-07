@@ -142,6 +142,7 @@
     $('projName').value = P.name;
     $('snapChk').checked = P.settings.snap !== false;
     $('colorBy').value = P.settings.linkColor || 'status';
+    $('linkStyle').value = P.settings.linkStyle === 'elbow' ? 'elbow' : 'straight';
     renderAll();
     if (!view.x && !view.y && view.k === 1) { if (P.nodes.length) fit(); else centerOrigin(); }
     saveNow();
@@ -159,6 +160,7 @@
     var o = JSON.parse(snap);
     P.name = o.name; P.settings = o.settings; P.nodes = o.nodes; P.links = o.links;
     $('projName').value = P.name;
+    $('linkStyle').value = P.settings.linkStyle === 'elbow' ? 'elbow' : 'straight';
     var nIds = new Set(P.nodes.map(function (n) { return n.id; })), lIds = new Set(P.links.map(function (l) { return l.id; }));
     sel.nodes.forEach(function (id) { if (!nIds.has(id)) sel.nodes.delete(id); });
     sel.links.forEach(function (id) { if (!lIds.has(id)) sel.links.delete(id); });
@@ -358,6 +360,12 @@
         var cx = mx + nx * off * 2, cy = my + ny * off * 2;
         var dPath = off ? 'M' + A.x + ' ' + A.y + ' Q' + cx + ' ' + cy + ' ' + B.x + ' ' + B.y : 'M' + A.x + ' ' + A.y + ' L' + B.x + ' ' + B.y;
         var lx = off ? (A.x + 2 * cx + B.x) / 4 : mx, ly = off ? (A.y + 2 * cy + B.y) / 4 : my;
+        if (P.settings.linkStyle === 'elbow' && Math.abs(dx) > 1) {
+          // right-angle connector: across to a shared trunk halfway between the columns, along it, then across
+          var tx = mx + off, ey = B.y + off * 0.4;
+          dPath = 'M' + A.x + ' ' + A.y + ' H' + tx + ' V' + ey + ' H' + B.x + (off ? ' V' + B.y : '');
+          lx = (tx + B.x) / 2; ly = ey; len = Math.abs(B.x - tx) * 2;
+        }
         var b = d.budgets[l.id], col = linkColor(l, b), w = linkWidth(l), o = E.optic(l);
         var g = s('g', { class: 'link', 'data-link': l.id });
         if (hlB.has(l.id)) g.appendChild(s('path', { d: dPath, fill: 'none', stroke: C.s2, 'stroke-width': w + 9, 'stroke-opacity': 0.45, 'stroke-linecap': 'round' }));
@@ -1251,23 +1259,29 @@
   function showArrange() {
     if (P.nodes.length < 2) return toast('Add some devices first.');
     var ids = sel.nodes.size >= 2 ? Array.from(sel.nodes) : null, count = ids ? ids.length : P.nodes.length;
+    var root = sel.nodes.size === 1 ? Array.from(sel.nodes)[0] : null;
     var geo = P.nodes.filter(function (n) { return (!ids || sel.nodes.has(n.id)) && n.lat != null && n.lng != null; }).length;
     function run(mode) {
       closeDialog();
       commit(function () {
         var pos = E.autoLayout(P.nodes.map(function (n) { return { id: n.id, name: n.name, sub: n.model || TYPES[n.type].label, x: n.x, y: n.y, lat: n.lat, lng: n.lng }; }),
-          P.links, { mode: mode, move: ids, snap: P.settings.snap !== false });
+          P.links, { mode: mode, move: ids, root: root, snap: P.settings.snap !== false });
         P.nodes.forEach(function (n) { var q = pos[n.id]; if (q) { n.x = q.x; n.y = q.y; } });
+        P.settings.linkStyle = mode === 'tree' ? 'elbow' : 'straight';
       });
-      fit();
+      $('linkStyle').value = P.settings.linkStyle;
+      if (mode === 'tree' && !ids) { var r = node(root) || null; if (r) { view.k = 0.6; centerOn(r.x, r.y); } else fit(); } else fit();
       toast('Arranged ' + count + ' devices. Press Ctrl+Z to undo.');
     }
     var item = function (t, sub, fn, off) { return h('button', { class: 'btn', disabled: off, onclick: fn }, [t, h('span', { text: sub })]); };
+    var rootName = root ? node(root).name : '';
     dialog('Arrange devices', [
       h('p', { class: 'muted', text: (ids ? 'Rearranges the ' + count + ' selected devices; the others stay where they are. ' : 'Rearranges all ' + count + ' devices. ') +
-        'Devices and labels are spread so nothing overlaps, connected devices are kept together and links are kept off other devices. You can undo it.' }),
+        'Devices and labels are spread so nothing overlaps. You can undo it.' }),
       h('div', { class: 'menu-list' }, [
-        item('Tidy layout', 'Untangles the current drawing into a clear tree or mesh. Best for readability.', function () { run('tidy'); }),
+        item('Tree layout (map order)', (root ? 'Centred on ' + rootName + '. ' : 'Centred on the most central device (select one device first to choose it). ') +
+          'Branches to the west go left and to the east go right, ordered north to south, with right-angle links like a mind map.', function () { run('tree'); }),
+        item('Tidy layout', 'Untangles the current drawing into a clear tree or mesh with straight links.', function () { run('tidy'); }),
         item('Geographic layout', geo >= 2 ? 'Places devices by their coordinates, like a map (' + geo + ' have lat/lng), then spreads them out.' : 'Needs devices with latitude/longitude, such as an imported network map.', function () { run('geo'); }, geo < 2)
       ])]);
   }
@@ -1396,6 +1410,7 @@
     $('clearHl').onclick = clearHighlight;
     $('snapChk').onchange = function () { P.settings.snap = this.checked; scheduleSave(); };
     $('colorBy').onchange = function () { P.settings.linkColor = this.value; renderCanvas(); scheduleSave(); };
+    $('linkStyle').onchange = function () { var v = this.value; commit(function () { P.settings.linkStyle = v; }); };
     Array.prototype.forEach.call($('toolSeg').children, function (b) { b.onclick = function () { setTool(b.dataset.tool); }; });
     Array.prototype.forEach.call($('tabs').children, function (b) { b.onclick = function () { tab = b.dataset.tab; renderInspector(); }; });
     $('dlg').addEventListener('click', function (e) { if (e.target === $('dlg')) closeDialog(); });

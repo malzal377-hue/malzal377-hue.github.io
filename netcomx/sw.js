@@ -1,5 +1,5 @@
 /* NetcomX service worker: caches the app shell so the designer works offline. Designs live in localStorage, not here. */
-var VERSION = 'netcomx-3';
+var VERSION = 'netcomx-4';
 var SHELL = ['./', 'index.html', 'app.css', 'app.js', 'catalog.js', 'engine.js', 'manifest.webmanifest', 'icons/icon.svg'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));

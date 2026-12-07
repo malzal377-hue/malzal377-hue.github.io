@@ -15,9 +15,10 @@ It is an installable web app (PWA) with no external dependencies, and it works o
 - **Sites**: give devices the same *Site* and they are grouped in a labelled box.
 - **Edit**: select a device or link to edit it in **Properties**. Shift+drag selects several items; you can then align, distribute, set a site or change the optic on all of them.
 - **Arrange** (`A`): rearranges the devices so that nothing overlaps. Connected devices stay together, labels don't collide and links are routed off other devices. Select two or more devices first to arrange only those. Undo puts everything back.
+  - *Tree layout (map order)*: a mind-map with the centre device in the middle and one column per level. Branches to the west go left and branches to the east go right, ordered north to south, and links are drawn as right-angle elbows. Select one device first to make it the centre.
   - *Tidy layout*: untangles the current drawing into a clear tree or mesh. This is the most readable.
   - *Geographic layout*: places devices by latitude/longitude, like a map, then spreads them out. It suits imported network maps.
-- **View**: drag empty canvas to pan, use the wheel or pinch to zoom, and press `F` to fit the design. *Links by* colours links by budget status, medium or capacity.
+- **View**: drag empty canvas to pan, use the wheel or pinch to zoom, and press `F` to fit the design. *Links by* colours links by budget status, medium or capacity. *Lines* switches between straight and elbow links.
 - **Keyboard**: `Delete`, `Ctrl+D` duplicate, `Ctrl+Z` / `Ctrl+Shift+Z` undo and redo, arrow keys to nudge. Press `?` in the app for the full list.
 
 ## Link budgets
