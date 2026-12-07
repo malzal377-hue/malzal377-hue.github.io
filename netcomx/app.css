@@ -178,3 +178,4 @@ dialog h3 { margin: 0 0 12px; }
   .app.panels .inspector { width: min(340px, calc(100vw - 180px)); }
   .legend { display: none; }
 }
+.basemap { pointer-events: none; }

@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const SRC = path.join(__dirname, '..', '..', 'netcomx');
 const OUT = path.join(__dirname, '..', 'app');
-const FILES = ['index.html', 'app.css', 'app.js', 'catalog.js', 'engine.js', 'manifest.webmanifest', 'icons/icon.svg'];
+const FILES = ['index.html', 'app.css', 'app.js', 'catalog.js', 'engine.js', 'basemap-my.js', 'manifest.webmanifest', 'icons/icon.svg'];
 fs.rmSync(OUT, { recursive: true, force: true });
 for (const f of FILES) {
   const from = path.join(SRC, f), to = path.join(OUT, f);

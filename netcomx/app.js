@@ -143,6 +143,7 @@
     $('snapChk').checked = P.settings.snap !== false;
     $('colorBy').value = P.settings.linkColor || 'status';
     $('linkStyle').value = P.settings.linkStyle === 'elbow' ? 'elbow' : 'straight';
+    syncMapUi();
     renderAll();
     if (!view.x && !view.y && view.k === 1) { if (P.nodes.length) fit(); else centerOrigin(); }
     saveNow();
@@ -161,6 +162,7 @@
     P.name = o.name; P.settings = o.settings; P.nodes = o.nodes; P.links = o.links;
     $('projName').value = P.name;
     $('linkStyle').value = P.settings.linkStyle === 'elbow' ? 'elbow' : 'straight';
+    syncMapUi();
     var nIds = new Set(P.nodes.map(function (n) { return n.id; })), lIds = new Set(P.links.map(function (l) { return l.id; }));
     sel.nodes.forEach(function (id) { if (!nIds.has(id)) sel.nodes.delete(id); });
     sel.links.forEach(function (id) { if (!lIds.has(id)) sel.links.delete(id); });
@@ -324,11 +326,67 @@
     return [E.fmtRate(r), l.lambda ? (o.band === 'cwdm' ? l.lambda + 'nm' : l.lambda) : '', kmS].filter(Boolean).join(' · ');
   }
 
+  /* ---------------- base map ----------------
+     Natural Earth outlines (basemap-my.js) drawn with the projection the geographic layout stored in the design. */
+  var mapCache = { key: '', d: null };
+  function mapProj() {
+    var st = P.settings;
+    return st.basemap === 'my' && st.mapK > 0 && window.NX_BASEMAP ? { k: st.mapK, lng0: st.mapLng0, lat0: st.mapLat0, x0: st.mapX0, y0: st.mapY0 } : null;
+  }
+  function mapPaths(pr) {
+    var key = [pr.k, pr.lng0, pr.lat0, pr.x0, pr.y0].join(',');
+    if (mapCache.key === key) return mapCache.d;
+    var M = window.NX_BASEMAP, cs = Math.cos(pr.lat0 * Math.PI / 180);
+    function ring(f) {
+      var dd = '';
+      for (var i = 0; i < f.length; i += 2) dd += (i ? 'L' : 'M') + Math.round(pr.x0 + (f[i] - pr.lng0) * pr.k * cs) + ' ' + Math.round(pr.y0 - (f[i + 1] - pr.lat0) * pr.k);
+      return dd + 'Z';
+    }
+    function group(obj) { var o = {}; Object.keys(obj).forEach(function (n) { o[n] = obj[n].map(ring).join(''); }); return o; }
+    var b = M.bbox, sea = ring([b[0], b[1], b[2], b[1], b[2], b[3], b[0], b[3]]);
+    mapCache = { key: key, d: { countries: group(M.countries), states: group(M.states), sea: sea,
+      labels: M.labels.map(function (l) { var q = E.project(pr, l.lat, l.lng); return { t: l.t, k: l.k, x: Math.round(q.x), y: Math.round(q.y) }; }) } };
+    return mapCache.d;
+  }
+  function drawBasemap(g) {
+    var pr = mapProj(); if (!pr) return;
+    var m = mapPaths(pr), dark = document.documentElement.dataset.theme !== 'light';
+    var col = dark ? { sea: '#0f151c', land: '#1d2733', other: '#161c23', coast: '#3a4a5c', state: '#324152', lbl: '#506276', dot: '#7d8b99' }
+                   : { sea: '#e6eef6', land: '#fbfcfd', other: '#eef1f4', coast: '#a9bccf', state: '#c4d2e0', lbl: '#90a3b6', dot: '#8b9aa9' };
+    var ns = { 'vector-effect': 'non-scaling-stroke' };
+    g.appendChild(s('path', { d: m.sea, fill: col.sea }));
+    Object.keys(m.countries).forEach(function (n) {
+      g.appendChild(s('path', Object.assign({ d: m.countries[n], fill: n === 'Malaysia' ? col.land : col.other, stroke: col.coast, 'stroke-width': 1.2, 'stroke-linejoin': 'round' }, ns)));
+    });
+    Object.keys(m.states).forEach(function (n) {
+      g.appendChild(s('path', Object.assign({ d: m.states[n], fill: 'none', stroke: col.state, 'stroke-width': 1, 'stroke-dasharray': '6 4' }, ns)));
+    });
+    var fs0 = Math.max(18, pr.k * 0.09);
+    m.labels.forEach(function (l) {
+      var big = l.k !== 'state';
+      g.appendChild(stext(big ? l.t : l.t.toUpperCase(), { x: l.x, y: l.y, 'text-anchor': 'middle', fill: col.lbl, 'font-size': Math.round(big ? fs0 * 1.3 : fs0 * 0.8),
+        'font-weight': 700, 'letter-spacing': '.12em', 'font-style': l.k === 'sea' ? 'italic' : null, opacity: big ? 0.8 : 0.9 }));
+    });
+    // true location of each device, with a leader line when the layout had to move it aside
+    P.nodes.forEach(function (n) {
+      if (n.lat == null || n.lng == null) return;
+      var q = E.project(pr, n.lat, n.lng), dd = Math.hypot(q.x - n.x, q.y - n.y);
+      if (dd > 40) g.appendChild(s('path', Object.assign({ d: 'M' + Math.round(q.x) + ' ' + Math.round(q.y) + 'L' + n.x + ' ' + n.y, stroke: col.dot, 'stroke-width': 1, 'stroke-opacity': 0.5 }, ns)));
+      g.appendChild(s('circle', { cx: Math.round(q.x), cy: Math.round(q.y), r: 5, fill: col.dot }));
+    });
+  }
+  function syncMapUi() {
+    var st = P.settings;
+    $('mapLbl').hidden = !(st.mapK > 0 && window.NX_BASEMAP);
+    $('mapChk').checked = st.basemap === 'my';
+  }
+
   function renderCanvas() {
     var d = cache || derive();
     while (world.firstChild) world.removeChild(world.firstChild);
-    var gSites = s('g'), gLinks = s('g'), gNodes = s('g');
-    world.appendChild(gSites); world.appendChild(gLinks); world.appendChild(gNodes);
+    var gMap = s('g', { class: 'basemap' }), gSites = s('g'), gLinks = s('g'), gNodes = s('g');
+    world.appendChild(gMap); world.appendChild(gSites); world.appendChild(gLinks); world.appendChild(gNodes);
+    drawBasemap(gMap);
 
     // sites
     var sites = {};
@@ -448,7 +506,7 @@
   function toWorld(cx, cy) { var r = svg.getBoundingClientRect(); return { x: (cx - r.left - view.x) / view.k, y: (cy - r.top - view.y) / view.k }; }
   function zoomAt(cx, cy, f) {
     var r = svg.getBoundingClientRect(), px = cx - r.left, py = cy - r.top;
-    var k = Math.min(4, Math.max(0.1, view.k * f));
+    var k = Math.min(4, Math.max(0.02, view.k * f));
     view.x = px - (px - view.x) * (k / view.k); view.y = py - (py - view.y) * (k / view.k); view.k = k;
     applyView(); scheduleRedrawLabels();
   }
@@ -465,7 +523,7 @@
     if (!P.nodes.length) { centerOrigin(); return; }
     var r = svg.getBoundingClientRect(), b = bbox(P.nodes);
     var top = 56, bottom = 70;
-    var k = Math.min(1.5, Math.max(0.1, Math.min(r.width / (b.x1 - b.x0), (r.height - top - bottom) / (b.y1 - b.y0))));
+    var k = Math.min(1.5, Math.max(0.02, Math.min(r.width / (b.x1 - b.x0), (r.height - top - bottom) / (b.y1 - b.y0))));
     view.k = k; view.x = (r.width - (b.x1 + b.x0) * k) / 2; view.y = top + (r.height - top - bottom - (b.y1 + b.y0) * k) / 2;
     applyView(); renderCanvas(); saveViewSoon();
   }
@@ -597,13 +655,14 @@
   }
   svg.addEventListener('pointerup', endPointer);
   svg.addEventListener('pointercancel', endPointer);
+  // Mouse wheel zooms at the pointer; trackpad pinch (ctrlKey) zooms; Shift+wheel or a sideways swipe pans.
   svg.addEventListener('wheel', function (e) {
     e.preventDefault();
-    if (e.ctrlKey || e.metaKey || Math.abs(e.deltaY) >= Math.abs(e.deltaX) && e.deltaMode !== 0 || !e.shiftKey && Math.abs(e.deltaX) < 1 && Math.abs(e.deltaY) >= 40) {
-      zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0015)));
-    } else {
-      view.x -= e.deltaX; view.y -= e.deltaY; applyView(); saveViewSoon();
-    }
+    var px = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1, dx = e.deltaX * px, dy = e.deltaY * px;
+    if (e.shiftKey && !e.ctrlKey && !e.metaKey) { view.x -= dx || dy; applyView(); saveViewSoon(); return; }
+    if (!e.ctrlKey && !e.metaKey && Math.abs(dx) > Math.abs(dy)) { view.x -= dx; view.y -= dy; applyView(); saveViewSoon(); return; }
+    var step = Math.max(-120, Math.min(120, dy));
+    zoomAt(e.clientX, e.clientY, Math.exp(-step * (e.ctrlKey ? 0.01 : 0.0022)));
   }, { passive: false });
   svg.addEventListener('dblclick', function (e) {
     var nEl = e.target.closest('[data-node]');
@@ -1264,12 +1323,19 @@
     function run(mode) {
       closeDialog();
       commit(function () {
-        var pos = E.autoLayout(P.nodes.map(function (n) { return { id: n.id, name: n.name, sub: n.model || TYPES[n.type].label, x: n.x, y: n.y, lat: n.lat, lng: n.lng }; }),
-          P.links, { mode: mode, move: ids, root: root, snap: P.settings.snap !== false });
+        var list = P.nodes.map(function (n) { return { id: n.id, name: n.name, sub: n.model || TYPES[n.type].label, x: n.x, y: n.y, lat: n.lat, lng: n.lng }; });
+        var st = P.settings, proj = null;
+        if (mode === 'map') {
+          // reuse the stored projection when arranging part of a map, so it stays on the same map
+          proj = st.mapK > 0 && ids ? { k: st.mapK, lng0: st.mapLng0, lat0: st.mapLat0, x0: st.mapX0, y0: st.mapY0 }
+            : E.mapProjection(list.filter(function (n) { return !ids || sel.nodes.has(n.id); }), { origin: viewCenter() });
+          st.mapK = proj.k; st.mapLng0 = proj.lng0; st.mapLat0 = proj.lat0; st.mapX0 = proj.x0; st.mapY0 = proj.y0; st.basemap = 'my';
+        } else if (!ids) { st.basemap = ''; st.mapK = 0; }
+        var pos = E.autoLayout(list, P.links, { mode: mode, move: ids, root: root, proj: proj, snap: st.snap !== false });
         P.nodes.forEach(function (n) { var q = pos[n.id]; if (q) { n.x = q.x; n.y = q.y; } });
-        P.settings.linkStyle = mode === 'tree' ? 'elbow' : 'straight';
+        st.linkStyle = mode === 'tree' ? 'elbow' : 'straight';
       });
-      $('linkStyle').value = P.settings.linkStyle;
+      $('linkStyle').value = P.settings.linkStyle; syncMapUi();
       if (mode === 'tree' && !ids) { var r = node(root) || null; if (r) { view.k = 0.6; centerOn(r.x, r.y); } else fit(); } else fit();
       toast('Arranged ' + count + ' devices. Press Ctrl+Z to undo.');
     }
@@ -1282,7 +1348,7 @@
         item('Tree layout (map order)', (root ? 'Centred on ' + rootName + '. ' : 'Centred on the most central device (select one device first to choose it). ') +
           'Branches to the west go left and to the east go right, ordered north to south, with right-angle links like a mind map.', function () { run('tree'); }),
         item('Tidy layout', 'Untangles the current drawing into a clear tree or mesh with straight links.', function () { run('tidy'); }),
-        item('Geographic layout', geo >= 2 ? 'Places devices by their coordinates, like a map (' + geo + ' have lat/lng), then spreads them out.' : 'Needs devices with latitude/longitude, such as an imported network map.', function () { run('geo'); }, geo < 2)
+        item('Geographic layout (Malaysia map)', geo >= 2 ? 'Puts devices at their real latitude/longitude on a map of Malaysia with state borders (' + geo + ' have lat/lng). Devices in the same town are spread just enough not to overlap; a dot marks each exact location.' : 'Needs devices with latitude/longitude, such as an imported network map.', function () { run('map'); }, geo < 2)
       ])]);
   }
 
@@ -1367,8 +1433,8 @@
       }))]);
   }
   function showHelp() {
-    var rows = [['Tap / drag a palette item', 'Add a device'], ['Drag a device\'s + handle onto another', 'Connect them'], ['L / V', 'Link tool / select tool'], ['A', 'Arrange devices (tidy or geographic layout)'], ['Shift+drag on empty canvas', 'Box select'],
-      ['Shift+click', 'Add to selection'], ['Drag empty canvas · wheel', 'Pan · zoom'], ['Delete', 'Delete selection'], ['Ctrl+D', 'Duplicate'], ['Ctrl+Z / Ctrl+Shift+Z', 'Undo / redo'],
+    var rows = [['Tap / drag a palette item', 'Add a device'], ['Drag a device\'s + handle onto another', 'Connect them'], ['L / V', 'Link tool / select tool'], ['Shift+drag on empty canvas', 'Box select'],
+      ['Shift+click', 'Add to selection'], ['Drag empty canvas · mouse wheel or pinch', 'Pan · zoom at the pointer'], ['Shift+wheel', 'Pan sideways'], ['A', 'Arrange devices'], ['Delete', 'Delete selection'], ['Ctrl+D', 'Duplicate'], ['Ctrl+Z / Ctrl+Shift+Z', 'Undo / redo'],
       ['Arrows (Shift = ×5)', 'Nudge selection'], ['Alt+click a link', 'Simulate a failure'], ['F', 'Fit design'], ['Double-click a device', 'Rename'], ['Ctrl+S', 'Save now']];
     var tb = h('tbody');
     rows.forEach(function (r) { tb.appendChild(h('tr', null, [h('td', null, [h('span', { class: 'kbd', text: r[0] })]), h('td', { text: r[1] })])); });
@@ -1410,6 +1476,7 @@
     $('clearHl').onclick = clearHighlight;
     $('snapChk').onchange = function () { P.settings.snap = this.checked; scheduleSave(); };
     $('colorBy').onchange = function () { P.settings.linkColor = this.value; renderCanvas(); scheduleSave(); };
+    $('mapChk').onchange = function () { var on = this.checked; commit(function () { P.settings.basemap = on ? 'my' : ''; }); };
     $('linkStyle').onchange = function () { var v = this.value; commit(function () { P.settings.linkStyle = v; }); };
     Array.prototype.forEach.call($('toolSeg').children, function (b) { b.onclick = function () { setTool(b.dataset.tool); }; });
     Array.prototype.forEach.call($('tabs').children, function (b) { b.onclick = function () { tab = b.dataset.tab; renderInspector(); }; });

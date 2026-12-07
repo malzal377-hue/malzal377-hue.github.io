@@ -137,4 +137,14 @@ t('tree layout puts west branches left, east right and north on top', function (
   assert.ok(pos.e1.y < pos.e2.y, 'north above south');
   assert.strictEqual(pos.w.y, pos.w2.y);
 });
+t('map layout puts devices at their projected lat/lng and spreads devices in the same town', function () {
+  var nodes = [{ id: 'kl', name: 'KL', x: 0, y: 0, lat: 3.14, lng: 101.69 }, { id: 'kl2', name: 'KL 2', x: 0, y: 0, lat: 3.14, lng: 101.69 },
+    { id: 'jb', name: 'JB', x: 0, y: 0, lat: 1.49, lng: 103.74 }, { id: 'kk', name: 'KK', x: 0, y: 0, lat: 5.98, lng: 116.07 }];
+  var proj = E.mapProjection(nodes, { origin: { x: 0, y: 0 } });
+  var pos = E.autoLayout(nodes, [{ a: 'kl', b: 'jb' }, { a: 'kl', b: 'kk' }], { mode: 'map', proj: proj, snap: false });
+  var q = E.project(proj, 1.49, 103.74);
+  assert.ok(Math.abs(pos.jb.x - q.x) < 1 && Math.abs(pos.jb.y - q.y) < 1, 'a lone site stays on its coordinates');
+  assert.ok(pos.kk.x > pos.jb.x && pos.kk.y < pos.jb.y, 'Kota Kinabalu is east and north of Johor Bahru');
+  assert.ok(Math.abs(pos.kl.x - pos.kl2.x) >= 80 || Math.abs(pos.kl.y - pos.kl2.y) >= 100, 'two devices in one town do not overlap');
+});
 console.log('\n' + pass + ' checks passed');

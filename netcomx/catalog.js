@@ -96,6 +96,12 @@
     loopPool: '10.0.0.0/24',
     linkColor: 'status',
     linkStyle: 'straight',
+    basemap: '',
+    mapK: 0,
+    mapLng0: 0,
+    mapLat0: 0,
+    mapX0: 0,
+    mapY0: 0,
     snap: true
   };
 
