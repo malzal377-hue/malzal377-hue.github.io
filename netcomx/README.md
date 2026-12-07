@@ -70,6 +70,9 @@ Templates add a starting topology to the current design:
 
 This site is public, so keep sensitive details such as real management IPs and circuit references in exported files. Don't commit them to this repository.
 
+## Desktop app
+A Windows, macOS and Linux desktop edition is in [`netcomx-desktop/`](../netcomx-desktop/README.md). It runs fully offline and keeps designs on the computer, which suits sensitive network data.
+
 ## Files
 | File | Purpose |
 |---|---|

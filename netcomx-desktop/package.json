@@ -1,0 +1,100 @@
+{
+  "name": "netcomx-desktop",
+  "productName": "NetcomX Network Designer",
+  "version": "1.0.0",
+  "description": "Desktop edition of NetcomX Network Designer: network topology, optical link budgets, IP plan, resilience and BOM, fully offline.",
+  "author": "NetcomX",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "copy-app": "node scripts/copy-app.js",
+    "start": "npm run copy-app && electron .",
+    "dist": "npm run copy-app && electron-builder --publish never",
+    "dist:dir": "npm run copy-app && electron-builder --dir --publish never"
+  },
+  "build": {
+    "appId": "io.github.malzal377hue.netcomx",
+    "productName": "NetcomX Network Designer",
+    "artifactName": "NetcomX-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "app/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "NetcomX-${version}-portable.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "NetcomX"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "identity": "-",
+      "hardenedRuntime": false
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "tar.gz",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Network",
+      "icon": "build/icon.png",
+      "syncDesktopName": true
+    },
+    "publish": null
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/malzal377-hue/malzal377-hue.github.io.git",
+    "directory": "netcomx-desktop"
+  },
+  "desktopName": "netcomx.desktop"
+}
