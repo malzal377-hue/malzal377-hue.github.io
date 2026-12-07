@@ -19,6 +19,7 @@ It is an installable web app (PWA) with no external dependencies: everything run
 - **Alarms**: active and history views. Alarms are raised for device unreachable, interface down, utilisation, input errors, CPU, temperature, Rx power, LOS, OSNR and pre-FEC BER. Each alarm can be acknowledged with a note and shows a runbook hint. The list exports to CSV.
 - **Data sources**: switch between the live collector feed and file import (CSV history or JSON snapshot).
 - **Settings**: warning and critical thresholds for every metric, plus the theme and default time range.
+- **Network designer** (sidebar, under *Tools*): opens [NetcomX Network Designer](../netcomx/), where you plan topology, optical budgets, the IP plan and the bill of materials.
 
 ## Equipment
 The app ships with two registered CWDM nodes, defined in `equipment.js`:
