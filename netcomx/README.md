@@ -15,10 +15,10 @@ It is an installable web app (PWA) with no external dependencies, and it works o
 - **Sites**: give devices the same *Site* and they are grouped in a labelled box.
 - **Edit**: select a device or link to edit it in **Properties**. Shift+drag selects several items; you can then align, distribute, set a site or change the optic on all of them.
 - **Arrange** (`A`): rearranges the devices so that nothing overlaps. Connected devices stay together, labels don't collide and links are routed off other devices. Select two or more devices first to arrange only those. Undo puts everything back.
-  - *Tree layout (map order)*: a mind-map with the centre device in the middle and one column per level. Branches to the west go left and branches to the east go right, ordered north to south, and links are drawn as right-angle elbows. Select one device first to make it the centre.
-  - *Tidy layout*: untangles the current drawing into a clear tree or mesh. This is the most readable.
-  - *Geographic layout*: places devices by latitude/longitude, like a map, then spreads them out. It suits imported network maps.
-- **View**: drag empty canvas to pan, use the wheel or pinch to zoom, and press `F` to fit the design. *Links by* colours links by budget status, medium or capacity. *Lines* switches between straight and elbow links.
+  - *Tree layout (map order)*: a compact mind-map. The centre device is in the middle with one column per level, and branches to the west go left and to the east go right, ordered north to south. Branches pack into each other's empty rows, and the two sides are balanced by height. Links are drawn as right-angle elbows. Select one device first to make it the centre.
+  - *Tidy layout*: untangles the current drawing into a clear tree or mesh with straight links.
+  - *Geographic layout (Malaysia map)*: puts devices at their real latitude/longitude on a map of Malaysia with state borders. Devices in the same town are spread just enough not to overlap, and a dot with a faint line marks each exact location. The **Map** checkbox shows or hides the map.
+- **View**: drag empty canvas to pan. The mouse wheel or a trackpad pinch zooms at the pointer, Shift+wheel or a sideways swipe pans, and `F` fits the design. *Links by* colours links by budget status, medium or capacity. *Lines* switches between straight and elbow links.
 - **Keyboard**: `Delete`, `Ctrl+D` duplicate, `Ctrl+Z` / `Ctrl+Shift+Z` undo and redo, arrow keys to nudge. Press `?` in the app for the full list.
 
 ## Link budgets
@@ -83,5 +83,6 @@ A Windows, macOS and Linux desktop edition is in [`netcomx-desktop/`](../netcomx
 | `index.html`, `app.css`, `app.js` | User interface |
 | `catalog.js` | Device types, optics and default loss assumptions |
 | `engine.js` | Link budgets, graph analysis, IP plan, validation and BOM (no DOM; runs in Node) |
+| `basemap-my.js` | Malaysia base map: country and state outlines from [Natural Earth](https://www.naturalearthdata.com/) 1:10m (public domain), clipped and simplified |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Offline support and installation |
 | `tools/engine_test.js` | Engine checks: `node netcomx/tools/engine_test.js` |
