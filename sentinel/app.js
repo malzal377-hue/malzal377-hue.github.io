@@ -927,6 +927,81 @@
       'The no-fallback example applies only to the test scenario.</p></footer></section>';
   }
 
+  // ---------- overview statistics cards ----------
+  var TYPE_COL = { blocked: '--bad', detection: '--warn', auth: '--ok', crypto: '--violet', policy: '--teal', health: '--info', traffic: '--threat' };
+  var SEV_COL = { critical: '--bad', high: '--warn', medium: '--info', low: '--dim' };
+  function statCard(icon, title, body, link) {
+    return '<div class="card flush stat-card"><div class="card-head">' + ic(icon) + '<h2>' + title + '</h2><span class="spacer"></span>' + (link ? '<a class="btn sm ghost" href="' + link[0] + '">' + link[1] + '</a>' : '') + '</div><div class="stat-body">' + body + '</div></div>';
+  }
+  function hbars(rows, colVar, fmt) {  // rows: [label, value, sub?, colour var?]
+    if (!rows.length) return '<p class="empty">No data in this period.</p>';
+    var max = Math.max.apply(null, rows.map(function (r) { return r[1]; })) || 1;
+    return '<ul class="hbars">' + rows.map(function (r) {
+      return '<li><span class="hb-l">' + r[0] + (r[2] ? '<small>' + r[2] + '</small>' : '') + '</span><span class="hb-t"><i style="width:' + Math.max(2, r[1] / max * 100).toFixed(1) + '%;background:var(' + (r[3] || colVar) + ')"></i></span><b>' + (fmt ? fmt(r[1]) : r[1].toLocaleString()) + '</b></li>';
+    }).join('') + '</ul>';
+  }
+  function volumeChart(recs, cur) {
+    var n = cur.n.length, types = Object.keys(LOG_TYPES), b = [], i, max = 1;
+    for (i = 0; i < n; i++) { b.push({}); }
+    recs.forEach(function (r) { var k = Math.floor((r.t - cur.start) / cur.step); if (k >= 0 && k < n) b[k][r.type] = (b[k][r.type] || 0) + 1; });
+    b.forEach(function (x) { var t = 0; for (var k in x) t += x[k]; x._t = t; if (t > max) max = t; });
+    var W = 720, H = 190, pad = 22, bw = (W - pad) / n, nice = Math.ceil(max / 5) * 5 || 5, svg = '';
+    for (i = 0; i <= 4; i++) { var y = H - 18 - (H - 30) * i / 4; svg += '<line x1="' + pad + '" x2="' + W + '" y1="' + y + '" y2="' + y + '" class="grid"/><text x="0" y="' + (y + 3) + '" class="ax">' + Math.round(nice * i / 4) + '</text>'; }
+    b.forEach(function (x, k) {
+      var y0 = H - 18;
+      types.forEach(function (t) {
+        if (!x[t]) return; var h = x[t] / nice * (H - 30);
+        svg += '<rect x="' + (pad + k * bw + bw * 0.18).toFixed(1) + '" y="' + (y0 - h).toFixed(1) + '" width="' + (bw * 0.64).toFixed(1) + '" height="' + h.toFixed(1) + '" fill="var(' + TYPE_COL[t] + ')"><title>' + LOG_TYPES[t][0] + ': ' + x[t] + '</title></rect>';
+        y0 -= h;
+      });
+      if (k % Math.ceil(n / 8) === 0) svg += '<text x="' + (pad + k * bw + bw / 2) + '" y="' + (H - 3) + '" class="ax" text-anchor="middle">' + hhmm(cur.start + k * cur.step) + '</text>';
+    });
+    var tot = {}; recs.forEach(function (r) { if (r.t >= cur.start) tot[r.type] = (tot[r.type] || 0) + 1; });
+    return '<svg class="vchart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Security events over time by type">' + svg + '</svg>' +
+      '<div class="legend">' + types.filter(function (t) { return tot[t]; }).map(function (t) { return '<span><i style="background:var(' + TYPE_COL[t] + ')"></i>' + LOG_TYPES[t][0] + ' <b>' + tot[t].toLocaleString() + '</b></span>'; }).join('') + '</div>';
+  }
+  function donut(parts, centre, sub) {  // parts: [label, value, colour var]
+    var total = sum(parts.map(function (p) { return p[1]; })), C = 2 * Math.PI * 42, off = 0, arcs = '';
+    parts.forEach(function (p) {
+      if (!p[1]) return; var len = p[1] / total * C;
+      arcs += '<circle cx="60" cy="60" r="42" fill="none" stroke="var(' + p[2] + ')" stroke-width="14" stroke-dasharray="' + len.toFixed(2) + ' ' + (C - len).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 60 60)"/>';
+      off += len;
+    });
+    return '<div class="donut-wrap"><svg viewBox="0 0 120 120" class="donut"><circle cx="60" cy="60" r="42" fill="none" stroke="var(--panel2)" stroke-width="14"/>' + arcs +
+      '<text x="60" y="58" text-anchor="middle" class="d-v">' + centre + '</text><text x="60" y="75" text-anchor="middle" class="d-s">' + sub + '</text></svg>' +
+      '<ul class="d-leg">' + parts.map(function (p) { return '<li><i style="background:var(' + p[2] + ')"></i>' + p[0] + '<b>' + p[1] + '</b><span class="dim">' + (total ? Math.round(p[1] / total * 100) : 0) + '%</span></li>'; }).join('') + '</ul></div>';
+  }
+  function siteHealth(assets) {
+    var g = {};
+    assets.forEach(function (a) {
+      var k = a.site ? a.site.name : 'Unassigned', x = g[k] || (g[k] = { n: 0, up: 0, slow: 0, down: 0, ut: [], ms: [] });
+      x.n++; if (a.status === 'down') x.down++; else if (a.status === 'slow') x.slow++; else if (a.status === 'up') x.up++;
+      if (a.uptime != null) x.ut.push(a.uptime); if (a.ms != null && a.status !== 'down') x.ms.push(a.ms);
+    });
+    var rows = Object.keys(g).map(function (k) { var x = g[k]; x.name = k; x.avail = x.ut.length ? sum(x.ut) / x.ut.length : null; x.lat = x.ms.length ? sum(x.ms) / x.ms.length : null; return x; })
+      .sort(function (a, b) { return b.down - a.down || b.slow - a.slow || (a.avail || 100) - (b.avail || 100) || b.n - a.n; });
+    if (!rows.length) return '<p class="empty">No monitored assets yet.</p>';
+    return '<div class="tbl-wrap"><table class="tbl compact"><thead><tr><th>Site</th><th>Assets</th><th>Status</th><th>Availability (24h)</th><th>Avg response</th></tr></thead><tbody>' +
+      rows.map(function (x) {
+        var st = x.down ? '<span class="bad">● ' + x.down + ' down</span>' : x.slow ? '<span class="warn">● ' + x.slow + ' degraded</span>' : '<span class="ok">● All up</span>';
+        var av = x.avail == null ? '<span class="dim">—</span>' : '<span class="av"><span class="hb-t"><i style="width:' + Math.max(2, x.avail) + '%;background:var(' + (x.avail >= 99.5 ? '--ok' : x.avail >= 97 ? '--warn' : '--bad') + ')"></i></span>' + x.avail.toFixed(x.avail === 100 ? 0 : 2) + '%</span>';
+        return '<tr><td><b>' + esc(x.name) + '</b></td><td class="mono">' + x.n + '</td><td>' + st + '</td><td>' + av + '</td><td class="mono">' + (x.lat == null ? '—' : Math.round(x.lat) + ' ms') + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+  function cryptoStatus(assets, recs, alerts, start) {
+    var enc = assets.filter(function (a) { return a.type === 'encryptor'; }), cr = recs.filter(function (r) { return r.type === 'crypto' && r.t >= start; });
+    var up = enc.filter(function (a) { return a.status === 'up' || a.status === 'slow'; }).length;
+    var ca = alerts.filter(function (a) { return a.status !== 'resolved' && ((a.rec && a.rec.type === 'crypto') || /encrypt|tunnel|key|tamper|crypto|cert/i.test(a.title)); });
+    var kinds = {}; cr.forEach(function (r) { kinds[r.title] = (kinds[r.title] || 0) + 1; });
+    return '<div class="enc-tiles"><div><span class="dim small">Encryptors online</span><b class="' + (enc.length && up < enc.length ? 'bad' : enc.some(function (a) { return a.status === 'slow'; }) ? 'warn' : 'ok') + '">' + up + ' / ' + enc.length + '</b></div>' +
+      '<div><span class="dim small">Encryption events</span><b>' + cr.length.toLocaleString() + '</b></div><div><span class="dim small">Open crypto alerts</span><b class="' + (ca.length ? 'bad' : 'ok') + '">' + ca.length + '</b></div></div>' +
+      (enc.length ? '<ul class="enc-list">' + enc.map(function (a) {
+        var cls = a.status === 'down' ? 'bad' : a.status === 'slow' ? 'warn' : 'ok';
+        return '<li><span class="' + cls + '">●</span><b>' + esc(a.name) + '</b><span class="mono dim">' + esc(a.id) + '</span><span class="dim">' + (a.site ? esc(a.site.name) : '') + '</span><span class="' + cls + ' small">' + (a.status === 'down' ? 'Down' : a.status === 'slow' ? 'Degraded' : 'Up') + '</span></li>';
+      }).join('') + '</ul>' : '<p class="dim small">No encryptors registered. Add them as assets with type <code>encryptor</code>.</p>') +
+      hbars(Object.keys(kinds).map(function (k) { return [esc(k), kinds[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 4), '--violet');
+  }
+
   views[''] = function () {
     var r = range(), cur = series(r, 0), prev = series(r, 1), assets = allAssets(), oa = openAlerts(), demo = demoOn();
     var hasLogs = logRecords().length > 0, logEv = sum(cur.logs), blocked = sum(cur.blocked);
@@ -943,8 +1018,19 @@
     var c = getComputedStyle(document.documentElement);
     var col = function (v) { return c.getPropertyValue(v).trim(); };
     var evs = allEvents();
+    var recsP = logRecords().filter(function (r) { return r.t >= cur.start; });
+    var alertsP = allAlerts().filter(function (a) { return a.t >= cur.start || a.status !== 'resolved'; });
+    var resolved = allAlerts().filter(function (a) { return a.status === 'resolved' && a.end && a.end >= cur.start; });
+    var mttr = resolved.length ? sum(resolved.map(function (a) { return a.end - a.t; })) / resolved.length : null;
+    var enc = assets.filter(function (a) { return a.type === 'encryptor'; }), encN = enc.length, encUp = enc.filter(function (a) { return a.status === 'up' || a.status === 'slow'; }).length; var encSlow = enc.filter(function (a) { return a.status === 'slow'; }).length;
+    var cryptoS = cur.n.map(function () { return 0; }), cryptoN = 0;
+    recsP.forEach(function (r) { if (r.type !== 'crypto') return; cryptoN++; var k = Math.floor((r.t - cur.start) / cur.step); if (k >= 0 && k < cryptoS.length) cryptoS[k]++; });
+    function top(list, key, byCount) {
+      var m = {}; list.forEach(function (r) { if (r[key]) m[r[key]] = (m[r[key]] || 0) + (byCount ? r.count || 1 : 1); });
+      return Object.keys(m).map(function (k) { return [esc(k), m[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 6);
+    }
     return pageHead('Security overview', demo ? 'Review simulated events, alerts and PoC evidence.' : 'A live view of your monitored assets, alerts and security activity.', true) +
-      '<div class="kpis">' +
+      '<div class="kpis six">' +
         (hasLogs ? kpi('activity', 'ok', 'Events monitored', (logEv + checks).toLocaleString(), delta(logEv + checks, sum(prev.logs) + sum(prev.n), prev.start, null), sparkSvg(cur.logs.map(function (x, i) { return x + cur.n[i]; }), col('--ok')), '#/events')
           : kpi('activity', 'ok', 'Health checks run', checks.toLocaleString(), delta(checks, sum(prev.n), prev.start, null), sparkSvg(cur.n, col('--ok')), '#/assets')) +
         (hasLogs ? kpi('shieldCheck', 'teal', 'Threats blocked', blocked.toLocaleString(), delta(blocked, sum(prev.blocked), prev.start, null), sparkSvg(cur.blocked, col('--teal')), '#/events?type=blocked')
@@ -952,14 +1038,26 @@
         kpi('alert', 'warn', 'Active alerts', String(oa.length), '<span class="delta ' + (hi ? 'warn' : 'dim') + '">● ' + hi + ' high priority</span>', sparkSvg(cur.alerts, col('--warn')), '#/alerts') +
         kpi('server', 'info', 'Monitored assets', String(assets.length + extraAssets), '<span class="delta info">● ' + reporting + ' reporting' + (down ? '</span> <span class="delta bad">· ' + down + ' down' : '') + '</span>' +
           (extraAssets ? '<span class="dim"> · ' + extraAssets + ' from logs</span>' : availNow != null ? '<span class="dim"> · ' + availNow.toFixed(availNow === 100 ? 0 : 2) + '% available</span>' : ''), sparkSvg(avail, col('--info'), { floor: Math.min.apply(null, avail.concat([99])) - 1, min: 100 }), '#/assets') +
-      '</div>' + (demo ? pocAssessment(oa, cur.start) : '') +
-      '<div class="split">' + mapCard(false) +
-        '<div class="card flush"><div class="card-head">' + ic('activity') + '<h2>Live event feed</h2><span class="spacer"></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>' +
-          feedList(evs, demo ? 5 : 6) + '<a class="card-link" href="#/events">View event stream</a></div>' +
+        kpi('lock', 'violet', 'Encrypted links', encN ? encUp + ' / ' + encN : '—', '<span class="delta ' + (encN && encUp < encN ? 'bad' : encSlow ? 'warn' : 'ok') + '">● ' + (encN ? (encN - encUp ? (encN - encUp) + ' down' : encSlow ? encSlow + ' degraded' : 'all up') : 'no encryptors') + '</span><span class="dim"> · ' + cryptoN.toLocaleString() + ' crypto events</span>', sparkSvg(cryptoS, col('--violet')), '#/assets') +
+        kpi('clock', 'teal', 'Mean time to resolve', fmtDur(mttr), '<span class="delta dim">' + resolved.length + ' resolved this period</span>', sparkSvg(cur.alerts.map(function (x, i) { return x; }), col('--teal')), '#/reports') +
       '</div>' +
-      '<div class="card flush"><div class="card-head">' + ic('alert') + '<h2>Recent alerts</h2><span class="count">' + oa.length + '</span><span class="spacer"></span><a class="btn sm ghost" href="#/alerts">View all alerts</a></div>' +
-        (allAlerts().length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Alert name</th><th>Severity</th><th>Asset</th><th>Detected' + tzLabel() + '</th><th>Status</th>' + (socOn() ? '<th>Assignee</th>' : '') + '</tr></thead><tbody>' + alertRows(allAlerts().slice(0, 6), false) + '</tbody></table></div>'
-          : '<p class="empty">No alerts. Everything monitored is healthy.</p>') + '</div>' +
+      '<div class="split stats-top">' + statCard('activity', 'Security events over time', volumeChart(recsP, cur), ['#/events', 'Event stream']) +
+        statCard('alert', 'Alerts by severity', donut(['critical', 'high', 'medium', 'low'].map(function (s) { return [s.charAt(0).toUpperCase() + s.slice(1), alertsP.filter(function (a) { return a.severity === s; }).length, SEV_COL[s]]; }), alertsP.length, 'alerts') +
+          '<div class="mini-tiles"><div><b>' + oa.length + '</b><span>Open</span></div><div><b>' + allAlerts().filter(function (a) { return a.status === 'ack'; }).length + '</b><span>Acknowledged</span></div><div><b>' + resolved.length + '</b><span>Resolved</span></div></div>', ['#/alerts', 'Alerts']) +
+      '</div>' +
+      '<div class="grid3">' +
+        statCard('globe', 'Top threat origins', hbars(top(recsP.filter(function (r) { return r.type === 'blocked' && r.origin; }), 'origin', true), '--threat'), ['#/map', 'Threat map']) +
+        statCard('target', 'Most targeted assets', hbars(top(recsP.filter(function (r) { return r.type === 'blocked' || r.type === 'detection' || r.alert; }), 'asset', false), '--bad'), ['#/assets', 'Assets']) +
+        statCard('layers', 'Events by type', hbars(Object.keys(LOG_TYPES).map(function (t) { var n = recsP.filter(function (r) { return r.type === t; }).length; return [LOG_TYPES[t][0], n, recsP.length ? Math.round(n / recsP.length * 100) + '%' : '', TYPE_COL[t]]; }).filter(function (r) { return r[1]; }).sort(function (a, b) { return b[1] - a[1]; })), null) +
+      '</div>' +
+      '<div class="split">' + statCard('server', 'Site health', siteHealth(assets), ['#/assets', 'All assets']) + statCard('lock', 'Encryption status', cryptoStatus(assets, logRecords(), allAlerts(), cur.start), null) + '</div>' +
+      '<div class="split">' +
+        '<div class="card flush"><div class="card-head">' + ic('alert') + '<h2>Recent alerts</h2><span class="count">' + oa.length + '</span><span class="spacer"></span><a class="btn sm ghost" href="#/alerts">View all alerts</a></div>' +
+          (allAlerts().length ? '<div class="tbl-wrap"><table class="tbl compact"><thead><tr><th>Alert name</th><th>Severity</th><th>Asset</th><th>Detected' + tzLabel() + '</th><th>Status</th>' + (socOn() ? '<th>Assignee</th>' : '') + '</tr></thead><tbody>' + alertRows(allAlerts().slice(0, 6), false) + '</tbody></table></div>'
+            : '<p class="empty">No alerts. Everything monitored is healthy.</p>') + '</div>' +
+        '<div class="card flush"><div class="card-head">' + ic('activity') + '<h2>Live event feed</h2><span class="spacer"></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>' +
+          feedList(evs, 6) + '<a class="card-link" href="#/events">View event stream</a></div>' +
+      '</div>' + (demo ? pocAssessment(oa, cur.start) : '') +
       (demo ? '' : '<div class="split even">' +
         '<div class="card"><div class="card-head bare">' + ic('shieldCheck') + '<h2>Device posture</h2><span class="spacer"></span><a class="btn sm ghost" href="#/audit">Audit</a></div>' + postureBlock() + '</div>' +
         '<div class="card"><div class="card-head bare">' + ic('lock') + '<h2>Security tools</h2></div><div class="tools">' +
