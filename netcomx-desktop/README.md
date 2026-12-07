@@ -18,7 +18,7 @@ GitHub Actions builds the installers (`.github/workflows/netcomx-desktop.yml`):
 |---|---|---|
 | Windows 10/11 (x64) | `NetcomX-<version>-win-x64.exe` | Installer, per user; you choose the folder |
 | Windows 10/11 (x64) | `NetcomX-<version>-portable.exe` | Runs without installing, for example from a USB stick |
-| macOS 11+ (Intel and Apple silicon) | `NetcomX-<version>-mac-universal.dmg` | Drag to Applications |
+| macOS 12+ (Intel and Apple silicon) | `NetcomX-<version>-mac-universal.dmg` | Drag to Applications |
 | Linux (x64) | `NetcomX-<version>-linux-x86_64.AppImage` | `chmod +x` it, then run it |
 | Linux (x64) | `NetcomX-<version>-linux-x64.tar.gz` | Unpack and run `netcomx-desktop` |
 
