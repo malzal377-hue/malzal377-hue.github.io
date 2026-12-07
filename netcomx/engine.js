@@ -511,6 +511,7 @@
      and devices are nudged off links that pass through them. */
   function autoLayout(nodes, links, opts) {
     opts = opts || {};
+    if (opts.mode === 'tree') return treeLayout(nodes, links, opts);
     var mode = opts.mode || 'tidy', L = opts.edge || 210, snap = opts.snap !== false;
     var N = nodes.length; if (!N) return {};
     var idx = {}, P = nodes.map(function (n, i) {
@@ -654,6 +655,119 @@
     return out;
   }
 
+  /* Tree layout in map order (a mind-map): the centre device in the middle, branches to the left and right,
+     each level in its own column and children stacked under one another. West branches go left and east
+     branches go right, and branches are ordered north to south, from the devices' lat/lng.
+     opts.root: id of the centre device (default: the most central device of the largest network).
+     Links that are not part of the tree stay as they are. Returns { id: {x, y} }. */
+  function treeLayout(nodes, links, opts) {
+    opts = opts || {};
+    var ROW = opts.row || 120, GAP = opts.gap || 80, snap = opts.snap !== false;
+    var move = null; if (opts.move) { move = {}; opts.move.forEach(function (id) { move[id] = 1; }); }
+    var V = nodes.filter(function (n) { return !move || move[n.id]; });
+    if (!V.length) return {};
+    var by = {}, adj = {};
+    V.forEach(function (n) {
+      var label = Math.max(String(n.name || '').length * 7.4, String(n.sub || '').length * 6.2);
+      by[n.id] = { id: n.id, x: +n.x || 0, y: +n.y || 0, hw: Math.max(44, Math.min(170, label / 2 + 10)),
+        lat: n.lat != null && isFinite(n.lat) ? +n.lat : null, lng: n.lng != null && isFinite(n.lng) ? +n.lng : null };
+      adj[n.id] = [];
+    });
+    links.forEach(function (l) { if (by[l.a] && by[l.b] && l.a !== l.b && adj[l.a].indexOf(l.b) < 0) { adj[l.a].push(l.b); adj[l.b].push(l.a); } });
+    function bfs(src) {
+      var dist = {}, q = [src]; dist[src] = 0;
+      for (var i = 0; i < q.length; i++) adj[q[i]].forEach(function (w) { if (dist[w] == null) { dist[w] = dist[q[i]] + 1; q.push(w); } });
+      return { order: q, dist: dist };
+    }
+    // connected components, largest first
+    var seen = {}, comps = [];
+    V.forEach(function (n) { if (seen[n.id]) return; var c = bfs(n.id).order; c.forEach(function (id) { seen[id] = 1; }); comps.push(c); });
+    comps.sort(function (a, b) { return b.length - a.length; });
+    // centre of a component: the device with the smallest worst-case hop count (ties: more links)
+    function centre(c) {
+      if (opts.root && c.indexOf(opts.root) >= 0) return opts.root;
+      var cand = c.length > 400 ? c.filter(function (id) { return adj[id].length > 1; }) : c;
+      if (!cand.length) cand = c;
+      var best = null, bestE = Infinity;
+      cand.forEach(function (id) {
+        var d = bfs(id).dist, e = 0; for (var k in d) if (d[k] > e) e = d[k];
+        if (e < bestE || (e === bestE && adj[id].length > adj[best].length)) { bestE = e; best = id; }
+      });
+      return best;
+    }
+    var out = {}, cursorY = null, ox = null;
+    comps.forEach(function (c, ci) {
+      var root = centre(c), r = by[root];
+      if (ox == null) { ox = r.x; cursorY = r.y; }
+      // spanning tree by breadth-first search; children inherit coordinates when they have none
+      var kids = {}, depth = {}, q = [root]; depth[root] = 0; kids[root] = [];
+      for (var i = 0; i < q.length; i++) {
+        var u = q[i];
+        adj[u].forEach(function (w) { if (depth[w] == null) { depth[w] = depth[u] + 1; kids[w] = []; kids[u].push(w); q.push(w); } });
+      }
+      for (i = 1; i < q.length; i++) { var nd = by[q[i]]; if (nd.lat == null || nd.lng == null) { var par = null; for (var k in kids) if (kids[k].indexOf(q[i]) >= 0) { par = by[k]; break; } if (par) { nd.lat = par.lat; nd.lng = par.lng; } } }
+      // subtree size and mean position (from the leaves up)
+      var leaves = {}, sLat = {}, sLng = {}, nGeo = {};
+      for (i = q.length - 1; i >= 0; i--) {
+        u = q[i]; var b = by[u];
+        leaves[u] = kids[u].length ? 0 : 1; sLat[u] = b.lat != null ? b.lat : 0; sLng[u] = b.lng != null ? b.lng : 0; nGeo[u] = b.lat != null && b.lng != null ? 1 : 0;
+        if (!nGeo[u]) { sLat[u] = 0; sLng[u] = 0; }
+        kids[u].forEach(function (w) { leaves[u] += leaves[w]; sLat[u] += sLat[w]; sLng[u] += sLng[w]; nGeo[u] += nGeo[w]; });
+      }
+      function mLat(u) { return nGeo[u] ? sLat[u] / nGeo[u] : 0; }
+      function mLng(u) { return nGeo[u] ? sLng[u] / nGeo[u] : 0; }
+      // north at the top
+      Object.keys(kids).forEach(function (u) { kids[u].sort(function (a, b) { return mLat(b) - mLat(a) || leaves[b] - leaves[a]; }); });
+      // root branches: west of the centre go left, east go right; if one side carries over 70% of the leaves,
+      // the branches closest to the centre's longitude move across
+      var rLng = r.lng != null ? r.lng : mLng(root), total = 0, left = [], right = [], sumL = 0;
+      kids[root].forEach(function (u) { total += leaves[u]; if (mLng(u) < rLng || (mLng(u) === rLng && sumL * 2 < total)) { left.push(u); sumL += leaves[u]; } else right.push(u); });
+      var byDist = function (a, b) { return Math.abs(mLng(a) - rLng) - Math.abs(mLng(b) - rLng); };
+      while (kids[root].length > 1 && (sumL > total * 0.7 || sumL < total * 0.3)) {
+        var from = sumL > total * 0.7 ? left : right, to = from === left ? right : left;
+        if (from.length < 2 && to.length) break;
+        from.sort(byDist); var mvd = from.shift(); to.push(mvd); sumL += from === left ? -leaves[mvd] : leaves[mvd];
+        if (!from.length) break;
+      }
+      left.sort(function (a, b) { return mLat(b) - mLat(a); }); right.sort(function (a, b) { return mLat(b) - mLat(a); });
+      // column widths per depth on each side, from the widest label in the column
+      function columns(list) {
+        var w = [];
+        (function walk(arr, d) { arr.forEach(function (u) { w[d] = Math.max(w[d] || 0, by[u].hw * 2); walk(kids[u], d + 1); }); })(list, 1);
+        var xs = [0], prev = r.hw * 2;
+        for (var d = 1; d < w.length; d++) { xs[d] = xs[d - 1] + prev / 2 + GAP + w[d] / 2; prev = w[d]; }
+        return xs;
+      }
+      var pos = {};
+      function side(list, dir) {
+        var xs = columns(list), y = 0;
+        function place(u, d) {
+          if (!kids[u].length) { pos[u] = { x: dir * xs[d], y: y }; y += ROW; return; }
+          kids[u].forEach(function (w) { place(w, d + 1); });
+          var f = pos[kids[u][0]].y, l = pos[kids[u][kids[u].length - 1]].y;
+          pos[u] = { x: dir * xs[d], y: (f + l) / 2 };
+        }
+        list.forEach(function (u) { place(u, 1); });
+        return y - ROW; // height
+      }
+      var hL = left.length ? side(left, -1) : -ROW;
+      var shiftL = {}; Object.keys(pos).forEach(function (id) { shiftL[id] = 1; });
+      var hR = right.length ? side(right, 1) : -ROW;
+      // centre each side on the root
+      var top = ci === 0 ? r.y - Math.max(hL, hR) / 2 : cursorY;
+      Object.keys(pos).forEach(function (id) { pos[id].y += top + (Math.max(hL, hR) - (shiftL[id] ? hL : hR)) / 2; });
+      var rootY = top + Math.max(hL, hR, 0) / 2;
+      pos[root] = { x: 0, y: rootY };
+      Object.keys(pos).forEach(function (id) { out[id] = { x: ox + pos[id].x, y: pos[id].y }; });
+      cursorY = top + Math.max(hL, hR, 0) + ROW * 2.5;
+    });
+    Object.keys(out).forEach(function (id) {
+      var p = out[id];
+      out[id] = snap ? { x: Math.round(p.x / 20) * 20, y: Math.round(p.y / 20) * 20 } : { x: Math.round(p.x), y: Math.round(p.y) };
+    });
+    return out;
+  }
+
   function fromNetworkMap(o) {
     var place = {};
     (o.diagramPages || []).some(function (pg) { (pg && pg.placements || []).forEach(function (p) { if (p && p.id != null && !place[p.id]) place[p.id] = p; }); return false; });
@@ -692,7 +806,7 @@
   }
 
   root.NX_ENGINE = {
-    isNetworkMap: isNetworkMap, fromNetworkMap: fromNetworkMap, autoLayout: autoLayout, parseRate: parseRate,
+    isNetworkMap: isNetworkMap, fromNetworkMap: fromNetworkMap, autoLayout: autoLayout, treeLayout: treeLayout, parseRate: parseRate,
     num: num, r2: r2, nodeMap: nodeMap, optic: optic, isPhysical: isPhysical, linkRate: linkRate, fmtRate: fmtRate,
     budget: budget, traceChannel: traceChannel, spanChannels: spanChannels, isPassive: isPassive, autoSplices: autoSplices, adjacency: adjacency, components: components, cutsAndBridges: cutsAndBridges,
     shortestPath: shortestPath, diversePaths: diversePaths, failureImpact: failureImpact,

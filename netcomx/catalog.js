@@ -95,6 +95,7 @@
     p2pPool: '10.255.0.0/24',
     loopPool: '10.0.0.0/24',
     linkColor: 'status',
+    linkStyle: 'straight',
     snap: true
   };
 

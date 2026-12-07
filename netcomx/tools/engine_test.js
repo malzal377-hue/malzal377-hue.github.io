@@ -126,4 +126,15 @@ t('auto layout removes overlaps and keeps fixed devices still', function () {
   assert.deepStrictEqual(Object.keys(part).sort(), ['n5', 'n6']);
 });
 
+t('tree layout puts west branches left, east right and north on top', function () {
+  var nodes = [{ id: 'c', name: 'Centre', x: 0, y: 0, lat: 3, lng: 102 }, { id: 'w', name: 'West', x: 0, y: 0, lat: 3, lng: 100 },
+    { id: 'e1', name: 'East north', x: 0, y: 0, lat: 5, lng: 104 }, { id: 'e2', name: 'East south', x: 0, y: 0, lat: 1, lng: 104 },
+    { id: 'w2', name: 'Far west', x: 0, y: 0, lat: 3, lng: 99 }];
+  var links = [{ a: 'c', b: 'w' }, { a: 'c', b: 'e1' }, { a: 'c', b: 'e2' }, { a: 'w', b: 'w2' }];
+  var pos = E.autoLayout(nodes, links, { mode: 'tree', root: 'c' });
+  assert.ok(pos.w.x < pos.c.x && pos.w2.x < pos.w.x, 'west branch goes left, one column per level');
+  assert.ok(pos.e1.x > pos.c.x && pos.e1.x === pos.e2.x, 'east branch goes right in one column');
+  assert.ok(pos.e1.y < pos.e2.y, 'north above south');
+  assert.strictEqual(pos.w.y, pos.w2.y);
+});
 console.log('\n' + pass + ' checks passed');
