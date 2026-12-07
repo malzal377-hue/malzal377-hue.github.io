@@ -347,6 +347,7 @@
       var cnt = n[0] === 'alarms' ? ALARMS.active.length : n[0] === 'devices' ? SRC.model.devices.length : '';
       html += '<a href="#/' + n[0] + '" class="' + (route === n[0] || (route === 'device' && n[0] === 'devices') ? 'on' : '') + '"><span aria-hidden="true">' + n[2] + '</span>' + n[1] + (cnt !== '' ? '<span class="cnt">' + cnt + '</span>' : '') + '</a>';
     });
+    html += '<div class="sec">Tools</div><a href="../netcomx/" title="Open NetcomX Network Designer: plan topology, optical budgets, IP plan and BOM"><span aria-hidden="true">✎</span>Network designer<span class="cnt" aria-hidden="true">↗</span></a>';
     $('#nav').innerHTML = html;
   }
   function renderChrome() {
