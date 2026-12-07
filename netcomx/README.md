@@ -61,6 +61,13 @@ Templates add a starting topology to the current design:
   - bill of materials;
   - IP plan.
 
+**Network-map JSON** (files with `nodes` holding `id/type/name/x/y/lat/lng` and `links` holding `from/to/capacity/medium`) can also be imported. NetcomX converts them:
+- Device types: Router → edge router, Edge → L2 switch, DWDM → ROADM, CWDM → CWDM mux, CLS → cable landing station.
+- Positions: taken from the saved diagram placements, otherwise from the map x/y.
+- Links: each keeps its capacity and straight-line length (`distanceKm`) and becomes a carrier circuit (submarine cable or microwave where the medium says so). Carrier circuits have no optical budget until you set a real optic or span.
+- Kept in each device's notes: coordinates, group, location and source notes.
+- After the import, a report shows how each type was mapped.
+
 This site is public, so keep sensitive details such as real management IPs and circuit references in exported files. Don't commit them to this repository.
 
 ## Files

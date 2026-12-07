@@ -119,7 +119,7 @@
       if (ids[id]) id = uid();
       ids[id] = true;
       p.nodes.push({ id: id, type: n.type, name: str(n.name, 60), x: numOr(n.x, 0), y: numOr(n.y, 0), site: str(n.site, 60), model: str(n.model, 60),
-        mgmt: str(n.mgmt, 45), loopback: str(n.loopback, 45), ports: Math.max(0, Math.round(numOr(n.ports, TYPES[n.type].ports))), notes: str(n.notes, 2000), failed: !!n.failed });
+        mgmt: str(n.mgmt, 45), loopback: str(n.loopback, 45), lat: isFinite(parseFloat(n.lat)) ? +n.lat : null, lng: isFinite(parseFloat(n.lng)) ? +n.lng : null, ports: Math.max(0, Math.round(numOr(n.ports, TYPES[n.type].ports))), notes: str(n.notes, 2000), failed: !!n.failed });
     });
     var lids = {};
     o.links.slice(0, 5000).forEach(function (l) {
@@ -295,7 +295,7 @@
     if (mode === 'medium') {
       if (o.kind === 'svc') return C.s7;
       if (o.kind === 'oms' || o.band === 'dwdm') return C.s2;
-      return { SMF: C.s4, MMF: C.s3, Copper: C.s1, Radio: C.s5 }[o.medium] || C.okLink;
+      return { SMF: C.s4, MMF: C.s3, Copper: C.s1, Radio: C.s5, Submarine: C.s1, Circuit: C.s3 }[o.medium] || C.okLink;
     }
     if (mode === 'rate') {
       var r = E.linkRate(l);
@@ -316,6 +316,7 @@
     var o = E.optic(l), r = E.linkRate(l), km = E.num(l.km, 0);
     var kmS = km >= 1 ? E.r2(km) + ' km' : Math.round(km * 1000) + ' m';
     if (o.kind === 'svc') return E.fmtRate(r) + ' service';
+    if (o.kind === 'circuit') return [E.fmtRate(r), kmS].filter(Boolean).join(' · ');
     if (o.kind === 'oms') return E.num(l.channels, o.channels) + '×' + E.fmtRate(E.num(l.chRate, o.chRate)) + ' · ' + kmS;
     if (o.kind === 'patch') return (l.optic === 'span' ? 'span · ' : 'patch · ') + kmS;
     return [E.fmtRate(r), l.lambda ? (o.band === 'cwdm' ? l.lambda + 'nm' : l.lambda) : '', kmS].filter(Boolean).join(' · ');
@@ -414,7 +415,7 @@
   function renderLegend() {
     var lg = $('legend'), mode = P.settings.linkColor || 'status', items;
     lg.textContent = '';
-    if (mode === 'medium') items = [['Single-mode fibre', C.s4], ['Multimode', C.s3], ['DWDM', C.s2], ['Copper', C.s1], ['Microwave', C.s5], ['Logical service', C.s7, 1]];
+    if (mode === 'medium') items = [['Single-mode fibre', C.s4], ['Multimode / carrier circuit', C.s3], ['DWDM', C.s2], ['Copper / submarine', C.s1], ['Microwave', C.s5], ['Logical service', C.s7, 1]];
     else if (mode === 'rate') items = [['≤ 1G', C.s3], ['10G', C.s1], ['100G', C.s7], ['400G+ / DWDM', C.s2], ['Logical service', C.s7, 1]];
     else items = [['Budget OK', C.okLink], ['Low margin / check', C.warn], ['Fails', C.crit], ['Logical service', C.s7, 1]];
     items.forEach(function (it) {
@@ -760,6 +761,7 @@
     if (!ty.passive) pane.appendChild(field('Mgmt IP', n, 'mgmt', { placeholder: 'e.g. 192.0.2.10' }));
     if (ty.l3) pane.appendChild(field('Loopback', n, 'loopback', { placeholder: 'Assigned from the IP plan' }));
     pane.appendChild(field('Ports', n, 'ports', { type: 'number', min: 0, step: 1, parse: function (v) { return Math.max(0, parseInt(v, 10) || 0); } }));
+    if (n.lat != null && n.lng != null) pane.appendChild(h('div', { class: 'fld' }, [h('span', { text: 'Lat / lng' }), h('span', { class: 'mono', text: n.lat.toFixed(5) + ', ' + n.lng.toFixed(5) })]));
     pane.appendChild(field('Notes', n, 'notes', { type: 'textarea' }));
     pane.appendChild(field('Simulate failure', n, 'failed', { type: 'checkbox' }));
 
@@ -800,7 +802,7 @@
     if (o.kind !== 'svc') pane.appendChild(field('Length (km)', l, 'km', { type: 'number', min: 0, parse: function (v) { return Math.max(0, parseFloat(v) || 0); }, onLive: updateBudgetBox }));
     if (o.band === 'cwdm') pane.appendChild(field('Wavelength', l, 'lambda', { type: 'select', options: [['', '— choose —']].concat(CAT.CWDM_GRID.map(function (w) { return [String(w), w + ' nm']; })) }));
     if (o.band === 'dwdm') pane.appendChild(field('DWDM channel', l, 'lambda', { type: 'select', options: [['', '— choose —']].concat(CAT.DWDM_GRID.map(function (c) { return [c.ch, c.ch + ' · ' + c.thz + ' THz · ' + c.nm + ' nm']; })) }));
-    if (o.kind === 'svc' || o.kind === 'radio') pane.appendChild(field('Capacity (Gbps)', l, 'rate', { type: 'number', min: 0, placeholder: String(o.rate), parse: numParse }));
+    if (o.kind === 'svc' || o.kind === 'radio' || o.kind === 'circuit') pane.appendChild(field('Capacity (Gbps)', l, 'rate', { type: 'number', min: 0, placeholder: String(o.rate), parse: numParse }));
     if (o.kind === 'oms') {
       pane.appendChild(h('div', { class: 'row2' }, [
         field('Channels', l, 'channels', { type: 'number', min: 1, placeholder: String(o.channels), parse: numParse }),
@@ -1061,6 +1063,10 @@
     b.optics.forEach(function (o) { tb2.appendChild(h('tr', null, [h('td', { text: o.label }), h('td', { class: 'num', text: o.qty })])); });
     if (!b.optics.length) tb2.appendChild(h('tr', null, [h('td', { class: 'muted', text: 'No pluggable optics yet.' }), h('td')]));
     pane.appendChild(h('table', null, [tb2]));
+    if (b.circuits.length) {
+      pane.appendChild(h('h4', { text: 'Circuits and radio hops' }));
+      pane.appendChild(h('table', null, [h('tbody', null, b.circuits.map(function (c) { return h('tr', null, [h('td', { text: c.label }), h('td', { class: 'num', text: c.qty })]); }))]));
+    }
     pane.appendChild(h('h4', { text: 'Cabling' }));
     pane.appendChild(h('table', null, [h('tbody', null, [
       h('tr', null, [h('td', { text: 'Single-mode fibre' }), h('td', { class: 'num', text: b.fiber.SMF + ' km' })]),
@@ -1094,6 +1100,7 @@
     var b = E.bom(P), rows = [['Category', 'Item', 'Model', 'Quantity', 'Unit']];
     b.devices.forEach(function (d) { rows.push(['Device', d.type, d.model, d.qty, 'ea']); });
     b.optics.forEach(function (o) { rows.push(['Optic', o.label, '', o.qty, 'ea']); });
+    b.circuits.forEach(function (o) { rows.push(['Circuit', o.label, '', o.qty, 'ea']); });
     rows.push(['Cabling', 'Single-mode fibre', '', b.fiber.SMF, 'km'], ['Cabling', 'Multimode fibre', '', b.fiber.MMF, 'km'], ['Cabling', 'Copper', '', Math.round(b.copper * 1000), 'm'],
       ['Cabling', 'Connector pairs', '', b.connectors, 'ea'], ['Cabling', 'Fusion splices', '', b.splices, 'ea']);
     download(fileBase() + '-bom.csv', 'text/csv', csv(rows));
@@ -1157,16 +1164,33 @@
     var rd = new FileReader();
     rd.onload = function () {
       try {
-        var p = sanitize(JSON.parse(rd.result));
+        var raw = JSON.parse(rd.result), conv = null;
+        if (E.isNetworkMap(raw)) { conv = E.fromNetworkMap(raw); raw = conv; }
+        var p = sanitize(raw);
         if (localStorage.getItem(LS_P + p.id)) p.id = uid(); // never overwrite an existing design silently
         p.view = { x: 0, y: 0, k: 1 };
         saveNow();
         openProject(p);
         fit();
-        toast('Imported "' + p.name + '": ' + p.nodes.length + ' devices, ' + p.links.length + ' links.');
+        toast('Imported "' + p.name + '": ' + p.nodes.length + ' devices, ' + p.links.length + ' links' + (conv ? ' (converted from network-map JSON; links are carrier circuits until you set optics)' : '') + '.');
+        if (conv) showImportReport(conv.report, p);
       } catch (e) { toast('Import failed: ' + (e.message || 'not valid JSON')); }
     };
     rd.readAsText(file);
+  }
+
+  function showImportReport(r, p) {
+    var tb = h('tbody');
+    Object.keys(r.types).forEach(function (k) { tb.appendChild(h('tr', null, [h('td', { text: k }), h('td', { class: 'num', text: r.types[k] })])); });
+    dialog('Imported "' + p.name + '"', [
+      h('p', { class: 'muted', text: p.nodes.length + ' devices and ' + p.links.length + ' links were converted. The design is stored in this browser only.' }),
+      h('table', null, [tb]),
+      h('ul', { class: 'notes' }, [
+        'Positions come from the saved diagram (' + r.positions + ' devices); the rest use their map x/y.',
+        'Each link keeps its capacity and straight-line length and is a carrier circuit with no optical budget. Change its medium/optic once the physical route is known.',
+        'Coordinates, group, location and source notes are kept in each device\'s notes.'
+      ].map(function (t) { return h('li', { text: t }); }))
+    ]);
   }
 
   /* ---------------- dialogs ---------------- */

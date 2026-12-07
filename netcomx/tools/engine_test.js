@@ -89,4 +89,26 @@ t('BOM counts one optic per active end', function () {
   assert.deepStrictEqual(b.optics.map(function (o) { return [o.label, o.qty]; }), [['10G CWDM (APD, 70 km) — 1550 nm', 2], ['10GBASE-LR (1310 nm, 10 km)', 2]]);
   assert.strictEqual(b.fiber.SMF, 22.02);
 });
+t('network-map JSON converts to a design', function () {
+  var src = { title: 'Sample', diagramPages: [{ placements: [{ id: 'A', x: 100, y: 200 }] }],
+    nodes: [{ id: 'A', type: 'Router', name: 'Site A', x: 1, y: 2, lat: 3.1, lng: 101.5, location: 'Region/Town', ip: '3.1, 101.5', group: 'G', provenance: 'demo', notes: '{"notes":"hello"}' },
+      { id: 'B', type: 'CLS', name: 'Landing B', x: 5, y: 6, lat: 4, lng: 103, location: '', ip: '192.0.2.7', group: '', provenance: '', notes: '' },
+      { id: 'C', type: 'Widget', name: 'C', x: 0, y: 0, lat: 0, lng: 0, location: '', ip: '', group: '', provenance: '', notes: '' }],
+    links: [{ id: 'l1', from: 'A', to: 'B', name: 'Uplink', capacity: '300Mbps', medium: 'Fibre', notes: '{"distanceKm": 12.3456}' },
+      { id: 'l2', from: 'B', to: 'C', name: '', capacity: '10Gbps', medium: 'Submarine Cable', notes: '' },
+      { id: 'l3', from: 'A', to: 'C', name: '', capacity: '1Gbps', medium: 'Wireless', notes: '' }] };
+  assert.ok(E.isNetworkMap(src));
+  var d = E.fromNetworkMap(src);
+  assert.deepStrictEqual([d.nodes[0].type, d.nodes[1].type, d.nodes[2].type], ['edge', 'cls', 'edge']);
+  assert.deepStrictEqual([d.nodes[0].x, d.nodes[0].y, d.nodes[1].x], [100, 200, 5]);
+  assert.strictEqual(d.nodes[0].mgmt, '', 'coordinates in the ip field are not an IP');
+  assert.strictEqual(d.nodes[1].mgmt, '192.0.2.7');
+  assert.ok(/Lat\/lng: 3\.100000, 101\.500000/.test(d.nodes[0].notes) && /hello/.test(d.nodes[0].notes));
+  assert.deepStrictEqual(d.links.map(function (l) { return [l.optic, l.rate, l.km]; }), [['circuit', '0.3', 12.35], ['subsea', '10', 0], ['mw', '1', 0]]);
+  assert.strictEqual(d.report.unmapped, 1);
+  var p = { settings: S, nodes: d.nodes, links: d.links };
+  assert.strictEqual(E.budget(d.links[0], p).status, 'na');
+  assert.strictEqual(E.linkRate(d.links[0]), 0.3);
+  assert.deepStrictEqual(E.bom(p).circuits.map(function (c) { return c.label; }), ['Carrier / leased circuit 300M', 'Microwave hop 1G', 'Submarine cable capacity 10G']);
+});
 console.log('\n' + pass + ' checks passed');

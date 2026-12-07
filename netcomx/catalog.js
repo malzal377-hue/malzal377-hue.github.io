@@ -17,6 +17,7 @@
     mw: 'M4 5a12 12 0 0 0 15 15Z M11.5 12.5 17 7 M15 6.5h2.5V9 M8 18l-2 4h9l-2-3',
     srv: 'M5 3h14v6H5Z M5 9h14v6H5Z M5 15h14v6H5Z M8 6h.01 M8 12h.01 M8 18h.01',
     cloud: 'M7 19h10a4.5 4.5 0 0 0 .6-8.96A6.5 6.5 0 0 0 5.2 10 4.5 4.5 0 0 0 7 19Z',
+    cls: 'M12 3v13 M8.5 6.5h7 M5.5 11.5a6.5 6.5 0 0 0 13 0 M2 20.5c2.2 0 2.2-1.5 4.4-1.5s2.2 1.5 4.4 1.5 2.2-1.5 4.4-1.5 2.2 1.5 4.4 1.5',
     ap: 'M12 13v8 M8 21h8 M8.5 9.5a5 5 0 0 1 7 0 M5.5 6.5a9.2 9.2 0 0 1 13 0 M12 13h.01'
   };
 
@@ -31,6 +32,7 @@
     roadm: { label: 'DWDM ROADM',       group: 'Transport',  icon: 'roadm',  color: 's2', ports: 40, l3: false, prefix: 'ROADM' },
     ila:   { label: 'DWDM amplifier (ILA)', group: 'Transport', icon: 'ila', color: 's4', ports: 2,  l3: false, prefix: 'ILA' },
     cwdm:  { label: 'CWDM mux (passive)', group: 'Transport', icon: 'cwdm',  color: 's4', ports: 18, l3: false, prefix: 'CWDM', passive: true },
+    cls:   { label: 'Cable landing station', group: 'Transport', icon: 'cls', color: 's1', ports: 16, l3: false, prefix: 'CLS' },
     enc:   { label: 'Link encryptor',   group: 'Transport',  icon: 'enc',    color: 's7', ports: 2,  l3: false, prefix: 'ENC' },
     mw:    { label: 'Microwave radio',  group: 'Transport',  icon: 'mw',     color: 's5', ports: 2,  l3: false, prefix: 'MW' },
     srv:   { label: 'Server / host',    group: 'Endpoints',  icon: 'srv',    color: 'neutral', ports: 2, l3: false, prefix: 'SRV' },
@@ -45,6 +47,7 @@
               crossing it are budgeted end to end on the client links
        cu     copper, reach only
        radio  microwave, rate editable
+       circuit carrier / leased capacity (or imported link without optic data): physical path, no optical budget
        svc    logical service riding over transport: no physical fibre, rate editable
      band: 850 | 1310 | 1550 | cwdm | dwdm (sets attenuation per km) */
   var OPTICS = {
@@ -68,6 +71,8 @@
     '100g-zr':  { label: '100G ZR coherent (DWDM)',          group: '100G+',    kind: 'fiber', rate: 100, medium: 'SMF', band: 'dwdm', tx: -2, sens: -28,   ovl: 0,    reach: 120, coherent: true },
     '400g-zr':  { label: '400ZR coherent (DWDM)',            group: '100G+',    kind: 'fiber', rate: 400, medium: 'SMF', band: 'dwdm', tx: -10, sens: -20,  ovl: 0,    reach: 120, coherent: true },
     'oms':      { label: 'DWDM line span (amplified)',       group: 'DWDM line', kind: 'oms',  rate: 0,  medium: 'SMF', band: '1550', channels: 40, chRate: 100 },
+    'circuit':  { label: 'Carrier / leased circuit',         group: 'Circuits', kind: 'circuit', rate: 1, medium: 'Circuit' },
+    'subsea':   { label: 'Submarine cable capacity',         group: 'Circuits', kind: 'circuit', rate: 10, medium: 'Submarine' },
     'mw':       { label: 'Microwave hop',                    group: 'Radio',    kind: 'radio', rate: 1,  medium: 'Radio', reach: 50 }
   };
 

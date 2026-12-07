@@ -15,7 +15,7 @@
   function linkRate(link) {
     var o = optic(link);
     if (o.kind === 'oms') return num(link.channels, o.channels) * num(link.chRate, o.chRate);
-    if (o.kind === 'svc' || o.kind === 'radio') return num(link.rate, o.rate);
+    if (o.kind === 'svc' || o.kind === 'radio' || o.kind === 'circuit') return num(link.rate, o.rate);
     return o.rate;
   }
   function fmtRate(g) {
@@ -91,6 +91,12 @@
     var res = { status: 'ok', rows: [], notes: [], kind: o.kind };
     if (link.failed) res.notes.push('Simulated failure: this link is down.');
     if (o.kind === 'svc') { res.status = 'na'; res.notes.push('Logical service: rides over the transport links; no optical budget.'); return res; }
+    if (o.kind === 'circuit') {
+      res.status = 'na';
+      res.rows.push(['Route length', 'straight line or as entered', km + ' km']);
+      res.notes.push('Carrier circuit: no optical budget. Choose an optic or span type once the physical medium is known.');
+      return res;
+    }
     if (o.kind === 'cu' || o.kind === 'radio') {
       res.rows.push(['Length', '', km + ' km'], ['Maximum reach', '', o.reach + ' km']);
       if (km > o.reach) { res.status = 'warn'; res.notes.push('Length exceeds the typical ' + o.reach + ' km reach of ' + o.label + '.'); }
@@ -449,7 +455,7 @@
 
   /* ---------- bill of materials ---------- */
   function bom(p) {
-    var dev = {}, opt = {}, fiber = { SMF: 0, MMF: 0 }, copper = 0, conns = 0, splices = 0, nm = nodeMap(p);
+    var dev = {}, opt = {}, circ = {}, fiber = { SMF: 0, MMF: 0 }, copper = 0, conns = 0, splices = 0, nm = nodeMap(p);
     p.nodes.forEach(function (n) {
       var k = n.type + '|' + (n.model || '');
       dev[k] = dev[k] || { type: TYPES[n.type].label, model: n.model || '', qty: 0 };
@@ -468,15 +474,73 @@
         splices += spliceCount(l, p.settings);
       }
       if (o.kind === 'cu') copper += km;
+      if (o.kind === 'circuit' || o.kind === 'radio') { var ck = o.label + ' ' + fmtRate(linkRate(l)); circ[ck] = (circ[ck] || 0) + 1; }
     });
     return {
       devices: Object.keys(dev).map(function (k) { return dev[k]; }).sort(function (a, b) { return a.type.localeCompare(b.type) || a.model.localeCompare(b.model); }),
       optics: Object.keys(opt).sort().map(function (k) { return { label: k, qty: opt[k] }; }),
+      circuits: Object.keys(circ).sort().map(function (k) { return { label: k, qty: circ[k] }; }),
       fiber: { SMF: r2(fiber.SMF), MMF: r2(fiber.MMF) }, copper: r2(copper), connectors: conns, splices: splices
     };
   }
 
+  /* ---------- import from network-map JSON ----------
+     Accepts {title, nodes:[{id,type,name,x,y,lat,lng,location,ip,group,provenance,notes}],
+     links:[{id,from,to,name,capacity,medium,notes}], diagramPages:[{placements:[{id,x,y}]}]}
+     and returns a NetcomX-shaped object (still to be sanitised by the app). */
+  function isNetworkMap(o) {
+    return !!(o && Array.isArray(o.nodes) && Array.isArray(o.links) && o.links.length && o.links[0] && 'from' in o.links[0] && 'to' in o.links[0]);
+  }
+  var MAP_TYPES = { router: 'edge', edge: 'l2sw', dwdm: 'roadm', cwdm: 'cwdm', cls: 'cls', core: 'core', firewall: 'fw', switch: 'l3sw', microwave: 'mw', server: 'srv' };
+  function parseRate(s) {
+    var m = /([\d.]+)\s*([kmgt])?bps/i.exec(String(s || ''));
+    if (!m) return '';
+    var f = { k: 1e-6, m: 1e-3, g: 1, t: 1000 }[(m[2] || 'g').toLowerCase()];
+    return String(r2(parseFloat(m[1]) * f * 1000) / 1000);
+  }
+  function jsonNotes(s) {
+    if (typeof s !== 'string' || s.charAt(0) !== '{') return { text: s ? String(s) : '' };
+    try { return JSON.parse(s) || {}; } catch (e) { return { text: s }; }
+  }
+  function fromNetworkMap(o) {
+    var place = {};
+    (o.diagramPages || []).some(function (pg) { (pg && pg.placements || []).forEach(function (p) { if (p && p.id != null && !place[p.id]) place[p.id] = p; }); return false; });
+    var report = { types: {}, unmapped: 0, positions: 0 };
+    var nodes = o.nodes.map(function (n) {
+      var srcType = String(n.type || '').trim();
+      var t = MAP_TYPES[srcType.toLowerCase()];
+      if (!t) { t = 'edge'; report.unmapped++; }
+      report.types[srcType + ' → ' + TYPES[t].label] = (report.types[srcType + ' → ' + TYPES[t].label] || 0) + 1;
+      var pl = place[n.id];
+      if (pl) report.positions++;
+      var nn = jsonNotes(n.notes), lat = num(n.lat, null), lng = num(n.lng, null);
+      var lines = [];
+      if (srcType) lines.push('Imported type: ' + srcType);
+      if (n.group) lines.push('Group: ' + String(n.group).trim());
+      if (n.location) lines.push('Location: ' + n.location);
+      if (lat != null && lng != null) lines.push('Lat/lng: ' + lat.toFixed(6) + ', ' + lng.toFixed(6));
+      if (nn.notes || nn.text) lines.push(String(nn.notes || nn.text));
+      if (n.provenance) lines.push('Source: ' + n.provenance);
+      var ip = ipToInt(String(n.ip || '').split('/')[0]) != null ? String(n.ip) : '';
+      return { id: String(n.id), type: t, name: String(n.name || n.id), x: num(pl ? pl.x : n.x, 0), y: num(pl ? pl.y : n.y, 0),
+        lat: lat, lng: lng, mgmt: ip, site: '', model: '', notes: lines.join('\n') };
+    });
+    var links = o.links.map(function (l) {
+      var nn = jsonNotes(l.notes), med = String(l.medium || '').toLowerCase(), optic = 'circuit';
+      if (/submarine|subsea/.test(med)) optic = 'subsea';
+      else if (/wireless|microwave|radio/.test(med)) optic = 'mw';
+      var lines = [];
+      if (l.name) lines.push(String(l.name));
+      if (l.medium) lines.push('Imported medium: ' + l.medium + (l.capacity ? ', capacity ' + l.capacity : ''));
+      ['evidence', 'routeWarning', 'notes', 'text'].forEach(function (k) { if (nn[k]) lines.push(String(nn[k])); });
+      return { id: String(l.id), a: String(l.from), b: String(l.to), optic: optic, rate: parseRate(l.capacity), km: r2(Math.max(0, num(nn.distanceKm, 0))),
+        conn: 2, splices: '', notes: lines.join('\n') };
+    });
+    return { format: 'netcomx-design', version: 1, name: String(o.title || 'Imported network'), nodes: nodes, links: links, report: report };
+  }
+
   root.NX_ENGINE = {
+    isNetworkMap: isNetworkMap, fromNetworkMap: fromNetworkMap, parseRate: parseRate,
     num: num, r2: r2, nodeMap: nodeMap, optic: optic, isPhysical: isPhysical, linkRate: linkRate, fmtRate: fmtRate,
     budget: budget, traceChannel: traceChannel, spanChannels: spanChannels, isPassive: isPassive, autoSplices: autoSplices, adjacency: adjacency, components: components, cutsAndBridges: cutsAndBridges,
     shortestPath: shortestPath, diversePaths: diversePaths, failureImpact: failureImpact,
