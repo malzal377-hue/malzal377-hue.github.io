@@ -12,7 +12,7 @@ This makes it suitable for sensitive network data that must not go near a public
 ## Download
 GitHub Actions builds the installers (`.github/workflows/netcomx-desktop.yml`):
 - **Every push to `main`** that changes `netcomx/` or `netcomx-desktop/`: open the run in the **Actions** tab and download the artifacts (`NetcomX-Windows`, `NetcomX-macOS`, `NetcomX-Linux`).
-- **Releases**: push a tag such as `netcomx-v1.0.0` and the installers are published on the repository's **Releases** page.
+- **Releases**: use **Publish release** (see below) and the installers are published on the repository's **Releases** page.
 
 | System | File | Notes |
 |---|---|---|
@@ -53,10 +53,14 @@ npm run dist     # build installers for the current OS into dist/
 | `build/icon.png` | Application icon (1024 px), converted per OS at build time |
 | `package.json` | Version, dependencies and electron-builder settings |
 
-To release a new version, bump `version` in `package.json`, merge to `main`, then push a tag:
-```bash
-git tag netcomx-v1.0.1
-```
-```bash
-git push origin netcomx-v1.0.1
-```
+## Publishing a release
+1. Set `version` in `package.json` (e.g. `1.0.1`) and merge the change to `main`.
+2. On GitHub, open **Actions → NetcomX desktop build → Run workflow**.
+3. Keep the branch on `main`, type the tag `netcomx-v1.0.1` in **Publish release**, and click **Run workflow**.
+
+The workflow builds all three systems. It then creates the tag on that `main` commit and publishes a Release with every installer. It stops before building if:
+- the tag doesn't look like `netcomx-v1.2.3`;
+- the tag doesn't match the version in `package.json`;
+- the run isn't on `main`.
+
+Running it again with an existing tag replaces that release's installers. Pushing a `netcomx-v*` tag from a clone does the same as the button.
