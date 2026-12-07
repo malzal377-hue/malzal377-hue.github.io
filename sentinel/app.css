@@ -636,3 +636,5 @@ main > * + .grid3 { margin-top: 16px; }
 .av .hb-t { width: 90px; }
 .tbl.compact td, .tbl.compact th { padding-top: 10px; padding-bottom: 10px; }
 .kpis.six .kpi-v { white-space: nowrap; }
+.kpis.six .kpi-body { gap: 8px; }
+.kpis.six .kpi-body svg { flex-shrink: 1; min-width: 40px; }

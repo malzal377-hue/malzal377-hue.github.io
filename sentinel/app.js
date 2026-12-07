@@ -993,7 +993,7 @@
     var up = enc.filter(function (a) { return a.status === 'up' || a.status === 'slow'; }).length;
     var ca = alerts.filter(function (a) { return a.status !== 'resolved' && ((a.rec && a.rec.type === 'crypto') || /encrypt|tunnel|key|tamper|crypto|cert/i.test(a.title)); });
     var kinds = {}; cr.forEach(function (r) { kinds[r.title] = (kinds[r.title] || 0) + 1; });
-    return '<div class="enc-tiles"><div><span class="dim small">Encryptors online</span><b class="' + (enc.length && up < enc.length ? 'warn' : 'ok') + '">' + up + ' / ' + enc.length + '</b></div>' +
+    return '<div class="enc-tiles"><div><span class="dim small">Encryptors online</span><b class="' + (enc.length && up < enc.length ? 'bad' : enc.some(function (a) { return a.status === 'slow'; }) ? 'warn' : 'ok') + '">' + up + ' / ' + enc.length + '</b></div>' +
       '<div><span class="dim small">Encryption events</span><b>' + cr.length.toLocaleString() + '</b></div><div><span class="dim small">Open crypto alerts</span><b class="' + (ca.length ? 'bad' : 'ok') + '">' + ca.length + '</b></div></div>' +
       (enc.length ? '<ul class="enc-list">' + enc.map(function (a) {
         var cls = a.status === 'down' ? 'bad' : a.status === 'slow' ? 'warn' : 'ok';
@@ -1022,7 +1022,7 @@
     var alertsP = allAlerts().filter(function (a) { return a.t >= cur.start || a.status !== 'resolved'; });
     var resolved = allAlerts().filter(function (a) { return a.status === 'resolved' && a.end && a.end >= cur.start; });
     var mttr = resolved.length ? sum(resolved.map(function (a) { return a.end - a.t; })) / resolved.length : null;
-    var enc = assets.filter(function (a) { return a.type === 'encryptor'; }), encN = enc.length, encUp = enc.filter(function (a) { return a.status === 'up' || a.status === 'slow'; }).length;
+    var enc = assets.filter(function (a) { return a.type === 'encryptor'; }), encN = enc.length, encUp = enc.filter(function (a) { return a.status === 'up' || a.status === 'slow'; }).length; var encSlow = enc.filter(function (a) { return a.status === 'slow'; }).length;
     var cryptoS = cur.n.map(function () { return 0; }), cryptoN = 0;
     recsP.forEach(function (r) { if (r.type !== 'crypto') return; cryptoN++; var k = Math.floor((r.t - cur.start) / cur.step); if (k >= 0 && k < cryptoS.length) cryptoS[k]++; });
     function top(list, key, byCount) {
@@ -1038,7 +1038,7 @@
         kpi('alert', 'warn', 'Active alerts', String(oa.length), '<span class="delta ' + (hi ? 'warn' : 'dim') + '">● ' + hi + ' high priority</span>', sparkSvg(cur.alerts, col('--warn')), '#/alerts') +
         kpi('server', 'info', 'Monitored assets', String(assets.length + extraAssets), '<span class="delta info">● ' + reporting + ' reporting' + (down ? '</span> <span class="delta bad">· ' + down + ' down' : '') + '</span>' +
           (extraAssets ? '<span class="dim"> · ' + extraAssets + ' from logs</span>' : availNow != null ? '<span class="dim"> · ' + availNow.toFixed(availNow === 100 ? 0 : 2) + '% available</span>' : ''), sparkSvg(avail, col('--info'), { floor: Math.min.apply(null, avail.concat([99])) - 1, min: 100 }), '#/assets') +
-        kpi('lock', 'violet', 'Encrypted links', encN ? encUp + ' / ' + encN : '—', '<span class="delta ' + (encN && encUp < encN ? 'bad' : 'ok') + '">● ' + (encN ? (encN - encUp ? (encN - encUp) + ' down' : 'all up') : 'no encryptors') + '</span><span class="dim"> · ' + cryptoN.toLocaleString() + ' crypto events</span>', sparkSvg(cryptoS, col('--violet')), '#/assets') +
+        kpi('lock', 'violet', 'Encrypted links', encN ? encUp + ' / ' + encN : '—', '<span class="delta ' + (encN && encUp < encN ? 'bad' : encSlow ? 'warn' : 'ok') + '">● ' + (encN ? (encN - encUp ? (encN - encUp) + ' down' : encSlow ? encSlow + ' degraded' : 'all up') : 'no encryptors') + '</span><span class="dim"> · ' + cryptoN.toLocaleString() + ' crypto events</span>', sparkSvg(cryptoS, col('--violet')), '#/assets') +
         kpi('clock', 'teal', 'Mean time to resolve', fmtDur(mttr), '<span class="delta dim">' + resolved.length + ' resolved this period</span>', sparkSvg(cur.alerts.map(function (x, i) { return x; }), col('--teal')), '#/reports') +
       '</div>' +
       '<div class="split stats-top">' + statCard('activity', 'Security events over time', volumeChart(recsP, cur), ['#/events', 'Event stream']) +
