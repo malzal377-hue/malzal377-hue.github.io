@@ -2,10 +2,18 @@ name: NetcomX desktop build
 
 # Builds the NetcomX Network Designer desktop app for Windows, macOS and Linux.
 # - Every push to main or pull request that changes netcomx/ or netcomx-desktop/: installers are attached to the run as artifacts.
-# - Pushing a tag like netcomx-v1.0.0: the installers are also published as a GitHub Release.
-# - Can also be started by hand from the Actions tab.
+# - Publish a release from the Actions tab: Run workflow on main, type a tag such as netcomx-v1.0.0 in
+#   "Publish release". The tag must match "version" in netcomx-desktop/package.json. GitHub creates the tag
+#   and a Release with all the installers.
+# - Pushing a tag like netcomx-v1.0.0 from a clone does the same.
 on:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Publish release: tag to create, e.g. netcomx-v1.0.0 (must match package.json version). Leave empty to only build.'
+        type: string
+        required: false
+        default: ''
   push:
     branches: [main]
     paths: ['netcomx/**', 'netcomx-desktop/**', '.github/workflows/netcomx-desktop.yml']
@@ -17,12 +25,44 @@ permissions:
   contents: read
 
 concurrency:
-  group: netcomx-desktop-${{ github.ref }}
-  cancel-in-progress: true
+  group: netcomx-desktop-${{ github.ref }}-${{ inputs.release_tag }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 
 jobs:
+  # Decides whether this run publishes a release, and checks the tag before anything is built.
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.p.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: netcomx-desktop/package.json
+          sparse-checkout-cone-mode: false
+      - id: p
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.release_tag }}
+        run: |
+          tag=""
+          if [ "$EVENT" = "push" ] && [[ "$REF" == refs/tags/* ]]; then tag="$REF_NAME"; fi
+          if [ "$EVENT" = "workflow_dispatch" ] && [ -n "$INPUT_TAG" ]; then
+            tag="$(printf '%s' "$INPUT_TAG" | tr -d '[:space:]')"
+            if [ "$REF" != "refs/heads/main" ]; then echo "::error::Releases can only be published from main (this run is on $REF_NAME)."; exit 1; fi
+          fi
+          if [ -n "$tag" ]; then
+            if ! [[ "$tag" =~ ^netcomx-v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then echo "::error::Tag must look like netcomx-v1.2.3 (got: $tag)."; exit 1; fi
+            version="$(node -p "require('./netcomx-desktop/package.json').version")"
+            if [ "netcomx-v$version" != "$tag" ]; then echo "::error::Tag $tag does not match version $version in netcomx-desktop/package.json. Bump the version first, or use netcomx-v$version."; exit 1; fi
+            echo "Will publish release $tag"
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
   build:
     name: Build (${{ matrix.os }})
+    needs: plan
     strategy:
       fail-fast: false
       matrix:
@@ -57,8 +97,8 @@ jobs:
             netcomx-desktop/dist/*.tar.gz
 
   release:
-    if: startsWith(github.ref, 'refs/tags/netcomx-v')
-    needs: build
+    if: needs.plan.outputs.tag != ''
+    needs: [plan, build]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -70,7 +110,22 @@ jobs:
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ needs.plan.outputs.tag }}
+          SHA: ${{ github.sha }}
         run: |
-          gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --title "NetcomX Network Designer ${TAG#netcomx-v}" \
-            --notes "Desktop builds of NetcomX Network Designer. Windows: NetcomX-*-win-x64.exe installer or NetcomX-*-portable.exe (no install). macOS: .dmg (universal). Linux: .AppImage or .tar.gz. The builds are not code-signed: see netcomx-desktop/README.md for how to open them."
+          ls -la out
+          notes="Desktop builds of NetcomX Network Designer ${TAG#netcomx-v}.
+
+          - Windows 10/11: NetcomX-*-win-x64.exe (installer) or NetcomX-*-portable.exe (runs without installing)
+          - macOS 11+ (Intel and Apple silicon): NetcomX-*-mac-universal.dmg
+          - Linux x64: NetcomX-*-linux-x86_64.AppImage or NetcomX-*-linux-x64.tar.gz
+
+          The builds are not code-signed. On Windows choose More info, then Run anyway. On macOS run xattr -cr on the app once after copying it to Applications. See netcomx-desktop/README.md."
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $TAG exists: replacing its installers."
+            gh release upload "$TAG" out/* --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            # Creates the tag on the built commit when it does not exist yet (Run workflow), or uses the pushed tag.
+            gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --target "$SHA" \
+              --title "NetcomX Network Designer ${TAG#netcomx-v}" --notes "$notes"
+          fi
