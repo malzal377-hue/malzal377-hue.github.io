@@ -111,4 +111,19 @@ t('network-map JSON converts to a design', function () {
   assert.strictEqual(E.linkRate(d.links[0]), 0.3);
   assert.deepStrictEqual(E.bom(p).circuits.map(function (c) { return c.label; }), ['Carrier / leased circuit 300M', 'Microwave hop 1G', 'Submarine cable capacity 10G']);
 });
+t('auto layout removes overlaps and keeps fixed devices still', function () {
+  var nodes = [], links = [];
+  for (var i = 0; i < 40; i++) nodes.push({ id: 'n' + i, name: 'Site number ' + i, x: (i % 3) * 5, y: 0, lat: 3 + (i % 7) * 0.01, lng: 101 + i * 0.002 });
+  for (i = 1; i < 40; i++) links.push({ id: 'l' + i, a: 'n' + Math.floor((i - 1) / 3), b: 'n' + i });
+  ['tidy', 'geo'].forEach(function (mode) {
+    var pos = E.autoLayout(nodes, links, { mode: mode });
+    assert.strictEqual(Object.keys(pos).length, 40);
+    var pts = nodes.map(function (n) { return pos[n.id]; });
+    for (var a = 0; a < pts.length; a++) for (var b = a + 1; b < pts.length; b++)
+      assert.ok(Math.abs(pts[a].x - pts[b].x) >= 100 || Math.abs(pts[a].y - pts[b].y) >= 100, mode + ': devices ' + a + ' and ' + b + ' overlap');
+  });
+  var part = E.autoLayout(nodes, links, { mode: 'tidy', move: ['n5', 'n6'] });
+  assert.deepStrictEqual(Object.keys(part).sort(), ['n5', 'n6']);
+});
+
 console.log('\n' + pass + ' checks passed');

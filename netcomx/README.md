@@ -14,6 +14,9 @@ It is an installable web app (PWA) with no external dependencies, and it works o
   NetcomX picks a sensible default for each link: CWDM optics on mux ports, a passive span between muxes, an amplified line between ROADMs, 100G between core routers.
 - **Sites**: give devices the same *Site* and they are grouped in a labelled box.
 - **Edit**: select a device or link to edit it in **Properties**. Shift+drag selects several items; you can then align, distribute, set a site or change the optic on all of them.
+- **Arrange** (`A`): rearranges the devices so that nothing overlaps. Connected devices stay together, labels don't collide and links are routed off other devices. Select two or more devices first to arrange only those. Undo puts everything back.
+  - *Tidy layout*: untangles the current drawing into a clear tree or mesh. This is the most readable.
+  - *Geographic layout*: places devices by latitude/longitude, like a map, then spreads them out. It suits imported network maps.
 - **View**: drag empty canvas to pan, use the wheel or pinch to zoom, and press `F` to fit the design. *Links by* colours links by budget status, medium or capacity.
 - **Keyboard**: `Delete`, `Ctrl+D` duplicate, `Ctrl+Z` / `Ctrl+Shift+Z` undo and redo, arrow keys to nudge. Press `?` in the app for the full list.
 

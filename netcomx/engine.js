@@ -502,6 +502,158 @@
     if (typeof s !== 'string' || s.charAt(0) !== '{') return { text: s ? String(s) : '' };
     try { return JSON.parse(s) || {}; } catch (e) { return { text: s }; }
   }
+  /* ---------------- automatic layout ----------------
+     autoLayout(nodes, links, opts) returns { id: {x, y} } for the nodes it moves.
+     opts.mode: 'tidy'   force-directed from the current positions (keeps the overall shape),
+                'geo'    starts from lat/lng so the drawing follows the map, then untangles it.
+     opts.move: optional list of ids to move; the other nodes stay put but still push.
+     Each device is treated as a box the size of its icon and labels, so names do not collide,
+     and devices are nudged off links that pass through them. */
+  function autoLayout(nodes, links, opts) {
+    opts = opts || {};
+    var mode = opts.mode || 'tidy', L = opts.edge || 210, snap = opts.snap !== false;
+    var N = nodes.length; if (!N) return {};
+    var idx = {}, P = nodes.map(function (n, i) {
+      idx[n.id] = i;
+      var label = Math.max(String(n.name || '').length * 7.4, String(n.sub || '').length * 6.2);
+      return { id: n.id, x: +n.x || 0, y: +n.y || 0, hw: Math.max(44, Math.min(170, label / 2 + 10)), lat: n.lat, lng: n.lng, fixed: false, ax: 0, ay: 0 };
+    });
+    if (opts.move) { var mv = {}; opts.move.forEach(function (id) { mv[id] = 1; }); P.forEach(function (p) { p.fixed = !mv[p.id]; }); }
+    var E = [], seen = {};
+    links.forEach(function (l) {
+      var a = idx[l.a], b = idx[l.b];
+      if (a == null || b == null || a === b) return;
+      var k = a < b ? a + ':' + b : b + ':' + a;
+      if (seen[k]) return; seen[k] = 1; E.push([a, b]);
+    });
+    var deg = P.map(function () { return 0; }); E.forEach(function (e) { deg[e[0]]++; deg[e[1]]++; });
+    var HH = 52; // half height of icon plus two label lines
+
+    function median(a) { if (!a.length) return 0; a = a.slice().sort(function (x, y) { return x - y; }); return a[a.length >> 1]; }
+    function centroid(list) { var x = 0, y = 0; list.forEach(function (p) { x += p.x; y += p.y; }); return { x: x / list.length, y: y / list.length }; }
+    var movers = P.filter(function (p) { return !p.fixed; });
+    if (!movers.length) return {};
+    var c0 = centroid(movers);
+
+    // starting positions
+    if (mode === 'geo') {
+      var geo = movers.filter(function (p) { return isFinite(p.lat) && isFinite(p.lng) && p.lat !== null && p.lng !== null; });
+      if (geo.length) {
+        var lat0 = geo.reduce(function (s, p) { return s + p.lat; }, 0) / geo.length, cs = Math.cos(lat0 * Math.PI / 180);
+        geo.forEach(function (p) { p.x = p.lng * cs; p.y = -p.lat; p.geo = true; });
+        // scale the central 90% of sites to a drawing about sqrt(n) devices across; compress outliers (remote sites)
+        function pct(a, q) { a = a.slice().sort(function (x, y) { return x - y; }); return a[Math.min(a.length - 1, Math.max(0, Math.round(q * (a.length - 1))))]; }
+        var xs = geo.map(function (p) { return p.x; }), ys = geo.map(function (p) { return p.y; });
+        var x5 = pct(xs, 0.05), x95 = pct(xs, 0.95), y5 = pct(ys, 0.05), y95 = pct(ys, 0.95);
+        var span = Math.max(x95 - x5, y95 - y5) || 1, gs = Math.sqrt(geo.length) * L * 1.7 / span;
+        var mx = (x5 + x95) / 2, my = (y5 + y95) / 2, hx = (x95 - x5) / 2 * gs, hy = (y95 - y5) / 2 * gs;
+        var squash = function (v, h) { var a = Math.abs(v); return a <= h ? v : Math.sign(v) * (h + L * 2 * Math.log1p((a - h) / (L * 2))); };
+        geo.forEach(function (p) { p.x = c0.x + squash((p.x - mx) * gs, hx); p.y = c0.y + squash((p.y - my) * gs, hy); });
+        // devices without coordinates start next to a placed neighbour
+        for (var pass = 0; pass < 4; pass++) movers.forEach(function (p, i) {
+          if (p.geo) return;
+          var nb = []; E.forEach(function (e) { var o = e[0] === idx[p.id] ? e[1] : e[1] === idx[p.id] ? e[0] : -1; if (o >= 0 && (P[o].geo || P[o].fixed)) nb.push(P[o]); });
+          if (nb.length) { var c = centroid(nb); p.x = c.x + L * 0.5 * Math.cos(i); p.y = c.y + L * 0.5 * Math.sin(i); p.geo = true; }
+        });
+      }
+    } else if (mode === 'tidy') {
+      // stretch a cramped drawing so the springs start near their natural length
+      var ml = median(E.filter(function (e) { return !P[e[0]].fixed || !P[e[1]].fixed; }).map(function (e) { return Math.hypot(P[e[0]].x - P[e[1]].x, P[e[0]].y - P[e[1]].y); }));
+      if (ml && ml < L) movers.forEach(function (p) { p.x = c0.x + (p.x - c0.x) * L / ml; p.y = c0.y + (p.y - c0.y) * L / ml; });
+    }
+    // break exact ties deterministically
+    var tie = {}; movers.forEach(function (p, i) { var k = Math.round(p.x) + ',' + Math.round(p.y); if (tie[k]) { p.x += 13 * Math.cos(i * 2.4) * (1 + (i % 7)); p.y += 13 * Math.sin(i * 2.4) * (1 + (i % 7)); } tie[k] = 1; });
+    P.forEach(function (p) { p.ax = p.x; p.ay = p.y; });
+
+    // spatial hash for near-neighbour queries
+    function grid(cell) {
+      var g = {};
+      P.forEach(function (p, i) { var k = Math.floor(p.x / cell) + ',' + Math.floor(p.y / cell); (g[k] || (g[k] = [])).push(i); });
+      return function (p, fn) {
+        var cx = Math.floor(p.x / cell), cy = Math.floor(p.y / cell);
+        for (var dx = -1; dx <= 1; dx++) for (var dy = -1; dy <= 1; dy++) { var b = g[(cx + dx) + ',' + (cy + dy)]; if (b) for (var j = 0; j < b.length; j++) fn(b[j]); }
+      };
+    }
+
+    {
+      var iters = opts.iterations || 320, R = L * 2.2, anchor0 = mode === 'geo' ? 0.02 : 0.012;
+      var temp = L * 0.6;
+      for (var it = 0; it < iters; it++) {
+        var fx = new Float64Array(N), fy = new Float64Array(N), near = grid(R);
+        for (var i = 0; i < N; i++) {
+          var p = P[i];
+          near(p, function (j) {
+            if (j <= i) return;
+            var q = P[j], dx = p.x - q.x, dy = p.y - q.y, d2 = dx * dx + dy * dy;
+            if (d2 > R * R) return;
+            if (d2 < 1) { dx = Math.cos(i + j); dy = Math.sin(i + j); d2 = 1; }
+            var d = Math.sqrt(d2), w = (p.hw + q.hw) / 90;  // wide labels push harder
+            var f = L * L * w / d * (1 - d / R);
+            fx[i] += dx / d * f; fy[i] += dy / d * f; fx[j] -= dx / d * f; fy[j] -= dy / d * f;
+          });
+        }
+        E.forEach(function (e) {
+          var a = P[e[0]], b = P[e[1]], dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
+          var len = L * (1 + 0.12 * Math.min(6, Math.max(deg[e[0]], deg[e[1]]) - 1)); // give hubs room
+          var f = (d - len) * d / len;
+          fx[e[0]] += dx / d * f; fy[e[0]] += dy / d * f; fx[e[1]] -= dx / d * f; fy[e[1]] -= dy / d * f;
+        });
+        for (i = 0; i < N; i++) {
+          p = P[i]; if (p.fixed) continue;
+          var anchor = anchor0 * (1 - it / iters * 0.8);
+          fx[i] += (p.ax - p.x) * anchor * L * 0.1; fy[i] += (p.ay - p.y) * anchor * L * 0.1;
+          var m = Math.sqrt(fx[i] * fx[i] + fy[i] * fy[i]);
+          if (m > 0) { var s = Math.min(m, temp) / m; p.x += fx[i] * s; p.y += fy[i] * s; }
+        }
+        temp = Math.max(2, temp * 0.985);
+      }
+    }
+
+    // remove overlaps between device boxes (icon + labels), then push devices off links that cross them
+    var GAP = 18;
+    for (var r = 0; r < 260; r++) {
+      var moved = 0, near2 = grid(360);
+      for (var i2 = 0; i2 < N; i2++) {
+        var a = P[i2];
+        near2(a, function (j) {
+          if (j <= i2) return;
+          var b = P[j], ox = a.hw + b.hw + GAP - Math.abs(a.x - b.x), oy = 2 * HH + GAP - Math.abs(a.y - b.y);
+          if (ox <= 0 || oy <= 0) return;
+          var sa = a.fixed ? 0 : b.fixed ? 1 : 0.5, sb = 1 - sa; if (a.fixed && b.fixed) return;
+          if (ox < oy * 1.6) { var sx = a.x < b.x || (a.x === b.x && i2 < j) ? -1 : 1; a.x += sx * ox * sa; b.x -= sx * ox * sb; }
+          else { var sy = a.y < b.y || (a.y === b.y && i2 < j) ? -1 : 1; a.y += sy * oy * sa; b.y -= sy * oy * sb; }
+          moved++;
+        });
+      }
+      if (r < 140 && (r % 4 === 3 || !moved)) {
+        E.forEach(function (e) {
+          var A = P[e[0]], B = P[e[1]], dx = B.x - A.x, dy = B.y - A.y, l2 = dx * dx + dy * dy; if (l2 < 1) return;
+          var minx = Math.min(A.x, B.x) - 180, maxx = Math.max(A.x, B.x) + 180, miny = Math.min(A.y, B.y) - 70, maxy = Math.max(A.y, B.y) + 70;
+          for (var k = 0; k < N; k++) {
+            if (k === e[0] || k === e[1]) continue;
+            var c = P[k]; if (c.fixed || c.x < minx || c.x > maxx || c.y < miny || c.y > maxy) continue;
+            var t = ((c.x - A.x) * dx + (c.y - A.y) * dy) / l2; if (t <= 0.02 || t >= 0.98) continue;
+            var px = A.x + t * dx, py = A.y + t * dy, ex = c.x - px, ey = c.y - py, dist = Math.sqrt(ex * ex + ey * ey);
+            var ll = Math.sqrt(l2), nx = -dy / ll, ny = dx / ll;
+            var reach = Math.abs(nx) * c.hw + Math.abs(ny) * 34 + 10;  // icon half-height 34 (labels may sit on a line)
+            if (dist >= reach) continue;
+            var side = (ex * nx + ey * ny) >= 0 ? 1 : -1;
+            c.x += nx * side * (reach - dist); c.y += ny * side * (reach - dist); moved++;
+          }
+        });
+      }
+      if (!moved) break;
+    }
+
+    var out = {}, c1 = centroid(movers), sx0 = c0.x - c1.x, sy0 = c0.y - c1.y;
+    if (movers.length < N) { sx0 = 0; sy0 = 0; }
+    movers.forEach(function (p) {
+      var x = p.x + sx0, y = p.y + sy0;
+      out[p.id] = snap ? { x: Math.round(x / 20) * 20, y: Math.round(y / 20) * 20 } : { x: Math.round(x), y: Math.round(y) };
+    });
+    return out;
+  }
+
   function fromNetworkMap(o) {
     var place = {};
     (o.diagramPages || []).some(function (pg) { (pg && pg.placements || []).forEach(function (p) { if (p && p.id != null && !place[p.id]) place[p.id] = p; }); return false; });
@@ -540,7 +692,7 @@
   }
 
   root.NX_ENGINE = {
-    isNetworkMap: isNetworkMap, fromNetworkMap: fromNetworkMap, parseRate: parseRate,
+    isNetworkMap: isNetworkMap, fromNetworkMap: fromNetworkMap, autoLayout: autoLayout, parseRate: parseRate,
     num: num, r2: r2, nodeMap: nodeMap, optic: optic, isPhysical: isPhysical, linkRate: linkRate, fmtRate: fmtRate,
     budget: budget, traceChannel: traceChannel, spanChannels: spanChannels, isPassive: isPassive, autoSplices: autoSplices, adjacency: adjacency, components: components, cutsAndBridges: cutsAndBridges,
     shortestPath: shortestPath, diversePaths: diversePaths, failureImpact: failureImpact,
