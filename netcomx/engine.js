@@ -1,0 +1,486 @@
+/* NetcomX engine: link budgets, graph analysis, IP planning, validation and bill of materials.
+   Pure functions over a project object; no DOM. Works in the browser and in Node for tests. */
+(function (root) {
+  'use strict';
+  var CAT = root.NX_CATALOG || (typeof require === 'function' ? (require('./catalog.js'), root.NX_CATALOG) : null);
+  var TYPES = CAT.TYPES, OPTICS = CAT.OPTICS;
+
+  function num(v, d) { var n = parseFloat(v); return isFinite(n) ? n : d; }
+  function r2(n) { return Math.round(n * 100) / 100; }
+  function nodeMap(p) { var m = {}; p.nodes.forEach(function (n) { m[n.id] = n; }); return m; }
+
+  /* ---------- link properties ---------- */
+  function optic(link) { return OPTICS[link.optic] || OPTICS['10g-lr']; }
+  function isPhysical(link) { return optic(link).kind !== 'svc'; }
+  function linkRate(link) {
+    var o = optic(link);
+    if (o.kind === 'oms') return num(link.channels, o.channels) * num(link.chRate, o.chRate);
+    if (o.kind === 'svc' || o.kind === 'radio') return num(link.rate, o.rate);
+    return o.rate;
+  }
+  function fmtRate(g) {
+    if (!g) return '';
+    if (g >= 1000) return r2(g / 1000) + 'T';
+    if (g < 1) return Math.round(g * 1000) + 'M';
+    return r2(g) + 'G';
+  }
+  function attenuation(band, lambda, s) {
+    if (band === '850') return num(s.attn850, 3);
+    if (band === '1310') return num(s.attn1310, 0.35);
+    if (band === 'cwdm') {
+      var l = num(lambda, 1550);
+      if (l < 1400) return num(s.attn1310, 0.35) + 0.05; // O/E band and water peak
+      if (l < 1500) return r2((num(s.attn1310, 0.35) + num(s.attn1550, 0.25)) / 2);
+      return num(s.attn1550, 0.25);
+    }
+    return num(s.attn1550, 0.25);
+  }
+  function autoSplices(km, s) {
+    var every = num(s.spliceEveryKm, 4);
+    return km > 0 && every > 0 ? Math.max(0, Math.ceil(km / every) - 1) : 0;
+  }
+
+  function isPassive(n) { return !!(n && TYPES[n.type] && TYPES[n.type].passive); }
+  function spliceCount(l, s) { return l.splices === '' || l.splices == null ? autoSplices(Math.max(0, num(l.km, 0)), s) : Math.max(0, Math.round(num(l.splices, 0))); }
+
+  /* Follows a CWDM client port through its mux, the passive spans and the far mux to the far
+     client port on the same wavelength. Returns null when the link is not a CWDM client port. */
+  function traceChannel(link, p, nm) {
+    var A = nm[link.a], B = nm[link.b];
+    if (!A || !B || isPassive(A) === isPassive(B) || optic(link).band !== 'cwdm') return null;
+    var cur = isPassive(A) ? link.a : link.b, prev = link, links = [link], muxes = [cur], used = {};
+    used[link.id] = true;
+    for (var i = 0; i < 16; i++) {
+      if (i > 0 && link.lambda) {
+        var client = p.links.filter(function (l) {
+          if (used[l.id] || (l.a !== cur && l.b !== cur)) return false;
+          var o = l.a === cur ? nm[l.b] : nm[l.a];
+          return o && !isPassive(o) && optic(l).band === 'cwdm' && String(l.lambda) === String(link.lambda);
+        })[0];
+        if (client) { links.push(client); return { links: links, muxes: muxes, complete: true, far: client }; }
+      }
+      var span = p.links.filter(function (l) {
+        if (used[l.id] || l === prev || (l.a !== cur && l.b !== cur) || !isPhysical(l)) return false;
+        return isPassive(nm[l.a === cur ? l.b : l.a]);
+      })[0];
+      if (!span) return { links: links, muxes: muxes, complete: false };
+      used[span.id] = true; links.push(span); prev = span;
+      cur = span.a === cur ? span.b : span.a; muxes.push(cur);
+    }
+    return { links: links, muxes: muxes, complete: false };
+  }
+
+  function checkRx(res, o, tx, sens, loss, km, s, farOptic) {
+    var rx = tx - loss, margin = rx - sens, need = num(s.margin, 3);
+    res.rx = r2(rx); res.margin = r2(margin); res.loss = r2(loss);
+    res.rows.push(['Tx power', '', r2(tx) + ' dBm'], ['Expected Rx', '', r2(rx) + ' dBm'], ['Rx sensitivity', farOptic ? 'far-end optic' : '', r2(sens) + ' dBm'], ['Margin', 'need ≥ ' + need + ' dB', r2(margin) + ' dB']);
+    if (margin < 0) { res.status = 'fail'; res.notes.push('Received power is below sensitivity: the link will not come up. Use a longer-reach optic or reduce loss.'); }
+    else if (margin < need) { res.status = 'warn'; res.notes.push('Margin is below the ' + need + ' dB repair/ageing allowance.'); }
+    var ovl = farOptic ? farOptic.ovl : o.ovl;
+    if (ovl != null && rx > ovl) { if (res.status !== 'fail') res.status = 'warn'; res.notes.push('Rx (' + r2(rx) + ' dBm) is above the ' + ovl + ' dBm overload point: fit a ' + Math.ceil(rx - ovl + 1) + ' dB attenuator.'); }
+    if (km > o.reach) { if (res.status !== 'fail') res.status = 'warn'; res.notes.push('Length exceeds the rated ' + o.reach + ' km reach; dispersion may limit the link even with enough power.'); }
+    if (o.medium === 'MMF' && km > 2) { res.status = 'fail'; res.notes.push('Multimode optics cannot run ' + km + ' km.'); }
+  }
+  function txOf(l, o) { return l.tx === '' || l.tx == null ? o.tx : num(l.tx, o.tx); }
+  function sensOf(l, o) { return l.sens === '' || l.sens == null ? o.sens : num(l.sens, o.sens); }
+
+  /* Returns {status: ok|warn|fail|na, rows:[[label, detail, value]], notes:[], loss, rx, margin, channel} */
+  function budget(link, p, nmap) {
+    nmap = nmap || nodeMap(p);
+    var s = p.settings, o = optic(link), km = Math.max(0, num(link.km, 0));
+    var res = { status: 'ok', rows: [], notes: [], kind: o.kind };
+    if (link.failed) res.notes.push('Simulated failure: this link is down.');
+    if (o.kind === 'svc') { res.status = 'na'; res.notes.push('Logical service: rides over the transport links; no optical budget.'); return res; }
+    if (o.kind === 'cu' || o.kind === 'radio') {
+      res.rows.push(['Length', '', km + ' km'], ['Maximum reach', '', o.reach + ' km']);
+      if (km > o.reach) { res.status = 'warn'; res.notes.push('Length exceeds the typical ' + o.reach + ' km reach of ' + o.label + '.'); }
+      return res;
+    }
+
+    var ch = o.kind === 'fiber' ? traceChannel(link, p, nmap) : null;
+    if (ch) {
+      res.channel = ch;
+      var att = attenuation('cwdm', link.lambda, s), tkm = 0, tc = 0, ts = 0;
+      ch.links.forEach(function (l) { tkm += Math.max(0, num(l.km, 0)); tc += Math.max(0, Math.round(num(l.conn, 2))); ts += spliceCount(l, s); });
+      var fl = tkm * att, cl = tc * num(s.connLoss, 0.5), sl = ts * num(s.spliceLoss, 0.1), ml = ch.muxes.length * num(s.muxLoss, 2.5);
+      res.rows.push(['Fibre', r2(tkm) + ' km × ' + att + ' dB/km', r2(fl)], ['Connectors', tc + ' × ' + num(s.connLoss, 0.5) + ' dB', r2(cl)],
+        ['Splices', ts + ' × ' + num(s.spliceLoss, 0.1) + ' dB', r2(sl)], ['CWDM mux/demux', ch.muxes.length + ' × ' + num(s.muxLoss, 2.5) + ' dB', r2(ml)],
+        ['Channel loss', 'end to end', r2(fl + cl + sl + ml)]);
+      if (!link.lambda) { res.status = 'warn'; res.notes.push('Choose a CWDM wavelength for this client port.'); return res; }
+      if (!ch.complete) { res.status = 'warn'; res.loss = r2(fl + cl + sl + ml); res.notes.push('The ' + link.lambda + ' nm channel does not reach a far-end client port yet: connect a device to the far mux on the same wavelength.'); return res; }
+      var fo = optic(ch.far);
+      checkRx(res, o, txOf(link, o), sensOf(ch.far, fo), fl + cl + sl + ml, tkm, s, fo);
+      return res;
+    }
+
+    var conn = Math.max(0, Math.round(num(link.conn, 2)));
+    var spl = spliceCount(link, s);
+    var att2 = attenuation(o.band, link.lambda, s);
+    var fiberLoss = km * att2, connL = conn * num(s.connLoss, 0.5), splL = spl * num(s.spliceLoss, 0.1);
+    var mux = o.kind === 'patch' ? 0 : [link.a, link.b].filter(function (id) { return isPassive(nmap[id]); }).length;
+    var muxL = mux * num(s.muxLoss, 2.5);
+    var loss = fiberLoss + connL + splL + muxL;
+    res.loss = r2(loss);
+    res.rows.push(['Fibre', km + ' km × ' + att2 + ' dB/km', r2(fiberLoss)]);
+    res.rows.push(['Connectors', conn + ' × ' + num(s.connLoss, 0.5) + ' dB', r2(connL)]);
+    res.rows.push(['Splices', spl + ' × ' + num(s.spliceLoss, 0.1) + ' dB' + (link.splices === '' || link.splices == null ? ' (auto)' : ''), r2(splL)]);
+    if (mux) res.rows.push(['CWDM mux/demux', mux + ' × ' + num(s.muxLoss, 2.5) + ' dB', r2(muxL)]);
+    res.rows.push(['Total link loss', '', r2(loss)]);
+
+    if (o.kind === 'patch') { res.status = 'na'; return res; }
+    if (o.kind === 'oms') {
+      var max = num(s.maxSpanLoss, 25), need = loss + num(s.margin, 3);
+      res.rows.push(['Repair margin', '', num(s.margin, 3)], ['Design span loss', '', r2(need)], ['Maximum span loss', '', max]);
+      res.margin = r2(max - need);
+      if (loss > max) { res.status = 'fail'; res.notes.push('Span loss exceeds the amplifier budget: add an in-line amplifier (ILA) or Raman.'); }
+      else if (need > max) { res.status = 'warn'; res.notes.push('No room left for the repair margin on this span.'); }
+      return res;
+    }
+    checkRx(res, o, txOf(link, o), sensOf(link, o), loss, km, s, null);
+    return res;
+  }
+
+  /* Wavelengths carried by a passive span, from the client ports that trace through it. */
+  function spanChannels(span, p, nm) {
+    nm = nm || nodeMap(p);
+    var out = {};
+    p.links.forEach(function (l) {
+      var ch = traceChannel(l, p, nm);
+      if (ch && l.lambda && ch.links.indexOf(span) >= 0) out[l.lambda] = true;
+    });
+    return Object.keys(out).map(Number).sort(function (a, b) { return a - b; });
+  }
+
+  /* ---------- graph ---------- */
+  /* opts: {physical: true to skip logical services, failures: true to skip failed links/nodes} */
+  function adjacency(p, opts) {
+    opts = opts || {};
+    var adj = {}, down = {};
+    p.nodes.forEach(function (n) { adj[n.id] = []; if (opts.failures && n.failed) down[n.id] = true; });
+    p.links.forEach(function (l) {
+      if (!adj[l.a] || !adj[l.b] || l.a === l.b) return;
+      if (opts.physical && !isPhysical(l)) return;
+      if (opts.failures && (l.failed || down[l.a] || down[l.b])) return;
+      adj[l.a].push({ to: l.b, link: l });
+      adj[l.b].push({ to: l.a, link: l });
+    });
+    return { adj: adj, down: down };
+  }
+
+  function components(adj, skip) {
+    var seen = {}, out = [];
+    Object.keys(adj).forEach(function (id) {
+      if (seen[id] || (skip && skip[id])) return;
+      var comp = [], stack = [id]; seen[id] = true;
+      while (stack.length) {
+        var v = stack.pop(); comp.push(v);
+        adj[v].forEach(function (e) { if (!seen[e.to]) { seen[e.to] = true; stack.push(e.to); } });
+      }
+      out.push(comp);
+    });
+    return out.sort(function (a, b) { return b.length - a.length; });
+  }
+
+  /* Tarjan, iterative. Parallel links are handled by skipping only the tree edge itself. */
+  function cutsAndBridges(adj) {
+    var disc = {}, low = {}, t = 0, cut = {}, bridges = {};
+    Object.keys(adj).forEach(function (root) {
+      if (disc[root] != null) return;
+      var rootKids = 0;
+      var stack = [{ v: root, pe: null, i: 0 }];
+      disc[root] = low[root] = t++;
+      while (stack.length) {
+        var f = stack[stack.length - 1], edges = adj[f.v];
+        if (f.i < edges.length) {
+          var e = edges[f.i++];
+          if (f.pe && e.link.id === f.pe) continue;
+          if (disc[e.to] == null) {
+            disc[e.to] = low[e.to] = t++;
+            if (f.v === root) rootKids++;
+            stack.push({ v: e.to, pe: e.link.id, i: 0, parent: f.v });
+          } else low[f.v] = Math.min(low[f.v], disc[e.to]);
+        } else {
+          stack.pop();
+          if (f.parent != null) {
+            var u = f.parent;
+            low[u] = Math.min(low[u], low[f.v]);
+            if (low[f.v] > disc[u]) bridges[f.pe] = true;
+            if (u !== root && low[f.v] >= disc[u]) cut[u] = true;
+          }
+        }
+      }
+      if (rootKids > 1) cut[root] = true;
+    });
+    return { cut: cut, bridges: bridges };
+  }
+
+  function weightFn(metric) {
+    if (metric === 'hops') return function () { return 1; };
+    if (metric === 'latency') return function (l) { return num(l.km, 0) * 0.005 + 0.02; }; // ms: 5 µs/km fibre + per-hop allowance
+    return function (l) { return Math.max(0.001, num(l.km, 0)); };
+  }
+
+  /* Dijkstra. bannedLinks / bannedNodes are sets (objects). Returns null when unreachable. */
+  function shortestPath(adj, src, dst, metric, bannedLinks, bannedNodes) {
+    if (!adj[src] || !adj[dst]) return null;
+    var w = weightFn(metric), dist = {}, prev = {}, done = {};
+    dist[src] = 0;
+    for (;;) {
+      var v = null, best = Infinity;
+      for (var k in dist) if (!done[k] && dist[k] < best) { best = dist[k]; v = k; }
+      if (v == null) return null;
+      if (v === dst) break;
+      done[v] = true;
+      adj[v].forEach(function (e) {
+        if (bannedLinks && bannedLinks[e.link.id]) return;
+        if (bannedNodes && bannedNodes[e.to] && e.to !== dst) return;
+        var d = dist[v] + w(e.link);
+        if (dist[e.to] == null || d < dist[e.to]) { dist[e.to] = d; prev[e.to] = { v: v, link: e.link }; }
+      });
+    }
+    var nodes = [dst], links = [], cur = dst;
+    while (cur !== src) { links.unshift(prev[cur].link); cur = prev[cur].v; nodes.unshift(cur); }
+    var km = 0, minRate = Infinity;
+    links.forEach(function (l) { km += num(l.km, 0); minRate = Math.min(minRate, linkRate(l) || Infinity); });
+    return { nodes: nodes, links: links, cost: dist[dst], km: r2(km), hops: links.length, latency: r2(km * 0.005 + links.length * 0.02), bottleneck: minRate === Infinity ? 0 : minRate };
+  }
+
+  /* Primary path plus a backup that avoids its links (and, when possible, its transit nodes). */
+  function diversePaths(p, src, dst, metric) {
+    var g = adjacency(p, { failures: true }).adj;
+    var a = shortestPath(g, src, dst, metric);
+    if (!a) return { primary: null, backup: null };
+    var bl = {}, bn = {};
+    a.links.forEach(function (l) { bl[l.id] = true; });
+    a.nodes.slice(1, -1).forEach(function (id) { bn[id] = true; });
+    var b = shortestPath(g, src, dst, metric, bl, bn), nodeDiverse = !!b;
+    if (!b) b = shortestPath(g, src, dst, metric, bl);
+    return { primary: a, backup: b, nodeDiverse: nodeDiverse };
+  }
+
+  /* ---------- IPv4 ---------- */
+  function ipToInt(s) {
+    var m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(String(s || '').trim());
+    if (!m) return null;
+    var o = m.slice(1).map(Number);
+    if (o.some(function (x) { return x > 255; })) return null;
+    return ((o[0] << 24) >>> 0) + (o[1] << 16) + (o[2] << 8) + o[3];
+  }
+  function intToIp(n) { return [n >>> 24, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.'); }
+  function parseCidr(s) {
+    var m = /^([\d.]+)\/(\d{1,2})$/.exec(String(s || '').trim());
+    if (!m) return null;
+    var ip = ipToInt(m[1]), len = +m[2];
+    if (ip == null || len > 32) return null;
+    var size = Math.pow(2, 32 - len), base = ip - (ip % size);
+    return { base: base, len: len, size: size, end: base + size - 1, text: intToIp(base) + '/' + len };
+  }
+  function isL3(n) { return !!(n && TYPES[n.type] && TYPES[n.type].l3); }
+  function needsP2p(l, nm) { return isL3(nm[l.a]) && isL3(nm[l.b]) && optic(l).kind !== 'patch'; }
+
+  /* Fills empty subnets/loopbacks (or all when overwrite). Returns {assigned, exhausted}. */
+  function assignIps(p, overwrite) {
+    var nm = nodeMap(p), s = p.settings, out = { assigned: 0, exhausted: [] };
+    var pool = parseCidr(s.p2pPool), lpool = parseCidr(s.loopPool);
+    var used = {};
+    if (pool) {
+      if (!overwrite) p.links.forEach(function (l) { var c = parseCidr(l.net); if (c) used[c.base] = true; });
+      var next = pool.base;
+      p.links.forEach(function (l) {
+        if (!needsP2p(l, nm)) { if (overwrite) l.net = ''; return; }
+        if (!overwrite && parseCidr(l.net)) return;
+        while (next + 1 <= pool.end && used[next]) next += 2;
+        if (next + 1 > pool.end) { out.exhausted.push('point-to-point'); return; }
+        l.net = intToIp(next) + '/31'; used[next] = true; next += 2; out.assigned++;
+      });
+    } else out.exhausted.push('point-to-point pool is not a valid CIDR');
+    if (lpool) {
+      var lused = {};
+      if (!overwrite) p.nodes.forEach(function (n) { var v = ipToInt(String(n.loopback || '').split('/')[0]); if (v != null) lused[v] = true; });
+      var ln = lpool.len >= 31 ? lpool.base : lpool.base + 1;
+      p.nodes.forEach(function (n) {
+        if (!isL3(n)) { if (overwrite) n.loopback = ''; return; }
+        if (!overwrite && ipToInt(String(n.loopback || '').split('/')[0]) != null) return;
+        while (ln <= lpool.end && lused[ln]) ln++;
+        if (ln > lpool.end) { out.exhausted.push('loopback'); return; }
+        n.loopback = intToIp(ln) + '/32'; lused[ln] = true; ln++; out.assigned++;
+      });
+    } else out.exhausted.push('loopback pool is not a valid CIDR');
+    return out;
+  }
+  function p2pAddrs(l) {
+    var c = parseCidr(l.net);
+    if (!c) return null;
+    if (c.len === 31) return [intToIp(c.base), intToIp(c.base + 1), c.len];
+    if (c.len === 32) return null;
+    return [intToIp(c.base + 1), intToIp(c.base + 2), c.len];
+  }
+
+  /* Interface names: explicit, else <prefix><index> per node in link order. */
+  function interfaces(p) {
+    var cnt = {}, out = {};
+    p.links.forEach(function (l) {
+      [['a', 'ifA'], ['b', 'ifB']].forEach(function (k) {
+        var id = l[k[0]]; cnt[id] = (cnt[id] || 0) + 1;
+        out[l.id + ':' + k[0]] = l[k[1]] || (isPhysical(l) ? 'port' + cnt[id] : 'svc' + cnt[id]);
+      });
+    });
+    return out;
+  }
+
+  /* ---------- validation ---------- */
+  function validate(p) {
+    var issues = [], nm = nodeMap(p), s = p.settings;
+    function add(sev, msg, ref) { issues.push({ sev: sev, msg: msg, ref: ref || null }); }
+    if (!p.nodes.length) { add('info', 'The design is empty. Add devices from the palette or start from a template.'); return issues; }
+
+    var names = {};
+    p.nodes.forEach(function (n) {
+      var k = String(n.name || '').trim().toLowerCase();
+      if (!k) add('warn', 'A ' + TYPES[n.type].label.toLowerCase() + ' has no name.', { node: n.id });
+      else if (names[k]) add('warn', 'Duplicate device name "' + n.name + '".', { node: n.id });
+      names[k] = true;
+    });
+
+    var deg = {}, physDeg = {};
+    p.links.forEach(function (l) {
+      deg[l.a] = (deg[l.a] || 0) + 1; deg[l.b] = (deg[l.b] || 0) + 1;
+      if (isPhysical(l)) { physDeg[l.a] = (physDeg[l.a] || 0) + 1; physDeg[l.b] = (physDeg[l.b] || 0) + 1; }
+    });
+    p.nodes.forEach(function (n) {
+      if (!deg[n.id]) add('warn', n.name + ' is not connected to anything.', { node: n.id });
+      var ports = num(n.ports, TYPES[n.type].ports);
+      if ((physDeg[n.id] || 0) > ports) add('fail', n.name + ' uses ' + physDeg[n.id] + ' ports but has ' + ports + '.', { node: n.id });
+    });
+
+    p.links.forEach(function (l) {
+      var A = nm[l.a], B = nm[l.b];
+      if (!A || !B) return;
+      var lbl = A.name + ' ↔ ' + B.name;
+      var b = budget(l, p, nm);
+      if (b.status === 'fail' || b.status === 'warn') b.notes.forEach(function (m) { if (!/^Simulated/.test(m)) add(b.status, lbl + ': ' + m, { link: l.id }); });
+      var o = optic(l);
+      if (o.kind === 'oms' && !(['roadm', 'ila'].indexOf(A.type) >= 0 && ['roadm', 'ila'].indexOf(B.type) >= 0)) add('warn', lbl + ': a DWDM line span should run between ROADMs or amplifiers.', { link: l.id });
+      if (o.kind === 'fiber' && isPassive(A) !== isPassive(B) && o.band !== 'cwdm') add('warn', lbl + ': a ' + o.label + ' will not pass a CWDM filter. Use a CWDM optic on mux client ports.', { link: l.id });
+      if (o.kind === 'fiber' && isPassive(A) && isPassive(B)) add('warn', lbl + ': spans between muxes are passive fibre; the coloured optics sit in the client devices.', { link: l.id });
+    });
+
+    // CWDM wavelength clashes on the same mux
+    p.nodes.forEach(function (n) {
+      if (!TYPES[n.type].passive) return;
+      var seen = {};
+      p.links.forEach(function (l) {
+        if ((l.a !== n.id && l.b !== n.id) || !l.lambda || optic(l).band !== 'cwdm') return;
+        var other = l.a === n.id ? l.b : l.a;
+        if (TYPES[nm[other].type].passive) return; // span between muxes carries every channel
+        if (seen[l.lambda]) add('fail', n.name + ': wavelength ' + l.lambda + ' nm is used by two client ports.', { node: n.id });
+        seen[l.lambda] = true;
+      });
+    });
+
+    // IP plan
+    var ipSeen = {};
+    function claim(ip, what, ref) {
+      if (!ip) return;
+      if (ipSeen[ip]) add('fail', 'Duplicate IP ' + ip + ' (' + ipSeen[ip] + ' and ' + what + ').', ref);
+      else ipSeen[ip] = what;
+    }
+    p.nodes.forEach(function (n) {
+      if (n.mgmt) { if (ipToInt(String(n.mgmt).split('/')[0]) == null) add('warn', n.name + ': management IP "' + n.mgmt + '" is not valid IPv4.', { node: n.id }); else claim(String(n.mgmt).split('/')[0], n.name + ' mgmt', { node: n.id }); }
+      if (n.loopback) claim(String(n.loopback).split('/')[0], n.name + ' loopback', { node: n.id });
+    });
+    var missing = 0;
+    p.links.forEach(function (l) {
+      if (!nm[l.a] || !nm[l.b]) return;
+      if (l.net && !parseCidr(l.net)) add('warn', nm[l.a].name + ' ↔ ' + nm[l.b].name + ': subnet "' + l.net + '" is not valid CIDR.', { link: l.id });
+      var ad = p2pAddrs(l);
+      if (ad) { claim(ad[0], nm[l.a].name + ' ↔ ' + nm[l.b].name, { link: l.id }); claim(ad[1], nm[l.a].name + ' ↔ ' + nm[l.b].name, { link: l.id }); }
+      else if (needsP2p(l, nm)) missing++;
+    });
+    var missLo = p.nodes.filter(function (n) { return isL3(n) && !n.loopback; }).length;
+    if (missing || missLo) add('info', 'IP plan: ' + (missing ? missing + ' routed link' + (missing > 1 ? 's' : '') + ' without a subnet' : '') + (missing && missLo ? ', ' : '') + (missLo ? missLo + ' router' + (missLo > 1 ? 's' : '') + ' without a loopback' : '') + '. Use IP plan → Assign.');
+
+    // Topology resilience (physical layer, failures ignored)
+    var phys = adjacency(p, { physical: true }).adj;
+    var comps = components(phys);
+    if (comps.length > 1) {
+      comps.slice(1).forEach(function (c) {
+        add('warn', 'Island with no physical path to the main network: ' + c.map(function (id) { return nm[id].name; }).slice(0, 5).join(', ') + (c.length > 5 ? '…' : '') + '.', { node: c[0] });
+      });
+    }
+    if (p.nodes.length >= 3) {
+      var cb = cutsAndBridges(phys);
+      Object.keys(cb.cut).forEach(function (id) {
+        var t = TYPES[nm[id].type];
+        if (t.passive || nm[id].type === 'enc' || nm[id].type === 'mw' || nm[id].type === 'ila') return; // in-line kit is reported as part of its span
+        add('info', 'Single point of failure: losing ' + nm[id].name + ' splits the network.', { node: id });
+      });
+      var nb = Object.keys(cb.bridges).length;
+      if (nb) {
+        var leaf = 0;
+        p.links.forEach(function (l) { if (cb.bridges[l.id] && ((physDeg[l.a] || 0) === 1 || (physDeg[l.b] || 0) === 1)) leaf++; });
+        if (nb - leaf > 0) add('info', (nb - leaf) + ' core link' + (nb - leaf > 1 ? 's have' : ' has') + ' no alternate path (bridges). See Resilience.');
+      }
+    }
+
+    // Failure simulation impact
+    var anyFail = p.links.some(function (l) { return l.failed; }) || p.nodes.some(function (n) { return n.failed; });
+    if (anyFail) {
+      var imp = failureImpact(p);
+      if (imp.isolated.length) add('fail', 'Simulated failure isolates ' + imp.isolated.length + ' device' + (imp.isolated.length > 1 ? 's' : '') + ': ' + imp.isolated.map(function (id) { return nm[id].name; }).slice(0, 6).join(', ') + (imp.isolated.length > 6 ? '…' : '') + '.', { node: imp.isolated[0] });
+      else add('ok', 'Simulated failure: every device still has a path. The design survives it.');
+    }
+    if (!issues.some(function (i) { return i.sev === 'fail' || i.sev === 'warn'; })) add('ok', 'No errors or warnings.');
+    return issues;
+  }
+
+  /* Devices cut off from the largest surviving group by the simulated failures. */
+  function failureImpact(p) {
+    var g = adjacency(p, { failures: true });
+    var before = components(adjacency(p).adj);
+    var mainBefore = {};
+    (before[0] || []).forEach(function (id) { mainBefore[id] = true; });
+    var after = components(g.adj, g.down);
+    var mainAfter = {};
+    (after[0] || []).forEach(function (id) { mainAfter[id] = true; });
+    var isolated = p.nodes.filter(function (n) { return mainBefore[n.id] && !mainAfter[n.id] && !g.down[n.id]; }).map(function (n) { return n.id; });
+    return { isolated: isolated, down: Object.keys(g.down) };
+  }
+
+  /* ---------- bill of materials ---------- */
+  function bom(p) {
+    var dev = {}, opt = {}, fiber = { SMF: 0, MMF: 0 }, copper = 0, conns = 0, splices = 0, nm = nodeMap(p);
+    p.nodes.forEach(function (n) {
+      var k = n.type + '|' + (n.model || '');
+      dev[k] = dev[k] || { type: TYPES[n.type].label, model: n.model || '', qty: 0 };
+      dev[k].qty++;
+    });
+    p.links.forEach(function (l) {
+      var o = optic(l), km = num(l.km, 0);
+      if (o.kind === 'fiber') {
+        var label = o.label + (l.lambda ? ' — ' + l.lambda + (o.band === 'cwdm' ? ' nm' : '') : '');
+        var ends = [nm[l.a], nm[l.b]].filter(function (n) { return n && !TYPES[n.type].passive; }).length;
+        if (ends) { opt[label] = (opt[label] || 0) + ends; }
+      }
+      if (o.kind === 'fiber' || o.kind === 'oms' || o.kind === 'patch') {
+        fiber[o.medium] = (fiber[o.medium] || 0) + km;
+        conns += Math.round(num(l.conn, 2));
+        splices += spliceCount(l, p.settings);
+      }
+      if (o.kind === 'cu') copper += km;
+    });
+    return {
+      devices: Object.keys(dev).map(function (k) { return dev[k]; }).sort(function (a, b) { return a.type.localeCompare(b.type) || a.model.localeCompare(b.model); }),
+      optics: Object.keys(opt).sort().map(function (k) { return { label: k, qty: opt[k] }; }),
+      fiber: { SMF: r2(fiber.SMF), MMF: r2(fiber.MMF) }, copper: r2(copper), connectors: conns, splices: splices
+    };
+  }
+
+  root.NX_ENGINE = {
+    num: num, r2: r2, nodeMap: nodeMap, optic: optic, isPhysical: isPhysical, linkRate: linkRate, fmtRate: fmtRate,
+    budget: budget, traceChannel: traceChannel, spanChannels: spanChannels, isPassive: isPassive, autoSplices: autoSplices, adjacency: adjacency, components: components, cutsAndBridges: cutsAndBridges,
+    shortestPath: shortestPath, diversePaths: diversePaths, failureImpact: failureImpact,
+    ipToInt: ipToInt, intToIp: intToIp, parseCidr: parseCidr, isL3: isL3, needsP2p: needsP2p, assignIps: assignIps, p2pAddrs: p2pAddrs,
+    interfaces: interfaces, validate: validate, bom: bom
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

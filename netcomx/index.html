@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>NetcomX Network Designer</title>
+<meta name="description" content="Design IP/MPLS, DWDM, CWDM and microwave networks in the browser: drag-and-drop topology, optical link budgets, IP plan, resilience analysis and bill of materials.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="brand" href="./" title="NetcomX Network Designer"><img src="icons/icon.svg" alt="" width="28" height="28"><span>NetcomX <small>Network Designer</small></span></a>
+    <input id="projName" class="proj-name" type="text" aria-label="Design name" spellcheck="false">
+    <span id="saveState" class="save-state" aria-live="polite"></span>
+    <div class="top-right">
+      <button class="btn" id="btnProjects" title="Open, create or manage designs">Designs</button>
+      <button class="btn" id="btnTemplates" title="Insert a starting topology">Templates</button>
+      <button class="btn" id="btnImport" title="Import a NetcomX JSON design">Import</button>
+      <button class="btn" id="btnExport" title="Export the design">Export</button>
+      <span class="divider"></span>
+      <button class="icon-btn" id="btnUndo" title="Undo (Ctrl+Z)" aria-label="Undo">&#8630;</button>
+      <button class="icon-btn" id="btnRedo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">&#8631;</button>
+      <button class="icon-btn" id="btnHelp" title="Shortcuts and help" aria-label="Help">?</button>
+      <button class="icon-btn" id="btnTheme" title="Switch theme" aria-label="Switch theme">&#9788;</button>
+      <button class="icon-btn mob" id="btnPanels" title="Show panels" aria-label="Show panels">&#9776;</button>
+    </div>
+  </header>
+
+  <aside class="palette" id="palette" aria-label="Device palette">
+    <div class="pal-head">Devices <span class="muted">drag or tap</span></div>
+    <div id="palList"></div>
+  </aside>
+
+  <section class="stage" id="stage">
+    <div class="toolbar" role="toolbar" aria-label="Canvas tools">
+      <div class="seg" id="toolSeg">
+        <button data-tool="select" title="Select and move (V)">&#10146; Select</button>
+        <button data-tool="link" title="Draw links (L): click two devices">&#9135; Link</button>
+      </div>
+      <button class="icon-btn" id="zoomOut" title="Zoom out (-)" aria-label="Zoom out">&minus;</button>
+      <span id="zoomVal" class="zoom-val">100%</span>
+      <button class="icon-btn" id="zoomIn" title="Zoom in (+)" aria-label="Zoom in">+</button>
+      <button class="btn sm" id="zoomFit" title="Fit design (F)">Fit</button>
+      <label class="chk" title="Snap to a 20 px grid"><input type="checkbox" id="snapChk"> Snap</label>
+      <label class="sel-lbl">Links by
+        <select id="colorBy">
+          <option value="status">Budget status</option>
+          <option value="medium">Medium</option>
+          <option value="rate">Capacity</option>
+        </select>
+      </label>
+      <button class="btn sm" id="clearHl" hidden>Clear highlight</button>
+    </div>
+    <svg id="canvas" tabindex="0" aria-label="Network design canvas" role="application">
+      <defs>
+        <pattern id="gridPat" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" class="grid-dot"/></pattern>
+      </defs>
+      <rect id="gridBg" width="100%" height="100%" fill="url(#gridPat)"/>
+      <g id="world"></g>
+      <g id="overlay"></g>
+    </svg>
+    <div class="empty-hint" id="emptyHint">
+      <h2>Start your network design</h2>
+      <p>Drag a device from the left onto the canvas, or tap it to add it. Then drag from a device's <b>+</b> handle to another device to connect them.</p>
+      <p><button class="btn primary" id="hintTemplates">Start from a template</button></p>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="status" id="statusBar"></div>
+  </section>
+
+  <aside class="inspector" id="inspector" aria-label="Inspector">
+    <nav class="tabs" id="tabs" role="tablist">
+      <button data-tab="props" role="tab">Properties</button>
+      <button data-tab="check" role="tab">Checks <i id="chkBadge" class="tbadge" hidden></i></button>
+      <button data-tab="path" role="tab">Resilience</button>
+      <button data-tab="ip" role="tab">IP plan</button>
+      <button data-tab="bom" role="tab">BOM</button>
+    </nav>
+    <div class="pane" id="pane"></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+</div>
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="catalog.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
