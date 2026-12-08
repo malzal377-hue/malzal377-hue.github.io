@@ -401,7 +401,7 @@
     });
     // true location of each device (a dot) with a dashed leader line to the icon when the layout moved it aside.
     // Dots are zero-length round-capped strokes, so they stay the same size on screen at any zoom.
-    var showAll = P.settings.geoDots !== false;
+    var showAll = P.settings.showLocations === true;
     var dotAt = function (x, y, colr, w) { return s('path', Object.assign({ d: 'M' + x + ' ' + y + 'h0', stroke: colr, 'stroke-width': w, 'stroke-linecap': 'round' }, ns)); };
     var hi = [];
     P.nodes.forEach(function (n) {
@@ -441,7 +441,7 @@
     $('mapLbl').hidden = !(st.mapK > 0 && window.NX_BASEMAP);
     $('mapChk').checked = st.basemap === 'my';
     $('dotsLbl').hidden = !(st.mapK > 0 && window.NX_BASEMAP && st.basemap === 'my');
-    $('dotsChk').checked = st.geoDots !== false;
+    $('dotsChk').checked = st.showLocations === true;
   }
 
   function renderCanvas() {
@@ -1650,7 +1650,7 @@
     $('snapChk').onchange = function () { P.settings.snap = this.checked; scheduleSave(); };
     $('colorBy').onchange = function () { P.settings.linkColor = this.value; renderCanvas(); scheduleSave(); };
     $('mapChk').onchange = function () { var on = this.checked; commit(function () { P.settings.basemap = on ? 'my' : ''; }); syncMapUi(); };
-    $('dotsChk').onchange = function () { var on = this.checked; commit(function () { P.settings.geoDots = on; }); };
+    $('dotsChk').onchange = function () { var on = this.checked; commit(function () { P.settings.showLocations = on; }); };
     $('linkStyle').onchange = function () { var v = this.value; commit(function () { P.settings.linkStyle = v; }); };
     Array.prototype.forEach.call($('toolSeg').children, function (b) { b.onclick = function () { setTool(b.dataset.tool); }; });
     Array.prototype.forEach.call($('tabs').children, function (b) { b.onclick = function () { tab = b.dataset.tab; renderInspector(); }; });
