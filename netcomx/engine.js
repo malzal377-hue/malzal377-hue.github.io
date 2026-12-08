@@ -837,10 +837,20 @@
     return out;
   }
 
+  /* The network system a device belongs to, from its group text. MINDEFNet and Network Convergence (NWC) are
+     recognised however they are spelled; any other group is its own system; blank means none. */
+  function systemOf(group) {
+    var g = String(group == null ? '' : group).trim();
+    if (!g) return '';
+    if (/mindef/i.test(g)) return 'MINDEFNet';
+    if (/(^|[^a-z])nwc([^a-z]|$)|network[\s_-]*convergence/i.test(g)) return 'NWC';
+    return g;
+  }
+
   function fromNetworkMap(o) {
     var place = {};
     (o.diagramPages || []).some(function (pg) { (pg && pg.placements || []).forEach(function (p) { if (p && p.id != null && !place[p.id]) place[p.id] = p; }); return false; });
-    var report = { types: {}, unmapped: 0, positions: 0 };
+    var report = { types: {}, unmapped: 0, positions: 0, systems: {} };
     var nodes = o.nodes.map(function (n) {
       var srcType = String(n.type || '').trim();
       var t = MAP_TYPES[srcType.toLowerCase()];
@@ -854,8 +864,10 @@
       if (nn.notes || nn.text) lines.push(String(nn.notes || nn.text));
       if (n.provenance) lines.push('Source: ' + n.provenance);
       var ip = ipToInt(String(n.ip || '').split('/')[0]) != null ? String(n.ip) : '';
+      var grp = String(n.group || n.system || n.network || '').trim(), sys = systemOf(grp);
+      if (sys) report.systems[sys] = (report.systems[sys] || 0) + 1;
       return { id: String(n.id), type: t, name: String(n.name || n.id), x: num(pl ? pl.x : n.x, 0), y: num(pl ? pl.y : n.y, 0),
-        lat: lat, lng: lng, mgmt: ip, site: '', model: '', location: String(n.location || '').trim(), group: String(n.group || '').trim(), notes: lines.join('\n') };
+        lat: lat, lng: lng, mgmt: ip, site: '', model: '', location: String(n.location || '').trim(), group: grp, notes: lines.join('\n') };
     });
     var links = o.links.map(function (l) {
       var nn = jsonNotes(l.notes), med = String(l.medium || '').toLowerCase(), optic = 'circuit';
@@ -872,7 +884,7 @@
   }
 
   root.NX_ENGINE = {
-    isNetworkMap: isNetworkMap, fromNetworkMap: fromNetworkMap, autoLayout: autoLayout, treeLayout: treeLayout, mapProjection: mapProjection, project: project, parseRate: parseRate,
+    isNetworkMap: isNetworkMap, fromNetworkMap: fromNetworkMap, systemOf: systemOf, autoLayout: autoLayout, treeLayout: treeLayout, mapProjection: mapProjection, project: project, parseRate: parseRate,
     num: num, r2: r2, nodeMap: nodeMap, optic: optic, isPhysical: isPhysical, linkRate: linkRate, fmtRate: fmtRate,
     budget: budget, traceChannel: traceChannel, spanChannels: spanChannels, isPassive: isPassive, autoSplices: autoSplices, adjacency: adjacency, components: components, cutsAndBridges: cutsAndBridges,
     shortestPath: shortestPath, diversePaths: diversePaths, failureImpact: failureImpact,

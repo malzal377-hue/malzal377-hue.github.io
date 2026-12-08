@@ -50,11 +50,18 @@
       <button class="btn sm" id="btnDevices" title="Edit every device's details, including latitude/longitude, in a table (D)">Devices</button>
       <button class="btn sm" id="btnArrange" title="Rearrange devices so links and labels don't overlap (A)">Arrange</button>
       <label class="chk" title="Snap to a 20 px grid"><input type="checkbox" id="snapChk"> Snap</label>
+      <label class="sel-lbl" title="Colour devices by their type, or by their system (MINDEFNet, NWC or another group)">Devices by
+        <select id="nodeColorBy">
+          <option value="type">Type</option>
+          <option value="system">System</option>
+        </select>
+      </label>
       <label class="sel-lbl">Links by
         <select id="colorBy">
           <option value="status">Budget status</option>
           <option value="medium">Medium</option>
           <option value="rate">Capacity</option>
+          <option value="system">System</option>
         </select>
       </label>
       <label class="sel-lbl" title="Draw links as straight lines or right-angle elbows (tree diagrams)">Lines

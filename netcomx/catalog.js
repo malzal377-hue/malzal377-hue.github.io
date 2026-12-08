@@ -95,6 +95,7 @@
     p2pPool: '10.255.0.0/24',
     loopPool: '10.0.0.0/24',
     linkColor: 'status',
+    nodeColor: 'type',      // device colour on the canvas: type, or system (MINDEFNet / NWC / other groups)
     linkStyle: 'straight',
     iconSize: 'm',          // device icon size on the canvas: s, m or l
     basemap: '',
