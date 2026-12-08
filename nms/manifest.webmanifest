@@ -1,0 +1,12 @@
+{
+  "name": "FiberNMS: Fibre, DWDM and CWDM Network Management",
+  "short_name": "FiberNMS",
+  "description": "Manage fibre cables and strands, DWDM and CWDM line systems, wavelengths and service routes with protection, link budgets and fibre-cut impact.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0b0b",
+  "theme_color": "#0b0b0b",
+  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
