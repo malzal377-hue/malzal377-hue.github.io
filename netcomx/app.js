@@ -315,6 +315,7 @@
     var t = 'translate(' + view.x + ',' + view.y + ') scale(' + view.k + ')';
     world.setAttribute('transform', t); overlay.setAttribute('transform', t);
     $('zoomVal').textContent = Math.round(view.k * 100) + '%';
+    sizeMapLabels();
     var pat = $('gridPat');
     var g = 20 * view.k;
     pat.setAttribute('width', g); pat.setAttribute('height', g);
@@ -392,16 +393,34 @@
     var fs0 = Math.max(18, pr.k * 0.09);
     m.labels.forEach(function (l) {
       var big = l.k !== 'state';
-      g.appendChild(stext(big ? l.t : l.t.toUpperCase(), { x: l.x, y: l.y, 'text-anchor': 'middle', fill: col.lbl, 'font-size': Math.round(big ? fs0 * 1.3 : fs0 * 0.8),
-        'font-weight': 700, 'letter-spacing': '.12em', 'font-style': l.k === 'sea' ? 'italic' : null, opacity: big ? 0.8 : 0.9 }));
+      var fs = Math.round(big ? fs0 * 1.3 : fs0 * 0.8);
+      // labels shrink back when zoomed in (see sizeMapLabels) so they never fill the screen
+      g.appendChild(stext(big ? l.t : l.t.toUpperCase(), { x: l.x, y: l.y, 'text-anchor': 'middle', fill: col.lbl, 'font-size': mapLabelSize(fs, big),
+        'font-weight': 700, 'letter-spacing': '.12em', 'font-style': l.k === 'sea' ? 'italic' : null, opacity: big ? 0.8 : 0.9,
+        class: 'map-lbl', 'data-fs': fs, 'data-big': big ? 1 : null }));
     });
-    // true location of each device, with a leader line when the layout had to move it aside
+    // true location of each device (a dot) with a dashed leader line to the icon when the layout moved it aside.
+    // Dots are zero-length round-capped strokes, so they stay the same size on screen at any zoom.
+    var showAll = P.settings.geoDots !== false;
+    var dotAt = function (x, y, colr, w) { return s('path', Object.assign({ d: 'M' + x + ' ' + y + 'h0', stroke: colr, 'stroke-width': w, 'stroke-linecap': 'round' }, ns)); };
+    var hi = [];
     P.nodes.forEach(function (n) {
       if (n.lat == null || n.lng == null) return;
-      var q = E.project(pr, n.lat, n.lng), dd = Math.hypot(q.x - n.x, q.y - n.y);
-      if (dd > 40) g.appendChild(s('path', Object.assign({ d: 'M' + Math.round(q.x) + ' ' + Math.round(q.y) + 'L' + n.x + ' ' + n.y, stroke: col.dot, 'stroke-width': 1, 'stroke-opacity': 0.5 }, ns)));
-      g.appendChild(s('circle', { cx: Math.round(q.x), cy: Math.round(q.y), r: 5, fill: col.dot }));
+      var isSel = sel.nodes.has(n.id);
+      if (!showAll && !isSel) return;
+      var q = E.project(pr, n.lat, n.lng), qx = Math.round(q.x), qy = Math.round(q.y), dd = Math.hypot(qx - n.x, qy - n.y);
+      var grp = isSel ? hi : null;
+      var lead = dd > 40 ? s('path', Object.assign({ d: 'M' + qx + ' ' + qy + 'L' + n.x + ' ' + n.y, stroke: isSel ? C.accent : col.dot,
+        'stroke-width': isSel ? 2 : 1, 'stroke-opacity': isSel ? 0.9 : 0.45, 'stroke-dasharray': '2 4', class: 'map-lead' }, ns)) : null;
+      var dot = dotAt(qx, qy, isSel ? C.accent : col.dot, isSel ? 10 : 6);
+      if (grp) { if (lead) grp.push(lead); grp.push(dot); }
+      else { if (lead) g.appendChild(lead); g.appendChild(dot); }
     });
+    hi.forEach(function (e) { g.appendChild(e); });   // the selected device's location on top
+  }
+  function mapLabelSize(fs, big) { return Math.max(1, Math.min(fs, (big ? 20 : 13) / (view.k || 1))); }
+  function sizeMapLabels() {
+    Array.prototype.forEach.call(world.querySelectorAll('.map-lbl'), function (t) { t.setAttribute('font-size', mapLabelSize(+t.getAttribute('data-fs'), t.hasAttribute('data-big'))); });
   }
   // true when lng/lat is on land in the base map (used to keep spread-out devices off the sea)
   function onLand(lng, lat) {
@@ -421,6 +440,8 @@
     var st = P.settings;
     $('mapLbl').hidden = !(st.mapK > 0 && window.NX_BASEMAP);
     $('mapChk').checked = st.basemap === 'my';
+    $('dotsLbl').hidden = !(st.mapK > 0 && window.NX_BASEMAP && st.basemap === 'my');
+    $('dotsChk').checked = st.geoDots !== false;
   }
 
   function renderCanvas() {
@@ -952,7 +973,7 @@
         field('Latitude', n, 'lat', { placeholder: 'e.g. 3.139003', parse: parse('lat', 90), after: after }),
         field('Longitude', n, 'lng', { placeholder: 'e.g. 101.686855', parse: parse('lng', 180), after: after })
       ]),
-      h('div', { class: 'hint', text: 'Paste "lat, lng" (as copied from Google Maps) into either box to fill both.' })
+      h('div', { class: 'coord-hint', text: 'Paste "lat, lng" (as copied from Google Maps) into either box to fill both.' })
     ]);
   }
   function coordTools(n) {
@@ -1628,7 +1649,8 @@
     $('clearHl').onclick = clearHighlight;
     $('snapChk').onchange = function () { P.settings.snap = this.checked; scheduleSave(); };
     $('colorBy').onchange = function () { P.settings.linkColor = this.value; renderCanvas(); scheduleSave(); };
-    $('mapChk').onchange = function () { var on = this.checked; commit(function () { P.settings.basemap = on ? 'my' : ''; }); };
+    $('mapChk').onchange = function () { var on = this.checked; commit(function () { P.settings.basemap = on ? 'my' : ''; }); syncMapUi(); };
+    $('dotsChk').onchange = function () { var on = this.checked; commit(function () { P.settings.geoDots = on; }); };
     $('linkStyle').onchange = function () { var v = this.value; commit(function () { P.settings.linkStyle = v; }); };
     Array.prototype.forEach.call($('toolSeg').children, function (b) { b.onclick = function () { setTool(b.dataset.tool); }; });
     Array.prototype.forEach.call($('tabs').children, function (b) { b.onclick = function () { tab = b.dataset.tab; renderInspector(); }; });

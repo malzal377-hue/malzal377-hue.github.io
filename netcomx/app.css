@@ -113,6 +113,7 @@ input::placeholder { color: var(--ink-3); }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .row2 .fld { grid-template-columns: 1fr; gap: 3px; }
 .row2 .fld .hint { grid-column: 1; }
+.coord-hint { font-size: 11px; color: var(--ink-3); margin: -2px 0 10px; }
 .btns { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
 table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 th, td { padding: 5px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }

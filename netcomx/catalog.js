@@ -97,6 +97,7 @@
     linkColor: 'status',
     linkStyle: 'straight',
     basemap: '',
+    geoDots: true,
     mapK: 0,
     mapLng0: 0,
     mapLat0: 0,
