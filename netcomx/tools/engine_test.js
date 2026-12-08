@@ -148,4 +148,17 @@ t('map layout puts devices at their projected lat/lng and spreads devices in the
   assert.ok(pos.kk.x > pos.jb.x && pos.kk.y < pos.jb.y, 'Kota Kinabalu is east and north of Johor Bahru');
   assert.ok(Math.abs(pos.kl.x - pos.kl2.x) >= 80 || Math.abs(pos.kl.y - pos.kl2.y) >= 100, 'two devices in one town do not overlap');
 });
+t('MINDEFNet and Network Convergence (NWC) are recognised however they are written', function () {
+  ['MINDEFNet', 'MINDEF Net', 'mindefnet', 'MINDEF'].forEach(function (g) { assert.strictEqual(E.systemOf(g), 'MINDEFNet', g); });
+  ['NWC', 'nwc', 'Network Convergence', 'Network Convergence (NWC)', 'NETWORK_CONVERGENCE'].forEach(function (g) { assert.strictEqual(E.systemOf(g), 'NWC', g); });
+  assert.strictEqual(E.systemOf('  Army  '), 'Army');
+  assert.strictEqual(E.systemOf(''), ''); assert.strictEqual(E.systemOf(null), '');
+  assert.strictEqual(E.systemOf('ANWCX'), 'ANWCX', 'NWC only as a word');
+});
+t('network-map import keeps each device\'s system and counts them', function () {
+  var r = E.fromNetworkMap({ title: 'T', nodes: [{ id: 'a', type: 'router', group: 'MINDEFNet' }, { id: 'b', type: 'router', system: 'Network Convergence' }, { id: 'c', type: 'router', group: 'NWC' }, { id: 'd', type: 'router' }],
+    links: [{ id: 'l1', from: 'a', to: 'b' }] });
+  assert.deepStrictEqual(r.nodes.map(function (x) { return x.group; }), ['MINDEFNet', 'Network Convergence', 'NWC', '']);
+  assert.deepStrictEqual(r.report.systems, { MINDEFNet: 1, NWC: 2 });
+});
 console.log('\n' + pass + ' checks passed');

@@ -13,6 +13,7 @@ It is an installable web app (PWA) with no external dependencies, and it works o
 - **Connect devices**: drag from a device's **+** handle onto another device, or use the Link tool (`L`) and click two devices.
   NetcomX picks a sensible default for each link: CWDM optics on mux ports, a passive span between muxes, an amplified line between ROADMs, 100G between core routers.
 - **Sites**: give devices the same *Site* and they are grouped in a labelled box.
+- **Systems**: each device's *System / group* puts it in a system. Any name containing MINDEF counts as **MINDEFNet** and `NWC` or *Network Convergence* counts as **NWC**; other names are systems of their own. Set *Devices by* to *System* to colour devices by system (MINDEFNet blue, NWC orange, others in their own colours, none grey), and *Links by: System* to colour links inside one system. The legend counts the devices in each system; click one to show only that system and fade the rest.
 - **Edit**: select a device or link to edit it in **Properties**. Shift+drag selects several items; you can then align, distribute, set a site or change the optic on all of them.
 - **Arrange** (`A`): rearranges the devices so that nothing overlaps. Connected devices stay together, labels don't collide and links are routed off other devices. Select two or more devices first to arrange only those. Undo puts everything back.
 - **Devices** (`D`): a table of every device where you can edit name, location, group, site, latitude/longitude and management IP in place, filter by text, or show only devices missing coordinates. Changes can be undone.
@@ -22,7 +23,7 @@ It is an installable web app (PWA) with no external dependencies, and it works o
   - *Tree layout (map order)*: a compact mind-map. The centre device is in the middle with one column per level, and branches to the west go left and to the east go right, ordered north to south. Branches pack into each other's empty rows, and the two sides are balanced by height. Links are drawn as right-angle elbows. Select one device first to make it the centre.
   - *Tidy layout*: untangles the current drawing into a clear tree or mesh with straight links.
   - *Geographic layout (Malaysia map)*: puts devices at their real latitude/longitude on a map of Malaysia with state borders. Devices in the same town are spread just enough not to overlap, and a dot with a faint line marks each exact location. The **Map** checkbox shows or hides the map.
-- **View**: drag empty canvas to pan. The mouse wheel or a trackpad pinch zooms at the pointer, Shift+wheel or a sideways swipe pans, and `F` fits the design. *Links by* colours links by budget status, medium or capacity. *Lines* switches between straight and elbow links.
+- **View**: drag empty canvas to pan. The mouse wheel or a trackpad pinch zooms at the pointer, Shift+wheel or a sideways swipe pans, and `F` fits the design. *Links by* colours links by budget status, medium, capacity or system. *Lines* switches between straight and elbow links.
 - **Keyboard**: `Delete`, `Ctrl+D` duplicate, `Ctrl+Z` / `Ctrl+Shift+Z` undo and redo, arrow keys to nudge. Press `?` in the app for the full list.
 
 ## Link budgets
@@ -75,6 +76,7 @@ Templates add a starting topology to the current design:
 - Links: each keeps its capacity and straight-line length (`distanceKm`) and becomes a carrier circuit (submarine cable or microwave where the medium says so). Carrier circuits have no optical budget until you set a real optic or span.
 - Kept in each device's notes: coordinates, group, location and source notes.
 - After the import, a report shows how each type was mapped.
+- A device's system is read from `group` (or `system`/`network`). When the file has systems, *Devices by* switches to *System* and the report lists how many devices each system has.
 
 This site is public, so keep sensitive details such as real management IPs and circuit references in exported files. Don't commit them to this repository.
 

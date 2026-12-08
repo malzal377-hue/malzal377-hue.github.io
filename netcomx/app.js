@@ -64,6 +64,31 @@
   }
   function typeColor(t) { return C[(TYPES[t] || {}).color] || C.neutral; }
 
+  /* ---- systems (MINDEFNet, Network Convergence/NWC, or any other group) ---- */
+  var SYS_FIXED = { MINDEFNet: 's1', NWC: 's2' };          // blue and orange
+  var SYS_SPARE = ['s3', 's5', 's7', 's4'];               // other groups, in order of first appearance
+  var SYS_LABEL = { MINDEFNet: 'MINDEFNet', NWC: 'NWC (Network Convergence)' };
+  var sysFocus = '';                                       // a system picked in the legend; the rest fade
+  function systemOf(n) { return E.systemOf(n && n.group); }
+  /* Systems in the design, MINDEFNet and NWC first, each with its colour and device count. */
+  function systems() {
+    var count = {}, order = [];
+    P.nodes.forEach(function (n) { var k = systemOf(n); if (!(k in count)) { count[k] = 0; order.push(k); } count[k]++; });
+    order.sort(function (a, b) { var r = function (k) { return k === 'MINDEFNet' ? 0 : k === 'NWC' ? 1 : k === '' ? 3 : 2; }; return r(a) - r(b); });
+    var spare = 0;
+    return order.map(function (k) {
+      var c = !k ? C.neutral : SYS_FIXED[k] ? C[SYS_FIXED[k]] : C[SYS_SPARE[spare++ % SYS_SPARE.length]];
+      return { key: k, label: !k ? 'No system' : SYS_LABEL[k] || k, color: c, count: count[k] };
+    });
+  }
+  var sysCache = null;
+  function sysColor(k) {
+    if (!sysCache) { sysCache = {}; systems().forEach(function (x) { sysCache[x.key] = x.color; }); }
+    return sysCache[k] || C.neutral;
+  }
+  function nodeColor(n) { return P.settings.nodeColor === 'system' ? sysColor(systemOf(n)) : typeColor(n.type); }
+  function sysFaded(n) { return !!sysFocus && systemOf(n) !== sysFocus; }
+
   /* ---------------- persistence ---------------- */
   function newProject(name) {
     return { format: FORMAT, version: FORMAT_VERSION, id: uid(), name: name || 'Untitled design', created: Date.now(), updated: Date.now(),
@@ -170,6 +195,8 @@
     $('projName').value = P.name;
     $('snapChk').checked = P.settings.snap !== false;
     $('colorBy').value = P.settings.linkColor || 'status';
+    $('nodeColorBy').value = P.settings.nodeColor === 'system' ? 'system' : 'type';
+    sysFocus = '';
     $('linkStyle').value = P.settings.linkStyle === 'elbow' ? 'elbow' : 'straight';
     $('iconSize').value = iconSize();
     syncMapUi();
@@ -190,6 +217,8 @@
     var o = JSON.parse(snap);
     P.name = o.name; P.settings = o.settings; P.nodes = o.nodes; P.links = o.links;
     $('projName').value = P.name;
+    $('colorBy').value = P.settings.linkColor || 'status';
+    $('nodeColorBy').value = P.settings.nodeColor === 'system' ? 'system' : 'type';
     $('linkStyle').value = P.settings.linkStyle === 'elbow' ? 'elbow' : 'straight';
     $('iconSize').value = iconSize();
     syncMapUi();
@@ -332,6 +361,10 @@
       if (o.kind === 'oms' || o.band === 'dwdm') return C.s2;
       return { SMF: C.s4, MMF: C.s3, Copper: C.s1, Radio: C.s5, Submarine: C.s1, Circuit: C.s3 }[o.medium] || C.okLink;
     }
+    if (mode === 'system') {
+      var nm = (cache || derive()).nm, ka = systemOf(nm[l.a]), kb = systemOf(nm[l.b]);
+      return ka && ka === kb ? sysColor(ka) : C.okLink;
+    }
     if (mode === 'rate') {
       var r = E.linkRate(l);
       if (!r) return C.okLink;
@@ -447,6 +480,7 @@
   }
 
   function renderCanvas() {
+    sysCache = null;
     var d = cache || derive();
     while (world.firstChild) world.removeChild(world.firstChild);
     var gMap = s('g', { class: 'basemap' }), gSites = s('g'), gLinks = s('g'), gNodes = s('g');
@@ -490,7 +524,7 @@
           lx = (tx + B.x) / 2; ly = ey; len = Math.abs(B.x - tx) * 2;
         }
         var b = d.budgets[l.id], col = linkColor(l, b), w = linkWidth(l), o = E.optic(l);
-        var g = s('g', { class: 'link', 'data-link': l.id });
+        var g = s('g', { class: 'link', 'data-link': l.id, opacity: sysFocus && (sysFaded(A) || sysFaded(B)) ? 0.15 : null });
         if (hlB.has(l.id)) g.appendChild(s('path', { d: dPath, fill: 'none', stroke: C.s2, 'stroke-width': w + 9, 'stroke-opacity': 0.45, 'stroke-linecap': 'round' }));
         if (hlP.has(l.id)) g.appendChild(s('path', { d: dPath, fill: 'none', stroke: C.good, 'stroke-width': w + 9, 'stroke-opacity': 0.5, 'stroke-linecap': 'round' }));
         if (sel.links.has(l.id)) g.appendChild(s('path', { d: dPath, fill: 'none', stroke: C.accent, 'stroke-width': w + 7, 'stroke-opacity': 0.45, 'stroke-linecap': 'round', class: 'ui-only' }));
@@ -511,8 +545,8 @@
     if (hl && hl.primary) hl.primary.nodes.forEach(function (id) { hlNodes.add(id); });
     var ik = iconScale();
     P.nodes.forEach(function (n) {
-      var col = typeColor(n.type), isSel = sel.nodes.has(n.id), iso = d.iso.has(n.id);
-      var g = s('g', { class: 'node' + (isSel ? ' sel' : ''), 'data-node': n.id, transform: 'translate(' + n.x + ',' + n.y + ')', opacity: iso ? 0.45 : null });
+      var col = nodeColor(n), isSel = sel.nodes.has(n.id), iso = d.iso.has(n.id);
+      var g = s('g', { class: 'node' + (isSel ? ' sel' : ''), 'data-node': n.id, transform: 'translate(' + n.x + ',' + n.y + ')', opacity: sysFaded(n) ? 0.15 : iso ? 0.45 : null });
       // the icon (and its selection/status frames) scales with the Icons setting; names stay full size just below it
       var art = s('g', ik === 1 ? null : { transform: 'scale(' + ik + ')' }), ly = Math.round(36 * ik + 14);
       g.appendChild(s('rect', { class: 'hit ui-only', x: -30 * ik, y: -30 * ik, width: 60 * ik, height: ly + 18 + 30 * ik }));
@@ -546,7 +580,20 @@
   function renderLegend() {
     var lg = $('legend'), mode = P.settings.linkColor || 'status', items;
     lg.textContent = '';
-    if (mode === 'medium') items = [['Single-mode fibre', C.s4], ['Multimode / carrier circuit', C.s3], ['DWDM', C.s2], ['Copper / submarine', C.s1], ['Microwave', C.s5], ['Logical service', C.s7, 1]];
+    var sys = systems(), bySys = P.settings.nodeColor === 'system' || mode === 'system';
+    if (sysFocus && !sys.some(function (x) { return x.key === sysFocus; })) sysFocus = '';
+    if (bySys && P.nodes.length) {
+      sys.forEach(function (x) {
+        var b = h('button', { type: 'button', class: 'sys' + (sysFocus === x.key ? ' on' : sysFocus ? ' off' : ''), title: sysFocus === x.key ? 'Show every system again' : 'Show only ' + x.label + ' (the rest fade)' },
+          [h('i', { class: 'dot' }), x.label, h('span', { class: 'sys-n', text: String(x.count) })]);
+        b.firstChild.style.background = x.color;
+        b.onclick = function () { sysFocus = sysFocus === x.key ? '' : x.key; renderCanvas(); };
+        lg.appendChild(b);
+      });
+      lg.appendChild(h('span', { class: 'sep' }));
+    }
+    if (mode === 'system') items = [['Within one system: the system\'s colour', C.ink3], ['Between systems', C.okLink], ['Logical service', C.s7, 1]];
+    else if (mode === 'medium') items = [['Single-mode fibre', C.s4], ['Multimode / carrier circuit', C.s3], ['DWDM', C.s2], ['Copper / submarine', C.s1], ['Microwave', C.s5], ['Logical service', C.s7, 1]];
     else if (mode === 'rate') items = [['≤ 1G', C.s3], ['10G', C.s1], ['100G', C.s7], ['400G+ / DWDM', C.s2], ['Logical service', C.s7, 1]];
     else items = [['Budget OK', C.okLink], ['Low margin / check', C.warn], ['Fails', C.crit], ['Logical service', C.s7, 1]];
     items.forEach(function (it) {
@@ -923,7 +970,7 @@
 
   function renderNode(pane, n) {
     var ty = TYPES[n.type];
-    pane.appendChild(h('h3', null, [h('span', { class: 'type-dot', style: 'background:' + typeColor(n.type) }), n.name || '(unnamed)']));
+    pane.appendChild(h('h3', null, [h('span', { class: 'type-dot', style: 'background:' + nodeColor(n) }), n.name || '(unnamed)']));
     pane.appendChild(h('p', { class: 'sub', text: ty.label + (ty.passive ? ' · passive, adds ' + P.settings.muxLoss + ' dB insertion loss per channel' : '') }));
     pane.appendChild(siteList());
     pane.appendChild(field('Name', n, 'name', { id: 'f-name', onLive: function () { $('pane').querySelector('h3').lastChild.textContent = n.name || '(unnamed)'; } }));
@@ -934,7 +981,9 @@
     if (ty.l3) pane.appendChild(field('Loopback', n, 'loopback', { placeholder: 'Assigned from the IP plan' }));
     pane.appendChild(field('Ports', n, 'ports', { type: 'number', min: 0, step: 1, parse: function (v) { return Math.max(0, parseInt(v, 10) || 0); } }));
     pane.appendChild(field('Location', n, 'location', { placeholder: 'e.g. Perak / Ipoh' }));
-    pane.appendChild(field('Group', n, 'group', { placeholder: 'e.g. MINDEFNet' }));
+    pane.appendChild(field('System / group', n, 'group', { list: 'sysList', placeholder: 'e.g. MINDEFNet or NWC', hint: 'Sets the device\'s colour when Devices by is System. Any name with MINDEF counts as MINDEFNet; NWC or Network Convergence counts as NWC.' }));
+    pane.appendChild(h('datalist', { id: 'sysList' }, ['MINDEFNet', 'NWC'].concat(systems().map(function (x) { return x.key; }).filter(function (k) { return k && k !== 'MINDEFNet' && k !== 'NWC'; }))
+      .map(function (k) { return h('option', { value: k }); })));
     pane.appendChild(coordFields(n));
     pane.appendChild(coordTools(n));
     pane.appendChild(field('Notes', n, 'notes', { type: 'textarea' }));
@@ -1442,7 +1491,10 @@
     rd.onload = function () {
       try {
         var raw = JSON.parse(rd.result), conv = null;
-        if (E.isNetworkMap(raw)) { conv = E.fromNetworkMap(raw); raw = conv; }
+        if (E.isNetworkMap(raw)) {
+          conv = E.fromNetworkMap(raw); raw = conv;
+          if (Object.keys(conv.report.systems).length) raw.settings = { nodeColor: 'system' };
+        }
         var p = sanitize(raw);
         if (localStorage.getItem(LS_P + p.id)) p.id = uid(); // never overwrite an existing design silently
         p.view = { x: 0, y: 0, k: 1 };
@@ -1462,6 +1514,8 @@
     dialog('Imported "' + p.name + '"', [
       h('p', { class: 'muted', text: p.nodes.length + ' devices and ' + p.links.length + ' links were converted. The design is stored in this browser only.' }),
       h('table', null, [tb]),
+      Object.keys(r.systems || {}).length ? h('p', { text: 'Systems: ' + Object.keys(r.systems).map(function (k) { return (SYS_LABEL[k] || k) + ' ' + r.systems[k]; }).join(', ') +
+        '. Devices are coloured by system (MINDEFNet blue, NWC orange); click a system in the legend to show only that one, or switch Devices by back to Type.' }) : null,
       h('ul', { class: 'notes' }, [
         'Positions come from the saved diagram (' + r.positions + ' devices); the rest use their map x/y.',
         'Each link keeps its capacity and straight-line length and is a carrier circuit with no optical budget. Change its medium/optic once the physical route is known.',
@@ -1658,6 +1712,7 @@
     $('clearHl').onclick = clearHighlight;
     $('snapChk').onchange = function () { P.settings.snap = this.checked; scheduleSave(); };
     $('colorBy').onchange = function () { P.settings.linkColor = this.value; renderCanvas(); scheduleSave(); };
+    $('nodeColorBy').onchange = function () { P.settings.nodeColor = this.value; if (this.value !== 'system' && P.settings.linkColor !== 'system') sysFocus = ''; renderAll(); scheduleSave(); };
     $('mapChk').onchange = function () { var on = this.checked; commit(function () { P.settings.basemap = on ? 'my' : ''; }); syncMapUi(); };
     $('dotsChk').onchange = function () { var on = this.checked; commit(function () { P.settings.showLocations = on; }); };
     $('linkStyle').onchange = function () { var v = this.value; commit(function () { P.settings.linkStyle = v; }); };
