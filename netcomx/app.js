@@ -171,6 +171,7 @@
     $('snapChk').checked = P.settings.snap !== false;
     $('colorBy').value = P.settings.linkColor || 'status';
     $('linkStyle').value = P.settings.linkStyle === 'elbow' ? 'elbow' : 'straight';
+    $('iconSize').value = iconSize();
     syncMapUi();
     renderAll();
     if (!view.x && !view.y && view.k === 1) { if (P.nodes.length) fit(); else centerOrigin(); }
@@ -190,6 +191,7 @@
     P.name = o.name; P.settings = o.settings; P.nodes = o.nodes; P.links = o.links;
     $('projName').value = P.name;
     $('linkStyle').value = P.settings.linkStyle === 'elbow' ? 'elbow' : 'straight';
+    $('iconSize').value = iconSize();
     syncMapUi();
     var nIds = new Set(P.nodes.map(function (n) { return n.id; })), lIds = new Set(P.links.map(function (l) { return l.id; }));
     sel.nodes.forEach(function (id) { if (!nIds.has(id)) sel.nodes.delete(id); });
@@ -507,20 +509,24 @@
     // nodes
     var hlNodes = new Set();
     if (hl && hl.primary) hl.primary.nodes.forEach(function (id) { hlNodes.add(id); });
+    var ik = iconScale();
     P.nodes.forEach(function (n) {
       var col = typeColor(n.type), isSel = sel.nodes.has(n.id), iso = d.iso.has(n.id);
       var g = s('g', { class: 'node' + (isSel ? ' sel' : ''), 'data-node': n.id, transform: 'translate(' + n.x + ',' + n.y + ')', opacity: iso ? 0.45 : null });
-      g.appendChild(s('rect', { class: 'hit ui-only', x: -30, y: -30, width: 60, height: 98 }));
-      if (isSel) g.appendChild(s('rect', { x: -34, y: -33, width: 68, height: 72, rx: 16, fill: 'none', stroke: C.accent, 'stroke-width': 2.5, class: 'ui-only' }));
-      if (linkFrom === n.id) g.appendChild(s('rect', { x: -34, y: -33, width: 68, height: 72, rx: 16, fill: 'none', stroke: C.accent, 'stroke-width': 2.5, 'stroke-dasharray': '4 3', class: 'ui-only' }));
-      if (hlNodes.has(n.id)) g.appendChild(s('rect', { x: -32, y: -31, width: 64, height: 68, rx: 15, fill: 'none', stroke: C.good, 'stroke-width': 3, 'stroke-opacity': 0.7 }));
-      g.appendChild(deviceArt(n.type, col));
-      if (n.failed || iso) g.appendChild(s('rect', { x: -30, y: -30, width: 60, height: 66, rx: 15, fill: 'none', stroke: C.crit, 'stroke-width': 2, 'stroke-dasharray': n.failed ? '4 3' : null }));
-      if (n.failed) g.appendChild(s('path', { d: 'M-20 -20L20 20M20 -20L-20 20', stroke: C.crit, 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.8 }));
-      g.appendChild(stext(n.name || '(unnamed)', { y: 50, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, fill: C.ink, stroke: C.page, 'stroke-width': 3.5, 'paint-order': 'stroke', 'stroke-linejoin': 'round', class: 'lbl' }));
+      // the icon (and its selection/status frames) scales with the Icons setting; names stay full size just below it
+      var art = s('g', ik === 1 ? null : { transform: 'scale(' + ik + ')' }), ly = Math.round(36 * ik + 14);
+      g.appendChild(s('rect', { class: 'hit ui-only', x: -30 * ik, y: -30 * ik, width: 60 * ik, height: ly + 18 + 30 * ik }));
+      if (isSel) art.appendChild(s('rect', { x: -34, y: -33, width: 68, height: 72, rx: 16, fill: 'none', stroke: C.accent, 'stroke-width': 2.5 / ik, class: 'ui-only' }));
+      if (linkFrom === n.id) art.appendChild(s('rect', { x: -34, y: -33, width: 68, height: 72, rx: 16, fill: 'none', stroke: C.accent, 'stroke-width': 2.5 / ik, 'stroke-dasharray': '4 3', class: 'ui-only' }));
+      if (hlNodes.has(n.id)) art.appendChild(s('rect', { x: -32, y: -31, width: 64, height: 68, rx: 15, fill: 'none', stroke: C.good, 'stroke-width': 3 / ik, 'stroke-opacity': 0.7 }));
+      art.appendChild(deviceArt(n.type, col));
+      if (n.failed || iso) art.appendChild(s('rect', { x: -30, y: -30, width: 60, height: 66, rx: 15, fill: 'none', stroke: C.crit, 'stroke-width': 2 / ik, 'stroke-dasharray': n.failed ? '4 3' : null }));
+      if (n.failed) art.appendChild(s('path', { d: 'M-20 -20L20 20M20 -20L-20 20', stroke: C.crit, 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.8 }));
+      g.appendChild(art);
+      g.appendChild(stext(n.name || '(unnamed)', { y: ly, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, fill: C.ink, stroke: C.page, 'stroke-width': 3.5, 'paint-order': 'stroke', 'stroke-linejoin': 'round', class: 'lbl' }));
       var sub = n.model || TYPES[n.type].label;
-      g.appendChild(stext(sub, { y: 64, 'text-anchor': 'middle', 'font-size': 10.5, fill: C.ink2, stroke: C.page, 'stroke-width': 3, 'paint-order': 'stroke', 'stroke-linejoin': 'round', class: 'lbl' }));
-      var hd = s('g', { class: 'handle ui-only', 'data-handle': n.id, transform: 'translate(29,-29)' });
+      g.appendChild(stext(sub, { y: ly + 14, 'text-anchor': 'middle', 'font-size': 10.5, fill: C.ink2, stroke: C.page, 'stroke-width': 3, 'paint-order': 'stroke', 'stroke-linejoin': 'round', class: 'lbl' }));
+      var hd = s('g', { class: 'handle ui-only', 'data-handle': n.id, transform: 'translate(' + Math.round(29 * ik) + ',' + Math.round(-29 * ik) + ')' });
       hd.appendChild(s('circle', { r: 9, fill: C.accent, stroke: C.surface, 'stroke-width': 2 }));
       hd.appendChild(s('path', { d: 'M-4 0h8M0 -4v8', stroke: '#fff', 'stroke-width': 2, 'stroke-linecap': 'round' }));
       hd.appendChild(s('title', null, [document.createTextNode('Drag to another device to connect')]));
@@ -533,6 +539,9 @@
     svg.classList.toggle('linking', tool === 'link');
     renderLegend(); renderStatus();
   }
+
+  function iconSize() { var v = P.settings.iconSize; return v === 's' || v === 'l' ? v : 'm'; }
+  function iconScale() { return { s: 0.55, m: 0.75, l: 1 }[P.settings.iconSize] || 0.75; }
 
   function renderLegend() {
     var lg = $('legend'), mode = P.settings.linkColor || 'status', items;
@@ -1652,6 +1661,7 @@
     $('mapChk').onchange = function () { var on = this.checked; commit(function () { P.settings.basemap = on ? 'my' : ''; }); syncMapUi(); };
     $('dotsChk').onchange = function () { var on = this.checked; commit(function () { P.settings.showLocations = on; }); };
     $('linkStyle').onchange = function () { var v = this.value; commit(function () { P.settings.linkStyle = v; }); };
+    $('iconSize').onchange = function () { var v = this.value; commit(function () { P.settings.iconSize = v; }); };
     Array.prototype.forEach.call($('toolSeg').children, function (b) { b.onclick = function () { setTool(b.dataset.tool); }; });
     Array.prototype.forEach.call($('tabs').children, function (b) { b.onclick = function () { tab = b.dataset.tab; renderInspector(); }; });
     $('dlg').addEventListener('click', function (e) { if (e.target === $('dlg')) closeDialog(); });

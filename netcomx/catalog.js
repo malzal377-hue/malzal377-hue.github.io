@@ -96,6 +96,7 @@
     loopPool: '10.0.0.0/24',
     linkColor: 'status',
     linkStyle: 'straight',
+    iconSize: 'm',          // device icon size on the canvas: s, m or l
     basemap: '',
     showLocations: false,   // real-location dots and leader lines on the map (Locations checkbox)
     mapK: 0,
