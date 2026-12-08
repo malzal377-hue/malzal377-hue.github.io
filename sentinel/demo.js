@@ -59,7 +59,7 @@
         if (id === 'gateway-05' && t >= pastDown[0] && t < pastDown[1]) return [t, 0, null];
         if (r() < 0.002) return [t, 0, null];
         var busy = ((t / H + 8) % 24) >= 8 && ((t / H + 8) % 24) <= 18 ? 18 : 0;
-        var ms = base + Math.round(r() * 30) + busy + (id === 'gateway-03' && t >= slowSince ? 3400 + Math.round(r() * 500) : 0);
+        var ms = base + Math.round(r() * 30) + busy + (id === 'gateway-03' && t >= slowSince ? 3400 + Math.round(r() * 500) : 0) + (id === 'iqn-kch-01' && t >= downSince ? 3600 + Math.round(r() * 400) : 0);
         return [t, 1, ms];
       }
       var history = [];
