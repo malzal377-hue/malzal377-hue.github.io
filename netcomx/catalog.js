@@ -97,7 +97,7 @@
     linkColor: 'status',
     linkStyle: 'straight',
     basemap: '',
-    geoDots: true,
+    showLocations: false,   // real-location dots and leader lines on the map (Locations checkbox)
     mapK: 0,
     mapLng0: 0,
     mapLat0: 0,
