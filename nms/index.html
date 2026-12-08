@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>FiberNMS: Fibre, DWDM and CWDM Network Management</title>
+<meta name="description" content="Network management for fibre cables and strands, DWDM and CWDM line systems, wavelengths and service routes, with protection, link budgets and fibre-cut impact analysis.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Main navigation">
+    <a class="brand" href="#/dashboard"><img src="icons/icon.svg" alt="" width="30" height="30"><span>FiberNMS</span></a>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <div id="stat" class="feedstat"></div>
+      <div class="clock" id="clock"></div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="main-col">
+    <header class="top">
+      <button class="icon-btn" id="menuBtn" aria-label="Toggle navigation">&#9776;</button>
+      <h1 id="pageTitle">Dashboard</h1>
+      <div class="top-right">
+        <a class="btn sm" href="#/provision">+ New service</a>
+        <a class="icon-btn" href="#/faults" aria-label="Alarms" title="Alarms">&#128276;<i class="badge" id="alarmBadge" hidden></i></a>
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle light or dark theme" title="Theme">&#9680;</button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"></main>
+  </div>
+</div>
+<dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+<script src="engine.js"></script>
+<script src="seed.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
