@@ -143,14 +143,19 @@
     app.innerHTML = '<section class="view card glass welcome">' +
       '<div class="logo-big" aria-hidden="true"></div><h1>Welcome to Aurum</h1>' +
       '<p>A calm, private place to see where your money goes. Everything stays on this device — no account, no sign-up.</p>' +
-      '<div class="features"><div><span>📊</span>Statistics: cash flow, net worth, category trends</div><div><span>🎯</span>Monthly budgets and savings goals</div><div><span>📴</span>Works offline, installs like an app on Android and iPhone</div></div>' +
+      '<div class="features"><div><span>📊</span>Statistics: cash flow, net worth, category trends</div><div><span>🎯</span>Monthly budgets and savings goals</div><div><span>📄</span>Import past months from bank statement PDFs</div><div><span>📴</span>Works offline, installs like an app on Android and iPhone</div></div>' +
       '<div class="field" style="max-width:340px;margin:0 auto 4px;text-align:left"><span>Currency</span><select id="wCur">' + CURRENCIES.map(function (c) { return '<option' + (c === S.settings.currency ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></div>' +
-      '<button class="btn" id="wStart">Start fresh</button><button class="btn ghost" id="wDemo">Explore with sample data</button></section>';
+      '<button class="btn" id="wStart">Start fresh</button><button class="btn ghost" id="wImport">📄 Start from a bank statement</button><button class="btn ghost" id="wDemo">Explore with sample data</button></section>';
     $('#wStart').onclick = function () {
       S.settings.currency = $('#wCur').value;
       S.accounts = [{ id: uid(), name: 'Cash', type: 'cash', opening: 0 }, { id: uid(), name: 'Main bank', type: 'bank', opening: 0 }];
       S.started = true; save(); location.hash = '#/home'; go();
       setTimeout(function () { toast('Tip: tap a card to set its opening balance'); }, 400);
+    };
+    $('#wImport').onclick = function () {
+      S.settings.currency = $('#wCur').value;
+      S.accounts = [{ id: uid(), name: 'Main bank', type: 'bank', opening: 0 }, { id: uid(), name: 'Cash', type: 'cash', opening: 0 }];
+      S.started = true; save(); location.hash = '#/activity'; go(); importSheet(S.accounts[0].id);
     };
     $('#wDemo').onclick = function () { S.settings.currency = $('#wCur').value; seedDemo(); S.started = true; save(); location.hash = '#/home'; go(); };
   }
@@ -193,7 +198,7 @@
   function byDate(a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : (b.ts || 0) - (a.ts || 0); }
 
   function txListHTML(list, grouped) {
-    if (!list.length) return '<div class="empty"><div class="e">🧾</div>No transactions yet.<br>Tap <b>+</b> to add your first one.</div>';
+    if (!list.length) return '<div class="empty"><div class="e">🧾</div>No transactions yet.<br>Tap <b>+</b> to add one, or <button class="link" data-import>import a bank statement</button>.</div>';
     var h = '', day = '';
     list.forEach(function (t, i) {
       if (grouped && t.date !== day) {
@@ -239,12 +244,13 @@
     var cats = ui.type === 'income' ? INC : ui.type === 'expense' ? EXP : ui.type === 'transfer' ? [] : EXP.concat(INC);
     var h = '<div class="view">';
     h += '<section class="card glass"><div class="card-head"><button class="icon-btn" id="mPrev" aria-label="Previous month">‹</button><div style="text-align:center"><h2 style="margin:0">' + esc(monthName(m, 'long')) + '</h2><div class="sub" style="margin:2px 0 0">In <b class="num" style="color:var(--pos)">' + esc(money(inc)) + '</b> · Out <b class="num">' + esc(money(exp)) + '</b></div></div><button class="icon-btn" id="mNext" aria-label="Next month"' + (m >= ym(today()) ? ' disabled style="opacity:.35"' : '') + '>›</button></div></section>';
-    h += '<div class="toolbar" style="margin-top:14px"><label class="search glass"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Search notes, categories, amounts" value="' + esc(ui.q) + '" aria-label="Search transactions"></label>' +
+    h += '<div class="toolbar" style="margin-top:14px"><button class="btn ghost imp-btn" id="impBtn">📄 Import bank statement (PDF)</button><label class="search glass"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Search notes, categories, amounts" value="' + esc(ui.q) + '" aria-label="Search transactions"></label>' +
       '<div class="seg glass" role="tablist">' + [['all', 'All'], ['expense', 'Expenses'], ['income', 'Income'], ['transfer', 'Transfers']].map(function (x) { return '<button role="tab" data-type="' + x[0] + '" class="' + (ui.type === x[0] ? 'on' : '') + '" aria-selected="' + (ui.type === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>';
     if (cats.length) h += '<div class="chips">' + '<button class="chip' + (!ui.cat ? ' on' : '') + '" data-cat="">All categories</button>' + cats.map(function (k) { return '<button class="chip' + (ui.cat === k ? ' on' : '') + '" data-cat="' + k + '">' + CATS[k].e + ' ' + esc(CATS[k].n) + '</button>'; }).join('') + '</div>';
     h += '<section class="card glass" style="margin-top:8px">' + (list.length ? txListHTML(list, true) : '<div class="empty"><div class="e">🔎</div>Nothing here for this month and filter.</div>') + '</section>';
     h += '</div>';
     app.innerHTML = h;
+    $('#impBtn').onclick = function () { importSheet(); };
     $('#mPrev').onclick = function () { ui.month = addMonths(ui.month, -1); draw(); };
     $('#mNext').onclick = function () { if (ui.month < ym(today())) { ui.month = addMonths(ui.month, 1); draw(); } };
     $$('[data-type]').forEach(function (b) { b.onclick = function () { ui.type = b.dataset.type; ui.cat = ''; draw(); }; });
@@ -432,6 +438,7 @@
     });
     $$('[data-budget]').forEach(function (el) { el.onclick = function () { budgetSheet(el.dataset.budget); }; });
     $$('[data-newbudget]').forEach(function (el) { el.onclick = function () { budgetSheet(); }; });
+    $$('[data-import]').forEach(function (el) { el.onclick = function () { importSheet(); }; });
     $$('[data-acct]').forEach(function (el) { el.onclick = function () { acctSheet(S.accounts.find(function (a) { return a.id === el.dataset.acct; })); }; });
     ['#addAcct', '#addAcct2'].forEach(function (s) { var b = $(s); if (b) b.onclick = function () { acctSheet(); }; });
   }
@@ -575,12 +582,145 @@
     }
   }
 
+  /* ---------- bank statement import (PDF, read on this device) ---------- */
+  function importSheet(acctId, file, pw, msg) {
+    if (!S.accounts.length) S.accounts.push({ id: uid(), name: 'Main bank', type: 'bank', opening: 0 });
+    acctId = acctId || (S.accounts.find(function (a) { return a.type === 'bank'; }) || S.accounts[0]).id;
+    openSheet('<form id="impf">' +
+      '<p class="sub" style="margin-top:-6px">Add past months at once from your bank or credit-card e-statement. You review every row before anything is saved.</p>' +
+      '<label class="field"><span>Statement is for account</span><select id="iAcct">' + S.accounts.map(function (a) { return '<option value="' + a.id + '"' + (a.id === acctId ? ' selected' : '') + '>' + esc(a.name) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="drop glass" id="iDrop"><input id="iFile" type="file" accept=".pdf,application/pdf"><span class="e" aria-hidden="true">📄</span><b id="iName">' + (file ? esc(file.name) : 'Choose statement PDF') + '</b><small>Tap to pick a file, or drop it here</small></label>' +
+      '<label class="field" id="iPwW"' + (msg && /password/i.test(msg) ? '' : ' hidden') + '><span>PDF password</span><input id="iPw" type="password" autocomplete="off" placeholder="Often your IC number or date of birth"></label>' +
+      '<div id="iMsg" class="imp-msg" role="status">' + (msg ? esc(msg) : '') + '</div>' +
+      '<button class="btn block" type="submit" id="iGo"' + (file ? '' : ' disabled') + '>Read statement</button>' +
+      '<p class="note">🔒 The PDF is read inside this app on your device. It is not uploaded or stored; only the transactions you import are saved.<br>Works with digital e-statements downloaded from online banking. Scanned paper statements (photos) cannot be read.</p></form>', 'Import bank statement');
+    var picked = file || null;
+    function setFile(f) {
+      if (!f) return;
+      if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') return say('Please choose a PDF file.');
+      picked = f; $('#iName').textContent = f.name; $('#iGo').disabled = false; $('#iPwW').hidden = true; say('');
+      run();
+    }
+    function say(t, busy) { var m = $('#iMsg'); if (m) { m.textContent = t; m.classList.toggle('busy', !!busy); } }
+    $('#iFile').onchange = function () { setFile(this.files[0]); };
+    var drop = $('#iDrop');
+    drop.ondragover = function (e) { e.preventDefault(); drop.classList.add('over'); };
+    drop.ondragleave = function () { drop.classList.remove('over'); };
+    drop.ondrop = function (e) { e.preventDefault(); drop.classList.remove('over'); setFile(e.dataTransfer.files[0]); };
+    $('#impf').onsubmit = function (e) { e.preventDefault(); run(); };
+    function run() {
+      if (!picked) return;
+      var acct = $('#iAcct').value, pwd = $('#iPw').value || pw;
+      $('#iGo').disabled = true; say('Reading statement…', true);
+      Statement.read(picked, pwd).then(function (lines) {
+        var res = Statement.parse(lines);
+        if (lines.length < 4) throw Object.assign(new Error('scanned'), { code: 'scanned' });
+        if (!res.rows.length) throw Object.assign(new Error('none'), { code: 'none' });
+        reviewSheet(res, acct, picked.name);
+      }).catch(function (err) {
+        var c = err && err.code;
+        if (!$('#impf')) return;
+        $('#iGo').disabled = false;
+        if (c === 'needs-password' || c === 'wrong-password') {
+          $('#iPwW').hidden = false; $('#iPw').focus();
+          say(c === 'wrong-password' ? 'That password did not open the PDF. Try again.' : 'This statement is password-protected. Enter its password (your bank\'s statement email says what it is).');
+        } else if (c === 'scanned') say('No text found — this looks like a scanned image. Download the e-statement PDF from online banking instead.');
+        else if (c === 'none') say('No transactions were recognised in this PDF. Make sure it is a bank or card statement with a transaction table.');
+        else say('Could not read this PDF' + (navigator.onLine ? '.' : ' — the PDF reader needs an internet connection the first time it is used.'));
+      });
+    }
+  }
+
+  function reviewSheet(res, acctId, fileName) {
+    var acct = S.accounts.find(function (a) { return a.id === acctId; });
+    var others = S.accounts.filter(function (a) { return a.id !== acctId; });
+    var hist = {};
+    S.tx.slice().sort(byDate).reverse().forEach(function (t) { if (t.note) hist[t.note.toLowerCase()] = t; });
+    var rows = res.rows.map(function (r, i) {
+      var kind = r.dir === 'in' ? 'income' : 'expense', h = hist[r.desc.toLowerCase()], cat;
+      if (h && h.type === 'transfer') kind = (h.acct === acctId ? 'to:' + h.to : h.to === acctId ? 'from:' + h.acct : kind);
+      if (h && h.type === kind) cat = h.cat;
+      cat = cat || Statement.guessCategory(r.desc, r.dir);
+      var type = kind.indexOf(':') > 0 ? 'transfer' : kind;
+      var dup = S.tx.some(function (t) { return t.date === r.date && Math.abs(t.amount - r.amount) < 0.005 && (t.acct === acctId || t.to === acctId); });
+      return { i: i, r: r, kind: kind, cat: cat, dup: dup, sel: !dup, type: type };
+    });
+    function kindOpts(row) {
+      var o = [['expense', 'Expense'], ['income', 'Income']];
+      others.forEach(function (a) { o.push(['to:' + a.id, 'Transfer to ' + a.name]); o.push(['from:' + a.id, 'Transfer from ' + a.name]); });
+      return o.map(function (x) { return '<option value="' + esc(x[0]) + '"' + (x[0] === row.kind ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('');
+    }
+    function catOpts(row) {
+      if (row.kind.indexOf(':') > 0) return '';
+      return (row.kind === 'income' ? INC : EXP).map(function (k) { return '<option value="' + k + '"' + (k === row.cat ? ' selected' : '') + '>' + CATS[k].e + ' ' + esc(CATS[k].n) + '</option>'; }).join('');
+    }
+    function rowHTML(row) {
+      var r = row.r, isIn = row.kind === 'income' || row.kind.indexOf('from:') === 0;
+      return '<div class="imp-row' + (row.sel ? '' : ' off') + '" data-i="' + row.i + '">' +
+        '<label class="imp-top"><input type="checkbox" data-sel' + (row.sel ? ' checked' : '') + ' aria-label="Import ' + esc(r.desc) + '">' +
+        '<span class="imp-m"><b>' + esc(r.desc) + '</b><small>' + esc(dayLabel(r.date)) + (row.dup ? ' · <span class="tag">Already added</span>' : '') + (r.why === 'guess' ? ' · <span class="tag warn">⚠ check in/out</span>' : '') + '</small></span>' +
+        '<span class="imp-a num' + (isIn ? ' in' : '') + '">' + (row.kind.indexOf(':') > 0 ? '' : isIn ? '+' : '−') + esc(money(r.amount)) + '</span></label>' +
+        '<div class="imp-sel"><select data-kind aria-label="Type">' + kindOpts(row) + '</select>' + (row.kind.indexOf(':') > 0 ? '' : '<select data-cat aria-label="Category">' + catOpts(row) + '</select>') + '</div></div>';
+    }
+    var guessed = rows.filter(function (x) { return x.r.why === 'guess'; }).length, dups = rows.filter(function (x) { return x.dup; }).length;
+    var closeTarget = res.close != null ? (res.isCard ? -Math.abs(res.close) : res.close) : null;
+    openSheet('<div class="imp-sum glass"><div><b>' + esc(fileName) + '</b><small>' + esc(acct.name) + ' · ' + esc(pd(res.from).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })) + ' – ' + esc(pd(res.to).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })) + (res.isCard ? ' · credit card' : '') + '</small></div>' +
+      '<div class="imp-tot"><span>In <b class="num" id="rIn"></b></span><span>Out <b class="num" id="rOut"></b></span></div></div>' +
+      (guessed ? '<p class="imp-warn">⚠ For ' + guessed + ' row' + (guessed > 1 ? 's' : '') + ' the statement did not say whether money came in or went out. Check those marked below.</p>' : '') +
+      (dups ? '<p class="note" style="margin-top:0">' + dups + ' row' + (dups > 1 ? 's look' : ' looks') + ' already added (same date and amount) and ' + (dups > 1 ? 'are' : 'is') + ' unticked.</p>' : '') +
+      '<div class="imp-bar"><button type="button" class="link" id="rAll">Select all</button><button type="button" class="link" id="rNone">Select none</button></div>' +
+      '<div id="rList">' + rows.map(rowHTML).join('') + '</div>' +
+      (closeTarget != null ? '<label class="imp-bal"><input type="checkbox" id="rBal"' + (S.tx.some(function (t) { return t.acct === acctId || t.to === acctId; }) ? '' : ' checked') + '><span>Set <b>' + esc(acct.name) + '</b> balance to match this statement\'s closing balance (' + esc(money(closeTarget)) + ')</span></label>' : '') +
+      '<div class="imp-go"><button type="button" class="btn ghost" id="rBack">Back</button><button type="button" class="btn" id="rImport"></button></div>', 'Review ' + rows.length + ' transactions');
+    var list = $('#rList');
+    function totals() {
+      var i = 0, o = 0, n = 0;
+      rows.forEach(function (x) { if (!x.sel) return; n++; if (x.kind === 'income') i += x.r.amount; else if (x.kind === 'expense') o += x.r.amount; });
+      $('#rIn').textContent = money(i); $('#rOut').textContent = money(o);
+      var b = $('#rImport'); b.textContent = n ? 'Import ' + n + ' transaction' + (n > 1 ? 's' : '') : 'Nothing selected'; b.disabled = !n;
+    }
+    function rowOf(el) { return rows[+el.closest('.imp-row').dataset.i]; }
+    list.addEventListener('change', function (e) {
+      var t = e.target, row = rowOf(t), el = t.closest('.imp-row');
+      if (t.hasAttribute('data-sel')) { row.sel = t.checked; el.classList.toggle('off', !row.sel); }
+      if (t.hasAttribute('data-kind')) {
+        row.kind = t.value; row.type = row.kind.indexOf(':') > 0 ? 'transfer' : row.kind;
+        if (row.type !== 'transfer' && CATS[row.cat].k !== row.type) row.cat = Statement.guessCategory(row.r.desc, row.type === 'income' ? 'in' : 'out');
+        if (row.r.why === 'guess') row.r.why = 'user';
+        el.outerHTML = rowHTML(row);
+      }
+      if (t.hasAttribute('data-cat')) row.cat = t.value;
+      totals();
+    });
+    $('#rAll').onclick = function () { rows.forEach(function (x) { x.sel = true; }); list.innerHTML = rows.map(rowHTML).join(''); totals(); };
+    $('#rNone').onclick = function () { rows.forEach(function (x) { x.sel = false; }); list.innerHTML = rows.map(rowHTML).join(''); totals(); };
+    $('#rBack').onclick = function () { importSheet(acctId); };
+    $('#rImport').onclick = function () {
+      var now = Date.now(), added = 0;
+      rows.forEach(function (x, k) {
+        if (!x.sel) return;
+        var t = { id: uid(), type: x.type, amount: x.r.amount, cat: x.type === 'transfer' ? 'transfer' : x.cat, acct: acctId, date: x.r.date, note: x.r.desc, ts: now + k, src: 'statement' };
+        if (x.kind.indexOf('to:') === 0) t.to = x.kind.slice(3);
+        if (x.kind.indexOf('from:') === 0) { t.acct = x.kind.slice(5); t.to = acctId; }
+        S.tx.push(t); added++;
+      });
+      var bal = $('#rBal');
+      if (bal && bal.checked) acct.opening = Math.round(((acct.opening || 0) + closeTarget - acctBalance(acct, res.to)) * 100) / 100;
+      save(); closeSheet();
+      ui.month = ym(res.to); ui.type = 'all'; ui.cat = ''; ui.q = '';
+      if (location.hash !== '#/activity') location.hash = '#/activity'; else draw();
+      toast('Imported ' + added + ' transaction' + (added > 1 ? 's' : '') + ' from ' + monthName(ym(res.from)) + (ym(res.from) !== ym(res.to) ? '–' + monthName(ym(res.to)) : ''));
+    };
+    totals();
+  }
+
   function settingsSheet() {
     var ios = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
     openSheet(
       '<div class="set-row"><div><b>Your name</b><small>Shown in the greeting</small></div><input id="sName" style="width:150px;height:38px;border-radius:12px;border:1px solid var(--glass-edge);background:var(--glass);padding:0 10px" maxlength="20" value="' + esc(S.settings.name) + '"></div>' +
       '<div class="set-row"><div><b>Currency</b><small>Formatting only; amounts are not converted</small></div><select id="sCur">' + CURRENCIES.map(function (c) { return '<option' + (c === S.settings.currency ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></div>' +
       '<div class="set-row"><div><b>Appearance</b><small>Glass theme</small></div><div class="seg glass" style="width:170px"><button data-th="dark" class="' + (S.settings.theme === 'dark' ? 'on' : '') + '">Dark</button><button data-th="light" class="' + (S.settings.theme === 'light' ? 'on' : '') + '">Light</button></div></div>' +
+      '<div class="set-row"><div><b>Import bank statement</b><small>Add past months from a PDF e-statement</small></div><button class="btn ghost" id="sStmt" style="padding:9px 12px">Import</button></div>' +
       '<div class="set-row"><div><b>Back up</b><small>' + S.tx.length + ' transactions · ' + S.accounts.length + ' accounts</small></div><div style="display:flex;gap:8px"><button class="btn ghost" id="sJson" style="padding:9px 12px">JSON</button><button class="btn ghost" id="sCsv" style="padding:9px 12px">CSV</button></div></div>' +
       '<div class="set-row"><div><b>Restore</b><small>From a JSON backup</small></div><label class="btn ghost" style="padding:9px 12px">Import<input id="sImp" type="file" accept="application/json,.json" hidden></label></div>' +
       (standalone ? '' : '<div class="set-row"><div><b>Install on your phone</b><small>' + (ios ? 'In Safari tap Share <span aria-hidden="true">⎋</span> then “Add to Home Screen”.' : 'Use Install below, or your browser menu → “Install app” / “Add to Home screen”.') + '</small></div>' + (deferredPrompt ? '<button class="btn" id="sInstall" style="padding:9px 12px">Install</button>' : '') + '</div>') +
@@ -606,6 +746,7 @@
       }).catch(function () { toast('That file is not an Aurum backup'); });
     };
     var ib = $('#sInstall'); if (ib) ib.onclick = install;
+    $('#sStmt').onclick = function () { importSheet(); };
     $('#sDemo').onclick = function () { if (S.tx.length && !confirm('Replace your data with sample data?')) return; seedDemo(); save(); closeSheet(); draw(); toast('Sample data loaded'); };
     $('#sWipe').onclick = function () { if (!confirm('Erase all accounts, transactions, budgets and goals?')) return; var th = S.settings.theme; S = blank(); S.settings.theme = th; save(); closeSheet(); location.hash = '#/home'; draw(); };
   }
