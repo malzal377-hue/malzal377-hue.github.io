@@ -1,0 +1,679 @@
+/* Aurum — personal finance PWA. All data lives in this device's localStorage. */
+(function () {
+  'use strict';
+  var KEY = 'aurum.v1';
+  var esc = Charts.esc;
+
+  /* ---------- categories ----------
+     Expense categories 1-8 own a fixed chart colour slot (colour follows the
+     category, never its rank). The rest share the grey "Other" in charts. */
+  var CATS = {
+    housing:   { n: 'Housing',       e: '🏠', k: 'expense', s: 1 },
+    food:      { n: 'Food & Dining', e: '🍜', k: 'expense', s: 2 },
+    transport: { n: 'Transport',     e: '🚗', k: 'expense', s: 3 },
+    bills:     { n: 'Bills',         e: '💡', k: 'expense', s: 4 },
+    shopping:  { n: 'Shopping',      e: '🛍️', k: 'expense', s: 5 },
+    health:    { n: 'Health',        e: '💊', k: 'expense', s: 6 },
+    fun:       { n: 'Entertainment', e: '🎬', k: 'expense', s: 7 },
+    education: { n: 'Education',     e: '📚', k: 'expense', s: 8 },
+    travel:    { n: 'Travel',        e: '✈️', k: 'expense', s: 0 },
+    gifts:     { n: 'Gifts & Charity', e: '🎁', k: 'expense', s: 0 },
+    personal:  { n: 'Personal care', e: '💇', k: 'expense', s: 0 },
+    other:     { n: 'Other',         e: '📦', k: 'expense', s: 0 },
+    salary:    { n: 'Salary',        e: '💼', k: 'income', s: 1 },
+    business:  { n: 'Business',      e: '🏪', k: 'income', s: 3 },
+    invest:    { n: 'Investments',   e: '📈', k: 'income', s: 6 },
+    gift_in:   { n: 'Gifts',         e: '🎉', k: 'income', s: 7 },
+    other_in:  { n: 'Other income',  e: '💰', k: 'income', s: 0 },
+    transfer:  { n: 'Transfer',      e: '🔁', k: 'transfer', s: 0 }
+  };
+  var EXP = Object.keys(CATS).filter(function (k) { return CATS[k].k === 'expense'; });
+  var INC = Object.keys(CATS).filter(function (k) { return CATS[k].k === 'income'; });
+  var ACCT_TYPES = { cash: ['Cash', '💵'], bank: ['Bank', '🏦'], card: ['Credit card', '💳'], savings: ['Savings', '🐷'], ewallet: ['E-wallet', '📱'], invest: ['Investment', '📈'] };
+  var CURRENCIES = ['MYR', 'USD', 'EUR', 'GBP', 'SGD', 'IDR', 'AUD', 'JPY', 'INR', 'AED', 'SAR', 'CNY', 'THB', 'PHP', 'CAD'];
+  var GOAL_EMO = ['🛡️', '🏖️', '🚗', '🏠', '🎓', '💍', '💻', '🎯'];
+
+  /* ---------- state ---------- */
+  var S = load();
+  function blank() {
+    return { v: 1, settings: { currency: 'MYR', theme: 'dark', name: '' }, accounts: [], tx: [], budgets: {}, goals: [], started: false };
+  }
+  function load() {
+    try { var d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) return d; } catch (e) {}
+    return blank();
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Could not save — storage is full'); } }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+  /* ---------- dates (local, as YYYY-MM-DD strings) ---------- */
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function ds(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function pd(s) { var p = s.split('-'); return new Date(+p[0], p[1] - 1, +p[2]); }
+  function today() { return ds(new Date()); }
+  function ym(s) { return s.slice(0, 7); }
+  function addMonths(ymStr, n) { var p = ymStr.split('-'), d = new Date(+p[0], +p[1] - 1 + n, 1); return d.getFullYear() + '-' + pad(d.getMonth() + 1); }
+  function monthName(ymStr, style) { var p = ymStr.split('-'); return new Date(+p[0], +p[1] - 1, 1).toLocaleDateString(undefined, { month: style || 'short', year: style === 'long' ? 'numeric' : undefined }); }
+  function monthShort(ymStr) { var p = ymStr.split('-'); return new Date(+p[0], +p[1] - 1, 1).toLocaleDateString(undefined, { month: 'short' }); }
+  function daysIn(ymStr) { var p = ymStr.split('-'); return new Date(+p[0], +p[1], 0).getDate(); }
+  function dayLabel(s) {
+    var t = today(), y = ds(new Date(Date.now() - 864e5));
+    if (s === t) return 'Today';
+    if (s === y) return 'Yesterday';
+    return pd(s).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: s.slice(0, 4) === t.slice(0, 4) ? undefined : 'numeric' });
+  }
+
+  /* ---------- money ---------- */
+  var nf, nfc, sym;
+  function setupFormat() {
+    var c = S.settings.currency;
+    try {
+      nf = new Intl.NumberFormat(undefined, { style: 'currency', currency: c, maximumFractionDigits: c === 'JPY' || c === 'IDR' ? 0 : 2, minimumFractionDigits: c === 'JPY' || c === 'IDR' ? 0 : 2 });
+      nfc = new Intl.NumberFormat(undefined, { style: 'currency', currency: c, notation: 'compact', maximumFractionDigits: 1 });
+      sym = (nf.formatToParts(0).find(function (p) { return p.type === 'currency'; }) || {}).value || c;
+    } catch (e) { nf = nfc = new Intl.NumberFormat(); sym = c; }
+    Charts.setFormat(function (v) { return nf.format(v); }, function (v) { return Math.abs(v) < 1000 ? nf.format(v).replace(/[.,]00$/, '') : nfc.format(v); });
+  }
+  function money(v) { return nf.format(v); }
+  function short(v) { return Math.abs(v) < 10000 ? money(v) : nfc.format(v); }
+  function signedShort(v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + short(Math.abs(v)); }
+  function amountDelta(now, before, goodWhenUp, suffix) {
+    var d = now - before, good = goodWhenUp ? d >= 0 : d <= 0;
+    return '<span class="delta ' + (good ? 'up' : 'down') + '">' + (d >= 0 ? '▲' : '▼') + ' ' + esc(short(Math.abs(d))) + (suffix ? ' <span style="color:var(--ink-3);font-weight:500">' + suffix + '</span>' : '') + '</span>';
+  }
+  function signed(v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + money(Math.abs(v)); }
+
+  /* ---------- derived numbers ---------- */
+  function sumBy(list, type) { return list.reduce(function (a, t) { return t.type === type ? a + t.amount : a; }, 0); }
+  function txIn(from, to) { return S.tx.filter(function (t) { return t.date >= from && t.date <= to; }); }
+  function txMonth(m) { return S.tx.filter(function (t) { return ym(t.date) === m; }); }
+  function acctBalance(a, upto) {
+    return S.tx.reduce(function (b, t) {
+      if (upto && t.date > upto) return b;
+      if (t.type === 'transfer') return b + (t.to === a.id ? t.amount : 0) - (t.acct === a.id ? t.amount : 0);
+      if (t.acct !== a.id) return b;
+      return b + (t.type === 'income' ? t.amount : -t.amount);
+    }, a.opening || 0);
+  }
+  function netWorth(upto) { return S.accounts.reduce(function (s, a) { return s + acctBalance(a, upto); }, 0); }
+  function catSlot(k) { var c = CATS[k]; return c && c.k === 'expense' ? c.s : (c ? c.s : 0); }
+  function catColorVar(k) { var s = catSlot(k); return s ? 'var(--s' + s + ')' : 'var(--other)'; }
+  function acctName(id) { var a = S.accounts.find(function (x) { return x.id === id; }); return a ? a.name : '—'; }
+  function pctChange(now, before) { if (!before) return null; return (now - before) / Math.abs(before) * 100; }
+  function deltaHTML(p, goodWhenUp, suffix) {
+    if (p == null || !isFinite(p)) return '<span class="delta" style="color:var(--ink-3)">No earlier data</span>';
+    var up = p >= 0, good = goodWhenUp ? up : !up;
+    return '<span class="delta ' + (good ? 'up' : 'down') + '">' + (up ? '▲' : '▼') + ' ' + Math.abs(p).toFixed(1) + '%' + (suffix ? ' <span style="color:var(--ink-3);font-weight:500">' + suffix + '</span>' : '') + '</span>';
+  }
+
+  /* ---------- DOM helpers ---------- */
+  var app = document.getElementById('app');
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  var toastT;
+  function toast(msg, action, fn) {
+    var t = document.getElementById('toast');
+    t.innerHTML = esc(msg) + (action ? ' <button>' + esc(action) + '</button>' : '');
+    t.hidden = false;
+    if (action) t.querySelector('button').onclick = function () { t.hidden = true; fn(); };
+    clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, action ? 5000 : 2400);
+  }
+
+  /* ---------- router ---------- */
+  var route = 'home', ui = { month: ym(today()), type: 'all', cat: '', q: '', period: 'month' };
+  function go() {
+    var h = (location.hash || '#/home').slice(2).split('/');
+    route = ['home', 'activity', 'stats', 'plan'].indexOf(h[0]) >= 0 ? h[0] : 'home';
+    $$('.tabbar a').forEach(function (a) { a.classList.toggle('on', a.dataset.tab === route); if (a.dataset.tab === route) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    draw();
+  }
+  function draw() {
+    setupFormat();
+    document.documentElement.setAttribute('data-theme', S.settings.theme);
+    $('meta[name="theme-color"]').setAttribute('content', S.settings.theme === 'light' ? '#eef1fa' : '#0b1020');
+    var hr = new Date().getHours();
+    $('#greeting').textContent = (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + (S.settings.name ? ', ' + S.settings.name : '');
+    $('#subtitle').textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
+    $('.tabbar').style.display = S.started ? '' : 'none';
+    if (!S.started) return renderWelcome();
+    ({ home: renderHome, activity: renderActivity, stats: renderStats, plan: renderPlan })[route]();
+  }
+
+  /* ---------- welcome ---------- */
+  function renderWelcome() {
+    app.innerHTML = '<section class="view card glass welcome">' +
+      '<div class="logo-big" aria-hidden="true"></div><h1>Welcome to Aurum</h1>' +
+      '<p>A calm, private place to see where your money goes. Everything stays on this device — no account, no sign-up.</p>' +
+      '<div class="features"><div><span>📊</span>Statistics: cash flow, net worth, category trends</div><div><span>🎯</span>Monthly budgets and savings goals</div><div><span>📴</span>Works offline, installs like an app on Android and iPhone</div></div>' +
+      '<div class="field" style="max-width:340px;margin:0 auto 4px;text-align:left"><span>Currency</span><select id="wCur">' + CURRENCIES.map(function (c) { return '<option' + (c === S.settings.currency ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></div>' +
+      '<button class="btn" id="wStart">Start fresh</button><button class="btn ghost" id="wDemo">Explore with sample data</button></section>';
+    $('#wStart').onclick = function () {
+      S.settings.currency = $('#wCur').value;
+      S.accounts = [{ id: uid(), name: 'Cash', type: 'cash', opening: 0 }, { id: uid(), name: 'Main bank', type: 'bank', opening: 0 }];
+      S.started = true; save(); location.hash = '#/home'; go();
+      setTimeout(function () { toast('Tip: tap a card to set its opening balance'); }, 400);
+    };
+    $('#wDemo').onclick = function () { S.settings.currency = $('#wCur').value; seedDemo(); S.started = true; save(); location.hash = '#/home'; go(); };
+  }
+
+  /* ---------- home ---------- */
+  function renderHome() {
+    var m = ym(today()), pm = addMonths(m, -1), mt = txMonth(m);
+    /* compare month-to-date with the same days of last month */
+    var pt = txIn(pm + '-01', pm + '-' + pad(Math.min(daysIn(pm), new Date().getDate())));
+    var inc = sumBy(mt, 'income'), exp = sumBy(mt, 'expense'), pinc = sumBy(pt, 'income'), pexp = sumBy(pt, 'expense');
+    var nw = netWorth(), nwPrev = netWorth(ds(new Date(new Date().getFullYear(), new Date().getMonth(), 0)));
+    var rate = inc ? (inc - exp) / inc * 100 : 0;
+    var h = '<div class="view">';
+    h += '<section class="card glass hero"><div class="label">Net worth</div>' +
+      '<div class="big num">' + esc(money(nw)) + '</div>' +
+      deltaHTML(pctChange(nw, nwPrev), true, 'since ' + monthShort(pm) + ' end') +
+      '<div class="chart spark" id="hSpark"></div></section>';
+    h += '<div class="grid g3" style="margin-top:14px">' +
+      tile('Income', inc, 'var(--s1)', deltaHTML(pctChange(inc, pinc), true, 'vs ' + monthShort(pm) + ' 1–' + new Date().getDate())) +
+      tile('Spent', exp, 'var(--s2)', deltaHTML(pctChange(exp, pexp), false, 'vs ' + monthShort(pm) + ' 1–' + new Date().getDate())) +
+      '<div class="tile glass"><div class="k">Saved this month</div><div class="v num" style="color:' + (inc - exp >= 0 ? 'var(--pos)' : 'var(--neg)') + '">' + esc(signedShort(inc - exp)) + '</div><div class="d">' + (inc ? rate.toFixed(0) + '% of income' : 'No income yet this month') + '</div></div>' +
+      '</div>';
+    h += '<section class="card glass"><div class="card-head"><h2>Accounts</h2><button class="link" id="addAcct">+ Add</button></div><p class="sub">Tap an account to edit it</p><div class="hscroll">' +
+      S.accounts.map(function (a) { var t = ACCT_TYPES[a.type] || ACCT_TYPES.bank; return '<button class="acct glass" data-acct="' + a.id + '"><div class="t">' + t[1] + ' ' + esc(t[0]) + '</div><div class="n">' + esc(a.name) + '</div><div class="b num">' + esc(money(acctBalance(a))) + '</div></button>'; }).join('') +
+      '<button class="acct glass add" id="addAcct2">+ New account</button></div></section>';
+    h += '<div class="wide-2">';
+    h += '<section class="card glass"><div class="card-head"><h2>Recent activity</h2><a href="#/activity">See all</a></div>' + txListHTML(S.tx.slice().sort(byDate).slice(0, 6), false) + '</section>';
+    h += '<section class="card glass"><div class="card-head"><h2>Budgets · ' + esc(monthName(m, 'long')) + '</h2><a href="#/plan">Manage</a></div>' + budgetsHTML(m, 4) + '</section>';
+    h += '</div></div>';
+    app.innerHTML = h;
+    /* 30-day net worth sparkline */
+    var pts = [];
+    for (var i = 29; i >= 0; i--) { var d = ds(new Date(Date.now() - i * 864e5)); pts.push({ label: d, v: netWorth(d), tip: '<b>' + esc(dayLabel(d)) + '</b><div class="r"><span>Net worth</span>' + esc(money(netWorth(d))) + '</div>' }); }
+    Charts.mount($('#hSpark'), Charts.line(pts, { axis: false, height: 64, label: 'Net worth, last 30 days' }));
+    bindCommon();
+  }
+  function tile(k, v, color, d) {
+    return '<div class="tile glass"><div class="k"><i class="dot" style="background:' + color + '"></i>' + esc(k) + '</div><div class="v num">' + esc(short(v)) + '</div><div class="d">' + d + '</div></div>';
+  }
+  function byDate(a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : (b.ts || 0) - (a.ts || 0); }
+
+  function txListHTML(list, grouped) {
+    if (!list.length) return '<div class="empty"><div class="e">🧾</div>No transactions yet.<br>Tap <b>+</b> to add your first one.</div>';
+    var h = '', day = '';
+    list.forEach(function (t, i) {
+      if (grouped && t.date !== day) {
+        if (day) h += '</ul>';
+        day = t.date;
+        var dayNet = list.filter(function (x) { return x.date === day; }).reduce(function (a, x) { return a + (x.type === 'income' ? x.amount : x.type === 'expense' ? -x.amount : 0); }, 0);
+        h += '<div class="tx-day"><span>' + esc(dayLabel(day)) + '</span><span class="num">' + esc(signed(dayNet)) + '</span></div><ul class="tx-list">';
+      } else if (!grouped && i === 0) h += '<ul class="tx-list">';
+      var c = CATS[t.cat] || CATS.other;
+      h += '<li class="tx" data-tx="' + t.id + '" tabindex="0" role="button" aria-label="Edit ' + esc((t.note || c.n) + ' ' + money(t.amount)) + '">' +
+        '<div class="ic" style="--c:' + catColorVar(t.cat) + '">' + c.e + '</div>' +
+        '<div class="m"><b>' + esc(t.note || c.n) + '</b><small>' + (t.type === 'transfer' ? esc(acctName(t.acct)) + ' → ' + esc(acctName(t.to)) : esc(c.n) + ' · ' + esc(acctName(t.acct))) + (grouped ? '' : ' · ' + esc(dayLabel(t.date))) + '</small></div>' +
+        '<div class="a num' + (t.type === 'income' ? ' in' : '') + '"' + (t.type === 'transfer' ? ' style="color:var(--ink-2)"' : '') + '>' + (t.type === 'income' ? '+' : t.type === 'expense' ? '−' : '') + esc(money(t.amount)) + '</div></li>';
+    });
+    return h + '</ul>';
+  }
+
+  function budgetsHTML(m, limit) {
+    var keys = Object.keys(S.budgets).filter(function (k) { return S.budgets[k] > 0; });
+    if (!keys.length) return '<div class="empty"><div class="e">🎯</div>No budgets yet.<br><button class="link" data-newbudget>Set a monthly budget</button></div>';
+    var spent = {};
+    txMonth(m).forEach(function (t) { if (t.type === 'expense') spent[t.cat] = (spent[t.cat] || 0) + t.amount; });
+    var dayFrac = m === ym(today()) ? new Date().getDate() / daysIn(m) : 1;
+    keys.sort(function (a, b) { return (spent[b] || 0) / S.budgets[b] - (spent[a] || 0) / S.budgets[a]; });
+    if (limit) keys = keys.slice(0, limit);
+    return keys.map(function (k) {
+      var b = S.budgets[k], s = spent[k] || 0, p = s / b, c = CATS[k];
+      var st = p > 1 ? ['over', '⛔ Over by ' + money(s - b)] : p > dayFrac + 0.1 ? ['warn', '⚠️ Ahead of pace — ' + money(b - s) + ' left'] : ['ok', '✓ On track — ' + money(b - s) + ' left'];
+      return '<div class="budget" data-budget="' + k + '" role="button" tabindex="0"><div class="row"><b>' + c.e + ' ' + esc(c.n) + '</b><span class="num">' + esc(money(s)) + ' / ' + esc(money(b)) + '</span></div>' +
+        '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(p * 100) + '"><i style="width:' + Math.min(100, p * 100) + '%;--c:' + (p > 1 ? 'var(--crit)' : catColorVar(k)) + '"></i></div>' +
+        '<div class="status ' + st[0] + '">' + esc(st[1]) + '</div></div>';
+    }).join('');
+  }
+
+  /* ---------- activity ---------- */
+  function renderActivity() {
+    var m = ui.month, list = txMonth(m);
+    var inc = sumBy(list, 'income'), exp = sumBy(list, 'expense');
+    if (ui.type !== 'all') list = list.filter(function (t) { return t.type === ui.type; });
+    if (ui.cat) list = list.filter(function (t) { return t.cat === ui.cat; });
+    if (ui.q) { var q = ui.q.toLowerCase(); list = list.filter(function (t) { return (t.note || '').toLowerCase().indexOf(q) >= 0 || CATS[t.cat].n.toLowerCase().indexOf(q) >= 0 || String(t.amount).indexOf(q) >= 0; }); }
+    list.sort(byDate);
+    var cats = ui.type === 'income' ? INC : ui.type === 'expense' ? EXP : ui.type === 'transfer' ? [] : EXP.concat(INC);
+    var h = '<div class="view">';
+    h += '<section class="card glass"><div class="card-head"><button class="icon-btn" id="mPrev" aria-label="Previous month">‹</button><div style="text-align:center"><h2 style="margin:0">' + esc(monthName(m, 'long')) + '</h2><div class="sub" style="margin:2px 0 0">In <b class="num" style="color:var(--pos)">' + esc(money(inc)) + '</b> · Out <b class="num">' + esc(money(exp)) + '</b></div></div><button class="icon-btn" id="mNext" aria-label="Next month"' + (m >= ym(today()) ? ' disabled style="opacity:.35"' : '') + '>›</button></div></section>';
+    h += '<div class="toolbar" style="margin-top:14px"><label class="search glass"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Search notes, categories, amounts" value="' + esc(ui.q) + '" aria-label="Search transactions"></label>' +
+      '<div class="seg glass" role="tablist">' + [['all', 'All'], ['expense', 'Expenses'], ['income', 'Income'], ['transfer', 'Transfers']].map(function (x) { return '<button role="tab" data-type="' + x[0] + '" class="' + (ui.type === x[0] ? 'on' : '') + '" aria-selected="' + (ui.type === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>';
+    if (cats.length) h += '<div class="chips">' + '<button class="chip' + (!ui.cat ? ' on' : '') + '" data-cat="">All categories</button>' + cats.map(function (k) { return '<button class="chip' + (ui.cat === k ? ' on' : '') + '" data-cat="' + k + '">' + CATS[k].e + ' ' + esc(CATS[k].n) + '</button>'; }).join('') + '</div>';
+    h += '<section class="card glass" style="margin-top:8px">' + (list.length ? txListHTML(list, true) : '<div class="empty"><div class="e">🔎</div>Nothing here for this month and filter.</div>') + '</section>';
+    h += '</div>';
+    app.innerHTML = h;
+    $('#mPrev').onclick = function () { ui.month = addMonths(ui.month, -1); draw(); };
+    $('#mNext').onclick = function () { if (ui.month < ym(today())) { ui.month = addMonths(ui.month, 1); draw(); } };
+    $$('[data-type]').forEach(function (b) { b.onclick = function () { ui.type = b.dataset.type; ui.cat = ''; draw(); }; });
+    $$('[data-cat]').forEach(function (b) { b.onclick = function () { ui.cat = b.dataset.cat; draw(); }; });
+    var qi = $('#q');
+    qi.oninput = function () { ui.q = qi.value; var pos = qi.selectionStart; draw(); var n = $('#q'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} };
+    bindCommon();
+  }
+
+  /* ---------- stats ---------- */
+  var PERIODS = { month: ['Month', 1], q: ['3 mo', 3], h: ['6 mo', 6], y: ['1 year', 12] };
+  function renderStats() {
+    var nM = PERIODS[ui.period][1], cur = ym(today());
+    var from = addMonths(cur, -(nM - 1)) + '-01', to = today();
+    var pFrom = addMonths(cur, -(2 * nM - 1)) + '-01', pTo = addMonths(cur, -nM) + '-' + pad(Math.min(daysIn(addMonths(cur, -nM)), new Date().getDate()));
+    if (nM > 1) pTo = addMonths(cur, -nM) + '-' + pad(daysIn(addMonths(cur, -nM)));
+    var L = txIn(from, to), P = txIn(pFrom, pTo);
+    var inc = sumBy(L, 'income'), exp = sumBy(L, 'expense'), pinc = sumBy(P, 'income'), pexp = sumBy(P, 'expense');
+    var net = inc - exp, rate = inc ? net / inc * 100 : 0, prate = pinc ? (pinc - pexp) / pinc * 100 : null;
+    var cmp = nM === 1 ? 'vs last month' : 'vs prior ' + nM + ' mo';
+    var h = '<div class="view">';
+    h += '<div class="seg glass" role="tablist" aria-label="Period">' + Object.keys(PERIODS).map(function (k) { return '<button role="tab" data-period="' + k + '" class="' + (ui.period === k ? 'on' : '') + '" aria-selected="' + (ui.period === k) + '">' + PERIODS[k][0] + '</button>'; }).join('') + '</div>';
+    h += '<div class="grid g4" style="margin-top:14px">' +
+      tile('Income', inc, 'var(--s1)', deltaHTML(pctChange(inc, pinc), true, cmp)) +
+      tile('Expenses', exp, 'var(--s2)', deltaHTML(pctChange(exp, pexp), false, cmp)) +
+      '<div class="tile glass"><div class="k">Net saved</div><div class="v num" style="color:' + (net >= 0 ? 'var(--pos)' : 'var(--neg)') + '">' + esc(signedShort(net)) + '</div><div class="d">' + (P.length ? amountDelta(net, pinc - pexp, true, cmp) : 'No earlier data') + '</div></div>' +
+      '<div class="tile glass"><div class="k">Savings rate</div><div class="v num">' + (inc ? rate.toFixed(1) + '%' : '—') + '</div><div class="d">' + (prate == null ? 'No earlier data' : '<span class="delta ' + (rate >= prate ? 'up' : 'down') + '">' + (rate >= prate ? '▲' : '▼') + ' ' + Math.abs(rate - prate).toFixed(1) + ' pts</span>') + '</div></div>' +
+      '</div>';
+
+    /* cash flow bars: at least 6 months for context */
+    var bm = Math.max(6, nM), months = [];
+    for (var i = bm - 1; i >= 0; i--) months.push(addMonths(cur, -i));
+    var flow = months.map(function (mm) { var t = txMonth(mm); return { m: mm, i: sumBy(t, 'income'), e: sumBy(t, 'expense') }; });
+    h += '<div class="wide-2">';
+    h += '<section class="card glass"><h2>Cash flow</h2><p class="sub">Income and expenses per month</p>' +
+      '<div class="legend"><span><i class="dot" style="background:var(--s1)"></i>Income</span><span><i class="dot" style="background:var(--s2)"></i>Expenses</span></div>' +
+      '<div class="chart" id="cFlow"></div>' + tableView(['Month', 'Income', 'Expenses', 'Net'], flow.map(function (f) { return [monthName(f.m), money(f.i), money(f.e), signed(f.i - f.e)]; })) + '</section>';
+
+    /* category donut for the period */
+    var byCat = {}, otherTot = 0;
+    L.forEach(function (t) { if (t.type === 'expense') byCat[t.cat] = (byCat[t.cat] || 0) + t.amount; });
+    var items = [], prevCat = {};
+    P.forEach(function (t) { if (t.type === 'expense') prevCat[t.cat] = (prevCat[t.cat] || 0) + t.amount; });
+    EXP.forEach(function (k) { var v = byCat[k] || 0; if (!v) return; if (CATS[k].s) items.push({ k: k, name: CATS[k].n, e: CATS[k].e, value: v, cls: 'c' + CATS[k].s }); else otherTot += v; });
+    items.sort(function (a, b) { return b.value - a.value; });
+    if (otherTot) items.push({ k: '', name: 'Other', e: '📦', value: otherTot, cls: 'c0' });
+    items.forEach(function (it) { it.tip = '<b>' + esc(it.e + ' ' + it.name) + '</b><div class="r"><span>Spent</span>' + esc(money(it.value)) + '</div><div class="r"><span>Share</span>' + (exp ? (it.value / exp * 100).toFixed(1) : 0) + '%</div>'; });
+    h += '<section class="card glass"><h2>Spending by category</h2><p class="sub">' + esc(periodText()) + ' · change vs previous period</p>' +
+      (items.length ? '<div class="donut-wrap"><div class="chart" id="cDonut" style="width:170px"></div><table class="cat-table"><tbody>' + items.map(function (it) {
+        var pv = it.k ? prevCat[it.k] : null, ch = pv ? pctChange(it.value, pv) : null;
+        return '<tr><td><span class="nm"><i class="dot ' + '" style="background:' + (it.k ? catColorVar(it.k) : 'var(--other)') + '"></i>' + esc(it.name) + '</span></td><td>' + esc(short(it.value)) + '</td><td>' + (it.value / exp * 100).toFixed(0) + '%</td><td>' + (ch != null ? '<span style="color:' + (ch > 0 ? 'var(--neg)' : 'var(--pos)') + '">' + (ch > 0 ? '▲' : '▼') + Math.abs(ch).toFixed(0) + '%</span>' : '<span style="color:var(--ink-3)">—</span>') + '</td></tr>';
+      }).join('') + '</tbody></table></div>' : '<div class="empty"><div class="e">🍩</div>No spending in this period.</div>') + '</section>';
+    h += '</div>';
+
+    /* net worth trend */
+    h += '<div class="wide-2"><section class="card glass"><h2>Net worth trend</h2><p class="sub">' + (nM === 1 ? 'Daily balance this month' : 'Balance at each month end') + '</p><div class="chart" id="cNW"></div></section>';
+
+    /* insights */
+    h += '<section class="card glass"><h2>Insights</h2><p class="sub">What stands out</p><ul class="insights">' + insights(L, P, inc, exp, pexp, items, byCat, prevCat, nM) + '</ul></section></div>';
+
+    /* heatmap + weekday */
+    h += '<div class="wide-2"><section class="card glass"><h2>Daily spending · ' + esc(monthName(cur, 'long')) + '</h2><p class="sub">Darker is more. Tap a day for its total.</p>' + heatmap(cur) + '</section>';
+    h += '<section class="card glass"><h2>Average spend by weekday</h2><p class="sub">' + esc(periodText()) + '</p><div class="chart" id="cWd"></div></section></div>';
+
+    /* biggest expenses */
+    var top = L.filter(function (t) { return t.type === 'expense'; }).sort(function (a, b) { return b.amount - a.amount; }).slice(0, 5);
+    h += '<section class="card glass"><h2>Largest expenses</h2><p class="sub">' + esc(periodText()) + '</p>' + txListHTML(top, false) + '</section>';
+    h += '</div>';
+    app.innerHTML = h;
+
+    Charts.mount($('#cFlow'), Charts.bars(flow.map(function (f) {
+      return { label: monthShort(f.m), values: [f.i, f.e], tip: '<b>' + esc(monthName(f.m, 'long')) + '</b><div class="r"><span><i class="dot" style="background:var(--s1)"></i>Income</span>' + esc(money(f.i)) + '</div><div class="r"><span><i class="dot" style="background:var(--s2)"></i>Expenses</span>' + esc(money(f.e)) + '</div><div class="r"><span>Net</span>' + esc(signed(f.i - f.e)) + '</div>' };
+    }), [{ name: 'Income', cls: 'c1' }, { name: 'Expenses', cls: 'c2' }], { label: 'Monthly income and expenses', height: 210 }));
+    if (items.length) Charts.mount($('#cDonut'), Charts.donut(items, { caption: 'Spent', label: 'Spending by category' }));
+
+    var nwPts = [];
+    if (nM === 1) {
+      var nd = new Date().getDate();
+      var startBal = netWorth(addMonths(cur, -1) + '-' + pad(daysIn(addMonths(cur, -1))));
+      nwPts.push({ label: monthShort(addMonths(cur, -1)) + ' end', v: startBal, tip: '<b>' + esc(monthName(addMonths(cur, -1), 'long')) + ' end</b><div class="r"><span>Net worth</span>' + esc(money(startBal)) + '</div>' });
+      for (var d = 1; d <= nd; d++) { var dd = cur + '-' + pad(d), v = netWorth(dd); nwPts.push({ label: String(d), v: v, tip: '<b>' + esc(dayLabel(dd)) + '</b><div class="r"><span>Net worth</span>' + esc(money(v)) + '</div>' }); }
+    } else {
+      for (var j = nM; j >= 0; j--) {
+        var mm = addMonths(cur, -j), end = j === 0 ? today() : mm + '-' + pad(daysIn(mm)), vv = netWorth(end);
+        nwPts.push({ label: monthShort(mm), v: vv, tip: '<b>' + esc(j === 0 ? 'Today' : monthName(mm, 'long') + ' end') + '</b><div class="r"><span>Net worth</span>' + esc(money(vv)) + '</div>' });
+      }
+    }
+    Charts.mount($('#cNW'), Charts.line(nwPts, { label: 'Net worth over time', height: 200 }));
+
+    var wd = [0, 0, 0, 0, 0, 0, 0], wc = [0, 0, 0, 0, 0, 0, 0];
+    var days = Math.round((pd(to) - pd(from)) / 864e5) + 1;
+    for (var k = 0; k < days; k++) wc[new Date(pd(from).getTime() + k * 864e5 + 3600e3).getDay()]++;
+    L.forEach(function (t) { if (t.type === 'expense') wd[pd(t.date).getDay()] += t.amount; });
+    var order = [1, 2, 3, 4, 5, 6, 0], names = order.map(function (i) { return new Date(2024, 0, 7 + i).toLocaleDateString(undefined, { weekday: 'short' }); });
+    Charts.mount($('#cWd'), Charts.bars(order.map(function (i, n) {
+      var avg = wc[i] ? wd[i] / wc[i] : 0;
+      return { label: names[n], values: [avg], tip: '<b>' + esc(names[n]) + '</b><div class="r"><span>Average spend</span>' + esc(money(avg)) + '</div><div class="r"><span>Days counted</span>' + wc[i] + '</div>' };
+    }), [{ name: 'Average', cls: 'c1' }], { label: 'Average spend by weekday', height: 180 }));
+
+    $$('[data-period]').forEach(function (b) { b.onclick = function () { ui.period = b.dataset.period; draw(); }; });
+    bindCommon();
+  }
+
+  function periodText() { return { month: 'This month', q: 'Last 3 months', h: 'Last 6 months', y: 'Last 12 months' }[ui.period]; }
+  function tableView(head, rows) {
+    return '<details class="table-view"><summary>Show as table</summary><table><thead><tr>' + head.map(function (x) { return '<th>' + esc(x) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></details>';
+  }
+
+  function heatmap(m) {
+    var spend = {}, n = daysIn(m), max = 0;
+    txMonth(m).forEach(function (t) { if (t.type === 'expense') spend[t.date] = (spend[t.date] || 0) + t.amount; });
+    for (var k in spend) if (spend[k] > max) max = spend[k];
+    var first = (pd(m + '-01').getDay() + 6) % 7, h = '<div class="chart"><div class="heat">';
+    ['M', 'T', 'W', 'T', 'F', 'S', 'S'].forEach(function (d) { h += '<div class="wd">' + d + '</div>'; });
+    for (var i = 0; i < first; i++) h += '<div class="h out"></div>';
+    var t = today();
+    for (var d = 1; d <= n; d++) {
+      var key = m + '-' + pad(d), v = spend[key] || 0, lvl = v ? Math.min(5, 1 + Math.floor(v / max * 4.999)) : 0, fut = key > t;
+      h += '<div class="h mk' + (lvl ? ' l' + lvl : '') + '" style="' + (fut ? 'opacity:.35' : '') + '" data-tip="' + esc('<b>' + esc(dayLabel(key)) + '</b><div class="r"><span>Spent</span>' + esc(money(v)) + '</div>') + '">' + d + '</div>';
+    }
+    h += '</div></div><div class="heat-scale">Less <i style="background:var(--seq0)"></i><i style="background:var(--seq1)"></i><i style="background:var(--seq2)"></i><i style="background:var(--seq3)"></i><i style="background:var(--seq4)"></i><i style="background:var(--seq5)"></i> More</div>';
+    return h;
+  }
+
+  function insights(L, P, inc, exp, pexp, items, byCat, prevCat, nM) {
+    var out = [];
+    if (!L.length) return '<li><span class="e">🌱</span><span>Add a few transactions and insights will appear here.</span></li>';
+    if (items.length) { var t0 = items[0]; out.push(['🥇', '<b>' + esc(t0.name) + '</b> is your biggest spend at ' + esc(money(t0.value)) + ' (' + (t0.value / exp * 100).toFixed(0) + '% of expenses).']); }
+    var biggestRise = null;
+    EXP.forEach(function (k) { var a = byCat[k] || 0, b = prevCat[k] || 0; if (b > 0 && a - b > 0 && (!biggestRise || a - b > biggestRise[1])) biggestRise = [k, a - b, (a - b) / b * 100]; });
+    if (biggestRise) out.push(['📈', '<b>' + esc(CATS[biggestRise[0]].n) + '</b> rose by ' + esc(money(biggestRise[1])) + ' (' + biggestRise[2].toFixed(0) + '%) compared with the previous period.']);
+    var biggestDrop = null;
+    EXP.forEach(function (k) { var a = byCat[k] || 0, b = prevCat[k] || 0; if (b > 0 && b - a > 0 && (!biggestDrop || b - a > biggestDrop[1])) biggestDrop = [k, b - a]; });
+    if (biggestDrop) out.push(['👏', 'You spent ' + esc(money(biggestDrop[1])) + ' less on <b>' + esc(CATS[biggestDrop[0]].n) + '</b>.']);
+    var cur = ym(today());
+    var dayN = new Date().getDate(), mExp = sumBy(txMonth(cur), 'expense');
+    if (dayN > 2 && mExp) out.push(['🔮', 'At this pace you will spend about <b>' + esc(money(mExp / dayN * daysIn(cur))) + '</b> this month (' + esc(money(mExp / dayN)) + ' a day).']);
+    if (inc) {
+      var rate = (inc - exp) / inc * 100;
+      out.push([rate >= 20 ? '🏆' : rate >= 0 ? '💡' : '⚠️', rate >= 20 ? 'Great work: you kept <b>' + rate.toFixed(0) + '%</b> of your income. The common target is 20%.' : rate >= 0 ? 'You saved <b>' + rate.toFixed(0) + '%</b> of income. Reaching 20% would mean ' + esc(money(inc * 0.2 - (inc - exp))) + ' more.' : 'You spent <b>' + esc(money(exp - inc)) + '</b> more than you earned in this period.']);
+    }
+    var notes = {};
+    L.forEach(function (t) { if (t.type === 'expense' && t.note) { notes[t.note] = notes[t.note] || [0, 0]; notes[t.note][0]++; notes[t.note][1] += t.amount; } });
+    var freq = Object.keys(notes).sort(function (a, b) { return notes[b][0] - notes[a][0]; })[0];
+    if (freq && notes[freq][0] > 2) out.push(['🔁', 'Most frequent: <b>' + esc(freq) + '</b> — ' + notes[freq][0] + ' times, ' + esc(money(notes[freq][1])) + ' in total.']);
+    return out.slice(0, 5).map(function (x) { return '<li><span class="e" aria-hidden="true">' + x[0] + '</span><span>' + x[1] + '</span></li>'; }).join('');
+  }
+
+  /* ---------- plan: budgets & goals ---------- */
+  function renderPlan() {
+    var m = ym(today()), totB = 0, totS = 0;
+    Object.keys(S.budgets).forEach(function (k) { if (S.budgets[k] > 0) totB += S.budgets[k]; });
+    txMonth(m).forEach(function (t) { if (t.type === 'expense' && S.budgets[t.cat] > 0) totS += t.amount; });
+    var h = '<div class="view"><div class="wide-2">';
+    h += '<section class="card glass"><div class="card-head"><h2>Monthly budgets</h2><button class="link" data-newbudget>+ Add budget</button></div>';
+    if (totB) {
+      var p = totS / totB, left = daysIn(m) - new Date().getDate() + 1;
+      h += '<p class="sub">' + esc(money(totS)) + ' of ' + esc(money(totB)) + ' used · ' + (totB - totS >= 0 ? esc(money((totB - totS) / left)) + ' a day left for ' + left + ' days' : 'over budget') + '</p>' +
+        '<div class="bar" style="height:14px;margin-bottom:6px"><i style="width:' + Math.min(100, p * 100) + '%;--c:' + (p > 1 ? 'var(--crit)' : 'linear-gradient(90deg,var(--s1),var(--s7))') + ';background:' + (p > 1 ? 'var(--crit)' : 'linear-gradient(90deg,var(--s1),var(--s7))') + '"></i></div>';
+    } else h += '<p class="sub">Set a limit per category; Aurum tracks your pace through the month.</p>';
+    h += budgetsHTML(m) + '</section>';
+    h += '<section class="card glass"><div class="card-head"><h2>Savings goals</h2><button class="link" id="newGoal">+ New goal</button></div><p class="sub">Tap a goal to add money or edit it</p>';
+    if (!S.goals.length) h += '<div class="empty"><div class="e">🏁</div>No goals yet. Emergency fund? Holiday? Start one.</div>';
+    else h += '<div class="grid">' + S.goals.map(function (g) {
+      var p = g.target ? g.saved / g.target : 0, rem = Math.max(0, g.target - g.saved), meta = '';
+      if (g.deadline && rem > 0) {
+        var mLeft = Math.max(1, (pd(g.deadline).getFullYear() - new Date().getFullYear()) * 12 + pd(g.deadline).getMonth() - new Date().getMonth());
+        meta = esc(money(rem / mLeft)) + ' a month to reach it by ' + esc(pd(g.deadline).toLocaleDateString(undefined, { month: 'short', year: 'numeric' }));
+      } else meta = rem > 0 ? esc(money(rem)) + ' to go' : '🎉 Goal reached!';
+      return '<div class="goal glass" data-goal="' + g.id + '" role="button" tabindex="0"><div class="top"><div><div class="emo">' + (g.e || '🎯') + '</div><b>' + esc(g.name) + '</b></div><div class="pct num">' + Math.min(100, p * 100).toFixed(0) + '%</div></div>' +
+        '<div class="bar"><i style="width:' + Math.min(100, p * 100) + '%;--c:var(--s3)"></i></div><div class="meta num">' + esc(money(g.saved)) + ' of ' + esc(money(g.target)) + ' · ' + meta + '</div></div>';
+    }).join('') + '</div>';
+    h += '</section></div></div>';
+    app.innerHTML = h;
+    $('#newGoal').onclick = function () { goalSheet(); };
+    $$('[data-goal]').forEach(function (el) { el.onclick = function () { goalSheet(S.goals.find(function (g) { return g.id === el.dataset.goal; })); }; });
+    bindCommon();
+  }
+
+  function bindCommon() {
+    $$('[data-tx]').forEach(function (el) {
+      var open = function () { txSheet(S.tx.find(function (t) { return t.id === el.dataset.tx; })); };
+      el.onclick = open; el.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } };
+    });
+    $$('[data-budget]').forEach(function (el) { el.onclick = function () { budgetSheet(el.dataset.budget); }; });
+    $$('[data-newbudget]').forEach(function (el) { el.onclick = function () { budgetSheet(); }; });
+    $$('[data-acct]').forEach(function (el) { el.onclick = function () { acctSheet(S.accounts.find(function (a) { return a.id === el.dataset.acct; })); }; });
+    ['#addAcct', '#addAcct2'].forEach(function (s) { var b = $(s); if (b) b.onclick = function () { acctSheet(); }; });
+  }
+
+  /* ---------- sheets ---------- */
+  var layer = document.getElementById('sheetLayer'), sheet = document.getElementById('sheet'), lastFocus;
+  function openSheet(html, title) {
+    lastFocus = document.activeElement;
+    sheet.innerHTML = '<div class="grab" aria-hidden="true"></div><h3><span id="sheetTitle">' + esc(title) + '</span><button class="icon-btn" data-close aria-label="Close">✕</button></h3>' + html;
+    sheet.setAttribute('aria-labelledby', 'sheetTitle');
+    layer.hidden = false;
+    var f = sheet.querySelector('[autofocus]') || sheet.querySelector('input,select,button');
+    setTimeout(function () { if (f) f.focus(); }, 60);
+  }
+  function closeSheet() { layer.hidden = true; sheet.innerHTML = ''; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  layer.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) closeSheet(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !layer.hidden) closeSheet(); });
+  function num(v) { var n = parseFloat(String(v).replace(/,/g, '.').replace(/[^0-9.]/g, '')); return isFinite(n) ? Math.round(n * 100) / 100 : 0; }
+
+  function txSheet(t) {
+    if (!S.accounts.length) { toast('Add an account first'); return acctSheet(); }
+    var edit = !!t;
+    t = t || { type: 'expense', amount: '', cat: 'food', acct: S.accounts[0].id, date: today(), note: '' };
+    var type = t.type, cat = t.cat, otherAcct = (S.accounts[1] || S.accounts[0]).id;
+    function catGrid() {
+      if (type === 'transfer') return '';
+      return (type === 'income' ? INC : EXP).map(function (k) { return '<button type="button" data-c="' + k + '" class="' + (k === cat ? 'on' : '') + '" aria-pressed="' + (k === cat) + '"><span class="e">' + CATS[k].e + '</span>' + esc(CATS[k].n.split(' ')[0]) + '</button>'; }).join('');
+    }
+    openSheet('<form id="txf">' +
+      '<div class="seg glass" style="margin-bottom:6px"><button type="button" data-t="expense" class="' + (type === 'expense' ? 'on' : '') + '">Expense</button><button type="button" data-t="income" class="' + (type === 'income' ? 'on' : '') + '">Income</button>' + (S.accounts.length > 1 ? '<button type="button" data-t="transfer" class="' + (type === 'transfer' ? 'on' : '') + '">Transfer</button>' : '') + '</div>' +
+      '<label class="amount-in"><small>' + esc(sym) + '</small><input id="fAmt" inputmode="decimal" autocomplete="off" placeholder="0.00" value="' + (t.amount === '' ? '' : t.amount) + '" aria-label="Amount" autofocus></label>' +
+      '<div class="cat-grid" id="catGrid">' + catGrid() + '</div>' +
+      '<label class="field"><span>Note</span><input id="fNote" maxlength="60" placeholder="e.g. Groceries at Tesco" value="' + esc(t.note || '') + '" list="noteList"></label>' +
+      '<datalist id="noteList">' + uniqueNotes().map(function (n) { return '<option value="' + esc(n) + '">'; }).join('') + '</datalist>' +
+      '<div class="two"><label class="field"><span id="fAcctL">' + (type === 'transfer' ? 'From' : 'Account') + '</span><select id="fAcct">' + S.accounts.map(function (a) { return '<option value="' + a.id + '"' + (a.id === t.acct ? ' selected' : '') + '>' + esc(a.name) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="field" id="fToW"' + (type === 'transfer' ? '' : ' hidden') + '><span>To</span><select id="fTo">' + S.accounts.map(function (a) { return '<option value="' + a.id + '"' + (a.id === (t.to || otherAcct) ? ' selected' : '') + '>' + esc(a.name) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="field"><span>Date</span><input id="fDate" type="date" value="' + t.date + '" max="' + addMonths(ym(today()), 12) + '-01"></label></div>' +
+      '<div class="btn-row">' + (edit ? '<button type="button" class="btn danger" id="fDel">Delete</button>' : '') + '<button class="btn" type="submit">' + (edit ? 'Save changes' : 'Add transaction') + '</button></div></form>', edit ? 'Edit transaction' : 'New transaction');
+    var f = $('#txf');
+    function bindCats() { $$('#catGrid [data-c]').forEach(function (b) { b.onclick = function () { cat = b.dataset.c; $('#catGrid').innerHTML = catGrid(); bindCats(); }; }); }
+    bindCats();
+    $$('[data-t]', f).forEach(function (b) { b.onclick = function () {
+      type = b.dataset.t; $$('[data-t]', f).forEach(function (x) { x.classList.toggle('on', x === b); });
+      if (CATS[cat].k !== type) cat = type === 'income' ? 'salary' : type === 'transfer' ? 'transfer' : 'food';
+      $('#catGrid').innerHTML = catGrid(); bindCats();
+      $('#fToW').hidden = type !== 'transfer'; $('#fAcctL').textContent = type === 'transfer' ? 'From' : 'Account';
+    }; });
+    $('#fNote').addEventListener('change', function () {
+      /* remember the category last used with this note */
+      var v = this.value.trim().toLowerCase(), prev = S.tx.slice().sort(byDate).find(function (x) { return (x.note || '').toLowerCase() === v; });
+      if (prev && prev.type === type) { cat = prev.cat; $('#catGrid').innerHTML = catGrid(); bindCats(); }
+    });
+    f.onsubmit = function (e) {
+      e.preventDefault();
+      var amt = num($('#fAmt').value);
+      if (!(amt > 0)) { $('#fAmt').focus(); return toast('Enter an amount above zero'); }
+      var rec = { id: edit ? t.id : uid(), type: type, amount: amt, cat: cat, acct: $('#fAcct').value, date: $('#fDate').value || today(), note: $('#fNote').value.trim(), ts: edit ? t.ts : Date.now() };
+      if (type === 'transfer') { rec.to = $('#fTo').value; if (rec.to === rec.acct) return toast('Pick two different accounts'); }
+      if (edit) S.tx[S.tx.findIndex(function (x) { return x.id === t.id; })] = rec; else S.tx.push(rec);
+      save(); closeSheet(); draw(); toast(edit ? 'Saved' : type === 'transfer' ? 'Moved ' + money(amt) : 'Added ' + (type === 'income' ? '+' : '−') + money(amt));
+    };
+    if (edit) $('#fDel').onclick = function () {
+      var idx = S.tx.findIndex(function (x) { return x.id === t.id; }), old = S.tx[idx];
+      S.tx.splice(idx, 1); save(); closeSheet(); draw();
+      toast('Transaction deleted', 'Undo', function () { S.tx.push(old); save(); draw(); });
+    };
+  }
+  function uniqueNotes() {
+    var seen = {}, out = [];
+    S.tx.slice().sort(byDate).forEach(function (t) { if (t.note && !seen[t.note]) { seen[t.note] = 1; out.push(t.note); } });
+    return out.slice(0, 40);
+  }
+
+  function acctSheet(a) {
+    var edit = !!a; a = a || { name: '', type: 'bank', opening: 0 };
+    var used = edit && S.tx.some(function (t) { return t.acct === a.id || t.to === a.id; });
+    openSheet('<form id="af"><label class="field"><span>Name</span><input id="aName" required maxlength="30" value="' + esc(a.name) + '" placeholder="e.g. Maybank savings" autofocus></label>' +
+      '<label class="field"><span>Type</span><select id="aType">' + Object.keys(ACCT_TYPES).map(function (k) { return '<option value="' + k + '"' + (k === a.type ? ' selected' : '') + '>' + ACCT_TYPES[k][1] + ' ' + ACCT_TYPES[k][0] + '</option>'; }).join('') + '</select></label>' +
+      '<label class="field"><span>Opening balance (' + esc(sym) + ')</span><input id="aOpen" inputmode="decimal" value="' + (a.opening || 0) + '"></label>' +
+      '<p class="note">For a credit card, enter what you owe as a negative number, e.g. -1200.</p>' +
+      (edit ? '<p class="note">Current balance: <b class="num">' + esc(money(acctBalance(a))) + '</b></p>' : '') +
+      '<div class="btn-row">' + (edit ? '<button type="button" class="btn danger" id="aDel">Delete</button>' : '') + '<button class="btn" type="submit">' + (edit ? 'Save' : 'Add account') + '</button></div></form>', edit ? 'Edit account' : 'New account');
+    $('#af').onsubmit = function (e) {
+      e.preventDefault();
+      var name = $('#aName').value.trim(); if (!name) return;
+      var open = parseFloat(String($('#aOpen').value).replace(/,/g, '.')) || 0;
+      if (edit) { a.name = name; a.type = $('#aType').value; a.opening = Math.round(open * 100) / 100; }
+      else S.accounts.push({ id: uid(), name: name, type: $('#aType').value, opening: Math.round(open * 100) / 100 });
+      save(); closeSheet(); draw();
+    };
+    if (edit) $('#aDel').onclick = function () {
+      if (used && !confirm('This account has transactions. Delete the account and all of its transactions?')) return;
+      S.tx = S.tx.filter(function (t) { return t.acct !== a.id && t.to !== a.id; });
+      S.accounts = S.accounts.filter(function (x) { return x.id !== a.id; });
+      save(); closeSheet(); draw(); toast('Account deleted');
+    };
+  }
+
+  function budgetSheet(k) {
+    var edit = !!k && S.budgets[k] > 0;
+    var avail = EXP.filter(function (c) { return !(S.budgets[c] > 0) || c === k; });
+    k = k || avail[0];
+    if (!k) return toast('Every category already has a budget');
+    /* suggestion: average of the last 3 full months */
+    var avg = 0; for (var i = 1; i <= 3; i++) avg += txMonth(addMonths(ym(today()), -i)).filter(function (t) { return t.type === 'expense' && t.cat === k; }).reduce(function (a, t) { return a + t.amount; }, 0) / 3;
+    openSheet('<form id="bf"><label class="field"><span>Category</span><select id="bCat"' + (edit ? ' disabled' : '') + '>' + avail.map(function (c) { return '<option value="' + c + '"' + (c === k ? ' selected' : '') + '>' + CATS[c].e + ' ' + esc(CATS[c].n) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="field"><span>Monthly limit (' + esc(sym) + ')</span><input id="bAmt" inputmode="decimal" value="' + (S.budgets[k] || '') + '" placeholder="' + (avg ? Math.round(avg) : '500') + '" autofocus></label>' +
+      '<p class="note" id="bHint">' + (avg ? 'You spent about ' + esc(money(avg)) + ' a month on this over the last 3 months.' : 'No recent spending in this category.') + '</p>' +
+      '<div class="btn-row">' + (edit ? '<button type="button" class="btn danger" id="bDel">Remove</button>' : '') + '<button class="btn" type="submit">Save budget</button></div></form>', edit ? 'Edit budget' : 'New budget');
+    var sel = $('#bCat');
+    sel.onchange = function () { budgetSheet(sel.value); };
+    $('#bf').onsubmit = function (e) { e.preventDefault(); var v = num($('#bAmt').value || $('#bAmt').placeholder); if (!(v > 0)) return toast('Enter a limit above zero'); S.budgets[k] = v; save(); closeSheet(); draw(); toast('Budget saved'); };
+    if (edit) $('#bDel').onclick = function () { delete S.budgets[k]; save(); closeSheet(); draw(); };
+  }
+
+  function goalSheet(g) {
+    var edit = !!g; g = g || { name: '', target: '', saved: 0, deadline: '', e: '🎯' };
+    var emo = g.e || '🎯';
+    openSheet('<form id="gf">' + (edit ? '<div class="card glass" style="margin-bottom:12px"><b>Add to “' + esc(g.name) + '”</b><div class="two" style="margin-top:10px"><input id="gAdd" class="glass" style="height:46px;border-radius:14px;padding:0 14px;border:1px solid var(--glass-edge)" inputmode="decimal" placeholder="Amount" aria-label="Amount to add"><button type="button" class="btn" id="gAddBtn">Add money</button></div></div>' : '') +
+      '<div class="chips" style="margin-bottom:12px">' + GOAL_EMO.map(function (e) { return '<button type="button" class="chip' + (e === emo ? ' on' : '') + '" data-e="' + e + '" aria-label="Icon ' + e + '">' + e + '</button>'; }).join('') + '</div>' +
+      '<label class="field"><span>Goal name</span><input id="gName" required maxlength="40" value="' + esc(g.name) + '" placeholder="e.g. Emergency fund"' + (edit ? '' : ' autofocus') + '></label>' +
+      '<div class="two"><label class="field"><span>Target (' + esc(sym) + ')</span><input id="gTarget" inputmode="decimal" required value="' + (g.target || '') + '"></label>' +
+      '<label class="field"><span>Saved so far</span><input id="gSaved" inputmode="decimal" value="' + (g.saved || 0) + '"></label></div>' +
+      '<label class="field"><span>Target date (optional)</span><input id="gDate" type="date" value="' + (g.deadline || '') + '"></label>' +
+      '<div class="btn-row">' + (edit ? '<button type="button" class="btn danger" id="gDel">Delete</button>' : '') + '<button class="btn" type="submit">' + (edit ? 'Save' : 'Create goal') + '</button></div></form>', edit ? (g.e || '🎯') + ' ' + g.name : 'New savings goal');
+    $$('[data-e]').forEach(function (b) { b.onclick = function () { emo = b.dataset.e; $$('[data-e]').forEach(function (x) { x.classList.toggle('on', x === b); }); }; });
+    $('#gf').onsubmit = function (e) {
+      e.preventDefault();
+      var rec = { id: edit ? g.id : uid(), name: $('#gName').value.trim(), target: num($('#gTarget').value), saved: num($('#gSaved').value), deadline: $('#gDate').value, e: emo };
+      if (!rec.name || !(rec.target > 0)) return toast('Give the goal a name and a target');
+      if (edit) S.goals[S.goals.findIndex(function (x) { return x.id === g.id; })] = rec; else S.goals.push(rec);
+      save(); closeSheet(); draw();
+    };
+    if (edit) {
+      $('#gAddBtn').onclick = function () {
+        var v = num($('#gAdd').value); if (!(v > 0)) return;
+        g.saved = Math.round((g.saved + v) * 100) / 100; save(); closeSheet(); draw();
+        toast(g.saved >= g.target ? '🎉 Goal reached!' : 'Added ' + money(v) + ' to ' + g.name);
+      };
+      $('#gDel').onclick = function () { var old = g; S.goals = S.goals.filter(function (x) { return x.id !== g.id; }); save(); closeSheet(); draw(); toast('Goal deleted', 'Undo', function () { S.goals.push(old); save(); draw(); }); };
+    }
+  }
+
+  function settingsSheet() {
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    openSheet(
+      '<div class="set-row"><div><b>Your name</b><small>Shown in the greeting</small></div><input id="sName" style="width:150px;height:38px;border-radius:12px;border:1px solid var(--glass-edge);background:var(--glass);padding:0 10px" maxlength="20" value="' + esc(S.settings.name) + '"></div>' +
+      '<div class="set-row"><div><b>Currency</b><small>Formatting only; amounts are not converted</small></div><select id="sCur">' + CURRENCIES.map(function (c) { return '<option' + (c === S.settings.currency ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></div>' +
+      '<div class="set-row"><div><b>Appearance</b><small>Glass theme</small></div><div class="seg glass" style="width:170px"><button data-th="dark" class="' + (S.settings.theme === 'dark' ? 'on' : '') + '">Dark</button><button data-th="light" class="' + (S.settings.theme === 'light' ? 'on' : '') + '">Light</button></div></div>' +
+      '<div class="set-row"><div><b>Back up</b><small>' + S.tx.length + ' transactions · ' + S.accounts.length + ' accounts</small></div><div style="display:flex;gap:8px"><button class="btn ghost" id="sJson" style="padding:9px 12px">JSON</button><button class="btn ghost" id="sCsv" style="padding:9px 12px">CSV</button></div></div>' +
+      '<div class="set-row"><div><b>Restore</b><small>From a JSON backup</small></div><label class="btn ghost" style="padding:9px 12px">Import<input id="sImp" type="file" accept="application/json,.json" hidden></label></div>' +
+      (standalone ? '' : '<div class="set-row"><div><b>Install on your phone</b><small>' + (ios ? 'In Safari tap Share <span aria-hidden="true">⎋</span> then “Add to Home Screen”.' : 'Use Install below, or your browser menu → “Install app” / “Add to Home screen”.') + '</small></div>' + (deferredPrompt ? '<button class="btn" id="sInstall" style="padding:9px 12px">Install</button>' : '') + '</div>') +
+      '<div class="set-row"><div><b>Sample data</b><small>Replace everything with a demo year</small></div><button class="btn ghost" id="sDemo" style="padding:9px 12px">Load</button></div>' +
+      '<div class="set-row"><div><b>Erase all data</b><small>Cannot be undone — back up first</small></div><button class="btn danger" id="sWipe" style="padding:9px 12px">Erase</button></div>' +
+      '<p class="note">🔒 Aurum stores everything in this browser on this device. Nothing is uploaded. Clearing site data or uninstalling removes it, so keep a backup.</p>', 'Settings');
+    $('#sName').onchange = function () { S.settings.name = this.value.trim(); save(); draw(); };
+    $('#sCur').onchange = function () { S.settings.currency = this.value; save(); draw(); };
+    $$('[data-th]').forEach(function (b) { b.onclick = function () { S.settings.theme = b.dataset.th; save(); $$('[data-th]').forEach(function (x) { x.classList.toggle('on', x === b); }); draw(); }; });
+    $('#sJson').onclick = function () { download('aurum-backup-' + today() + '.json', JSON.stringify(S, null, 1), 'application/json'); };
+    $('#sCsv').onclick = function () {
+      var rows = [['Date', 'Type', 'Category', 'Account', 'Note', 'Amount', 'Currency']].concat(S.tx.slice().sort(byDate).map(function (t) { return [t.date, t.type, CATS[t.cat].n, acctName(t.acct) + (t.to ? ' → ' + acctName(t.to) : ''), t.note || '', (t.type === 'expense' ? '-' : '') + t.amount.toFixed(2), S.settings.currency]; }));
+      download('aurum-transactions-' + today() + '.csv', rows.map(function (r) { return r.map(function (c) { c = String(c); if (/^[=+\-@]/.test(c) && isNaN(+c)) c = "'" + c; return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\n'), 'text/csv');
+    };
+    $('#sImp').onchange = function () {
+      var file = this.files[0]; if (!file) return;
+      file.text().then(function (txt) {
+        var d = JSON.parse(txt);
+        if (!d || d.v !== 1 || !Array.isArray(d.tx) || !Array.isArray(d.accounts)) throw new Error('bad');
+        d.tx = d.tx.filter(function (t) { return t && CATS[t.cat] && (t.type === 'income' || t.type === 'expense' || t.type === 'transfer' && t.to) && t.amount > 0 && /^\d{4}-\d\d-\d\d$/.test(t.date); });
+        if (!confirm('Replace your current data with this backup (' + d.tx.length + ' transactions)?')) return;
+        S = Object.assign(blank(), d, { started: true }); save(); closeSheet(); draw(); toast('Backup restored');
+      }).catch(function () { toast('That file is not an Aurum backup'); });
+    };
+    var ib = $('#sInstall'); if (ib) ib.onclick = install;
+    $('#sDemo').onclick = function () { if (S.tx.length && !confirm('Replace your data with sample data?')) return; seedDemo(); save(); closeSheet(); draw(); toast('Sample data loaded'); };
+    $('#sWipe').onclick = function () { if (!confirm('Erase all accounts, transactions, budgets and goals?')) return; var th = S.settings.theme; S = blank(); S.settings.theme = th; save(); closeSheet(); location.hash = '#/home'; draw(); };
+  }
+  function download(name, text, type) {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type })); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+
+  /* ---------- sample data: one realistic year ---------- */
+  function seedDemo() {
+    var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    function r(a, b) { return Math.round((a + rnd() * (b - a)) * 100) / 100; }
+    var cash = { id: uid(), name: 'Wallet', type: 'cash', opening: 300 }, bank = { id: uid(), name: 'Main bank', type: 'bank', opening: 8200 },
+      card = { id: uid(), name: 'Credit card', type: 'card', opening: -450 }, ew = { id: uid(), name: 'E-wallet', type: 'ewallet', opening: 120 },
+      sav = { id: uid(), name: 'Savings', type: 'savings', opening: 15000 };
+    S.accounts = [bank, cash, card, ew, sav]; S.tx = [];
+    function add(date, type, amount, cat, acct, note) { S.tx.push({ id: uid(), type: type, amount: amount, cat: cat, acct: acct.id, date: date, note: note, ts: 0 }); }
+    function move(date, amount, from, to, note) { S.tx.push({ id: uid(), type: 'transfer', amount: amount, cat: 'transfer', acct: from.id, to: to.id, date: date, note: note, ts: 0 }); }
+    var end = new Date(), start = new Date(end.getFullYear(), end.getMonth() - 11, 1);
+    var food = ['Nasi lemak', 'Groceries', 'Coffee', 'Lunch with team', 'Mamak dinner', 'Food delivery', 'Bakery'];
+    var shop = ['Online order', 'Clothes', 'Home goods', 'Electronics', 'Shoes'];
+    for (var d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+      var s = ds(d), dom = d.getDate(), dow = d.getDay(), mi = d.getMonth();
+      if (dom === 25) add(s, 'income', 6800 + (mi === 11 ? 3400 : 0), 'salary', bank, mi === 11 ? 'Salary + bonus' : 'Salary');
+      if (dom === 26) move(s, 1000, bank, sav, 'Monthly savings');
+      if (dom === 27) move(s, r(150, 300), bank, ew, 'E-wallet top-up');
+      if (dom === 12 && rnd() < 0.5) add(s, 'income', r(600, 1900), 'business', bank, 'Freelance project');
+      if (dom === 28 && mi % 3 === 0) add(s, 'income', r(120, 380), 'invest', sav, 'Dividends');
+      if (dom === 1) add(s, 'expense', 1650, 'housing', bank, 'Rent');
+      if (dom === 5) add(s, 'expense', r(140, 260), 'bills', bank, 'Electricity');
+      if (dom === 6) add(s, 'expense', 129, 'bills', bank, 'Internet');
+      if (dom === 7) add(s, 'expense', 58, 'bills', card, 'Phone plan');
+      if (dom === 9) add(s, 'expense', 54.9, 'fun', card, 'Streaming');
+      if (dom === 15) add(s, 'expense', 120, 'health', bank, 'Gym membership');
+      if (dom === 3 && mi % 2 === 0) add(s, 'expense', r(180, 420), 'education', card, 'Online course');
+      var meals = dow === 0 || dow === 6 ? 3 : 2;
+      for (var k = 0; k < meals; k++) if (rnd() < 0.8) add(s, 'expense', r(8, 38), 'food', rnd() < 0.5 ? cash : ew, food[Math.floor(rnd() * food.length)]);
+      if (dow === 6) add(s, 'expense', r(160, 320), 'food', card, 'Groceries');
+      if (dow >= 1 && dow <= 5 && rnd() < 0.7) add(s, 'expense', r(6, 22), 'transport', ew, rnd() < 0.5 ? 'Grab ride' : 'Train');
+      if (dom % 9 === 0) add(s, 'expense', r(70, 110), 'transport', card, 'Petrol');
+      if (rnd() < 0.09) add(s, 'expense', r(40, 480), 'shopping', card, shop[Math.floor(rnd() * shop.length)]);
+      if ((dow === 5 || dow === 6) && rnd() < 0.3) add(s, 'expense', r(25, 140), 'fun', card, rnd() < 0.5 ? 'Cinema' : 'Night out');
+      if (rnd() < 0.03) add(s, 'expense', r(30, 220), 'health', bank, 'Pharmacy');
+      if (rnd() < 0.025) add(s, 'expense', r(40, 160), 'personal', cash, 'Haircut');
+      if (rnd() < 0.02) add(s, 'expense', r(50, 300), 'gifts', bank, 'Gift');
+      if (dom === 14 && (mi === 3 || mi === 8)) add(s, 'expense', r(1200, 2600), 'travel', card, 'Holiday trip');
+      if (dom === 2) cardPay(s);
+    }
+    function cardPay(s) { var owed = -S.accounts[2].opening, b = { id: card.id, opening: card.opening }; owed = -acctBalance(b, s); if (owed > 0) move(s, Math.round(owed * 100) / 100, bank, card, 'Card repayment'); }
+    S.budgets = { food: 1300, transport: 450, shopping: 500, fun: 300, bills: 450 };
+    S.goals = [
+      { id: uid(), name: 'Emergency fund', target: 30000, saved: 18400, deadline: (end.getFullYear() + 1) + '-06-30', e: '🛡️' },
+      { id: uid(), name: 'Japan trip', target: 8000, saved: 3150, deadline: (end.getFullYear() + 1) + '-03-31', e: '🏖️' },
+      { id: uid(), name: 'New laptop', target: 5500, saved: 5500, deadline: '', e: '💻' }
+    ];
+  }
+
+  /* ---------- install & offline ---------- */
+  var deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredPrompt = e; $('#installBtn').hidden = false; });
+  window.addEventListener('appinstalled', function () { deferredPrompt = null; $('#installBtn').hidden = true; toast('Aurum installed'); });
+  function install() { if (!deferredPrompt) return settingsSheet(); deferredPrompt.prompt(); deferredPrompt.userChoice.finally(function () { deferredPrompt = null; $('#installBtn').hidden = true; }); }
+  $('#installBtn').onclick = install;
+  $('#settingsBtn').onclick = settingsSheet;
+  $('#addBtn').onclick = function () { txSheet(); };
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function () {});
+
+  window.addEventListener('hashchange', go);
+  window.addEventListener('storage', function (e) { if (e.key === KEY) { S = load(); draw(); } });
+  go();
+})();
