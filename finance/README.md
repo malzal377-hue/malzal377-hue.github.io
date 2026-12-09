@@ -33,6 +33,9 @@ It then opens full-screen with its own icon, like a native app.
   your transfer notes (DuitNow, IBG, Instant/Fund Transfer…) are suggested. Each person is a spending category matching their full name;
   an existing category with the first name (Jenny) becomes the full name and keeps its transactions. Earlier transfers can be moved in one
   step, and Stats shows **Transfers to people** with each person's total for the period; tap a person to see their transfers.
+  Names match in any order (“Ratna Jenny”). If past transfers are written differently, use **🔍 Find transactions** on the category:
+  search any part of the note (e.g. `ratna`) across every month, tick the rows and move them; it can also add that word as a match word.
+  Rows recorded as a transfer to one of your accounts can be moved too and become spending.
 - **Recurring transactions (monthly bills):** set *Repeat* when adding a transaction, or Plan → Recurring → ＋ Add recurring.
   Rules repeat every week, month (a day such as the 1st; short months use their last day) or year, optionally until an end date.
   *Auto* rules add the transaction on its date when the app is opened (missed dates are caught up, never duplicated);

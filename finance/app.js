@@ -33,15 +33,19 @@
   /* match words for your own categories: a category called Jenny matches notes such as "Transfer to JENNY" */
   function catWords(c) { return (c.w && c.w.length ? c.w : [c.n]).map(function (w) { return String(w).trim().toLowerCase(); }).filter(Boolean); }
   function wordsRe(words) { return new RegExp('(^|[^a-z0-9])(' + words.map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'); }).join('|') + ')(?![a-z0-9])', 'i'); }
+  function wordRe(w) { return new RegExp('(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![a-z0-9])', 'i'); }
+  function hitWords(words, note) {
+    return !!note && words.some(function (ph) { var toks = ph.split(/\s+/).filter(Boolean); return toks.length && toks.every(function (w) { return wordRe(w).test(note); }); });
+  }
   function matchCustom(note, kind) {
     if (!note) return null;
     var cs = (S.cats || []).filter(function (c) { return c.k === kind; });
-    for (var i = 0; i < cs.length; i++) { var w = catWords(cs[i]); if (w.length && wordsRe(w).test(note)) return cs[i].id; }
+    for (var i = 0; i < cs.length; i++) { var w = catWords(cs[i]); if (w.length && hitWords(w, note)) return cs[i].id; }
     return null;
   }
   function catMatches(c) {
-    var re = wordsRe(catWords(c));
-    return S.tx.filter(function (t) { return t.type === c.k && t.cat !== c.id && t.note && re.test(t.note); });
+    var w = catWords(c);
+    return S.tx.filter(function (t) { return t.type === c.k && t.cat !== c.id && hitWords(w, t.note); });
   }
   /* move earlier transactions that mention the category's words into it, with undo */
   function moveMatches(c, list, after) {
@@ -77,6 +81,76 @@
       toast('Moved ' + all.length + (one ? ' to ' + one.c.e + ' ' + one.c.n : ' transactions'), 'Undo', function () { before.forEach(function (x) { x[0].cat = x[1]; }); save(); draw(); if (after) after(); });
       if (after) after(); else closeSheet();
     };
+  }
+
+  /* search all transactions by any text, tick the ones that belong to a category, and move them (with undo) */
+  function assignSheet(c, after) {
+    var isP = c.p, first = c.n.split(' ')[0].toLowerCase();
+    var q0 = isP ? first : catWords(c)[0] || c.n.toLowerCase();
+    var acctIds = {}; S.accounts.forEach(function (a) { acctIds[a.id] = a; });
+    var picked = {};
+    openSheet('<p class="sub" style="margin-top:-6px">Search every month for transactions that belong to ' + esc(c.e + ' ' + c.n) + ', for example part of a name. Tick them and move them here.</p>' +
+      '<label class="field"><span>Search notes</span><input id="aQ" value="' + esc(q0) + '" autocomplete="off" placeholder="e.g. ratna, malik, jen"></label>' +
+      '<div class="imp-bar"><span id="aSum" class="sub" style="margin:0"></span><span><button type="button" class="link" id="aAll">Select all</button> <button type="button" class="link" id="aNone">None</button></span></div>' +
+      '<div id="aList" class="as-list"></div>' +
+      '<label class="imp-bal" id="aWordW"><input type="checkbox" id="aWord" checked><span id="aWordT"></span></label>' +
+      '<div class="btn-row"><button type="button" class="btn ghost" id="aBack">Back</button><button type="button" class="btn" id="aGo"></button></div>', 'Find transactions');
+    var found = [];
+    function hit(t, q) { var n = (t.note || '').toLowerCase(); return q.split(/\s+/).filter(Boolean).every(function (w) { return n.indexOf(w) >= 0; }); }
+    function run() {
+      var q = $('#aQ').value.trim().toLowerCase();
+      found = q.length < 2 ? [] : S.tx.filter(function (t) {
+        if (!hit(t, q)) return false;
+        if (t.type === c.k) return true;
+        return c.k === 'expense' && t.type === 'transfer'; /* money that left one of your accounts */
+      }).sort(byDate).reverse();
+      found.forEach(function (t) { if (picked[t.id] == null) picked[t.id] = t.cat !== c.id; });
+      var shown = found.slice(0, 300);
+      $('#aList').innerHTML = !q || q.length < 2 ? '<p class="note">Type at least 2 letters.</p>' : !found.length ? '<p class="note">No transactions mention “' + esc(q) + '”. Try another part of the name, or the account number your bank shows.</p>' :
+        shown.map(function (t) {
+          var here = t.cat === c.id && t.type === c.k, tr = t.type === 'transfer';
+          return '<label class="as-row' + (here ? ' here' : '') + '"><input type="checkbox" data-aid="' + t.id + '"' + (here ? ' checked disabled' : picked[t.id] ? ' checked' : '') + '>' +
+            '<span class="m"><b>' + esc(t.note) + '</b><small>' + esc(dayLabel(t.date)) + ' · ' + (here ? 'already here' : tr ? 'transfer to ' + esc(acctIds[t.to] ? acctIds[t.to].name : 'account') + ' → becomes spending' : esc(catOf(t.cat).e + ' ' + catOf(t.cat).n)) + '</small></span>' +
+            '<span class="a num' + (t.type === 'income' ? ' in' : '') + '">' + esc(money(t.amount)) + '</span></label>';
+        }).join('') + (found.length > 300 ? '<p class="note">Showing the latest 300 of ' + found.length + '. Type more to narrow it down.</p>' : '');
+      var w = catWords(c);
+      $('#aWordW').hidden = !q || q.length < 2 || !found.length || w.indexOf(q) >= 0 || hitWords(w, q);
+      $('#aWordT').innerHTML = 'Also send future notes with “' + esc(q) + '” to ' + esc(c.n) + ' (adds a match word)';
+      sum();
+    }
+    function sel() { return found.filter(function (t) { return picked[t.id] && !(t.cat === c.id && t.type === c.k); }); }
+    function sum() {
+      var l = sel(), tot = l.reduce(function (a, t) { return a + t.amount; }, 0);
+      var months = {}; found.forEach(function (t) { months[ym(t.date)] = 1; }); var mk = Object.keys(months).sort();
+      $('#aSum').textContent = found.length ? found.length + ' found' + (mk.length ? ' · ' + monthName(mk[0]) + (mk.length > 1 ? '–' + monthName(mk[mk.length - 1]) : '') : '') : '';
+      var b = $('#aGo'); b.disabled = !l.length; b.textContent = l.length ? 'Move ' + l.length + ' (' + money(tot) + ')' : 'Nothing selected';
+    }
+    var tmr;
+    $('#aQ').oninput = function () { clearTimeout(tmr); tmr = setTimeout(run, 150); };
+    $('#aList').addEventListener('change', function (e) { var id = e.target.dataset.aid; if (id) { picked[id] = e.target.checked; sum(); } });
+    $('#aAll').onclick = function () { found.forEach(function (t) { picked[t.id] = true; }); run(); };
+    $('#aNone').onclick = function () { found.forEach(function (t) { picked[t.id] = false; }); run(); };
+    $('#aBack').onclick = function () { (after || manageCatsSheet)(); };
+    $('#aGo').onclick = function () {
+      var l = sel(); if (!l.length) return;
+      var before = l.map(function (t) { return JSON.stringify(t); });
+      var q = $('#aQ').value.trim().toLowerCase(), addWord = !$('#aWordW').hidden && $('#aWord').checked, rec = (S.cats || []).find(function (x) { return x.id === c.id; }), oldW = rec && rec.w ? rec.w.slice() : null;
+      l.forEach(function (t) {
+        if (t.type === 'transfer') { t.type = 'expense'; t.to = undefined; }
+        t.cat = c.id;
+      });
+      if (addWord && rec) { rec.w = catWords(rec).concat([q]).slice(0, 8); }
+      S.tx = JSON.parse(JSON.stringify(S.tx));
+      save(); refreshCats(); draw();
+      toast('Moved ' + l.length + ' to ' + c.e + ' ' + c.n, 'Undo', function () {
+        var back = {}; before.forEach(function (j) { var o = JSON.parse(j); back[o.id] = o; });
+        S.tx = S.tx.map(function (t) { return back[t.id] || t; });
+        if (rec) rec.w = oldW || undefined;
+        save(); refreshCats(); draw();
+      });
+      (after || manageCatsSheet)();
+    };
+    run();
   }
 
   /* ---------- people you send money to ---------- */
@@ -1155,11 +1229,12 @@
       '<div class="field"><span>Icon</span><div class="emo-grid" role="group" aria-label="Icon">' + CAT_EMO.map(function (e) { return '<button type="button" data-emo="' + e + '" class="' + (e === emo ? 'on' : '') + '" aria-pressed="' + (e === emo) + '">' + e + '</button>'; }).join('') +
       '</div><input id="cEmo" maxlength="4" placeholder="Or type any emoji" aria-label="Custom icon" style="margin-top:8px"></div>' +
       '<label class="field"><span>Match words</span><input id="cWords" maxlength="80" value="' + esc((c.w || []).join(', ')) + '" placeholder="' + esc(c.n ? c.n.toLowerCase() : 'e.g. jenny, jen') + '" autocomplete="off"><small class="hint">Transactions whose note contains one of these words (comma-separated) go here, e.g. “Transfer to JENNY”. Empty = the name.</small></label>' +
-      (edit ? '<p class="note">' + (used ? used + ' transaction' + (used > 1 ? 's use' : ' uses') + ' this category.' : 'No transactions use this category yet.') + '</p>' : '') +
+      (edit ? '<p class="note">' + (used ? used + ' transaction' + (used > 1 ? 's use' : ' uses') + ' this category.' : 'No transactions use this category yet.') + '</p><button type="button" class="btn ghost block" id="cFind" style="margin-bottom:12px">🔍 Find transactions for ' + esc(c.n) + '</button>' : '') +
       '<div class="btn-row">' + (edit ? '<button type="button" class="btn danger" id="cDel">Delete</button>' : '<button type="button" class="btn ghost" id="cBack">Cancel</button>') + '<button class="btn" type="submit">' + (edit ? 'Save' : 'Add category') + '</button></div></form>', edit ? 'Edit category' : 'New category');
     $$('[data-ck]').forEach(function (b) { b.onclick = function () { k = b.dataset.ck; $$('[data-ck]').forEach(function (x) { x.classList.toggle('on', x === b); }); }; });
     $$('[data-emo]').forEach(function (b) { b.onclick = function () { emo = b.dataset.emo; $('#cEmo').value = ''; $$('[data-emo]').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); }; });
     var cb = $('#cBack'); if (cb) cb.onclick = function () { back(null); };
+    var cfd = $('#cFind'); if (cfd) cfd.onclick = function () { assignSheet(c, function () { catSheet((S.cats || []).find(function (x) { return x.id === c.id; }) || c, kind, done); }); };
     $('#cf').onsubmit = function (e) {
       e.preventDefault();
       var name = $('#cName').value.trim().replace(/\s+/g, ' '), typed = $('#cEmo').value.trim();
@@ -1201,7 +1276,8 @@
         (list.length ? list.map(function (c) {
           var n = S.tx.filter(function (t) { return t.cat === c.id; }).length, m = catMatches(c).length;
           return '<button class="cat-item" data-editcat="' + c.id + '"><span class="e">' + c.e + '</span><span class="m"><b>' + esc(c.n) + '</b><small>' + n + ' transaction' + (n === 1 ? '' : 's') + ' · matches “' + esc(catWords(c).join('”, “')) + '”</small></span><span aria-hidden="true">›</span></button>' +
-            (m ? '<button class="btn block cat-move" data-movecat="' + c.id + '">Move ' + m + ' earlier transaction' + (m > 1 ? 's' : '') + ' that mention' + (m > 1 ? '' : 's') + ' “' + esc(catWords(c)[0]) + '”</button>' : '');
+            '<div class="cat-acts">' + (m ? '<button class="btn cat-move" data-movecat="' + c.id + '">Move ' + m + ' that mention' + (m > 1 ? '' : 's') + ' “' + esc(catWords(c)[0]) + '”</button>' : '') +
+            '<button class="btn ghost cat-move" data-findcat="' + c.id + '">🔍 Find transactions</button></div>';
         }).join('') : '<p class="note" style="margin:2px 2px 8px">None yet.</p>') +
         (kind === 'people' ? '<button class="btn ghost block" id="addPeople" style="margin:6px 0 14px">＋ Add people</button>' :
         '<button class="btn ghost block" data-addcat="' + kind + '" style="margin:6px 0 14px">＋ Add ' + (kind === 'income' ? 'income' : 'spending') + ' category</button>');
@@ -1213,6 +1289,7 @@
     $$('[data-addcat]').forEach(function (b) { b.onclick = function () { catSheet(null, b.dataset.addcat); }; });
     $$('[data-movecat]').forEach(function (b) { b.onclick = function () { moveSheet(cats.find(function (c) { return c.id === b.dataset.movecat; }), manageCatsSheet); }; });
     $('#addPeople').onclick = function () { peopleSheet(); };
+    $$('[data-findcat]').forEach(function (b) { b.onclick = function () { assignSheet(cats.find(function (c) { return c.id === b.dataset.findcat; })); }; });
   }
 
   function settingsSheet() {
@@ -1326,8 +1403,8 @@
   $('#installBtn').onclick = install;
   $('#settingsBtn').onclick = settingsSheet;
   $('#addBtn').onclick = function () { txSheet(); };
-  var APP_VERSION = '1.5.0', swReg = null;
-  var WHATS_NEW = 'People you send money to: Settings → Categories → Add people, and see Transfers to people in Stats.';
+  var APP_VERSION = '1.5.1', swReg = null;
+  var WHATS_NEW = 'Find transactions: Settings → Categories → 🔍 searches every month (e.g. “ratna”) so you can move past transfers to a person.';
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { swReg = r; }).catch(function () {});
   /* Ask the server which version is live; if newer, refresh the cached files and reload. */
   function checkUpdate(manual, btn) {
