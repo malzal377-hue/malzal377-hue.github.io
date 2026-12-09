@@ -404,3 +404,7 @@ details.table-view th:first-child, details.table-view td:first-child { text-alig
 .mbar{display:flex;flex-direction:column;gap:2px;margin-top:6px;max-width:120px}
 .mbar i{display:block;height:3px;border-radius:3px;min-width:2px}
 @media (max-width:420px){.mtable{font-size:.8rem}.mtable td,.mtable th{padding-left:3px;padding-right:3px}.mtable th:nth-child(5),.mtable td:nth-child(5){display:none}}
+
+/* custom category match words */
+.field .hint{display:block;margin-top:6px;font-size:.74rem;color:var(--ink-3);font-weight:450;line-height:1.35}
+.cat-move{margin:-2px 0 10px;padding:10px 12px;font-size:.84rem}

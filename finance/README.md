@@ -27,6 +27,8 @@ It then opens full-screen with its own icon, like a native app.
 - **Your own categories:** add spending or income categories (for example a person such as Jenny, a pet or a hobby) with an icon,
   from Settings → Categories, Plan → Categories, or the ＋ New tile when adding a transaction. Rename or delete them at any time
   (deleting moves their transactions to Other). In charts they share the grey Other slot and are listed by name in the category table.
+  Each category has **match words** (by default its name): notes such as “DuitNow Transfer JENNY” or “IBG to Jenny” go to Jenny
+  when importing statements or typing a note, and Settings → Categories offers to move earlier matching transactions (with undo).
 - **Recurring transactions (monthly bills):** set *Repeat* when adding a transaction, or Plan → Recurring → ＋ Add recurring.
   Rules repeat every week, month (a day such as the 1st; short months use their last day) or year, optionally until an end date.
   *Auto* rules add the transaction on its date when the app is opened (missed dates are caught up, never duplicated);

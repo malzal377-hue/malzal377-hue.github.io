@@ -1,4 +1,4 @@
 {
- "version": "1.4.0",
- "notes": "Recurring bills, month-by-month statistics, and any past month in Stats."
+ "version": "1.4.1",
+ "notes": "Your categories catch matching notes, e.g. Transfer to Jenny goes to Jenny."
 }
