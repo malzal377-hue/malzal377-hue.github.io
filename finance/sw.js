@@ -1,6 +1,6 @@
 /* Aurum service worker: the app shell is cached so the app opens offline. Bump VERSION on release. */
-var VERSION = 'aurum-1.2.0';
-var SHELL = ['./', 'index.html', 'app.css', 'app.js', 'charts.js', 'statement.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
+var VERSION = 'aurum-1.4.0';
+var SHELL = ['./', 'index.html', 'app.css', 'app.js', 'charts.js', 'statement.js', 'version.json', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
 });
@@ -12,7 +12,8 @@ self.addEventListener('activate', function (e) {
 /* Network first so updates arrive; fall back to the cache when offline. */
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then(function (res) {
+  var req = e.request.mode === 'navigate' ? e.request : new Request(e.request, { cache: 'no-cache' });
+  e.respondWith(fetch(req).then(function (res) {
     if (res.ok) { var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put(e.request, copy); }); }
     return res;
   }).catch(function () {

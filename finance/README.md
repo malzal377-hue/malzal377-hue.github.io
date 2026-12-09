@@ -17,6 +17,8 @@ It then opens full-screen with its own icon, like a native app.
 - **Stats** (Month / 3 mo / 6 mo / 1 year): income, expenses, net saved, savings rate with change vs the previous period;
   cash-flow bars, spending-by-category donut with table, net-worth trend, daily-spending heatmap, average spend by weekday,
   automatic insights and the largest expenses. Charts have hover/tap tooltips and a table view.
+- **Month by month:** on Stats → Month, use ‹ › to open any past month (every number and chart follows it), and the
+  *Month by month* table lists income, expenses, net and savings rate for the last 12 months with averages; tap a month to open it.
 - **Plan:** monthly budgets per category with pace tracking, and savings goals with monthly amount needed.
 - Expenses, income and transfers between accounts (cash, bank, credit card, savings, e-wallet, investment).
 - **Import bank statements (PDF):** add past months at once from a bank or credit-card e-statement. The PDF is read on the device
@@ -25,6 +27,12 @@ It then opens full-screen with its own icon, like a native app.
 - **Your own categories:** add spending or income categories (for example a person such as Jenny, a pet or a hobby) with an icon,
   from Settings → Categories, Plan → Categories, or the ＋ New tile when adding a transaction. Rename or delete them at any time
   (deleting moves their transactions to Other). In charts they share the grey Other slot and are listed by name in the category table.
+- **Recurring transactions (monthly bills):** set *Repeat* when adding a transaction, or Plan → Recurring → ＋ Add recurring.
+  Rules repeat every week, month (a day such as the 1st; short months use their last day) or year, optionally until an end date.
+  *Auto* rules add the transaction on its date when the app is opened (missed dates are caught up, never duplicated);
+  *Ask me* rules wait on Home → Upcoming bills with **Paid** / **Skip**. Home shows the next 30 days of bills and income,
+  Plan shows fixed costs per month, and **Looks recurring** suggests rules from bills that appeared in most of the last 4 months.
+  Pause, resume (no back-filling) or delete a rule at any time; past transactions are kept.
 - 15 currencies, dark and light glass themes, JSON backup/restore, CSV export, sample data.
 
 ## How statement import works
@@ -33,6 +41,14 @@ It then opens full-screen with its own icon, like a native app.
 Whether money came in or went out is taken from, in order: a `CR`/`DR` or `+`/`-` marker, the change in the running balance, the
 Debit/Credit (Withdrawal/Deposit) column the amount sits under, then keywords. Rows decided by keywords alone are flagged for checking.
 Scanned (image-only) statements cannot be read.
+
+## Updating the app
+The installed app updates by itself: it always loads the newest files when it is online and keeps a copy for offline use.
+After a new version is published, open the app (close it fully and reopen if it was in the background). It shows a
+*New version is ready → Update* prompt, and Settings → *App version* → **Check for updates** checks on demand.
+Your data stays on the device and is not touched by updates. Nothing needs to be reinstalled.
+
+When releasing: bump `APP_VERSION` / `WHATS_NEW` in `app.js`, `version.json`, and `VERSION` in `sw.js` together.
 
 ## Files
 | File | Purpose |
