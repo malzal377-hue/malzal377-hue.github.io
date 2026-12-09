@@ -209,16 +209,42 @@
     save(); refreshCats(); draw();
     return touched;
   }
-  function peopleSheet(after) {
+  /* transfers sitting in Other etc. that belong to people: one tap to sort them */
+  function sortState() {
+    var pc = personCats(), seen = {}, n = 0;
+    pc.forEach(function (c) { catMatches(c).forEach(function (t) { if (!seen[t.id]) { seen[t.id] = 1; n++; } }); });
+    var sug = suggestPeople(), sn = sug.reduce(function (a, x) { return a + x.c; }, 0);
+    return { pc: pc, n: n, sug: sug, sn: sn, key: n + '/' + sn };
+  }
+  function sortBannerHTML() {
+    if (!S.tx.length) return '';
+    var st = sortState();
+    if (!st.n && !st.sug.length) return '';
+    if (S.settings.sortHide === st.key) return '';
+    var names = function (l) { return l.slice(0, 3).map(function (x) { return esc(x.n); }).join(', ') + (l.length > 3 ? ' and ' + (l.length - 3) + ' more' : ''); };
+    return '<section class="card glass sort-banner"><div class="sb-i" aria-hidden="true">👥</div><div class="sb-m">' +
+      (st.n ? '<b>' + st.n + ' transfer' + (st.n > 1 ? 's belong' : ' belongs') + ' to your people</b><small>' + names(st.pc) + ' · still in other categories</small>'
+            : '<b>Found ' + st.sn + ' transfer' + (st.sn > 1 ? 's' : '') + ' to ' + st.sug.length + ' ' + (st.sug.length > 1 ? 'people' : 'person') + '</b><small>' + names(st.sug) + ' · now in Other</small>') +
+      '</div><button class="btn" id="sortGo">' + (st.n ? 'Sort now' : 'Set up') + '</button><button class="icon-btn" id="sortX" aria-label="Hide">✕</button></section>';
+  }
+  function bindSortBanner() {
+    var go = $('#sortGo'); if (!go) return;
+    go.onclick = function () { var st = sortState(); if (st.n) moveSheet(st.pc, closeSheet); else peopleSheet(closeSheet, true); };
+    $('#sortX').onclick = function () { S.settings.sortHide = sortState().key; save(); draw(); };
+  }
+
+  function peopleSheet(after, prefill) {
     var sug = suggestPeople();
     openSheet('<p class="sub" style="margin-top:-6px">Each person becomes a spending category, so transfers to them show up in Stats and budgets. Transactions whose note contains the full name go to that person.</p>' +
       '<label class="field"><span>Names</span><textarea id="pNames" rows="4" placeholder="Jenny Ratna, Malik Faizal, Baharudin" autocomplete="off"></textarea><small class="hint">Separate names with commas or new lines. Write them the way your bank shows them.</small></label>' +
       (sug.length ? '<div class="field"><span>Found in your transfers</span><div class="chips" id="pSug">' + sug.map(function (x, i) { return '<button type="button" class="chip" data-ps="' + i + '" aria-pressed="false">' + esc(x.n) + ' <small>' + x.c + '× · ' + esc(short(x.tot)) + '</small></button>'; }).join('') + '</div></div>' : '') +
       '<div class="btn-row"><button type="button" class="btn ghost" id="pBack">Cancel</button><button type="button" class="btn" id="pAdd">Add people</button></div>', 'People you send money to');
     var ta = $('#pNames');
+    if (prefill) ta.value = sug.map(function (x) { return x.n; }).join(', ');
     function names() { return ta.value.split(/[,\n;]+/).map(function (x) { return x.trim(); }).filter(Boolean); }
     function syncChips() { var l = names().map(function (x) { return x.toLowerCase(); }); $$('[data-ps]').forEach(function (b) { var on = l.indexOf(sug[+b.dataset.ps].n.toLowerCase()) >= 0; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }
     ta.addEventListener('input', syncChips);
+    if (prefill) setTimeout(syncChips);
     $$('[data-ps]').forEach(function (b) { b.onclick = function () {
       var n = sug[+b.dataset.ps].n, list = names(), i = list.map(function (x) { return x.toLowerCase(); }).indexOf(n.toLowerCase());
       if (i >= 0) list.splice(i, 1); else list.push(n);
@@ -473,7 +499,7 @@
     var inc = sumBy(mt, 'income'), exp = sumBy(mt, 'expense'), pinc = sumBy(pt, 'income'), pexp = sumBy(pt, 'expense');
     var nw = netWorth(), nwPrev = netWorth(ds(new Date(new Date().getFullYear(), new Date().getMonth(), 0)));
     var rate = inc ? (inc - exp) / inc * 100 : 0;
-    var h = '<div class="view">';
+    var h = '<div class="view">' + sortBannerHTML();
     h += '<section class="card glass hero"><div class="label">Net worth</div>' +
       '<div class="big num">' + esc(money(nw)) + '</div>' +
       deltaHTML(pctChange(nw, nwPrev), true, 'since ' + monthShort(pm) + ' end') +
@@ -570,7 +596,7 @@
     if (ui.q) { var q = ui.q.toLowerCase(); list = list.filter(function (t) { return (t.note || '').toLowerCase().indexOf(q) >= 0 || catOf(t.cat).n.toLowerCase().indexOf(q) >= 0 || String(t.amount).indexOf(q) >= 0; }); }
     list.sort(byDate);
     var cats = ui.type === 'income' ? INC : ui.type === 'expense' ? EXP : ui.type === 'transfer' ? [] : EXP.concat(INC);
-    var h = '<div class="view">';
+    var h = '<div class="view">' + sortBannerHTML();
     h += '<section class="card glass"><div class="card-head"><button class="icon-btn" id="mPrev" aria-label="Previous month">‹</button><div style="text-align:center"><h2 style="margin:0">' + esc(monthName(m, 'long')) + '</h2><div class="sub" style="margin:2px 0 0">In <b class="num" style="color:var(--pos)">' + esc(money(inc)) + '</b> · Out <b class="num">' + esc(money(exp)) + '</b></div></div><button class="icon-btn" id="mNext" aria-label="Next month"' + (m >= ym(today()) ? ' disabled style="opacity:.35"' : '') + '>›</button></div></section>';
     h += '<div class="toolbar" style="margin-top:14px"><button class="btn ghost imp-btn" id="impBtn">📄 Import bank statement (PDF)</button><label class="search glass"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Search notes, categories, amounts" value="' + esc(ui.q) + '" aria-label="Search transactions"></label>' +
       '<div class="seg glass" role="tablist">' + [['all', 'All'], ['expense', 'Expenses'], ['income', 'Income'], ['transfer', 'Transfers']].map(function (x) { return '<button role="tab" data-type="' + x[0] + '" class="' + (ui.type === x[0] ? 'on' : '') + '" aria-selected="' + (ui.type === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>';
@@ -851,6 +877,7 @@
   }
 
   function bindCommon() {
+    bindSortBanner();
     $$('[data-pay]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); var r = S.recurring.find(function (x) { return x.id === b.dataset.pay; }); var amt = r.amount; payRec(r); draw(); toast('Recorded ' + (r.note || catOf(r.cat).n) + ' · ' + money(amt)); }; });
     $$('[data-skip]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); var r = S.recurring.find(function (x) { return x.id === b.dataset.skip; }); skipRec(r); draw(); toast('Skipped — next on ' + pd(r.next).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })); }; });
     $$('[data-rule]').forEach(function (el) { el.onclick = function () { recSheet(S.recurring.find(function (x) { return x.id === el.dataset.rule; })); }; });
@@ -1403,8 +1430,8 @@
   $('#installBtn').onclick = install;
   $('#settingsBtn').onclick = settingsSheet;
   $('#addBtn').onclick = function () { txSheet(); };
-  var APP_VERSION = '1.5.1', swReg = null;
-  var WHATS_NEW = 'Find transactions: Settings → Categories → 🔍 searches every month (e.g. “ratna”) so you can move past transfers to a person.';
+  var APP_VERSION = '1.5.2', swReg = null;
+  var WHATS_NEW = 'Transfers to people are found for you: tap Set up / Sort now on Home to move them out of Other.';
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { swReg = r; }).catch(function () {});
   /* Ask the server which version is live; if newer, refresh the cached files and reload. */
   function checkUpdate(manual, btn) {
