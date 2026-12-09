@@ -26,7 +26,7 @@ It then opens full-screen with its own icon, like a native app.
   duplicates are unticked, and the account balance can be set to match the statement's closing balance.
 - **Your own categories:** add spending or income categories (for example a person such as Jenny, a pet or a hobby) with an icon,
   from Settings → Categories, Plan → Categories, or the ＋ New tile when adding a transaction. Rename or delete them at any time
-  (deleting moves their transactions to Other). In charts they share the grey Other slot and are listed by name in the category table.
+  (deleting moves their transactions to Other). In Stats they get their own slice in Spending by category (colours go by size; only real Other spending and anything beyond eight categories share the grey slice).
   Each category has **match words** (by default its name): notes such as “DuitNow Transfer JENNY” or “IBG to Jenny” go to Jenny
   when importing statements or typing a note, and Settings → Categories offers to move earlier matching transactions (with undo).
 - **People you send money to:** Settings → Categories → **＋ Add people** (e.g. `Jenny Ratna, Malik Faizal, Baharudin`). Names found in
