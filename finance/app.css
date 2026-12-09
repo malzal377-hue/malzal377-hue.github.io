@@ -427,3 +427,15 @@ details.table-view th:first-child, details.table-view td:first-child { text-alig
 .people .a{font-weight:650}
 .pbar{display:block;height:4px;border-radius:4px;background:var(--glass-edge);margin-top:4px;overflow:hidden}
 .pbar i{display:block;height:100%;background:var(--s7);border-radius:4px}
+
+/* find transactions for a category */
+.cat-acts{display:flex;gap:8px;flex-wrap:wrap;margin:-2px 0 10px}
+.cat-acts .cat-move{margin:0;flex:1 1 auto}
+.as-list{max-height:46vh;overflow:auto;margin:4px 0 10px;border-top:1px solid var(--glass-edge)}
+.as-row{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--glass-edge);cursor:pointer}
+.as-row input{width:20px;height:20px;flex:none;accent-color:var(--s1)}
+.as-row .m{flex:1;min-width:0;display:flex;flex-direction:column}
+.as-row .m b{font-weight:600;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.as-row .m small{color:var(--ink-3);font-size:.75rem}
+.as-row .a{font-weight:650;font-size:.9rem}
+.as-row.here{opacity:.55}

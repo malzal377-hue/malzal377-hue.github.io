@@ -1,4 +1,4 @@
 {
- "version": "1.5.0",
- "notes": "People you send money to, with Transfers to people in Stats."
+ "version": "1.5.1",
+ "notes": "Find transactions for a category across every month; names match in any order."
 }
