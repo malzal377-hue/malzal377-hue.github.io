@@ -36,6 +36,11 @@ It then opens full-screen with its own icon, like a native app.
   Names match in any order (“Ratna Jenny”). If past transfers are written differently, use **🔍 Find transactions** on the category:
   search any part of the note (e.g. `ratna`) across every month, tick the rows and move them; it can also add that word as a match word.
   Rows recorded as a transfer to one of your accounts can be moved too and become spending.
+- **Re-organise from bank statements:** Home → *N transactions can be sorted automatically → Review* (also Settings and Settings → Categories).
+  Every imported transaction in Other is checked against bank, shop, telco and bill words (Malaysian first), your match words and people,
+  names in transfer notes (new people are created), and notes you have already categorised the same way. A preview groups the changes;
+  untick any group, apply, undo. Optionally re-checks imported transactions that already have a category (never your own categories).
+  Built-in categories now include Cash withdrawal, Bank fees and Loans & cards.
 - **Sort Other:** Home shows *N transactions are in Other → Sort* (also Settings → Categories → 🗂️ Sort transactions in Other).
   Everything in Other is grouped by its note (numbers ignored); pick a person, ＋ New person, or any category per group and move them all
   at once, with undo. Rows wrongly marked as income can be sent to a person or spending category and become spending.

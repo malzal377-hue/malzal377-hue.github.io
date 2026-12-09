@@ -1,4 +1,4 @@
 {
- "version": "1.5.4",
- "notes": "People and your own categories get their own slice in Stats instead of Other."
+ "version": "1.6.0",
+ "notes": "Re-organise imported bank statements into categories and people; new Cash withdrawal, Bank fees and Loans & cards categories."
 }
