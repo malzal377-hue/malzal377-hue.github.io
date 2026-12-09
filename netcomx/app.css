@@ -197,3 +197,10 @@ dialog.wide { width: min(1240px, calc(100vw - 32px)); }
   .legend { display: none; }
 }
 .basemap { pointer-events: none; }
+
+/* far zoom: devices become dots, links keep a visible width, labels hide */
+.far-dot { display: none; }
+#canvas.far .far-dot { display: inline; }
+#canvas.far .node > :not(.far-dot) { display: none; }
+#canvas.far .link path { vector-effect: non-scaling-stroke; }
+#canvas.far .link text, #canvas.far .node .lbl { display: none; }

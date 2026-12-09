@@ -345,10 +345,12 @@
   function applyView() {
     var t = 'translate(' + view.x + ',' + view.y + ') scale(' + view.k + ')';
     world.setAttribute('transform', t); overlay.setAttribute('transform', t);
-    $('zoomVal').textContent = Math.round(view.k * 100) + '%';
+    $('zoomVal').textContent = (view.k < 0.1 ? +(view.k * 100).toFixed(1) : Math.round(view.k * 100)) + '%';
     sizeMapLabels();
     var pat = $('gridPat');
     var g = 20 * view.k;
+    $('gridBg') && ($('gridBg').style.display = g < 5 ? 'none' : '');
+    svg.classList.toggle('far', view.k * 60 * iconScale() < 12);   // icons under ~12 px: draw dots and hairline links   // dots closer than 5 px are just noise
     pat.setAttribute('width', g); pat.setAttribute('height', g);
     pat.setAttribute('x', view.x % g); pat.setAttribute('y', view.y % g);
     pat.firstElementChild.setAttribute('r', Math.max(0.6, Math.min(1.4, view.k)));
@@ -565,6 +567,8 @@
       hd.appendChild(s('path', { d: 'M-4 0h8M0 -4v8', stroke: '#fff', 'stroke-width': 2, 'stroke-linecap': 'round' }));
       hd.appendChild(s('title', null, [document.createTextNode('Drag to another device to connect')]));
       g.appendChild(hd);
+      // zoomed far out (whole-country map): the icon is too small to see, so a fixed-size coloured dot stands in
+      g.appendChild(s('path', { d: 'M0 0h0', stroke: isSel ? C.accent : col, 'stroke-width': isSel ? 11 : 8, 'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke', class: 'far-dot' }));
       gNodes.appendChild(g);
     });
 
@@ -625,7 +629,7 @@
   function toWorld(cx, cy) { var r = svg.getBoundingClientRect(); return { x: (cx - r.left - view.x) / view.k, y: (cy - r.top - view.y) / view.k }; }
   function zoomAt(cx, cy, f) {
     var r = svg.getBoundingClientRect(), px = cx - r.left, py = cy - r.top;
-    var k = Math.min(4, Math.max(0.02, view.k * f));
+    var k = Math.min(4, Math.max(MIN_ZOOM, view.k * f));
     view.x = px - (px - view.x) * (k / view.k); view.y = py - (py - view.y) * (k / view.k); view.k = k;
     applyView(); scheduleRedrawLabels();
   }
@@ -638,11 +642,12 @@
     nodes.forEach(function (n) { x0 = Math.min(x0, n.x); y0 = Math.min(y0, n.y); x1 = Math.max(x1, n.x); y1 = Math.max(y1, n.y); });
     return { x0: x0 - 70, y0: y0 - 80, x1: x1 + 70, y1: y1 + 90 };
   }
+  var MIN_ZOOM = 0.001;   // a whole-country map at street-level scale needs to zoom out this far
   function fit() {
     if (!P.nodes.length) { centerOrigin(); return; }
     var r = svg.getBoundingClientRect(), b = bbox(P.nodes);
     var top = 56, bottom = 70;
-    var k = Math.min(1.5, Math.max(0.02, Math.min(r.width / (b.x1 - b.x0), (r.height - top - bottom) / (b.y1 - b.y0))));
+    var k = Math.min(1.5, Math.max(MIN_ZOOM, Math.min(r.width / (b.x1 - b.x0), (r.height - top - bottom) / (b.y1 - b.y0))));
     view.k = k; view.x = (r.width - (b.x1 + b.x0) * k) / 2; view.y = top + (r.height - top - bottom - (b.y1 + b.y0) * k) / 2;
     applyView(); renderCanvas(); saveViewSoon();
   }
@@ -1464,7 +1469,7 @@
     out.appendChild(stext(P.name + ' — NetcomX Network Designer', { x: b.x0, y: b.y0 - pad - 6, fill: C.ink2, 'font-size': 13, 'font-weight': 600 }));
     var g = world.cloneNode(true);
     g.removeAttribute('transform');
-    Array.prototype.forEach.call(g.querySelectorAll('.ui-only'), function (el) { el.remove(); });
+    Array.prototype.forEach.call(g.querySelectorAll('.ui-only, .far-dot'), function (el) { el.remove(); });
     Array.prototype.forEach.call(g.querySelectorAll('[data-node],[data-link]'), function (el) { el.removeAttribute('data-node'); el.removeAttribute('data-link'); el.removeAttribute('class'); });
     out.appendChild(g);
     sel.nodes = keepSel.n; sel.links = keepSel.l; linkFrom = keepFrom; renderCanvas();
