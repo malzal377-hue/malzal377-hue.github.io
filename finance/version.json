@@ -1,4 +1,4 @@
 {
- "version": "1.5.3",
- "notes": "Sort Other: group transactions in Other by note and send each group to a person or category."
+ "version": "1.5.4",
+ "notes": "People and your own categories get their own slice in Stats instead of Other."
 }

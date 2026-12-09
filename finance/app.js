@@ -726,16 +726,29 @@
     L.forEach(function (t) { if (t.type === 'expense') byCat[t.cat] = (byCat[t.cat] || 0) + t.amount; });
     var items = [], prevCat = {};
     P.forEach(function (t) { if (t.type === 'expense') prevCat[t.cat] = (prevCat[t.cat] || 0) + t.amount; });
-    var otherParts = [];
-    EXP.forEach(function (k) { var v = byCat[k] || 0; if (!v) return; if (CATS[k].s) items.push({ k: k, name: CATS[k].n, e: CATS[k].e, value: v, cls: 'c' + CATS[k].s }); else { otherTot += v; otherParts.push({ k: k, name: CATS[k].e + ' ' + CATS[k].n, value: v }); } });
-    otherParts.sort(function (a, b) { return b.value - a.value; });
-    items.sort(function (a, b) { return b.value - a.value; });
-    if (otherTot) items.push({ k: '', name: otherParts.length === 1 ? otherParts[0].name.replace(/^\S+ /, '') : 'Other', e: '📦', value: otherTot, cls: 'c0', parts: otherParts.length > 1 ? otherParts : null });
+    /* every category, your own and people included, gets its own slice; colours go by size.
+       Only real "Other" spending and the smallest categories beyond eight share the grey slice. */
+    var ranked = [], rest = [];
+    EXP.forEach(function (k) { var v = byCat[k] || 0; if (!v) return; (k === 'other' ? rest : ranked).push({ k: k, name: CATS[k].n, e: CATS[k].e, value: v }); });
+    ranked.sort(function (a, b) { return b.value - a.value; });
+    var room = rest.length || ranked.length > 8 ? 7 : 8;
+    /* people always keep their own slice; the smallest built-in categories make way first */
+    var keep = ranked.slice().sort(function (a, b) { return (CATS[b.k].p ? 1 : 0) - (CATS[a.k].p ? 1 : 0) || b.value - a.value; }).slice(0, room);
+    rest = rest.concat(ranked.filter(function (x) { return keep.indexOf(x) < 0; })); ranked = ranked.filter(function (x) { return keep.indexOf(x) >= 0; });
+    ranked.forEach(function (it, i) { it.cls = 'c' + (i + 1); it.color = 'var(--s' + (i + 1) + ')'; });
+    items = ranked;
+    if (rest.length) {
+      rest.sort(function (a, b) { return b.value - a.value; });
+      otherTot = rest.reduce(function (a, x) { return a + x.value; }, 0);
+      var solo = rest.length === 1 ? rest[0] : null;
+      items.push({ k: solo ? solo.k : '', name: solo ? solo.name : rest.some(function (x) { return x.k === 'other'; }) ? 'Other & smaller' : 'Smaller categories', e: solo ? solo.e : '📦', value: otherTot, cls: 'c0', color: 'var(--other)',
+        parts: solo ? null : rest.map(function (x) { return { k: x.k, name: x.e + ' ' + x.name, value: x.value }; }) });
+    }
     items.forEach(function (it) { it.tip = '<b>' + esc(it.e + ' ' + it.name) + '</b><div class="r"><span>Spent</span>' + esc(money(it.value)) + '</div><div class="r"><span>Share</span>' + (exp ? (it.value / exp * 100).toFixed(1) : 0) + '%</div>'; });
     h += '<section class="card glass"><h2>Spending by category</h2><p class="sub">' + esc(periodText()) + ' · change vs previous period</p>' +
       (items.length ? '<div class="donut-wrap"><div class="chart" id="cDonut" style="width:170px"></div><table class="cat-table"><tbody>' + items.map(function (it) {
         var pv = it.k ? prevCat[it.k] : null, ch = pv ? pctChange(it.value, pv) : null;
-        return '<tr><td><span class="nm"><i class="dot ' + '" style="background:' + (it.k ? catColorVar(it.k) : 'var(--other)') + '"></i>' + esc(it.name) + '</span></td><td>' + esc(short(it.value)) + '</td><td>' + (it.value / exp * 100).toFixed(0) + '%</td><td>' + (ch != null ? '<span style="color:' + (ch > 0 ? 'var(--neg)' : 'var(--pos)') + '">' + (ch > 0 ? '▲' : '▼') + Math.abs(ch).toFixed(0) + '%</span>' : '<span style="color:var(--ink-3)">—</span>') + '</td></tr>' +
+        return '<tr><td><span class="nm"><i class="dot" style="background:' + it.color + '"></i>' + esc(it.name) + '</span></td><td>' + esc(short(it.value)) + '</td><td>' + (it.value / exp * 100).toFixed(0) + '%</td><td>' + (ch != null ? '<span style="color:' + (ch > 0 ? 'var(--neg)' : 'var(--pos)') + '">' + (ch > 0 ? '▲' : '▼') + Math.abs(ch).toFixed(0) + '%</span>' : '<span style="color:var(--ink-3)">—</span>') + '</td></tr>' +
           (it.parts ? it.parts.map(function (q) { var qp = prevCat[q.k], qc = qp ? pctChange(q.value, qp) : null; return '<tr class="sub"><td><span class="nm">' + esc(q.name) + '</span></td><td>' + esc(short(q.value)) + '</td><td>' + (q.value / exp * 100).toFixed(0) + '%</td><td>' + (qc != null ? '<span style="color:' + (qc > 0 ? 'var(--neg)' : 'var(--pos)') + '">' + (qc > 0 ? '▲' : '▼') + Math.abs(qc).toFixed(0) + '%</span>' : '') + '</td></tr>'; }).join('') : '');
       }).join('') + '</tbody></table></div>' : '<div class="empty"><div class="e">🍩</div>No spending in this period.</div>') + '</section>';
     h += '</div>';
@@ -1387,7 +1400,7 @@
     openSheet('<p class="sub" style="margin-top:-6px">Add categories of your own, for example people you send money to, a pet or a hobby. They appear when adding transactions, in budgets, in Stats and when importing statements.</p>' +
       '<button class="btn block" id="sortOther" style="margin:0 0 14px">🗂️ Sort transactions in Other</button>' +
       block('people', 'People you send money to') + block('expense', 'Spending') + block('income', 'Income') +
-      '<p class="note">Built-in categories stay as they are. In the charts your own categories are grouped under “Other” and listed by name in the category table.</p>', 'Your categories');
+      '<p class="note">Built-in categories stay as they are. In Stats each of your categories and people gets its own slice.</p>', 'Your categories');
     $$('[data-editcat]').forEach(function (b) { b.onclick = function () { catSheet(cats.find(function (c) { return c.id === b.dataset.editcat; })); }; });
     $$('[data-addcat]').forEach(function (b) { b.onclick = function () { catSheet(null, b.dataset.addcat); }; });
     $$('[data-movecat]').forEach(function (b) { b.onclick = function () { moveSheet(cats.find(function (c) { return c.id === b.dataset.movecat; }), manageCatsSheet); }; });
@@ -1507,8 +1520,8 @@
   $('#installBtn').onclick = install;
   $('#settingsBtn').onclick = settingsSheet;
   $('#addBtn').onclick = function () { txSheet(); };
-  var APP_VERSION = '1.5.3', swReg = null;
-  var WHATS_NEW = 'Sort Other: everything in Other is grouped by note, so you can send each group to a person or category in one go.';
+  var APP_VERSION = '1.5.4', swReg = null;
+  var WHATS_NEW = 'Stats: people and your own categories now get their own slice in Spending by category instead of sitting inside Other.';
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { swReg = r; }).catch(function () {});
   /* Ask the server which version is live; if newer, refresh the cached files and reload. */
   function checkUpdate(manual, btn) {
