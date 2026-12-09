@@ -29,6 +29,10 @@ It then opens full-screen with its own icon, like a native app.
   (deleting moves their transactions to Other). In charts they share the grey Other slot and are listed by name in the category table.
   Each category has **match words** (by default its name): notes such as “DuitNow Transfer JENNY” or “IBG to Jenny” go to Jenny
   when importing statements or typing a note, and Settings → Categories offers to move earlier matching transactions (with undo).
+- **People you send money to:** Settings → Categories → **＋ Add people** (e.g. `Jenny Ratna, Malik Faizal, Baharudin`). Names found in
+  your transfer notes (DuitNow, IBG, Instant/Fund Transfer…) are suggested. Each person is a spending category matching their full name;
+  an existing category with the first name (Jenny) becomes the full name and keeps its transactions. Earlier transfers can be moved in one
+  step, and Stats shows **Transfers to people** with each person's total for the period; tap a person to see their transfers.
 - **Recurring transactions (monthly bills):** set *Repeat* when adding a transaction, or Plan → Recurring → ＋ Add recurring.
   Rules repeat every week, month (a day such as the 1st; short months use their last day) or year, optionally until an end date.
   *Auto* rules add the transaction on its date when the app is opened (missed dates are caught up, never duplicated);
