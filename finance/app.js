@@ -27,16 +27,33 @@
     other_in:  { n: 'Other income',  e: '💰', k: 'income', s: 0 },
     transfer:  { n: 'Transfer',      e: '🔁', k: 'transfer', s: 0 }
   };
-  var EXP = Object.keys(CATS).filter(function (k) { return CATS[k].k === 'expense'; });
-  var INC = Object.keys(CATS).filter(function (k) { return CATS[k].k === 'income'; });
+  var BUILTIN = Object.keys(CATS), EXP, INC;
+  /* Your own categories (S.cats) join the built-in ones. In charts they share the
+     grey "Other" slot (no extra hues), and are listed by name in the category table. */
+  function refreshCats() {
+    var fresh = {};
+    BUILTIN.forEach(function (k) { fresh[k] = CATS[k]; });
+    (S.cats || []).forEach(function (c) { fresh[c.id] = { n: c.n, e: c.e, k: c.k, s: 0, custom: true }; });
+    Object.keys(CATS).forEach(function (k) { if (!fresh[k]) CATS[k] = undefined; });
+    Object.keys(fresh).forEach(function (k) { CATS[k] = fresh[k]; });
+    function list(kind, last) {
+      var b = BUILTIN.filter(function (k) { return CATS[k].k === kind && k !== last; });
+      var u = (S.cats || []).filter(function (c) { return c.k === kind; }).map(function (c) { return c.id; });
+      return b.concat(u, [last]);
+    }
+    EXP = list('expense', 'other'); INC = list('income', 'other_in');
+  }
+  function catOf(k) { return CATS[k] || CATS.other; }
+  var CAT_EMO = ['👩', '👨', '👧', '👦', '👶', '👵', '❤️', '🐱', '🐶', '🎮', '☕', '🍼', '🎓', '🏋️', '💄', '🧾', '🎵', '🛠️', '🌿', '⭐', '🕌', '🚲', '📦', '💼'];
   var ACCT_TYPES = { cash: ['Cash', '💵'], bank: ['Bank', '🏦'], card: ['Credit card', '💳'], savings: ['Savings', '🐷'], ewallet: ['E-wallet', '📱'], invest: ['Investment', '📈'] };
   var CURRENCIES = ['MYR', 'USD', 'EUR', 'GBP', 'SGD', 'IDR', 'AUD', 'JPY', 'INR', 'AED', 'SAR', 'CNY', 'THB', 'PHP', 'CAD'];
   var GOAL_EMO = ['🛡️', '🏖️', '🚗', '🏠', '🎓', '💍', '💻', '🎯'];
 
   /* ---------- state ---------- */
   var S = load();
+  refreshCats();
   function blank() {
-    return { v: 1, settings: { currency: 'MYR', theme: 'dark', name: '' }, accounts: [], tx: [], budgets: {}, goals: [], started: false };
+    return { v: 1, settings: { currency: 'MYR', theme: 'dark', name: '' }, accounts: [], tx: [], budgets: {}, goals: [], cats: [], started: false };
   }
   function load() {
     try { var d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) return d; } catch (e) {}
@@ -127,6 +144,7 @@
     draw();
   }
   function draw() {
+    refreshCats();
     setupFormat();
     document.documentElement.setAttribute('data-theme', S.settings.theme);
     $('meta[name="theme-color"]').setAttribute('content', S.settings.theme === 'light' ? '#eef1fa' : '#0b1020');
@@ -207,7 +225,7 @@
         var dayNet = list.filter(function (x) { return x.date === day; }).reduce(function (a, x) { return a + (x.type === 'income' ? x.amount : x.type === 'expense' ? -x.amount : 0); }, 0);
         h += '<div class="tx-day"><span>' + esc(dayLabel(day)) + '</span><span class="num">' + esc(signed(dayNet)) + '</span></div><ul class="tx-list">';
       } else if (!grouped && i === 0) h += '<ul class="tx-list">';
-      var c = CATS[t.cat] || CATS.other;
+      var c = catOf(t.cat);
       h += '<li class="tx" data-tx="' + t.id + '" tabindex="0" role="button" aria-label="Edit ' + esc((t.note || c.n) + ' ' + money(t.amount)) + '">' +
         '<div class="ic" style="--c:' + catColorVar(t.cat) + '">' + c.e + '</div>' +
         '<div class="m"><b>' + esc(t.note || c.n) + '</b><small>' + (t.type === 'transfer' ? esc(acctName(t.acct)) + ' → ' + esc(acctName(t.to)) : esc(c.n) + ' · ' + esc(acctName(t.acct))) + (grouped ? '' : ' · ' + esc(dayLabel(t.date))) + '</small></div>' +
@@ -239,7 +257,7 @@
     var inc = sumBy(list, 'income'), exp = sumBy(list, 'expense');
     if (ui.type !== 'all') list = list.filter(function (t) { return t.type === ui.type; });
     if (ui.cat) list = list.filter(function (t) { return t.cat === ui.cat; });
-    if (ui.q) { var q = ui.q.toLowerCase(); list = list.filter(function (t) { return (t.note || '').toLowerCase().indexOf(q) >= 0 || CATS[t.cat].n.toLowerCase().indexOf(q) >= 0 || String(t.amount).indexOf(q) >= 0; }); }
+    if (ui.q) { var q = ui.q.toLowerCase(); list = list.filter(function (t) { return (t.note || '').toLowerCase().indexOf(q) >= 0 || catOf(t.cat).n.toLowerCase().indexOf(q) >= 0 || String(t.amount).indexOf(q) >= 0; }); }
     list.sort(byDate);
     var cats = ui.type === 'income' ? INC : ui.type === 'expense' ? EXP : ui.type === 'transfer' ? [] : EXP.concat(INC);
     var h = '<div class="view">';
@@ -294,14 +312,17 @@
     L.forEach(function (t) { if (t.type === 'expense') byCat[t.cat] = (byCat[t.cat] || 0) + t.amount; });
     var items = [], prevCat = {};
     P.forEach(function (t) { if (t.type === 'expense') prevCat[t.cat] = (prevCat[t.cat] || 0) + t.amount; });
-    EXP.forEach(function (k) { var v = byCat[k] || 0; if (!v) return; if (CATS[k].s) items.push({ k: k, name: CATS[k].n, e: CATS[k].e, value: v, cls: 'c' + CATS[k].s }); else otherTot += v; });
+    var otherParts = [];
+    EXP.forEach(function (k) { var v = byCat[k] || 0; if (!v) return; if (CATS[k].s) items.push({ k: k, name: CATS[k].n, e: CATS[k].e, value: v, cls: 'c' + CATS[k].s }); else { otherTot += v; otherParts.push({ k: k, name: CATS[k].e + ' ' + CATS[k].n, value: v }); } });
+    otherParts.sort(function (a, b) { return b.value - a.value; });
     items.sort(function (a, b) { return b.value - a.value; });
-    if (otherTot) items.push({ k: '', name: 'Other', e: '📦', value: otherTot, cls: 'c0' });
+    if (otherTot) items.push({ k: '', name: otherParts.length === 1 ? otherParts[0].name.replace(/^\S+ /, '') : 'Other', e: '📦', value: otherTot, cls: 'c0', parts: otherParts.length > 1 ? otherParts : null });
     items.forEach(function (it) { it.tip = '<b>' + esc(it.e + ' ' + it.name) + '</b><div class="r"><span>Spent</span>' + esc(money(it.value)) + '</div><div class="r"><span>Share</span>' + (exp ? (it.value / exp * 100).toFixed(1) : 0) + '%</div>'; });
     h += '<section class="card glass"><h2>Spending by category</h2><p class="sub">' + esc(periodText()) + ' · change vs previous period</p>' +
       (items.length ? '<div class="donut-wrap"><div class="chart" id="cDonut" style="width:170px"></div><table class="cat-table"><tbody>' + items.map(function (it) {
         var pv = it.k ? prevCat[it.k] : null, ch = pv ? pctChange(it.value, pv) : null;
-        return '<tr><td><span class="nm"><i class="dot ' + '" style="background:' + (it.k ? catColorVar(it.k) : 'var(--other)') + '"></i>' + esc(it.name) + '</span></td><td>' + esc(short(it.value)) + '</td><td>' + (it.value / exp * 100).toFixed(0) + '%</td><td>' + (ch != null ? '<span style="color:' + (ch > 0 ? 'var(--neg)' : 'var(--pos)') + '">' + (ch > 0 ? '▲' : '▼') + Math.abs(ch).toFixed(0) + '%</span>' : '<span style="color:var(--ink-3)">—</span>') + '</td></tr>';
+        return '<tr><td><span class="nm"><i class="dot ' + '" style="background:' + (it.k ? catColorVar(it.k) : 'var(--other)') + '"></i>' + esc(it.name) + '</span></td><td>' + esc(short(it.value)) + '</td><td>' + (it.value / exp * 100).toFixed(0) + '%</td><td>' + (ch != null ? '<span style="color:' + (ch > 0 ? 'var(--neg)' : 'var(--pos)') + '">' + (ch > 0 ? '▲' : '▼') + Math.abs(ch).toFixed(0) + '%</span>' : '<span style="color:var(--ink-3)">—</span>') + '</td></tr>' +
+          (it.parts ? it.parts.map(function (q) { var qp = prevCat[q.k], qc = qp ? pctChange(q.value, qp) : null; return '<tr class="sub"><td><span class="nm">' + esc(q.name) + '</span></td><td>' + esc(short(q.value)) + '</td><td>' + (q.value / exp * 100).toFixed(0) + '%</td><td>' + (qc != null ? '<span style="color:' + (qc > 0 ? 'var(--neg)' : 'var(--pos)') + '">' + (qc > 0 ? '▲' : '▼') + Math.abs(qc).toFixed(0) + '%</span>' : '') + '</td></tr>'; }).join('') : '');
       }).join('') + '</tbody></table></div>' : '<div class="empty"><div class="e">🍩</div>No spending in this period.</div>') + '</section>';
     h += '</div>';
 
@@ -406,7 +427,7 @@
     Object.keys(S.budgets).forEach(function (k) { if (S.budgets[k] > 0) totB += S.budgets[k]; });
     txMonth(m).forEach(function (t) { if (t.type === 'expense' && S.budgets[t.cat] > 0) totS += t.amount; });
     var h = '<div class="view"><div class="wide-2">';
-    h += '<section class="card glass"><div class="card-head"><h2>Monthly budgets</h2><button class="link" data-newbudget>+ Add budget</button></div>';
+    h += '<section class="card glass"><div class="card-head"><h2>Monthly budgets</h2><span><button class="link" id="planCats" style="margin-right:14px">Categories</button><button class="link" data-newbudget>+ Add budget</button></span></div>';
     if (totB) {
       var p = totS / totB, left = daysIn(m) - new Date().getDate() + 1;
       h += '<p class="sub">' + esc(money(totS)) + ' of ' + esc(money(totB)) + ' used · ' + (totB - totS >= 0 ? esc(money((totB - totS) / left)) + ' a day left for ' + left + ' days' : 'over budget') + '</p>' +
@@ -427,6 +448,7 @@
     h += '</section></div></div>';
     app.innerHTML = h;
     $('#newGoal').onclick = function () { goalSheet(); };
+    $('#planCats').onclick = manageCatsSheet;
     $$('[data-goal]').forEach(function (el) { el.onclick = function () { goalSheet(S.goals.find(function (g) { return g.id === el.dataset.goal; })); }; });
     bindCommon();
   }
@@ -458,14 +480,15 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !layer.hidden) closeSheet(); });
   function num(v) { var n = parseFloat(String(v).replace(/,/g, '.').replace(/[^0-9.]/g, '')); return isFinite(n) ? Math.round(n * 100) / 100 : 0; }
 
-  function txSheet(t) {
+  function txSheet(t, draft) {
     if (!S.accounts.length) { toast('Add an account first'); return acctSheet(); }
-    var edit = !!t;
-    t = t || { type: 'expense', amount: '', cat: 'food', acct: S.accounts[0].id, date: today(), note: '' };
+    var edit = !!t, orig = t;
+    t = Object.assign({}, t || { type: 'expense', amount: '', cat: 'food', acct: S.accounts[0].id, date: today(), note: '' }, draft || {});
     var type = t.type, cat = t.cat, otherAcct = (S.accounts[1] || S.accounts[0]).id;
     function catGrid() {
       if (type === 'transfer') return '';
-      return (type === 'income' ? INC : EXP).map(function (k) { return '<button type="button" data-c="' + k + '" class="' + (k === cat ? 'on' : '') + '" aria-pressed="' + (k === cat) + '"><span class="e">' + CATS[k].e + '</span>' + esc(CATS[k].n.split(' ')[0]) + '</button>'; }).join('');
+      return (type === 'income' ? INC : EXP).map(function (k) { return '<button type="button" data-c="' + k + '" class="' + (k === cat ? 'on' : '') + '" aria-pressed="' + (k === cat) + '"><span class="e">' + CATS[k].e + '</span><span class="cn">' + esc(CATS[k].custom ? CATS[k].n : CATS[k].n.split(' ')[0]) + '</span></button>'; }).join('') +
+        '<button type="button" data-newcat class="newcat" aria-label="New category"><span class="e">＋</span><span class="cn">New</span></button>';
     }
     openSheet('<form id="txf">' +
       '<div class="seg glass" style="margin-bottom:6px"><button type="button" data-t="expense" class="' + (type === 'expense' ? 'on' : '') + '">Expense</button><button type="button" data-t="income" class="' + (type === 'income' ? 'on' : '') + '">Income</button>' + (S.accounts.length > 1 ? '<button type="button" data-t="transfer" class="' + (type === 'transfer' ? 'on' : '') + '">Transfer</button>' : '') + '</div>' +
@@ -478,11 +501,18 @@
       '<label class="field"><span>Date</span><input id="fDate" type="date" value="' + t.date + '" max="' + addMonths(ym(today()), 12) + '-01"></label></div>' +
       '<div class="btn-row">' + (edit ? '<button type="button" class="btn danger" id="fDel">Delete</button>' : '') + '<button class="btn" type="submit">' + (edit ? 'Save changes' : 'Add transaction') + '</button></div></form>', edit ? 'Edit transaction' : 'New transaction');
     var f = $('#txf');
-    function bindCats() { $$('#catGrid [data-c]').forEach(function (b) { b.onclick = function () { cat = b.dataset.c; $('#catGrid').innerHTML = catGrid(); bindCats(); }; }); }
+    function bindCats() {
+      $$('#catGrid [data-c]').forEach(function (b) { b.onclick = function () { cat = b.dataset.c; $('#catGrid').innerHTML = catGrid(); bindCats(); }; });
+      var nb = $('#catGrid [data-newcat]');
+      if (nb) nb.onclick = function () {
+        var d = { type: type, cat: cat, amount: $('#fAmt').value, note: $('#fNote').value, acct: $('#fAcct').value, to: $('#fTo').value, date: $('#fDate').value };
+        catSheet(null, type, function (id) { if (id) d.cat = id; txSheet(orig, d); });
+      };
+    }
     bindCats();
     $$('[data-t]', f).forEach(function (b) { b.onclick = function () {
       type = b.dataset.t; $$('[data-t]', f).forEach(function (x) { x.classList.toggle('on', x === b); });
-      if (CATS[cat].k !== type) cat = type === 'income' ? 'salary' : type === 'transfer' ? 'transfer' : 'food';
+      if (catOf(cat).k !== type) cat = type === 'income' ? 'salary' : type === 'transfer' ? 'transfer' : 'food';
       $('#catGrid').innerHTML = catGrid(); bindCats();
       $('#fToW').hidden = type !== 'transfer'; $('#fAcctL').textContent = type === 'transfer' ? 'From' : 'Account';
     }; });
@@ -685,7 +715,7 @@
       if (t.hasAttribute('data-sel')) { row.sel = t.checked; el.classList.toggle('off', !row.sel); }
       if (t.hasAttribute('data-kind')) {
         row.kind = t.value; row.type = row.kind.indexOf(':') > 0 ? 'transfer' : row.kind;
-        if (row.type !== 'transfer' && CATS[row.cat].k !== row.type) row.cat = Statement.guessCategory(row.r.desc, row.type === 'income' ? 'in' : 'out');
+        if (row.type !== 'transfer' && catOf(row.cat).k !== row.type) row.cat = Statement.guessCategory(row.r.desc, row.type === 'income' ? 'in' : 'out');
         if (row.r.why === 'guess') row.r.why = 'user';
         el.outerHTML = rowHTML(row);
       }
@@ -714,12 +744,75 @@
     totals();
   }
 
+
+  /* ---------- your own categories ---------- */
+  function catSheet(c, kind, done) {
+    var edit = !!c, used = edit ? S.tx.filter(function (t) { return t.cat === c.id; }).length : 0;
+    c = c || { n: '', e: kind === 'income' ? '💰' : '👩', k: kind === 'income' ? 'income' : 'expense' };
+    var emo = c.e, k = c.k;
+    var back = done || manageCatsSheet;
+    openSheet('<form id="cf">' +
+      (edit ? '' : '<div class="seg glass" style="margin-bottom:12px"><button type="button" data-ck="expense" class="' + (k === 'expense' ? 'on' : '') + '">Spending</button><button type="button" data-ck="income" class="' + (k === 'income' ? 'on' : '') + '">Income</button></div>') +
+      '<label class="field"><span>Name</span><input id="cName" required maxlength="24" value="' + esc(c.n) + '" placeholder="e.g. Jenny, Pets, Car loan" autofocus></label>' +
+      '<div class="field"><span>Icon</span><div class="emo-grid" role="group" aria-label="Icon">' + CAT_EMO.map(function (e) { return '<button type="button" data-emo="' + e + '" class="' + (e === emo ? 'on' : '') + '" aria-pressed="' + (e === emo) + '">' + e + '</button>'; }).join('') +
+      '</div><input id="cEmo" maxlength="4" placeholder="Or type any emoji" aria-label="Custom icon" style="margin-top:8px"></div>' +
+      (edit ? '<p class="note">' + (used ? used + ' transaction' + (used > 1 ? 's use' : ' uses') + ' this category.' : 'No transactions use this category yet.') + '</p>' : '') +
+      '<div class="btn-row">' + (edit ? '<button type="button" class="btn danger" id="cDel">Delete</button>' : '<button type="button" class="btn ghost" id="cBack">Cancel</button>') + '<button class="btn" type="submit">' + (edit ? 'Save' : 'Add category') + '</button></div></form>', edit ? 'Edit category' : 'New category');
+    $$('[data-ck]').forEach(function (b) { b.onclick = function () { k = b.dataset.ck; $$('[data-ck]').forEach(function (x) { x.classList.toggle('on', x === b); }); }; });
+    $$('[data-emo]').forEach(function (b) { b.onclick = function () { emo = b.dataset.emo; $('#cEmo').value = ''; $$('[data-emo]').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); }; });
+    var cb = $('#cBack'); if (cb) cb.onclick = function () { back(null); };
+    $('#cf').onsubmit = function (e) {
+      e.preventDefault();
+      var name = $('#cName').value.trim().replace(/\s+/g, ' '), typed = $('#cEmo').value.trim();
+      if (!name) return;
+      var clash = Object.keys(CATS).some(function (id) { var x = CATS[id]; return x && x.k === k && x.n.toLowerCase() === name.toLowerCase() && id !== c.id; });
+      if (clash) return toast('There is already a category called ' + name);
+      if (typed) emo = Array.from(typed)[0] + (/️/.test(typed) ? '️' : '');
+      S.cats = S.cats || [];
+      var id = c.id;
+      if (edit) { var rec = S.cats.find(function (x) { return x.id === c.id; }); rec.n = name; rec.e = emo; }
+      else { id = 'u_' + uid(); S.cats.push({ id: id, n: name, e: emo, k: k }); }
+      save(); refreshCats(); draw();
+      toast(edit ? 'Category saved' : 'Added category ' + emo + ' ' + name);
+      back(id);
+    };
+    var del = $('#cDel');
+    if (del) del.onclick = function () {
+      var to = c.k === 'income' ? 'other_in' : 'other';
+      if (used && !confirm('Delete “' + c.n + '”? Its ' + used + ' transaction' + (used > 1 ? 's' : '') + ' will move to “' + CATS[to].n + '”.')) return;
+      S.tx.forEach(function (t) { if (t.cat === c.id) t.cat = to; });
+      if (S.budgets[c.id]) { S.budgets[c.id] = undefined; S.budgets = JSON.parse(JSON.stringify(S.budgets)); }
+      S.cats = S.cats.filter(function (x) { return x.id !== c.id; });
+      save(); refreshCats(); draw(); toast('Category deleted');
+      manageCatsSheet();
+    };
+  }
+
+  function manageCatsSheet() {
+    var cats = S.cats || [];
+    function block(kind, title) {
+      var list = cats.filter(function (c) { return c.k === kind; });
+      return '<div class="section-title" style="margin:6px 2px 4px">' + title + '</div>' +
+        (list.length ? list.map(function (c) {
+          var n = S.tx.filter(function (t) { return t.cat === c.id; }).length;
+          return '<button class="cat-item" data-editcat="' + c.id + '"><span class="e">' + c.e + '</span><span class="m"><b>' + esc(c.n) + '</b><small>' + n + ' transaction' + (n === 1 ? '' : 's') + '</small></span><span aria-hidden="true">›</span></button>';
+        }).join('') : '<p class="note" style="margin:2px 2px 8px">None yet.</p>') +
+        '<button class="btn ghost block" data-addcat="' + kind + '" style="margin:6px 0 14px">＋ Add ' + (kind === 'income' ? 'income' : 'spending') + ' category</button>';
+    }
+    openSheet('<p class="sub" style="margin-top:-6px">Add categories of your own, for example a person (Jenny), a pet or a hobby. They appear when adding transactions, in budgets, in Stats and when importing statements.</p>' +
+      block('expense', 'Spending') + block('income', 'Income') +
+      '<p class="note">Built-in categories stay as they are. In the charts your own categories are grouped under “Other” and listed by name in the category table.</p>', 'Your categories');
+    $$('[data-editcat]').forEach(function (b) { b.onclick = function () { catSheet(cats.find(function (c) { return c.id === b.dataset.editcat; })); }; });
+    $$('[data-addcat]').forEach(function (b) { b.onclick = function () { catSheet(null, b.dataset.addcat); }; });
+  }
+
   function settingsSheet() {
     var ios = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
     openSheet(
       '<div class="set-row"><div><b>Your name</b><small>Shown in the greeting</small></div><input id="sName" style="width:150px;height:38px;border-radius:12px;border:1px solid var(--glass-edge);background:var(--glass);padding:0 10px" maxlength="20" value="' + esc(S.settings.name) + '"></div>' +
       '<div class="set-row"><div><b>Currency</b><small>Formatting only; amounts are not converted</small></div><select id="sCur">' + CURRENCIES.map(function (c) { return '<option' + (c === S.settings.currency ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></div>' +
       '<div class="set-row"><div><b>Appearance</b><small>Glass theme</small></div><div class="seg glass" style="width:170px"><button data-th="dark" class="' + (S.settings.theme === 'dark' ? 'on' : '') + '">Dark</button><button data-th="light" class="' + (S.settings.theme === 'light' ? 'on' : '') + '">Light</button></div></div>' +
+      '<div class="set-row"><div><b>Categories</b><small>' + ((S.cats || []).length ? (S.cats || []).map(function (c) { return esc(c.e + ' ' + c.n); }).join(', ') : 'Add your own, e.g. a person or a pet') + '</small></div><button class="btn ghost" id="sCats" style="padding:9px 12px">Manage</button></div>' +
       '<div class="set-row"><div><b>Import bank statement</b><small>Add past months from a PDF e-statement</small></div><button class="btn ghost" id="sStmt" style="padding:9px 12px">Import</button></div>' +
       '<div class="set-row"><div><b>Back up</b><small>' + S.tx.length + ' transactions · ' + S.accounts.length + ' accounts</small></div><div style="display:flex;gap:8px"><button class="btn ghost" id="sJson" style="padding:9px 12px">JSON</button><button class="btn ghost" id="sCsv" style="padding:9px 12px">CSV</button></div></div>' +
       '<div class="set-row"><div><b>Restore</b><small>From a JSON backup</small></div><label class="btn ghost" style="padding:9px 12px">Import<input id="sImp" type="file" accept="application/json,.json" hidden></label></div>' +
@@ -732,7 +825,7 @@
     $$('[data-th]').forEach(function (b) { b.onclick = function () { S.settings.theme = b.dataset.th; save(); $$('[data-th]').forEach(function (x) { x.classList.toggle('on', x === b); }); draw(); }; });
     $('#sJson').onclick = function () { download('aurum-backup-' + today() + '.json', JSON.stringify(S, null, 1), 'application/json'); };
     $('#sCsv').onclick = function () {
-      var rows = [['Date', 'Type', 'Category', 'Account', 'Note', 'Amount', 'Currency']].concat(S.tx.slice().sort(byDate).map(function (t) { return [t.date, t.type, CATS[t.cat].n, acctName(t.acct) + (t.to ? ' → ' + acctName(t.to) : ''), t.note || '', (t.type === 'expense' ? '-' : '') + t.amount.toFixed(2), S.settings.currency]; }));
+      var rows = [['Date', 'Type', 'Category', 'Account', 'Note', 'Amount', 'Currency']].concat(S.tx.slice().sort(byDate).map(function (t) { return [t.date, t.type, catOf(t.cat).n, acctName(t.acct) + (t.to ? ' → ' + acctName(t.to) : ''), t.note || '', (t.type === 'expense' ? '-' : '') + t.amount.toFixed(2), S.settings.currency]; }));
       download('aurum-transactions-' + today() + '.csv', rows.map(function (r) { return r.map(function (c) { c = String(c); if (/^[=+\-@]/.test(c) && isNaN(+c)) c = "'" + c; return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\n'), 'text/csv');
     };
     $('#sImp').onchange = function () {
@@ -740,13 +833,17 @@
       file.text().then(function (txt) {
         var d = JSON.parse(txt);
         if (!d || d.v !== 1 || !Array.isArray(d.tx) || !Array.isArray(d.accounts)) throw new Error('bad');
-        d.tx = d.tx.filter(function (t) { return t && CATS[t.cat] && (t.type === 'income' || t.type === 'expense' || t.type === 'transfer' && t.to) && t.amount > 0 && /^\d{4}-\d\d-\d\d$/.test(t.date); });
+        var known = {}; BUILTIN.forEach(function (k) { known[k] = 1; });
+        d.cats = Array.isArray(d.cats) ? d.cats.filter(function (c) { return c && c.id && c.n && (c.k === 'expense' || c.k === 'income'); }) : [];
+        d.cats.forEach(function (c) { known[c.id] = 1; });
+        d.tx = d.tx.filter(function (t) { return t && known[t.cat] && (t.type === 'income' || t.type === 'expense' || t.type === 'transfer' && t.to) && t.amount > 0 && /^\d{4}-\d\d-\d\d$/.test(t.date); });
         if (!confirm('Replace your current data with this backup (' + d.tx.length + ' transactions)?')) return;
         S = Object.assign(blank(), d, { started: true }); save(); closeSheet(); draw(); toast('Backup restored');
       }).catch(function () { toast('That file is not an Aurum backup'); });
     };
     var ib = $('#sInstall'); if (ib) ib.onclick = install;
     $('#sStmt').onclick = function () { importSheet(); };
+    $('#sCats').onclick = manageCatsSheet;
     $('#sDemo').onclick = function () { if (S.tx.length && !confirm('Replace your data with sample data?')) return; seedDemo(); save(); closeSheet(); draw(); toast('Sample data loaded'); };
     $('#sWipe').onclick = function () { if (!confirm('Erase all accounts, transactions, budgets and goals?')) return; var th = S.settings.theme; S = blank(); S.settings.theme = th; save(); closeSheet(); location.hash = '#/home'; draw(); };
   }

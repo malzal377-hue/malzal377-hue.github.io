@@ -22,6 +22,9 @@ It then opens full-screen with its own icon, like a native app.
 - **Import bank statements (PDF):** add past months at once from a bank or credit-card e-statement. The PDF is read on the device
   (never uploaded); password-protected statements are supported. Each row is shown for review with a suggested category,
   duplicates are unticked, and the account balance can be set to match the statement's closing balance.
+- **Your own categories:** add spending or income categories (for example a person such as Jenny, a pet or a hobby) with an icon,
+  from Settings → Categories, Plan → Categories, or the ＋ New tile when adding a transaction. Rename or delete them at any time
+  (deleting moves their transactions to Other). In charts they share the grey Other slot and are listed by name in the category table.
 - 15 currencies, dark and light glass themes, JSON backup/restore, CSV export, sample data.
 
 ## How statement import works
