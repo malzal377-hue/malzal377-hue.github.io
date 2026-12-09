@@ -19,6 +19,9 @@
     travel:    { n: 'Travel',        e: '✈️', k: 'expense', s: 0 },
     gifts:     { n: 'Gifts & Charity', e: '🎁', k: 'expense', s: 0 },
     personal:  { n: 'Personal care', e: '💇', k: 'expense', s: 0 },
+    cash:      { n: 'Cash withdrawal', e: '🏧', k: 'expense', s: 0 },
+    fees:      { n: 'Bank fees',     e: '🏦', k: 'expense', s: 0 },
+    loans:     { n: 'Loans & cards', e: '💳', k: 'expense', s: 0 },
     other:     { n: 'Other',         e: '📦', k: 'expense', s: 0 },
     salary:    { n: 'Salary',        e: '💼', k: 'income', s: 1 },
     business:  { n: 'Business',      e: '🏪', k: 'income', s: 3 },
@@ -282,19 +285,95 @@
     };
   }
 
+  /* ---------- re-organise everything imported from bank statements ---------- */
+  /* a note's category when you have always put that note in the same category */
+  function learnedMap() {
+    var m = {}, out = {};
+    S.tx.forEach(function (t) {
+      if ((t.type !== 'expense' && t.type !== 'income') || !t.note || t.cat === 'other' || t.cat === 'other_in') return;
+      var k = t.type + ':' + otherKey(t.note); m[k] = m[k] || {}; m[k][t.cat] = (m[k][t.cat] || 0) + 1;
+    });
+    Object.keys(m).forEach(function (k) { var cs = Object.keys(m[k]); if (cs.length === 1) out[k] = cs[0]; });
+    return out;
+  }
+  function recatPlan(all) {
+    var learned = learnedMap(), out = [];
+    S.tx.forEach(function (t) {
+      if ((t.type !== 'expense' && t.type !== 'income') || !t.note) return;
+      var inOther = t.cat === 'other' || t.cat === 'other_in';
+      if (!inOther && !(all && t.src === 'statement')) return;
+      if (!inOther && CATS[t.cat] && CATS[t.cat].custom) return; /* never undo your own categories and people */
+      var to = matchCustom(t.note, t.type), why = 'your match words', np = null;
+      if (!to && inOther) { to = learned[t.type + ':' + otherKey(t.note)]; why = 'same as your other “' + t.note + '”'; }
+      if (!to) { var g = Statement.guessCategory(t.note, t.type === 'income' ? 'in' : 'out'); if (g !== 'other' && g !== 'other_in' && CATS[g] && CATS[g].k === t.type) { to = g; why = 'bank statement words'; } }
+      if (!to && t.type === 'expense') { var pn = personFrom(t.note); if (pn) { np = pn; why = 'transfer to a person'; } }
+      if (!to && !np) return;
+      if (to && to === t.cat) return;
+      out.push({ t: t, to: to, np: np, why: why });
+    });
+    return out;
+  }
+  function recatSheet(after, all) {
+    var plan = recatPlan(!!all), groups = {}, order = [];
+    plan.forEach(function (c) {
+      var key = c.np ? 'np:' + c.np.toLowerCase() : 'c:' + c.to;
+      if (!groups[key]) { groups[key] = { key: key, np: c.np, to: c.to, list: [], tot: 0, on: true }; order.push(key); }
+      groups[key].list.push(c); groups[key].tot += c.t.amount;
+    });
+    var gs = order.map(function (k) { return groups[k]; }).sort(function (a, b) { return b.list.length - a.list.length; });
+    var imported = S.tx.filter(function (t) { return t.src === 'statement'; }).length;
+    function label(g) { return g.np ? '👤 ' + esc(g.np) + ' <span class="tag">new person</span>' : esc(CATS[g.to].e + ' ' + CATS[g.to].n); }
+    openSheet('<p class="sub" style="margin-top:-6px">Checks ' + (imported ? imported + ' transactions from your bank statements' : 'your transactions') + ' against bank and shop names, the people you send money to, and the choices you already made. Untick anything that looks wrong.</p>' +
+      '<label class="imp-bal" style="margin-top:0"><input type="checkbox" id="rcAll"' + (all ? ' checked' : '') + '><span>Also re-check imported transactions that already have a category (keeps your own categories and people)</span></label>' +
+      (gs.length ? '<div class="rc-list">' + gs.map(function (g, i) {
+        var from = {}; g.list.forEach(function (c) { var n = catOf(c.t.cat).n; from[n] = (from[n] || 0) + 1; });
+        var samples = []; g.list.forEach(function (c) { if (samples.indexOf(c.t.note) < 0 && samples.length < 3) samples.push(c.t.note); });
+        return '<label class="rc"><input type="checkbox" data-rc="' + i + '" checked><span class="m"><b>' + label(g) + '</b><small>' + g.list.length + ' · ' + esc(money(g.tot)) + ' · from ' + Object.keys(from).map(function (k) { return esc(k) + (from[k] > 1 ? ' ' + from[k] : ''); }).join(', ') + '</small><small class="ex">' + samples.map(esc).join(' · ') + '</small></span></label>';
+      }).join('') + '</div>' : '<div class="empty" style="padding:22px 6px"><div class="e">✅</div>Nothing more can be sorted automatically.' + (S.tx.some(function (t) { return t.cat === 'other' || t.cat === 'other_in'; }) ? ' Use <b>Sort Other</b> for what is left — it lets you choose for each group.' : '') + '</div>') +
+      '<div class="btn-row"><button type="button" class="btn ghost" id="rcBack">' + (gs.length ? 'Cancel' : 'Close') + '</button>' + (gs.length ? '<button type="button" class="btn" id="rcGo"></button>' : (S.tx.some(function (t) { return t.cat === 'other' || t.cat === 'other_in'; }) ? '<button type="button" class="btn" id="rcOther">Sort Other</button>' : '')) + '</div>', 'Re-organise categories');
+    function sum() { var n = 0; gs.forEach(function (g) { if (g.on) n += g.list.length; }); var b = $('#rcGo'); if (b) { b.disabled = !n; b.textContent = n ? 'Apply to ' + n : 'Nothing selected'; } }
+    $$('[data-rc]').forEach(function (cb) { cb.onchange = function () { gs[+cb.dataset.rc].on = cb.checked; sum(); }; });
+    $('#rcAll').onchange = function () { recatSheet(after, this.checked); };
+    $('#rcBack').onclick = function () { if (after) after(); else closeSheet(); };
+    var ro = $('#rcOther'); if (ro) ro.onclick = function () { otherSheet(after); };
+    var go = $('#rcGo');
+    if (go) go.onclick = function () {
+      var sel = gs.filter(function (g) { return g.on; });
+      var names = sel.filter(function (g) { return g.np; }).map(function (g) { return g.np; });
+      var made = names.length ? addPeople(names) : [], idOf = {};
+      made.forEach(function (c) { idOf[c.n.toLowerCase()] = c.id; });
+      var before = [], n = 0;
+      sel.forEach(function (g) {
+        var id = g.np ? (idOf[g.np.toLowerCase()] || (made.find(function (c) { return c.n.toLowerCase() === g.np.toLowerCase(); }) || {}).id) : g.to;
+        if (!id) return;
+        g.list.forEach(function (c) { before.push(JSON.stringify(c.t)); c.t.cat = id; n++; });
+      });
+      save(); refreshCats(); draw();
+      toast('Re-organised ' + n + ' transaction' + (n === 1 ? '' : 's'), 'Undo', function () {
+        var back = {}; before.forEach(function (j) { var o = JSON.parse(j); back[o.id] = o; });
+        S.tx = S.tx.map(function (t) { return back[t.id] || t; }); save(); draw();
+      });
+      var left = S.tx.filter(function (t) { return t.cat === 'other' || t.cat === 'other_in'; }).length;
+      if (left) otherSheet(after); else if (after) after(); else closeSheet();
+    };
+    sum();
+  }
+
   /* transfers sitting in Other etc. that belong to people: one tap to sort them */
   function sortState() {
     var pc = personCats(), seen = {}, n = 0;
     pc.forEach(function (c) { catMatches(c).forEach(function (t) { if (!seen[t.id]) { seen[t.id] = 1; n++; } }); });
     var sug = suggestPeople(), sn = sug.reduce(function (a, x) { return a + x.c; }, 0);
     var on = S.tx.filter(function (t) { return (t.type === 'expense' && t.cat === 'other') || (t.type === 'income' && t.cat === 'other_in'); }).length;
-    return { pc: pc, n: n, sug: sug, sn: sn, on: on, key: n + '/' + sn + '/' + on };
+    var auto = recatPlan(false).length;
+    return { pc: pc, n: n, sug: sug, sn: sn, on: on, auto: auto, key: n + '/' + sn + '/' + on + '/' + auto };
   }
   function sortBannerHTML() {
     if (!S.tx.length) return '';
     var st = sortState();
-    if (!st.n && !st.sug.length && st.on < 3) return '';
+    if (!st.n && !st.sug.length && st.on < 3 && !st.auto) return '';
     if (S.settings.sortHide === st.key) return '';
+    if (st.auto) return '<section class="card glass sort-banner"><div class="sb-i" aria-hidden="true">🪄</div><div class="sb-m"><b>' + st.auto + ' transaction' + (st.auto > 1 ? 's' : '') + ' can be sorted automatically</b><small>' + (st.on ? st.on + ' in Other · ' : '') + 'from your bank statements and people</small></div><button class="btn" id="sortGo">Review</button><button class="icon-btn" id="sortX" aria-label="Hide">✕</button></section>';
     if (!st.n && !st.sug.length) return '<section class="card glass sort-banner"><div class="sb-i" aria-hidden="true">🗂️</div><div class="sb-m"><b>' + st.on + ' transactions are in Other</b><small>Sort them into people and categories</small></div><button class="btn" id="sortGo">Sort</button><button class="icon-btn" id="sortX" aria-label="Hide">✕</button></section>';
     var names = function (l) { return l.slice(0, 3).map(function (x) { return esc(x.n); }).join(', ') + (l.length > 3 ? ' and ' + (l.length - 3) + ' more' : ''); };
     return '<section class="card glass sort-banner"><div class="sb-i" aria-hidden="true">👥</div><div class="sb-m">' +
@@ -304,7 +383,7 @@
   }
   function bindSortBanner() {
     var go = $('#sortGo'); if (!go) return;
-    go.onclick = function () { var st = sortState(); if (st.n) moveSheet(st.pc, closeSheet); else if (st.sug.length) peopleSheet(closeSheet, true); else otherSheet(); };
+    go.onclick = function () { var st = sortState(); if (st.auto) recatSheet(); else if (st.n) moveSheet(st.pc, closeSheet); else if (st.sug.length) peopleSheet(closeSheet, true); else otherSheet(); };
     $('#sortX').onclick = function () { S.settings.sortHide = sortState().key; save(); draw(); };
   }
 
@@ -1398,7 +1477,8 @@
         '<button class="btn ghost block" data-addcat="' + kind + '" style="margin:6px 0 14px">＋ Add ' + (kind === 'income' ? 'income' : 'spending') + ' category</button>');
     }
     openSheet('<p class="sub" style="margin-top:-6px">Add categories of your own, for example people you send money to, a pet or a hobby. They appear when adding transactions, in budgets, in Stats and when importing statements.</p>' +
-      '<button class="btn block" id="sortOther" style="margin:0 0 14px">🗂️ Sort transactions in Other</button>' +
+      '<button class="btn block" id="recatAll" style="margin:0 0 8px">🪄 Re-organise from bank statements</button>' +
+      '<button class="btn ghost block" id="sortOther" style="margin:0 0 14px">🗂️ Sort transactions in Other</button>' +
       block('people', 'People you send money to') + block('expense', 'Spending') + block('income', 'Income') +
       '<p class="note">Built-in categories stay as they are. In Stats each of your categories and people gets its own slice.</p>', 'Your categories');
     $$('[data-editcat]').forEach(function (b) { b.onclick = function () { catSheet(cats.find(function (c) { return c.id === b.dataset.editcat; })); }; });
@@ -1406,6 +1486,7 @@
     $$('[data-movecat]').forEach(function (b) { b.onclick = function () { moveSheet(cats.find(function (c) { return c.id === b.dataset.movecat; }), manageCatsSheet); }; });
     $('#addPeople').onclick = function () { peopleSheet(); };
     $('#sortOther').onclick = function () { otherSheet(manageCatsSheet); };
+    $('#recatAll').onclick = function () { recatSheet(manageCatsSheet); };
     $$('[data-findcat]').forEach(function (b) { b.onclick = function () { assignSheet(cats.find(function (c) { return c.id === b.dataset.findcat; })); }; });
   }
 
@@ -1417,6 +1498,7 @@
       '<div class="set-row"><div><b>Appearance</b><small>Glass theme</small></div><div class="seg glass" style="width:170px"><button data-th="dark" class="' + (S.settings.theme === 'dark' ? 'on' : '') + '">Dark</button><button data-th="light" class="' + (S.settings.theme === 'light' ? 'on' : '') + '">Light</button></div></div>' +
       '<div class="set-row"><div><b>Categories</b><small>' + ((S.cats || []).length ? (S.cats || []).map(function (c) { return esc(c.e + ' ' + c.n); }).join(', ') : 'Add your own, e.g. a person or a pet') + '</small></div><button class="btn ghost" id="sCats" style="padding:9px 12px">Manage</button></div>' +
       '<div class="set-row"><div><b>Import bank statement</b><small>Add past months from a PDF e-statement</small></div><button class="btn ghost" id="sStmt" style="padding:9px 12px">Import</button></div>' +
+      '<div class="set-row"><div><b>Re-organise categories</b><small>Sort imported transactions again, Other first</small></div><button class="btn ghost" id="sRecat" style="padding:9px 12px">Re-organise</button></div>' +
       '<div class="set-row"><div><b>Back up</b><small>' + S.tx.length + ' transactions · ' + S.accounts.length + ' accounts</small></div><div style="display:flex;gap:8px"><button class="btn ghost" id="sJson" style="padding:9px 12px">JSON</button><button class="btn ghost" id="sCsv" style="padding:9px 12px">CSV</button></div></div>' +
       '<div class="set-row"><div><b>Restore</b><small>From a JSON backup</small></div><label class="btn ghost" style="padding:9px 12px">Import<input id="sImp" type="file" accept="application/json,.json" hidden></label></div>' +
       (standalone ? '' : '<div class="set-row"><div><b>Install on your phone</b><small>' + (ios ? 'In Safari tap Share <span aria-hidden="true">⎋</span> then “Add to Home Screen”.' : 'Use Install below, or your browser menu → “Install app” / “Add to Home screen”.') + '</small></div>' + (deferredPrompt ? '<button class="btn" id="sInstall" style="padding:9px 12px">Install</button>' : '') + '</div>') +
@@ -1425,6 +1507,7 @@
       '<div class="set-row"><div><b>App version</b><small>Aurum ' + APP_VERSION + ' · updates install by themselves when you open the app online</small></div><button class="btn ghost" id="sUpd" style="padding:9px 12px">Check for updates</button></div>' +
       '<p class="note">🔒 Aurum stores everything in this browser on this device. Nothing is uploaded. Clearing site data or uninstalling removes it, so keep a backup.</p>', 'Settings');
     $('#sUpd').onclick = function () { checkUpdate(true, this); };
+    $('#sRecat').onclick = function () { recatSheet(settingsSheet); };
     $('#sName').onchange = function () { S.settings.name = this.value.trim(); save(); draw(); };
     $('#sCur').onchange = function () { S.settings.currency = this.value; save(); draw(); };
     $$('[data-th]').forEach(function (b) { b.onclick = function () { S.settings.theme = b.dataset.th; save(); $$('[data-th]').forEach(function (x) { x.classList.toggle('on', x === b); }); draw(); }; });
@@ -1520,8 +1603,8 @@
   $('#installBtn').onclick = install;
   $('#settingsBtn').onclick = settingsSheet;
   $('#addBtn').onclick = function () { txSheet(); };
-  var APP_VERSION = '1.5.4', swReg = null;
-  var WHATS_NEW = 'Stats: people and your own categories now get their own slice in Spending by category instead of sitting inside Other.';
+  var APP_VERSION = '1.6.0', swReg = null;
+  var WHATS_NEW = 'Re-organise: tap Review on Home to sort your imported bank statements into categories and people. New: Cash withdrawal, Bank fees, Loans & cards.';
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { swReg = r; }).catch(function () {});
   /* Ask the server which version is live; if newer, refresh the cached files and reload. */
   function checkUpdate(manual, btn) {

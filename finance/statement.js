@@ -257,6 +257,12 @@
     ['salary', /\b(salary|gaji|payroll|elaun|allowance|bonus)\b/i, 'in'],
     ['invest', /\b(dividend|dividen|interest|hibah|profit\s+paid|asnb|asb|unit\s+trust|epf|kwsp)\b/i, 'in'],
     ['other_in', /\b(refund|cashback|cash\s+back|rebate|reversal)\b/i, 'in'],
+    ['business', /\b(jualan|sales\s+proceeds|customer|client|invoice|inv\s*\d|grab\s+driver|rider\s+payout|seller\s+(payout|wallet)|shopee\s+seller|lazada\s+seller|tiktok\s+shop|commission\s+received)\b/i, 'in'],
+    ['gift_in', /\b(duit\s+raya|ang\s*pau|angpau|hadiah|gift)\b/i, 'in'],
+    ['cash', /\b(atm|cash\s+(withdrawal|wdl|wd)|pengeluaran\s+tunai|withdrawal\s+atm|mepscash|meps\s+cash|cdm\s+withdrawal)\b/i],
+    ['fees', /\b(service\s+charge|svc\s+chg|stamp\s+duty|duti\s+setem|annual\s+fee|late\s+(payment\s+)?(charge|fee)|finance\s+charge|bank\s+charge|caj\s+(perkhidmatan|bank)|ibg\s+(charge|fee)|card\s+fee|commission\s+charge|sms\s+fee|cheque\s+book)\b/i],
+    ['housing', /\b(housing\s+loan|home\s+loan|mortgage|pinjaman\s+perumahan)\b/i],
+    ['loans', /\b(loan|pinjaman|financing|hire\s+purchase|aeon\s+credit|credit\s+card\s+(payment|bill)|card\s+payment|bayaran\s+kad|car\s+instal+ment|ansuran|instalment|ezypay|easy\s+payment|atome|grab\s*paylater|spaylater|shopee\s+paylater)\b/i],
     ['food', /\b(grab\s*food|foodpanda|shopee\s*food|mcd|mcdonald|kfc|starbucks|tealive|zus|kopi|coffee|cafe|caf[eé]|restoran|restaurant|mamak|nasi|sushi|pizza|domino|burger|bakery|secret\s+recipe|chatime|baskin|subway|texas|marrybrown|oldtown|food|makan|tesco|lotus'?s?|aeon|giant|mydin|jaya\s+grocer|village\s+grocer|99\s*speed\s*mart|speedmart|kk\s*mart|7[\s-]?eleven|family\s*mart|mercato|econsave|nsk|hero\s+market|grocer|supermarket|pasar)\b/i],
     ['transport', /\b(grab(?!\s*(food|mart|pay))|petronas|shell|petron|caltex|bhpetrol|bhp|setel|touch\s*n\s*go|tng|plus\s+malaysia|toll|tol|parking|parkir|rapid|mrt|lrt|ktm|uber|bolt|indriver|smart\s*tag|jpj|puspakom|car\s+wash|tayar|tyre)\b/i],
     ['bills', /\b(tnb|tenaga|syabas|air\s+selangor|indah\s+water|iwk|unifi|telekom|maxis|celcom|digi|u\s*mobile|umobile|yes\s+4g|astro|time\s+dotcom|tm\s+net|insurance|insurans|takaful|prudential|great\s+eastern|aia|allianz|etiqa|cukai|assessment|quit\s+rent|jompay|bill|bil)\b/i],
@@ -267,7 +273,18 @@
     ['education', /\b(school|sekolah|tuition|tuisyen|university|universiti|college|kolej|udemy|coursera|ptptn|yuran|fees|books|mph|popular|kinokuniya)\b/i],
     ['housing', /\b(rent|sewa|rental|mortgage|housing\s+loan|pinjaman\s+perumahan|maintenance\s+fee|management\s+fee|jmb|mc\s+fee|property)\b/i],
     ['personal', /\b(salon|barber|gunting|spa|beauty|sephora|nail)\b/i],
-    ['gifts', /\b(zakat|donation|derma|sadaqah|sedekah|masjid|mosque|charity|amal|wakaf|infaq|gift)\b/i]
+    ['gifts', /\b(zakat|donation|derma|sadaqah|sedekah|masjid|mosque|charity|amal|wakaf|infaq|gift)\b/i],
+    /* second pass: wider Malaysian merchant and bill words */
+    ['food', /\b(warung|kedai\s+makan|gerai|bakeri|kitchen|grill|steamboat|dim\s*sum|nasi\s+kandar|roti|mee|ayam|kopitiam|gong\s*cha|llaollao|boost\s+juice|sushi\s+king|pizza\s+hut|a&w|ramly|food\s*court|hawker|deliveroo|grab\s*mart|pandamart|mart|grocery|groceries|fruits?|sayur|pasaraya|hypermarket|lulu|cold\s+storage|segi\s+fresh|the\s+store|pacific|billion)\b/i],
+    ['transport', /\b(petrol|fuel|minyak|parking|taxi|teksi|rapidkl|myrapid|tngo|car\s+service|workshop|bengkel|service\s+cent(er|re)|road\s+tax|cukai\s+jalan|summon|saman|e-?hailing|airasia\s+ride|maxim)\b/i],
+    ['bills', /\b(hotlink|xpax|yoodo|redone|tune\s*talk|streamyx|broadband|internet|postpaid|prepaid|telco|elektrik|electric|water\s+bill|ranhill|air\s+(kelantan|johor|perak|kedah|melaka|pahang|selangor)|saj|cukai\s+pintu|cukai\s+tanah|dbkl|mbpj|mbsa|mpaj|mbjb|majlis\s+bandaraya|majlis\s+perbandaran|takaful|insurance)\b/i],
+    ['shopping', /\b(eco\s*shop|ecoshop|kaison|mr\.?\s*diy|uniqlo|padini|brands\s+outlet|sports\s+direct|al-?ikhsan|nike|adidas|zara|cotton\s+on|tiktok\s+shop|shein|temu|lazada|shopee)\b/i],
+    ['fun', /\b(google\s*play|play\s*store|app\s*store|apple\.com|itunes|icloud|astro\s+go|unifi\s+tv|games?|gaming|razer|garena|mobile\s+legends|cinema|wayang|concert|tickets?|tiket)\b/i],
+    ['personal', /\b(barber|hair|salon|spa|massage|urut|cosmetics?|skincare|perfume)\b/i],
+    ['gifts', /\b(tabung|sumbangan|kenduri|duit\s+raya|ang\s*pau|angpau|hadiah)\b/i],
+    ['travel', /\b(flights?|airlines?|hotel|homestay|chalet|travel|tours?|ferry|feri|easybook|redbus|busonlineticket|bas\s+ekspres)\b/i],
+    ['health', /\b(doktor|doctor|medical|perubatan|ubat|medicine|physio|optometrist|vitamin|aa\s+pharmacy)\b/i],
+    ['education', /\b(tadika|taska|nursery|kindergarten|kelas|course|kursus|exam|peperiksaan|uniform|stationery|alat\s+tulis)\b/i]
   ];
   function guessCategory(desc, dir) {
     for (var i = 0; i < CAT_RULES.length; i++) {
