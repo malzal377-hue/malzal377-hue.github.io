@@ -209,18 +209,93 @@
     save(); refreshCats(); draw();
     return touched;
   }
+  /* everything in Other (and Other income), grouped by note with numbers removed */
+  function otherKey(note) { return (note || '').toLowerCase().replace(/\d+/g, ' ').replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim() || '(no note)'; }
+  function otherGroups() {
+    var g = {};
+    S.tx.forEach(function (t) {
+      if (!((t.type === 'expense' && t.cat === 'other') || (t.type === 'income' && t.cat === 'other_in'))) return;
+      var k = t.type + ':' + otherKey(t.note);
+      if (!g[k]) g[k] = { k: k, type: t.type, list: [], tot: 0, note: t.note || '(no note)' };
+      g[k].list.push(t); g[k].tot += t.amount;
+    });
+    return Object.keys(g).map(function (k) { var x = g[k]; x.list.sort(byDate); x.from = x.list[x.list.length - 1].date; x.to = x.list[0].date; x.note = x.list[0].note || '(no note)'; return x; })
+      .sort(function (a, b) { return b.list.length - a.list.length || b.tot - a.tot; });
+  }
+  function otherSheet(after) {
+    var gs = otherGroups().slice(0, 60);
+    if (!gs.length) { toast('Nothing is in Other'); if (after) after(); return; }
+    var people = personCats();
+    function opts(g) {
+      var o = '<option value="">Leave in Other</option>';
+      if (people.length) o += '<optgroup label="' + (g.type === 'income' ? 'Money I sent to (becomes spending)' : 'People') + '">' + people.map(function (c) { return '<option value="' + c.id + '">' + esc(c.e + ' ' + c.n) + '</option>'; }).join('') + '</optgroup>';
+      o += '<option value="__new">＋ New person…</option>';
+      var list = (g.type === 'income' ? INC : EXP).filter(function (k) { return k !== 'other' && k !== 'other_in' && !CATS[k].p; });
+      o += '<optgroup label="' + (g.type === 'income' ? 'Income' : 'Spending') + '">' + list.map(function (k) { return '<option value="' + k + '">' + esc(CATS[k].e + ' ' + CATS[k].n) + '</option>'; }).join('') + '</optgroup>';
+      if (g.type === 'income') o += '<optgroup label="Spending (it was money going out)">' + EXP.filter(function (k) { return k !== 'other' && !CATS[k].p; }).map(function (k) { return '<option value="x:' + k + '">' + esc(CATS[k].e + ' ' + CATS[k].n) + '</option>'; }).join('') + '</optgroup>';
+      return o;
+    }
+    var total = gs.reduce(function (a, g) { return a + g.list.length; }, 0);
+    openSheet('<p class="sub" style="margin-top:-6px"><b>' + total + '</b> transactions are in Other, grouped by their note. Choose where each group belongs — for transfers, pick the person or add a new one.</p>' +
+      '<div class="og-list">' + gs.map(function (g, i) {
+        var guess = personFrom(g.note) || '';
+        return '<div class="og" data-g="' + i + '"><div class="og-m"><b>' + esc(g.note) + '</b><small>' + g.list.length + '× · ' + esc(monthName(ym(g.from)) + (ym(g.from) !== ym(g.to) ? '–' + monthName(ym(g.to)) : '')) + ' · <span class="num' + (g.type === 'income' ? ' in' : '') + '">' + (g.type === 'income' ? '+' : '') + esc(money(g.tot)) + '</span>' + (g.type === 'income' ? ' · marked as income' : '') + '</small></div>' +
+          '<select data-og="' + i + '" aria-label="Category for ' + esc(g.note) + '">' + opts(g) + '</select>' +
+          '<input data-ogn="' + i + '" hidden maxlength="24" placeholder="Person\'s name, e.g. Jenny Ratna" value="' + esc(guess) + '"></div>';
+      }).join('') + '</div>' +
+      '<div class="btn-row"><button type="button" class="btn ghost" id="ogBack">Close</button><button type="button" class="btn" id="ogGo" disabled>Nothing chosen</button></div>', 'Sort Other');
+    function chosen() { return gs.map(function (g, i) { var v = $('[data-og="' + i + '"]').value; return v ? { g: g, v: v, name: ($('[data-ogn="' + i + '"]').value || '').trim() } : null; }).filter(Boolean); }
+    function upd() {
+      var c = chosen(), n = c.reduce(function (a, x) { return a + x.g.list.length; }, 0), b = $('#ogGo');
+      b.disabled = !n; b.textContent = n ? 'Move ' + n + ' transaction' + (n > 1 ? 's' : '') : 'Nothing chosen';
+    }
+    $$('[data-og]').forEach(function (sel) { sel.onchange = function () { var inp = $('[data-ogn="' + sel.dataset.og + '"]'); inp.hidden = sel.value !== '__new'; if (!inp.hidden) inp.focus(); sel.closest('.og').classList.toggle('set', !!sel.value); upd(); }; });
+    $('#ogBack').onclick = function () { if (after) after(); else closeSheet(); };
+    $('#ogGo').onclick = function () {
+      var c = chosen();
+      var missing = c.filter(function (x) { return x.v === '__new' && !x.name; });
+      if (missing.length) return toast('Type a name for the new person');
+      var before = [], newNames = [];
+      c.forEach(function (x) { if (x.v === '__new') newNames.push(x.name); });
+      var made = newNames.length ? addPeople(newNames) : [];
+      var byName = {}; made.forEach(function (m) { byName[m.n.toLowerCase()] = m.id; });
+      var moved = 0;
+      c.forEach(function (x) {
+        var id = x.v, toExp = false;
+        if (id === '__new') { var nm = x.name.trim().replace(/\s+/g, ' ').toLowerCase(); id = byName[nm] || (made.find(function (m) { return m.n.toLowerCase() === nm; }) || made.find(function (m) { return m.n.toLowerCase().indexOf(nm) === 0 || nm.indexOf(m.n.toLowerCase()) === 0; }) || {}).id; }
+        if (id && id.indexOf('x:') === 0) { id = id.slice(2); toExp = true; }
+        if (!id || !CATS[id]) return;
+        if (CATS[id].k === 'expense' && x.g.type === 'income') toExp = true;
+        x.g.list.forEach(function (t) {
+          before.push(JSON.stringify(t));
+          if (toExp) t.type = 'expense';
+          t.cat = id; moved++;
+        });
+      });
+      save(); refreshCats(); draw();
+      toast('Moved ' + moved + ' transaction' + (moved === 1 ? '' : 's') + ' out of Other', 'Undo', function () {
+        var back = {}; before.forEach(function (j) { var o = JSON.parse(j); back[o.id] = o; });
+        S.tx = S.tx.map(function (t) { return back[t.id] || t; }); save(); draw();
+      });
+      var left = otherGroups().length;
+      if (left) otherSheet(after); else if (after) after(); else closeSheet();
+    };
+  }
+
   /* transfers sitting in Other etc. that belong to people: one tap to sort them */
   function sortState() {
     var pc = personCats(), seen = {}, n = 0;
     pc.forEach(function (c) { catMatches(c).forEach(function (t) { if (!seen[t.id]) { seen[t.id] = 1; n++; } }); });
     var sug = suggestPeople(), sn = sug.reduce(function (a, x) { return a + x.c; }, 0);
-    return { pc: pc, n: n, sug: sug, sn: sn, key: n + '/' + sn };
+    var on = S.tx.filter(function (t) { return (t.type === 'expense' && t.cat === 'other') || (t.type === 'income' && t.cat === 'other_in'); }).length;
+    return { pc: pc, n: n, sug: sug, sn: sn, on: on, key: n + '/' + sn + '/' + on };
   }
   function sortBannerHTML() {
     if (!S.tx.length) return '';
     var st = sortState();
-    if (!st.n && !st.sug.length) return '';
+    if (!st.n && !st.sug.length && st.on < 3) return '';
     if (S.settings.sortHide === st.key) return '';
+    if (!st.n && !st.sug.length) return '<section class="card glass sort-banner"><div class="sb-i" aria-hidden="true">🗂️</div><div class="sb-m"><b>' + st.on + ' transactions are in Other</b><small>Sort them into people and categories</small></div><button class="btn" id="sortGo">Sort</button><button class="icon-btn" id="sortX" aria-label="Hide">✕</button></section>';
     var names = function (l) { return l.slice(0, 3).map(function (x) { return esc(x.n); }).join(', ') + (l.length > 3 ? ' and ' + (l.length - 3) + ' more' : ''); };
     return '<section class="card glass sort-banner"><div class="sb-i" aria-hidden="true">👥</div><div class="sb-m">' +
       (st.n ? '<b>' + st.n + ' transfer' + (st.n > 1 ? 's belong' : ' belongs') + ' to your people</b><small>' + names(st.pc) + ' · still in other categories</small>'
@@ -229,7 +304,7 @@
   }
   function bindSortBanner() {
     var go = $('#sortGo'); if (!go) return;
-    go.onclick = function () { var st = sortState(); if (st.n) moveSheet(st.pc, closeSheet); else peopleSheet(closeSheet, true); };
+    go.onclick = function () { var st = sortState(); if (st.n) moveSheet(st.pc, closeSheet); else if (st.sug.length) peopleSheet(closeSheet, true); else otherSheet(); };
     $('#sortX').onclick = function () { S.settings.sortHide = sortState().key; save(); draw(); };
   }
 
@@ -1310,12 +1385,14 @@
         '<button class="btn ghost block" data-addcat="' + kind + '" style="margin:6px 0 14px">＋ Add ' + (kind === 'income' ? 'income' : 'spending') + ' category</button>');
     }
     openSheet('<p class="sub" style="margin-top:-6px">Add categories of your own, for example people you send money to, a pet or a hobby. They appear when adding transactions, in budgets, in Stats and when importing statements.</p>' +
+      '<button class="btn block" id="sortOther" style="margin:0 0 14px">🗂️ Sort transactions in Other</button>' +
       block('people', 'People you send money to') + block('expense', 'Spending') + block('income', 'Income') +
       '<p class="note">Built-in categories stay as they are. In the charts your own categories are grouped under “Other” and listed by name in the category table.</p>', 'Your categories');
     $$('[data-editcat]').forEach(function (b) { b.onclick = function () { catSheet(cats.find(function (c) { return c.id === b.dataset.editcat; })); }; });
     $$('[data-addcat]').forEach(function (b) { b.onclick = function () { catSheet(null, b.dataset.addcat); }; });
     $$('[data-movecat]').forEach(function (b) { b.onclick = function () { moveSheet(cats.find(function (c) { return c.id === b.dataset.movecat; }), manageCatsSheet); }; });
     $('#addPeople').onclick = function () { peopleSheet(); };
+    $('#sortOther').onclick = function () { otherSheet(manageCatsSheet); };
     $$('[data-findcat]').forEach(function (b) { b.onclick = function () { assignSheet(cats.find(function (c) { return c.id === b.dataset.findcat; })); }; });
   }
 
@@ -1430,8 +1507,8 @@
   $('#installBtn').onclick = install;
   $('#settingsBtn').onclick = settingsSheet;
   $('#addBtn').onclick = function () { txSheet(); };
-  var APP_VERSION = '1.5.2', swReg = null;
-  var WHATS_NEW = 'Transfers to people are found for you: tap Set up / Sort now on Home to move them out of Other.';
+  var APP_VERSION = '1.5.3', swReg = null;
+  var WHATS_NEW = 'Sort Other: everything in Other is grouped by note, so you can send each group to a person or category in one go.';
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { swReg = r; }).catch(function () {});
   /* Ask the server which version is live; if newer, refresh the cached files and reload. */
   function checkUpdate(manual, btn) {

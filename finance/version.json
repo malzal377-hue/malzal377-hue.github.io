@@ -1,4 +1,4 @@
 {
- "version": "1.5.2",
- "notes": "Home shows transfers to people still in Other; one tap to sort them."
+ "version": "1.5.3",
+ "notes": "Sort Other: group transactions in Other by note and send each group to a person or category."
 }
