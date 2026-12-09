@@ -51,22 +51,118 @@
     toast('Moved ' + list.length + ' to ' + c.e + ' ' + c.n, 'Undo', function () { before.forEach(function (x) { x[0].cat = x[1]; }); save(); draw(); if (after) after(); });
     if (after) after();
   }
-  function moveSheet(c, after) {
-    var list = catMatches(c).sort(byDate).reverse(), tot = list.reduce(function (a, t) { return a + t.amount; }, 0);
-    if (!list.length) { if (after) after(); return; }
-    var from = {}; list.forEach(function (t) { var n = catOf(t.cat).n; from[n] = (from[n] || 0) + 1; });
-    openSheet('<p class="sub" style="margin-top:-6px"><b>' + list.length + '</b> earlier transaction' + (list.length > 1 ? 's mention' : ' mentions') + ' “' + esc(catWords(c).join('”, “')) + '” (' + esc(money(tot)) + '). Move ' + (list.length > 1 ? 'them' : 'it') + ' to ' + esc(c.e + ' ' + c.n) + '?</p>' +
+  /* one or several categories: each transaction goes to the first category that matches it */
+  function moveSheet(cs, after) {
+    cs = [].concat(cs).filter(Boolean);
+    var claimed = {}, groups = [], all = [];
+    cs.forEach(function (c) {
+      var list = catMatches(c).filter(function (t) { return !claimed[t.id]; });
+      list.forEach(function (t) { claimed[t.id] = c; all.push(t); });
+      if (list.length) groups.push({ c: c, list: list, tot: list.reduce(function (a, t) { return a + t.amount; }, 0) });
+    });
+    if (!all.length) { if (after) after(); return; }
+    all.sort(byDate).reverse();
+    var one = groups.length === 1 ? groups[0] : null, from = {};
+    all.forEach(function (t) { var n = catOf(t.cat).n; from[n] = (from[n] || 0) + 1; });
+    openSheet((one ? '<p class="sub" style="margin-top:-6px"><b>' + all.length + '</b> earlier transaction' + (all.length > 1 ? 's mention' : ' mentions') + ' “' + esc(catWords(one.c).join('”, “')) + '” (' + esc(money(one.tot)) + '). Move ' + (all.length > 1 ? 'them' : 'it') + ' to ' + esc(one.c.e + ' ' + one.c.n) + '?</p>'
+        : '<p class="sub" style="margin-top:-6px"><b>' + all.length + '</b> earlier transactions mention these names. Move them?</p><ul class="mv-groups">' + groups.map(function (g) { return '<li><span>' + esc(g.c.e + ' ' + g.c.n) + '</span><span class="num">' + g.list.length + '× · ' + esc(money(g.tot)) + '</span></li>'; }).join('') + '</ul>') +
       '<p class="note" style="margin-top:0">Now in: ' + Object.keys(from).map(function (k) { return esc(k) + ' (' + from[k] + ')'; }).join(', ') + '</p>' +
-      txListHTML(list.slice(0, 6), false) + (list.length > 6 ? '<p class="note">…and ' + (list.length - 6) + ' more</p>' : '') +
-      '<div class="btn-row"><button type="button" class="btn ghost" id="mvNo">Not now</button><button type="button" class="btn" id="mvYes">Move ' + list.length + '</button></div>', 'Move to ' + c.n);
+      txListHTML(all.slice(0, 6), false) + (all.length > 6 ? '<p class="note">…and ' + (all.length - 6) + ' more</p>' : '') +
+      '<div class="btn-row"><button type="button" class="btn ghost" id="mvNo">Not now</button><button type="button" class="btn" id="mvYes">Move ' + all.length + '</button></div>', one ? 'Move to ' + one.c.n : 'Move to people');
     $('#mvNo').onclick = function () { if (after) after(); else closeSheet(); };
-    $('#mvYes').onclick = function () { moveMatches(c, list, after || closeSheet); };
+    $('#mvYes').onclick = function () {
+      var before = all.map(function (t) { return [t, t.cat]; });
+      all.forEach(function (t) { t.cat = claimed[t.id].id; });
+      save(); draw();
+      toast('Moved ' + all.length + (one ? ' to ' + one.c.e + ' ' + one.c.n : ' transactions'), 'Undo', function () { before.forEach(function (x) { x[0].cat = x[1]; }); save(); draw(); if (after) after(); });
+      if (after) after(); else closeSheet();
+    };
+  }
+
+  /* ---------- people you send money to ---------- */
+  var TRF_RE = /\b(duit\s*now|transfer|trf|tfr|trsf|ibg|ibft|giro|interbank|instant|fund|p2p|send\s*money|pay\s*to)\b/i;
+  var TRF_STOP = ('duitnow duit now transfer transfers trf tfr trsf tr ibg ibft giro interbank instant fund funds to from fr pay payment pymt pmt send money ' +
+    'online mobile mb m2u maybank2u maybank clicks cimb rhb public pbe hlb hong leong ambank bsn bank islam muamalat affin alliance uob ocbc hsbc ' +
+    'dr cr inst qr p2p ref reference acc account acct party third own other others a c the via by for of and inter fav favourite favorite outward inward ' +
+    'debit credit trx txn transaction sa ca savings current wallet tng touch n go ewallet boost grabpay shopeepay jompay fpx').split(' ');
+  var TRF_STOPSET = {}; TRF_STOP.forEach(function (w) { TRF_STOPSET[w] = 1; });
+  var NOT_PERSON = /\b(sdn|bhd|berhad|enterprise|trading|plt|services|resources|holdings|ventures|solutions|store|shop|restoran|restaurant|cafe|mart|bhd\.?|co|company|ltd|corp|gmbh|inc|llc|tnb|unifi|astro|insurance|takaful|loan|card)\b/i;
+  function cap(w) { return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); }
+  /* "DuitNow Transfer JENNY RATNA", "IBG to Malik Faizal Bin Ahmad" -> "Jenny Ratna", "Malik Faizal" */
+  function personFrom(note) {
+    if (!note || !TRF_RE.test(note) || NOT_PERSON.test(note)) return null;
+    var words = note.replace(/[^A-Za-z@'\s]/g, ' ').split(/\s+/).filter(Boolean), out = [];
+    for (var i = 0; i < words.length; i++) {
+      var lw = words[i].toLowerCase().replace(/^'+|'+$/g, '');
+      if (out.length && /^(bin|binti|bt|bte|b|a\/l|a\/p|al|ap|s\/o|d\/o)$/.test(lw)) break;
+      if (TRF_STOPSET[lw] || lw.length < 2 || /@/.test(lw)) { if (out.length) break; continue; }
+      out.push(cap(lw)); if (out.length === 3) break;
+    }
+    var name = out.join(' ');
+    return name.length >= 3 ? name : null;
+  }
+  function personCats() { return (S.cats || []).filter(function (c) { return c.p && c.k === 'expense'; }); }
+  /* names found in transfer notes that are not someone's category yet */
+  function suggestPeople() {
+    var g = {};
+    S.tx.forEach(function (t) {
+      if (t.type !== 'expense' || catOf(t.cat).p) return;
+      var n = personFrom(t.note); if (!n) return;
+      var k = n.toLowerCase(); g[k] = g[k] || { n: n, c: 0, tot: 0 }; g[k].c++; g[k].tot += t.amount;
+    });
+    var have = {}; (S.cats || []).forEach(function (c) { have[c.n.toLowerCase()] = 1; });
+    return Object.keys(g).filter(function (k) { return !have[k]; }).map(function (k) { return g[k]; })
+      .sort(function (a, b) { return b.c - a.c || b.tot - a.tot; }).slice(0, 12);
+  }
+  /* add several people at once; a category named after the first name (e.g. Jenny) becomes Jenny Ratna */
+  function addPeople(names) {
+    S.cats = S.cats || [];
+    var touched = [], seen = {};
+    names.forEach(function (raw) {
+      var full = raw.trim().replace(/\s+/g, ' ').replace(/[.,;]+$/, '');
+      if (!full || full.length > 24 || seen[full.toLowerCase()]) return;
+      seen[full.toLowerCase()] = 1;
+      full = full.split(' ').map(function (w) { return /^[a-z]/.test(w) || w === w.toUpperCase() ? cap(w) : w; }).join(' ');
+      var first = full.split(' ')[0], lf = full.toLowerCase(), l1 = first.toLowerCase();
+      var c = S.cats.find(function (x) { return x.k === 'expense' && x.n.toLowerCase() === lf; }) ||
+              S.cats.find(function (x) { return x.k === 'expense' && x.n.toLowerCase() === l1 && full !== first; });
+      var words = [lf];
+      if (c) { catWords(c).forEach(function (w) { if (words.indexOf(w) < 0) words.push(w); }); c.n = full; c.p = 1; if (c.e === '👩' || !c.e) c.e = '👤'; }
+      else { c = { id: 'u_' + uid(), n: full, e: '👤', k: 'expense', p: 1 }; S.cats.push(c); }
+      c.w = words.slice(0, 8);
+      touched.push(c);
+    });
+    save(); refreshCats(); draw();
+    return touched;
+  }
+  function peopleSheet(after) {
+    var sug = suggestPeople();
+    openSheet('<p class="sub" style="margin-top:-6px">Each person becomes a spending category, so transfers to them show up in Stats and budgets. Transactions whose note contains the full name go to that person.</p>' +
+      '<label class="field"><span>Names</span><textarea id="pNames" rows="4" placeholder="Jenny Ratna, Malik Faizal, Baharudin" autocomplete="off"></textarea><small class="hint">Separate names with commas or new lines. Write them the way your bank shows them.</small></label>' +
+      (sug.length ? '<div class="field"><span>Found in your transfers</span><div class="chips" id="pSug">' + sug.map(function (x, i) { return '<button type="button" class="chip" data-ps="' + i + '" aria-pressed="false">' + esc(x.n) + ' <small>' + x.c + '× · ' + esc(short(x.tot)) + '</small></button>'; }).join('') + '</div></div>' : '') +
+      '<div class="btn-row"><button type="button" class="btn ghost" id="pBack">Cancel</button><button type="button" class="btn" id="pAdd">Add people</button></div>', 'People you send money to');
+    var ta = $('#pNames');
+    function names() { return ta.value.split(/[,\n;]+/).map(function (x) { return x.trim(); }).filter(Boolean); }
+    function syncChips() { var l = names().map(function (x) { return x.toLowerCase(); }); $$('[data-ps]').forEach(function (b) { var on = l.indexOf(sug[+b.dataset.ps].n.toLowerCase()) >= 0; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }
+    ta.addEventListener('input', syncChips);
+    $$('[data-ps]').forEach(function (b) { b.onclick = function () {
+      var n = sug[+b.dataset.ps].n, list = names(), i = list.map(function (x) { return x.toLowerCase(); }).indexOf(n.toLowerCase());
+      if (i >= 0) list.splice(i, 1); else list.push(n);
+      ta.value = list.join(', '); syncChips();
+    }; });
+    $('#pBack').onclick = function () { (after || manageCatsSheet)(); };
+    $('#pAdd').onclick = function () {
+      var list = names(); if (!list.length) { ta.focus(); return toast('Type at least one name'); }
+      var cs = addPeople(list);
+      toast('Added ' + cs.map(function (c) { return c.n; }).join(', '));
+      moveSheet(cs, after || manageCatsSheet);
+    };
   }
 
   function refreshCats() {
     var fresh = {};
     BUILTIN.forEach(function (k) { fresh[k] = CATS[k]; });
-    (S.cats || []).forEach(function (c) { fresh[c.id] = { n: c.n, e: c.e, k: c.k, s: 0, custom: true }; });
+    (S.cats || []).forEach(function (c) { fresh[c.id] = { n: c.n, e: c.e, k: c.k, s: 0, custom: true, p: c.p ? 1 : 0 }; });
     Object.keys(CATS).forEach(function (k) { if (!fresh[k]) CATS[k] = undefined; });
     Object.keys(fresh).forEach(function (k) { CATS[k] = fresh[k]; });
     function list(kind, last) {
@@ -479,6 +575,7 @@
     h += '<div class="wide-2"><section class="card glass"><h2>Daily spending · ' + esc(monthName(cur, 'long')) + '</h2><p class="sub">Darker is more. Tap a day for its total.</p>' + heatmap(cur) + '</section>';
     h += '<section class="card glass"><h2>Average spend by weekday</h2><p class="sub">' + esc(periodText()) + '</p><div class="chart" id="cWd"></div></section></div>';
 
+    h += peopleCardHTML(L, P, cmp);
     h += monthByMonthHTML(now);
 
     /* biggest expenses */
@@ -521,6 +618,10 @@
       $('#sPrev').onclick = function () { ui.smonth = addMonths(ui.smonth, -1); draw(); };
       $('#sNext').onclick = function () { if (ui.smonth < now) { ui.smonth = addMonths(ui.smonth, 1); draw(); } };
     }
+    $$('[data-pcat]').forEach(function (r) {
+      r.onclick = function () { ui.type = 'expense'; ui.cat = r.dataset.pcat; ui.q = ''; ui.month = ym(to); location.hash = '#/activity'; };
+    });
+    var ap = $('#statsPeople'); if (ap) ap.onclick = function () { peopleSheet(closeSheet); };
     $$('[data-smonth]').forEach(function (r) {
       var open = function () { ui.period = 'month'; ui.smonth = r.dataset.smonth; draw(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
       r.onclick = open; r.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } };
@@ -529,6 +630,25 @@
   }
 
   function periodText() { return { month: ui.smonth && ui.smonth !== ym(today()) ? monthName(ui.smonth, 'long') : 'This month', q: 'Last 3 months', h: 'Last 6 months', y: 'Last 12 months' }[ui.period]; }
+
+  function peopleCardHTML(L, P, cmp) {
+    var ps = personCats();
+    if (!ps.length) {
+      var sg = suggestPeople();
+      return sg.length ? '<section class="card glass"><div class="card-head"><h2>Transfers to people</h2><button class="link" id="statsPeople">＋ Add people</button></div><p class="sub" style="margin:0">Found transfers to ' + sg.slice(0, 3).map(function (x) { return esc(x.n); }).join(', ') + (sg.length > 3 ? ' and others' : '') + '. Add them to see how much goes to each person.</p></section>' : '';
+    }
+    var cur = {}, prev = {}, cnt = {};
+    L.forEach(function (t) { if (t.type === 'expense' && catOf(t.cat).p) { cur[t.cat] = (cur[t.cat] || 0) + t.amount; cnt[t.cat] = (cnt[t.cat] || 0) + 1; } });
+    P.forEach(function (t) { if (t.type === 'expense' && catOf(t.cat).p) prev[t.cat] = (prev[t.cat] || 0) + t.amount; });
+    var rows = ps.map(function (c) { return { c: c, v: cur[c.id] || 0, pv: prev[c.id] || 0, n: cnt[c.id] || 0 }; }).sort(function (a, b) { return b.v - a.v || b.pv - a.pv; });
+    var tot = rows.reduce(function (a, r) { return a + r.v; }, 0), ptot = rows.reduce(function (a, r) { return a + r.pv; }, 0), max = Math.max.apply(null, rows.map(function (r) { return r.v; })) || 1;
+    return '<section class="card glass"><div class="card-head"><h2>Transfers to people</h2><button class="link" id="statsPeople">＋ Add people</button></div>' +
+      '<p class="sub">' + esc(periodText()) + ' · <b class="num">' + esc(money(tot)) + '</b>' + (ptot ? ' · ' + deltaHTML(pctChange(tot, ptot), false, cmp) : '') + '</p>' +
+      '<ul class="people">' + rows.map(function (r) {
+        var ch = r.pv ? pctChange(r.v, r.pv) : null;
+        return '<li data-pcat="' + r.c.id + '" role="button" tabindex="0" aria-label="Show transfers to ' + esc(r.c.n) + '"><span class="e">' + r.c.e + '</span><span class="m"><b>' + esc(r.c.n) + '</b><small>' + (r.n ? r.n + ' transfer' + (r.n > 1 ? 's' : '') : 'None in this period') + (ch != null ? ' · <span style="color:' + (ch > 0 ? 'var(--neg)' : 'var(--pos)') + '">' + (ch > 0 ? '▲' : '▼') + Math.abs(ch).toFixed(0) + '%</span>' : '') + '</small><i class="pbar"><i style="width:' + (r.v / max * 100).toFixed(1) + '%"></i></i></span><span class="a num">' + esc(money(r.v)) + '</span></li>';
+      }).join('') + '</ul></section>';
+  }
 
   /* last 12 months (only months with data), newest first, with averages */
   function monthByMonthHTML(now) {
@@ -1075,21 +1195,24 @@
   function manageCatsSheet() {
     var cats = S.cats || [];
     function block(kind, title) {
-      var list = cats.filter(function (c) { return c.k === kind; });
+      var list = cats.filter(function (c) { return c.k === kind && (kind === 'people' ? false : !c.p); });
+      if (kind === 'people') { list = personCats(); }
       return '<div class="section-title" style="margin:6px 2px 4px">' + title + '</div>' +
         (list.length ? list.map(function (c) {
           var n = S.tx.filter(function (t) { return t.cat === c.id; }).length, m = catMatches(c).length;
           return '<button class="cat-item" data-editcat="' + c.id + '"><span class="e">' + c.e + '</span><span class="m"><b>' + esc(c.n) + '</b><small>' + n + ' transaction' + (n === 1 ? '' : 's') + ' · matches “' + esc(catWords(c).join('”, “')) + '”</small></span><span aria-hidden="true">›</span></button>' +
             (m ? '<button class="btn block cat-move" data-movecat="' + c.id + '">Move ' + m + ' earlier transaction' + (m > 1 ? 's' : '') + ' that mention' + (m > 1 ? '' : 's') + ' “' + esc(catWords(c)[0]) + '”</button>' : '');
         }).join('') : '<p class="note" style="margin:2px 2px 8px">None yet.</p>') +
-        '<button class="btn ghost block" data-addcat="' + kind + '" style="margin:6px 0 14px">＋ Add ' + (kind === 'income' ? 'income' : 'spending') + ' category</button>';
+        (kind === 'people' ? '<button class="btn ghost block" id="addPeople" style="margin:6px 0 14px">＋ Add people</button>' :
+        '<button class="btn ghost block" data-addcat="' + kind + '" style="margin:6px 0 14px">＋ Add ' + (kind === 'income' ? 'income' : 'spending') + ' category</button>');
     }
-    openSheet('<p class="sub" style="margin-top:-6px">Add categories of your own, for example a person (Jenny), a pet or a hobby. They appear when adding transactions, in budgets, in Stats and when importing statements.</p>' +
-      block('expense', 'Spending') + block('income', 'Income') +
+    openSheet('<p class="sub" style="margin-top:-6px">Add categories of your own, for example people you send money to, a pet or a hobby. They appear when adding transactions, in budgets, in Stats and when importing statements.</p>' +
+      block('people', 'People you send money to') + block('expense', 'Spending') + block('income', 'Income') +
       '<p class="note">Built-in categories stay as they are. In the charts your own categories are grouped under “Other” and listed by name in the category table.</p>', 'Your categories');
     $$('[data-editcat]').forEach(function (b) { b.onclick = function () { catSheet(cats.find(function (c) { return c.id === b.dataset.editcat; })); }; });
     $$('[data-addcat]').forEach(function (b) { b.onclick = function () { catSheet(null, b.dataset.addcat); }; });
     $$('[data-movecat]').forEach(function (b) { b.onclick = function () { moveSheet(cats.find(function (c) { return c.id === b.dataset.movecat; }), manageCatsSheet); }; });
+    $('#addPeople').onclick = function () { peopleSheet(); };
   }
 
   function settingsSheet() {
@@ -1123,7 +1246,7 @@
         if (!d || d.v !== 1 || !Array.isArray(d.tx) || !Array.isArray(d.accounts)) throw new Error('bad');
         var known = {}; BUILTIN.forEach(function (k) { known[k] = 1; });
         d.cats = Array.isArray(d.cats) ? d.cats.filter(function (c) { return c && c.id && c.n && (c.k === 'expense' || c.k === 'income'); }) : [];
-        d.cats.forEach(function (c) { c.w = Array.isArray(c.w) ? c.w.filter(function (w) { return typeof w === 'string' && w.trim(); }).slice(0, 8) : undefined; });
+        d.cats.forEach(function (c) { c.p = c.p ? 1 : undefined; c.w = Array.isArray(c.w) ? c.w.filter(function (w) { return typeof w === 'string' && w.trim(); }).slice(0, 8) : undefined; });
         d.cats.forEach(function (c) { known[c.id] = 1; });
         d.recurring = Array.isArray(d.recurring) ? d.recurring.filter(function (r) { return r && r.id && known[r.cat] && r.amount > 0 && FREQ[r.freq] && /^\d{4}-\d\d-\d\d$/.test(r.next); }) : [];
         d.tx = d.tx.filter(function (t) { return t && known[t.cat] && (t.type === 'income' || t.type === 'expense' || t.type === 'transfer' && t.to) && t.amount > 0 && /^\d{4}-\d\d-\d\d$/.test(t.date); });
@@ -1203,8 +1326,8 @@
   $('#installBtn').onclick = install;
   $('#settingsBtn').onclick = settingsSheet;
   $('#addBtn').onclick = function () { txSheet(); };
-  var APP_VERSION = '1.4.1', swReg = null;
-  var WHATS_NEW = 'Your categories now catch matching notes, e.g. “Transfer to Jenny” goes to Jenny. Settings → Categories can move earlier ones.';
+  var APP_VERSION = '1.5.0', swReg = null;
+  var WHATS_NEW = 'People you send money to: Settings → Categories → Add people, and see Transfers to people in Stats.';
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { swReg = r; }).catch(function () {});
   /* Ask the server which version is live; if newer, refresh the cached files and reload. */
   function checkUpdate(manual, btn) {

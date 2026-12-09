@@ -408,3 +408,22 @@ details.table-view th:first-child, details.table-view td:first-child { text-alig
 /* custom category match words */
 .field .hint{display:block;margin-top:6px;font-size:.74rem;color:var(--ink-3);font-weight:450;line-height:1.35}
 .cat-move{margin:-2px 0 10px;padding:10px 12px;font-size:.84rem}
+
+/* people you send money to */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--glass-edge);background:var(--glass);color:var(--ink);border-radius:999px;padding:8px 12px;font:inherit;font-size:.84rem;cursor:pointer}
+.chip small{color:var(--ink-3);margin-left:4px}
+.chip.on{background:var(--s1);border-color:transparent;color:#fff}
+.chip.on small{color:rgba(255,255,255,.8)}
+.field textarea{width:100%;border-radius:14px;border:1px solid var(--glass-edge);background:var(--glass);color:var(--ink);padding:10px 12px;font:inherit;resize:vertical}
+.mv-groups{list-style:none;margin:0 0 8px;padding:0}
+.mv-groups li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--glass-edge);font-size:.9rem}
+.people{list-style:none;margin:0;padding:0}
+.people li{display:flex;align-items:center;gap:12px;padding:10px 4px;border-top:1px solid var(--glass-edge);cursor:pointer;border-radius:10px}
+.people li:hover,.people li:focus-visible{background:var(--glass);outline:none}
+.people .e{font-size:1.3rem;width:34px;text-align:center}
+.people .m{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.people .m small{color:var(--ink-3);font-size:.76rem}
+.people .a{font-weight:650}
+.pbar{display:block;height:4px;border-radius:4px;background:var(--glass-edge);margin-top:4px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--s7);border-radius:4px}
