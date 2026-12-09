@@ -25,6 +25,12 @@ It then opens full-screen with its own icon, like a native app.
 - **Your own categories:** add spending or income categories (for example a person such as Jenny, a pet or a hobby) with an icon,
   from Settings → Categories, Plan → Categories, or the ＋ New tile when adding a transaction. Rename or delete them at any time
   (deleting moves their transactions to Other). In charts they share the grey Other slot and are listed by name in the category table.
+- **Recurring transactions (monthly bills):** set *Repeat* when adding a transaction, or Plan → Recurring → ＋ Add recurring.
+  Rules repeat every week, month (a day such as the 1st; short months use their last day) or year, optionally until an end date.
+  *Auto* rules add the transaction on its date when the app is opened (missed dates are caught up, never duplicated);
+  *Ask me* rules wait on Home → Upcoming bills with **Paid** / **Skip**. Home shows the next 30 days of bills and income,
+  Plan shows fixed costs per month, and **Looks recurring** suggests rules from bills that appeared in most of the last 4 months.
+  Pause, resume (no back-filling) or delete a rule at any time; past transactions are kept.
 - 15 currencies, dark and light glass themes, JSON backup/restore, CSV export, sample data.
 
 ## How statement import works

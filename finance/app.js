@@ -53,7 +53,7 @@
   var S = load();
   refreshCats();
   function blank() {
-    return { v: 1, settings: { currency: 'MYR', theme: 'dark', name: '' }, accounts: [], tx: [], budgets: {}, goals: [], cats: [], started: false };
+    return { v: 1, settings: { currency: 'MYR', theme: 'dark', name: '' }, accounts: [], tx: [], budgets: {}, goals: [], cats: [], recurring: [], started: false };
   }
   function load() {
     try { var d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) return d; } catch (e) {}
@@ -122,6 +122,89 @@
     return '<span class="delta ' + (good ? 'up' : 'down') + '">' + (up ? '▲' : '▼') + ' ' + Math.abs(p).toFixed(1) + '%' + (suffix ? ' <span style="color:var(--ink-3);font-weight:500">' + suffix + '</span>' : '') + '</span>';
   }
 
+  /* ---------- recurring transactions ----------
+     A rule repeats a transaction weekly, monthly or yearly. "auto" rules add the
+     transaction by themselves on the date (bills on auto-debit, salary); the
+     others wait on Home for you to tap Paid or Skip. r.next is the next date due. */
+  var FREQ = { weekly: 'Every week', monthly: 'Every month', yearly: 'Every year' };
+  function nextDate(r, from) {
+    var d = pd(from);
+    if (r.freq === 'weekly') return ds(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 7));
+    var t = new Date(d.getFullYear(), d.getMonth() + (r.freq === 'yearly' ? 12 : 1), 1);
+    var last = new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate();
+    return ds(new Date(t.getFullYear(), t.getMonth(), Math.min(r.day || d.getDate(), last)));
+  }
+  function ordinal(n) { var s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+  function freqText(r) {
+    if (r.freq === 'weekly') return 'Every ' + pd(r.next).toLocaleDateString(undefined, { weekday: 'long' });
+    if (r.freq === 'yearly') return 'Every year on ' + pd(r.next).toLocaleDateString(undefined, { day: 'numeric', month: 'long' });
+    return 'Monthly on the ' + ordinal(r.day || pd(r.next).getDate());
+  }
+  function recTx(r, date) {
+    var t = { id: uid(), type: r.type, amount: r.amount, cat: r.cat, acct: r.acct, date: date, note: r.note, ts: Date.now(), rec: r.id };
+    if (r.to) t.to = r.to;
+    return t;
+  }
+  function recLive(r, d) { return !r.paused && (!r.end || d <= r.end); }
+  function processRecurring() {
+    var n = 0, t = today();
+    (S.recurring || []).forEach(function (r) {
+      if (!r.auto) return;
+      var guard = 0;
+      while (recLive(r, r.next) && r.next <= t && guard++ < 500) { S.tx.push(recTx(r, r.next)); r.next = nextDate(r, r.next); n++; }
+    });
+    if (n) save();
+    return n;
+  }
+  /* occurrences in the next `days` days, plus anything overdue that waits for you */
+  function upcoming(days) {
+    var out = [], lim = ds(new Date(Date.now() + days * 864e5));
+    (S.recurring || []).forEach(function (r) {
+      var d = r.next, g = 0;
+      while (recLive(r, d) && d <= lim && g++ < 60) { out.push({ r: r, date: d, first: d === r.next }); d = nextDate(r, d); }
+    });
+    return out.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  }
+  function whenLabel(d) {
+    var n = Math.round((pd(d) - pd(today())) / 864e5);
+    if (n < 0) return 'Overdue · ' + pd(d).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+    if (n === 0) return 'Due today';
+    if (n === 1) return 'Tomorrow';
+    return (n < 7 ? 'In ' + n + ' days · ' : '') + pd(d).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+  }
+  function payRec(r) { S.tx.push(recTx(r, r.next)); r.next = nextDate(r, r.next); save(); }
+  function skipRec(r) { r.next = nextDate(r, r.next); save(); }
+  function ruleFor(t) { return t.rec ? (S.recurring || []).find(function (r) { return r.id === t.rec; }) : null; }
+  /* repeating notes in your history (e.g. after a statement import) that are not rules yet */
+  function suggestRecurring() {
+    var cur = ym(today()), months = [1, 2, 3, 4].map(function (i) { return addMonths(cur, -i); }), g = {};
+    S.tx.forEach(function (t) {
+      if (t.type === 'transfer' || !t.note || t.rec || months.indexOf(ym(t.date)) < 0) return;
+      var k = t.type + '|' + t.note.toLowerCase();
+      (g[k] = g[k] || []).push(t);
+    });
+    var have = {};
+    (S.recurring || []).forEach(function (r) { have[r.type + '|' + (r.note || '').toLowerCase()] = 1; });
+    return Object.keys(g).filter(function (k) {
+      if (have[k]) return false;
+      var per = {};
+      g[k].forEach(function (t) { per[ym(t.date)] = (per[ym(t.date)] || 0) + 1; });
+      var ms = Object.keys(per);
+      if (ms.length < 3 || !ms.every(function (m) { return per[m] <= 2; })) return false;
+      /* same time of month (within 4 days, allowing for month ends) and a similar amount (at most 2x apart) */
+      var days = g[k].map(function (t) { return pd(t.date).getDate(); }), amts = g[k].map(function (t) { return t.amount; });
+      var spread = Math.min.apply(null, days.map(function (d0) { return Math.max.apply(null, days.map(function (d) { var x = Math.abs(d - d0); return Math.min(x, 31 - x); })); }));
+      return spread <= 4 && Math.max.apply(null, amts) <= 2 * Math.min.apply(null, amts);
+    }).map(function (k) {
+      var list = g[k].sort(byDate), last = list[0], amts = list.map(function (t) { return t.amount; }).sort(function (a, b) { return a - b; });
+      return { type: last.type, note: last.note, cat: last.cat, acct: last.acct, amount: amts[Math.floor(amts.length / 2)], varies: amts[amts.length - 1] > amts[0] * 1.05, day: pd(last.date).getDate(), n: list.length };
+    }).sort(function (a, b) { return b.amount - a.amount; }).slice(0, 6);
+  }
+  function firstAfterToday(day) {
+    var t = today(), m = ym(t), d = m + '-' + pad(Math.min(day, daysIn(m)));
+    return d > t ? d : addMonths(m, 1) + '-' + pad(Math.min(day, daysIn(addMonths(m, 1))));
+  }
+
   /* ---------- DOM helpers ---------- */
   var app = document.getElementById('app');
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -146,6 +229,7 @@
   function draw() {
     refreshCats();
     setupFormat();
+    if (S.started) { var added = processRecurring(); if (added) setTimeout(function () { toast('Added ' + added + ' recurring transaction' + (added > 1 ? 's' : '')); }, 300); }
     document.documentElement.setAttribute('data-theme', S.settings.theme);
     $('meta[name="theme-color"]').setAttribute('content', S.settings.theme === 'light' ? '#eef1fa' : '#0b1020');
     var hr = new Date().getHours();
@@ -196,6 +280,7 @@
       tile('Spent', exp, 'var(--s2)', deltaHTML(pctChange(exp, pexp), false, 'vs ' + monthShort(pm) + ' 1–' + new Date().getDate())) +
       '<div class="tile glass"><div class="k">Saved this month</div><div class="v num" style="color:' + (inc - exp >= 0 ? 'var(--pos)' : 'var(--neg)') + '">' + esc(signedShort(inc - exp)) + '</div><div class="d">' + (inc ? rate.toFixed(0) + '% of income' : 'No income yet this month') + '</div></div>' +
       '</div>';
+    h += upcomingHTML();
     h += '<section class="card glass"><div class="card-head"><h2>Accounts</h2><button class="link" id="addAcct">+ Add</button></div><p class="sub">Tap an account to edit it</p><div class="hscroll">' +
       S.accounts.map(function (a) { var t = ACCT_TYPES[a.type] || ACCT_TYPES.bank; return '<button class="acct glass" data-acct="' + a.id + '"><div class="t">' + t[1] + ' ' + esc(t[0]) + '</div><div class="n">' + esc(a.name) + '</div><div class="b num">' + esc(money(acctBalance(a))) + '</div></button>'; }).join('') +
       '<button class="acct glass add" id="addAcct2">+ New account</button></div></section>';
@@ -209,6 +294,28 @@
     for (var i = 29; i >= 0; i--) { var d = ds(new Date(Date.now() - i * 864e5)); pts.push({ label: d, v: netWorth(d), tip: '<b>' + esc(dayLabel(d)) + '</b><div class="r"><span>Net worth</span>' + esc(money(netWorth(d))) + '</div>' }); }
     Charts.mount($('#hSpark'), Charts.line(pts, { axis: false, height: 64, label: 'Net worth, last 30 days' }));
     bindCommon();
+  }
+
+  function upcomingHTML() {
+    if (!(S.recurring || []).length) return '';
+    var list = upcoming(30), out = 0, inn = 0;
+    list.forEach(function (o) { if (o.r.type === 'expense') out += o.r.amount; else if (o.r.type === 'income') inn += o.r.amount; });
+    var h = '<section class="card glass"><div class="card-head"><h2>Upcoming bills</h2><a href="#/plan">Manage</a></div>' +
+      '<p class="sub">' + (out ? esc(money(out)) + ' to pay' : 'Nothing to pay') + ' in the next 30 days' + (inn ? ' · ' + esc(money(inn)) + ' coming in' : '') + '</p>';
+    if (!list.length) return h + '<div class="empty" style="padding:14px">Nothing due in the next 30 days.</div></section>';
+    h += '<ul class="tx-list">' + list.slice(0, 6).map(function (o) { return billRow(o); }).join('') + '</ul>';
+    if (list.length > 6) h += '<p class="note" style="text-align:center">+ ' + (list.length - 6) + ' more in the next 30 days</p>';
+    return h + '</section>';
+  }
+  function billRow(o) {
+    var r = o.r, c = catOf(r.cat), late = o.date < today(), wait = !r.auto && o.first && o.date <= today();
+    var badge = r.auto ? '<span class="pill">Auto</span>' : wait ? '' : '<span class="pill ask">Ask me</span>';
+    return '<li class="tx bill' + (late ? ' late' : '') + '" data-rule="' + r.id + '">' +
+      '<div class="ic" style="--c:' + catColorVar(r.cat) + '">' + (r.type === 'transfer' ? '🔁' : c.e) + '</div>' +
+      '<div class="m"><b>' + esc(r.note || c.n) + '</b><small>' + esc(whenLabel(o.date)) + ' ' + badge + '</small></div>' +
+      '<div class="a num' + (r.type === 'income' ? ' in' : '') + '">' + (r.type === 'income' ? '+' : r.type === 'expense' ? '−' : '') + esc(money(r.amount)) + '</div>' +
+      (wait ? '<div class="bill-act"><button class="btn" data-pay="' + r.id + '">' + (r.type === 'income' ? 'Received' : 'Paid') + '</button><button class="btn ghost" data-skip="' + r.id + '">Skip</button></div>' : '') +
+      '</li>';
   }
   function tile(k, v, color, d) {
     return '<div class="tile glass"><div class="k"><i class="dot" style="background:' + color + '"></i>' + esc(k) + '</div><div class="v num">' + esc(short(v)) + '</div><div class="d">' + d + '</div></div>';
@@ -228,7 +335,7 @@
       var c = catOf(t.cat);
       h += '<li class="tx" data-tx="' + t.id + '" tabindex="0" role="button" aria-label="Edit ' + esc((t.note || c.n) + ' ' + money(t.amount)) + '">' +
         '<div class="ic" style="--c:' + catColorVar(t.cat) + '">' + c.e + '</div>' +
-        '<div class="m"><b>' + esc(t.note || c.n) + '</b><small>' + (t.type === 'transfer' ? esc(acctName(t.acct)) + ' → ' + esc(acctName(t.to)) : esc(c.n) + ' · ' + esc(acctName(t.acct))) + (grouped ? '' : ' · ' + esc(dayLabel(t.date))) + '</small></div>' +
+        '<div class="m"><b>' + esc(t.note || c.n) + '</b><small>' + (t.type === 'transfer' ? esc(acctName(t.acct)) + ' → ' + esc(acctName(t.to)) : esc(c.n) + ' · ' + esc(acctName(t.acct))) + (grouped ? '' : ' · ' + esc(dayLabel(t.date))) + (t.rec ? ' · ↻' : '') + '</small></div>' +
         '<div class="a num' + (t.type === 'income' ? ' in' : '') + '"' + (t.type === 'transfer' ? ' style="color:var(--ink-2)"' : '') + '>' + (t.type === 'income' ? '+' : t.type === 'expense' ? '−' : '') + esc(money(t.amount)) + '</div></li>';
     });
     return h + '</ul>';
@@ -426,7 +533,26 @@
     var m = ym(today()), totB = 0, totS = 0;
     Object.keys(S.budgets).forEach(function (k) { if (S.budgets[k] > 0) totB += S.budgets[k]; });
     txMonth(m).forEach(function (t) { if (t.type === 'expense' && S.budgets[t.cat] > 0) totS += t.amount; });
-    var h = '<div class="view"><div class="wide-2">';
+    var h = '<div class="view">';
+    h += '<div class="wide-2"><section class="card glass"><div class="card-head"><h2>Recurring</h2><button class="link" id="newRule">+ Add recurring</button></div>';
+    var rules = (S.recurring || []).slice().sort(function (a, b) { return (a.paused ? 1 : 0) - (b.paused ? 1 : 0) || (a.next < b.next ? -1 : 1); });
+    var monthly = rules.filter(function (r) { return !r.paused && r.type === 'expense'; }).reduce(function (a, r) { return a + r.amount * (r.freq === 'weekly' ? 52 / 12 : r.freq === 'yearly' ? 1 / 12 : 1); }, 0);
+    h += '<p class="sub">' + (rules.length ? 'Fixed costs about <b class="num">' + esc(money(monthly)) + '</b> a month · tap one to change it' : 'Bills, subscriptions and salary that repeat. Add one here, or choose Repeat when adding a transaction.') + '</p>';
+    if (rules.length) h += '<ul class="tx-list">' + rules.map(function (r) {
+      var c = catOf(r.cat);
+      return '<li class="tx" data-editrule="' + r.id + '" role="button" tabindex="0"><div class="ic" style="--c:' + catColorVar(r.cat) + '">' + (r.type === 'transfer' ? '🔁' : c.e) + '</div>' +
+        '<div class="m"><b>' + esc(r.note || c.n) + '</b><small>' + esc(freqText(r)) + ' · ' + (r.paused ? 'Paused' : 'next ' + esc(pd(r.next).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }))) + ' · ' + (r.auto ? 'Auto' : 'Ask me') + '</small></div>' +
+        '<div class="a num' + (r.type === 'income' ? ' in' : '') + '"' + (r.paused ? ' style="opacity:.5"' : '') + '>' + (r.type === 'income' ? '+' : r.type === 'expense' ? '−' : '') + esc(money(r.amount)) + '</div></li>';
+    }).join('') + '</ul>';
+    h += '</section>';
+    var sug = suggestRecurring();
+    h += '<section class="card glass"><h2>Looks recurring</h2><p class="sub">' + (sug.length ? 'These appeared in most of the last 4 months. Add them so they are tracked ahead of time.' : 'Nothing repeating found in the last 4 months that is not set up already.') + '</p>' +
+      (sug.length ? '<ul class="tx-list">' + sug.map(function (g, i) {
+        var c = catOf(g.cat);
+        return '<li class="tx"><div class="ic" style="--c:' + catColorVar(g.cat) + '">' + c.e + '</div><div class="m"><b>' + esc(g.note) + '</b><small><span class="num" style="color:' + (g.type === 'income' ? 'var(--pos)' : 'var(--ink)') + ';font-weight:650">' + (g.varies ? 'about ' : '') + esc(money(g.amount)) + '</span> · ' + g.n + '× · around the ' + ordinal(g.day) + '</small></div>' +
+          '<button class="btn ghost sug-add" data-sug="' + i + '" aria-label="Add ' + esc(g.note) + ' as recurring">＋</button></li>';
+      }).join('') + '</ul>' : '') + '</section></div>';
+    h += '<div class="wide-2" style="margin-top:14px">';
     h += '<section class="card glass"><div class="card-head"><h2>Monthly budgets</h2><span><button class="link" id="planCats" style="margin-right:14px">Categories</button><button class="link" data-newbudget>+ Add budget</button></span></div>';
     if (totB) {
       var p = totS / totB, left = daysIn(m) - new Date().getDate() + 1;
@@ -447,6 +573,9 @@
     }).join('') + '</div>';
     h += '</section></div></div>';
     app.innerHTML = h;
+    $('#newRule').onclick = function () { recSheet(); };
+    $$('[data-editrule]').forEach(function (el) { el.onclick = function () { recSheet((S.recurring || []).find(function (r) { return r.id === el.dataset.editrule; })); }; });
+    $$('[data-sug]').forEach(function (b) { b.onclick = function () { var g = sug[+b.dataset.sug]; recSheet(null, { type: g.type, note: g.note, cat: g.cat, acct: g.acct, amount: g.amount, freq: 'monthly', next: firstAfterToday(g.day), auto: !g.varies }); }; });
     $('#newGoal').onclick = function () { goalSheet(); };
     $('#planCats').onclick = manageCatsSheet;
     $$('[data-goal]').forEach(function (el) { el.onclick = function () { goalSheet(S.goals.find(function (g) { return g.id === el.dataset.goal; })); }; });
@@ -454,6 +583,9 @@
   }
 
   function bindCommon() {
+    $$('[data-pay]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); var r = S.recurring.find(function (x) { return x.id === b.dataset.pay; }); var amt = r.amount; payRec(r); draw(); toast('Recorded ' + (r.note || catOf(r.cat).n) + ' · ' + money(amt)); }; });
+    $$('[data-skip]').forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); var r = S.recurring.find(function (x) { return x.id === b.dataset.skip; }); skipRec(r); draw(); toast('Skipped — next on ' + pd(r.next).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })); }; });
+    $$('[data-rule]').forEach(function (el) { el.onclick = function () { recSheet(S.recurring.find(function (x) { return x.id === el.dataset.rule; })); }; });
     $$('[data-tx]').forEach(function (el) {
       var open = function () { txSheet(S.tx.find(function (t) { return t.id === el.dataset.tx; })); };
       el.onclick = open; el.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } };
@@ -499,8 +631,13 @@
       '<div class="two"><label class="field"><span id="fAcctL">' + (type === 'transfer' ? 'From' : 'Account') + '</span><select id="fAcct">' + S.accounts.map(function (a) { return '<option value="' + a.id + '"' + (a.id === t.acct ? ' selected' : '') + '>' + esc(a.name) + '</option>'; }).join('') + '</select></label>' +
       '<label class="field" id="fToW"' + (type === 'transfer' ? '' : ' hidden') + '><span>To</span><select id="fTo">' + S.accounts.map(function (a) { return '<option value="' + a.id + '"' + (a.id === (t.to || otherAcct) ? ' selected' : '') + '>' + esc(a.name) + '</option>'; }).join('') + '</select></label>' +
       '<label class="field"><span>Date</span><input id="fDate" type="date" value="' + t.date + '" max="' + addMonths(ym(today()), 12) + '-01"></label></div>' +
+      (edit ? (ruleFor(t) ? '<p class="note" style="margin-top:-4px">↻ Repeats: ' + esc(freqText(ruleFor(t))) + ' · <button type="button" class="link" id="fRule">Change or stop repeating</button></p>' : '') :
+      '<div class="two"><label class="field"><span>Repeat</span><select id="fRep"><option value="">Never</option><option value="monthly">Every month</option><option value="weekly">Every week</option><option value="yearly">Every year</option></select></label>' +
+      '<label class="field" id="fModeW" hidden><span>Next time</span><select id="fMode"><option value="1">Add automatically</option><option value="0">Ask me first</option></select></label></div>') +
       '<div class="btn-row">' + (edit ? '<button type="button" class="btn danger" id="fDel">Delete</button>' : '') + '<button class="btn" type="submit">' + (edit ? 'Save changes' : 'Add transaction') + '</button></div></form>', edit ? 'Edit transaction' : 'New transaction');
     var f = $('#txf');
+    var rep = $('#fRep'); if (rep) rep.onchange = function () { $('#fModeW').hidden = !rep.value; };
+    var fr = $('#fRule'); if (fr) fr.onclick = function () { recSheet(ruleFor(t)); };
     function bindCats() {
       $$('#catGrid [data-c]').forEach(function (b) { b.onclick = function () { cat = b.dataset.c; $('#catGrid').innerHTML = catGrid(); bindCats(); }; });
       var nb = $('#catGrid [data-newcat]');
@@ -527,14 +664,77 @@
       if (!(amt > 0)) { $('#fAmt').focus(); return toast('Enter an amount above zero'); }
       var rec = { id: edit ? t.id : uid(), type: type, amount: amt, cat: cat, acct: $('#fAcct').value, date: $('#fDate').value || today(), note: $('#fNote').value.trim(), ts: edit ? t.ts : Date.now() };
       if (type === 'transfer') { rec.to = $('#fTo').value; if (rec.to === rec.acct) return toast('Pick two different accounts'); }
+      if (edit && t.rec) rec.rec = t.rec;
+      var repV = !edit && $('#fRep') ? $('#fRep').value : '';
+      if (repV) {
+        var rule = { id: uid(), type: type, amount: amt, cat: cat, acct: rec.acct, note: rec.note, freq: repV, day: pd(rec.date).getDate(), auto: $('#fMode').value === '1' };
+        if (rec.to) rule.to = rec.to;
+        rule.next = nextDate(rule, rec.date);
+        S.recurring = S.recurring || []; S.recurring.push(rule); rec.rec = rule.id;
+      }
       if (edit) S.tx[S.tx.findIndex(function (x) { return x.id === t.id; })] = rec; else S.tx.push(rec);
-      save(); closeSheet(); draw(); toast(edit ? 'Saved' : type === 'transfer' ? 'Moved ' + money(amt) : 'Added ' + (type === 'income' ? '+' : '−') + money(amt));
+      save(); closeSheet(); draw(); toast(repV ? 'Added · repeats ' + FREQ[repV].toLowerCase() : edit ? 'Saved' : type === 'transfer' ? 'Moved ' + money(amt) : 'Added ' + (type === 'income' ? '+' : '−') + money(amt));
     };
     if (edit) $('#fDel').onclick = function () {
       var idx = S.tx.findIndex(function (x) { return x.id === t.id; }), old = S.tx[idx];
       S.tx.splice(idx, 1); save(); closeSheet(); draw();
       toast('Transaction deleted', 'Undo', function () { S.tx.push(old); save(); draw(); });
     };
+  }
+
+  function recSheet(r, preset) {
+    var edit = !!r;
+    if (!S.accounts.length) { toast('Add an account first'); return acctSheet(); }
+    r = r || Object.assign({ type: 'expense', amount: '', cat: 'bills', acct: (S.accounts.find(function (a) { return a.type === 'bank'; }) || S.accounts[0]).id, note: '', freq: 'monthly', next: firstAfterToday(new Date().getDate() + 1 > 28 ? 1 : new Date().getDate() + 1), auto: true }, preset || {});
+    var type = r.type;
+    function catOpts() { return (type === 'income' ? INC : EXP).map(function (k) { return '<option value="' + k + '"' + (k === r.cat ? ' selected' : '') + '>' + CATS[k].e + ' ' + esc(CATS[k].n) + '</option>'; }).join(''); }
+    function acctOpts(sel) { return S.accounts.map(function (a) { return '<option value="' + a.id + '"' + (a.id === sel ? ' selected' : '') + '>' + esc(a.name) + '</option>'; }).join(''); }
+    var made = edit ? S.tx.filter(function (t) { return t.rec === r.id; }).length : 0;
+    openSheet('<form id="rf">' +
+      (type === 'transfer' ? '' : '<div class="seg glass" style="margin-bottom:6px"><button type="button" data-rt="expense" class="' + (type === 'expense' ? 'on' : '') + '">Bill / expense</button><button type="button" data-rt="income" class="' + (type === 'income' ? 'on' : '') + '">Income</button></div>') +
+      '<label class="amount-in"><small>' + esc(sym) + '</small><input id="rAmt" inputmode="decimal" autocomplete="off" placeholder="0.00" value="' + (r.amount === '' ? '' : r.amount) + '" aria-label="Amount"' + (edit ? '' : ' autofocus') + '></label>' +
+      '<label class="field"><span>Name</span><input id="rNote" maxlength="60" required value="' + esc(r.note || '') + '" placeholder="e.g. Rent, Unifi, Netflix, Salary"></label>' +
+      (type === 'transfer' ? '<div class="two"><label class="field"><span>From</span><select id="rAcct">' + acctOpts(r.acct) + '</select></label><label class="field"><span>To</span><select id="rTo">' + acctOpts(r.to) + '</select></label></div>' :
+        '<div class="two"><label class="field"><span>Category</span><select id="rCat">' + catOpts() + '</select></label><label class="field"><span>Account</span><select id="rAcct">' + acctOpts(r.acct) + '</select></label></div>') +
+      '<div class="two"><label class="field"><span>Repeats</span><select id="rFreq">' + Object.keys(FREQ).map(function (k) { return '<option value="' + k + '"' + (k === r.freq ? ' selected' : '') + '>' + FREQ[k] + '</option>'; }).join('') + '</select></label>' +
+      '<label class="field"><span>Next date</span><input id="rNext" type="date" required value="' + r.next + '"></label></div>' +
+      '<div class="two"><label class="field"><span>When it is due</span><select id="rAuto"><option value="1"' + (r.auto ? ' selected' : '') + '>Add automatically</option><option value="0"' + (r.auto ? '' : ' selected') + '>Ask me first</option></select></label>' +
+      '<label class="field"><span>Ends (optional)</span><input id="rEnd" type="date" value="' + (r.end || '') + '"></label></div>' +
+      '<p class="note" id="rHint"></p>' +
+      '<div class="btn-row">' + (edit ? '<button type="button" class="btn danger" id="rDel">Delete</button><button type="button" class="btn ghost" id="rPause">' + (r.paused ? 'Resume' : 'Pause') + '</button>' : '') + '<button class="btn" type="submit">' + (edit ? 'Save' : 'Add recurring') + '</button></div></form>', edit ? 'Recurring · ' + (r.note || catOf(r.cat).n) : 'New recurring');
+    function hint() {
+      var auto = $('#rAuto').value === '1', nx = $('#rNext').value, past = nx && nx <= today();
+      $('#rHint').textContent = (auto ? 'Added on its date without asking — good for auto-debit bills and salary.' : 'Shown on Home when due; tap Paid or Skip — good for bills whose amount changes.') +
+        (auto && past ? ' Dates up to today are filled in when you save.' : '') + (made ? ' ' + made + ' transaction' + (made > 1 ? 's' : '') + ' already made by this stay as they are.' : '');
+    }
+    hint(); $('#rAuto').onchange = hint; $('#rNext').onchange = hint;
+    $$('[data-rt]').forEach(function (b) { b.onclick = function () {
+      type = b.dataset.rt; $$('[data-rt]').forEach(function (x) { x.classList.toggle('on', x === b); });
+      if (catOf(r.cat).k !== type) r.cat = type === 'income' ? 'salary' : 'bills';
+      $('#rCat').innerHTML = catOpts();
+    }; });
+    $('#rf').onsubmit = function (e) {
+      e.preventDefault();
+      var amt = num($('#rAmt').value), next = $('#rNext').value;
+      if (!(amt > 0)) { $('#rAmt').focus(); return toast('Enter an amount above zero'); }
+      if (!next) return toast('Pick the next date');
+      var rec = edit ? r : { id: uid() };
+      rec.type = type; rec.amount = amt; rec.note = $('#rNote').value.trim(); rec.acct = $('#rAcct').value;
+      if (type === 'transfer') { rec.to = $('#rTo').value; rec.cat = 'transfer'; if (rec.to === rec.acct) return toast('Pick two different accounts'); } else rec.cat = $('#rCat').value;
+      rec.freq = $('#rFreq').value; rec.next = next; rec.day = pd(next).getDate(); rec.auto = $('#rAuto').value === '1';
+      rec.end = $('#rEnd').value || undefined;
+      if (!edit) { S.recurring = S.recurring || []; S.recurring.push(rec); }
+      save(); closeSheet(); draw(); toast(edit ? 'Recurring saved' : 'Added ' + (rec.note || 'recurring') + ' · ' + freqText(rec).toLowerCase());
+    };
+    if (edit) {
+      $('#rPause').onclick = function () { r.paused = !r.paused; if (!r.paused) { var g = 0; while (r.next < today() && g++ < 500) r.next = nextDate(r, r.next); } /* resuming does not back-fill the paused weeks */ save(); closeSheet(); draw(); toast(r.paused ? 'Paused — nothing will be added' : 'Resumed'); };
+      $('#rDel').onclick = function () {
+        var old = r;
+        S.recurring = S.recurring.filter(function (x) { return x.id !== r.id; });
+        save(); closeSheet(); draw();
+        toast('Stopped repeating', 'Undo', function () { S.recurring.push(old); save(); draw(); });
+      };
+    }
   }
   function uniqueNotes() {
     var seen = {}, out = [];
@@ -562,6 +762,7 @@
     if (edit) $('#aDel').onclick = function () {
       if (used && !confirm('This account has transactions. Delete the account and all of its transactions?')) return;
       S.tx = S.tx.filter(function (t) { return t.acct !== a.id && t.to !== a.id; });
+      S.recurring = (S.recurring || []).filter(function (r) { return r.acct !== a.id && r.to !== a.id; });
       S.accounts = S.accounts.filter(function (x) { return x.id !== a.id; });
       save(); closeSheet(); draw(); toast('Account deleted');
     };
@@ -781,6 +982,7 @@
       var to = c.k === 'income' ? 'other_in' : 'other';
       if (used && !confirm('Delete “' + c.n + '”? Its ' + used + ' transaction' + (used > 1 ? 's' : '') + ' will move to “' + CATS[to].n + '”.')) return;
       S.tx.forEach(function (t) { if (t.cat === c.id) t.cat = to; });
+      (S.recurring || []).forEach(function (r) { if (r.cat === c.id) r.cat = to; });
       if (S.budgets[c.id]) { S.budgets[c.id] = undefined; S.budgets = JSON.parse(JSON.stringify(S.budgets)); }
       S.cats = S.cats.filter(function (x) { return x.id !== c.id; });
       save(); refreshCats(); draw(); toast('Category deleted');
@@ -836,6 +1038,7 @@
         var known = {}; BUILTIN.forEach(function (k) { known[k] = 1; });
         d.cats = Array.isArray(d.cats) ? d.cats.filter(function (c) { return c && c.id && c.n && (c.k === 'expense' || c.k === 'income'); }) : [];
         d.cats.forEach(function (c) { known[c.id] = 1; });
+        d.recurring = Array.isArray(d.recurring) ? d.recurring.filter(function (r) { return r && r.id && known[r.cat] && r.amount > 0 && FREQ[r.freq] && /^\d{4}-\d\d-\d\d$/.test(r.next); }) : [];
         d.tx = d.tx.filter(function (t) { return t && known[t.cat] && (t.type === 'income' || t.type === 'expense' || t.type === 'transfer' && t.to) && t.amount > 0 && /^\d{4}-\d\d-\d\d$/.test(t.date); });
         if (!confirm('Replace your current data with this backup (' + d.tx.length + ' transactions)?')) return;
         S = Object.assign(blank(), d, { started: true }); save(); closeSheet(); draw(); toast('Backup restored');
@@ -894,6 +1097,10 @@
     }
     function cardPay(s) { var owed = -S.accounts[2].opening, b = { id: card.id, opening: card.opening }; owed = -acctBalance(b, s); if (owed > 0) move(s, Math.round(owed * 100) / 100, bank, card, 'Card repayment'); }
     S.budgets = { food: 1300, transport: 450, shopping: 500, fun: 300, bills: 450 };
+    function rule(note, type, amount, cat, acct, day, auto) { var r = { id: uid(), type: type, amount: amount, cat: cat, acct: acct.id, note: note, freq: 'monthly', day: day, auto: auto }; r.next = firstAfterToday(day); return r; }
+    S.recurring = [rule('Rent', 'expense', 1650, 'housing', bank, 1, true), rule('Electricity', 'expense', 200, 'bills', bank, 5, false), rule('Internet', 'expense', 129, 'bills', bank, 6, true),
+      rule('Phone plan', 'expense', 58, 'bills', card, 7, true), rule('Salary', 'income', 6800, 'salary', bank, 25, true)];
+    S.recurring.forEach(function (r) { S.tx.forEach(function (t) { if (t.note === r.note && t.type === r.type) t.rec = r.id; }); });
     S.goals = [
       { id: uid(), name: 'Emergency fund', target: 30000, saved: 18400, deadline: (end.getFullYear() + 1) + '-06-30', e: '🛡️' },
       { id: uid(), name: 'Japan trip', target: 8000, saved: 3150, deadline: (end.getFullYear() + 1) + '-03-31', e: '🏖️' },
@@ -912,6 +1119,7 @@
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(function () {});
 
   window.addEventListener('hashchange', go);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && S.started) draw(); });
   window.addEventListener('storage', function (e) { if (e.key === KEY) { S = load(); draw(); } });
   go();
 })();

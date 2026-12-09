@@ -380,3 +380,12 @@ details.table-view th:first-child, details.table-view td:first-child { text-alig
 .cat-item .m small { color: var(--ink-3); font-size: 12px; }
 .cat-table tr.sub td { font-size: 12px; color: var(--ink-2); padding-top: 3px; }
 .cat-table tr.sub .nm { padding-left: 17px; }
+
+/* Recurring */
+.pill { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .3px; text-transform: uppercase; padding: 1px 6px; border-radius: 6px; margin-left: 4px; background: var(--seq0); color: var(--ink-2); vertical-align: 1px; }
+.pill.ask { color: var(--accent); }
+.tx.bill { flex-wrap: wrap; }
+.tx.bill.late .m small { color: var(--neg); }
+.bill-act { flex: 1 1 100%; display: flex; gap: 8px; padding-left: 54px; }
+.bill-act .btn { padding: 8px 14px; font-size: 13px; }
+.sug-add { width: 36px; height: 36px; padding: 0; border-radius: 12px; font-size: 18px; flex: none; }
