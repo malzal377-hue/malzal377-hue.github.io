@@ -504,7 +504,8 @@
   }
   /* Map projection for the geographic layout: equirectangular around the sites' mean latitude.
      x = x0 + (lng - lng0) * k * cos(lat0), y = y0 - (lat - lat0) * k (k in px per degree).
-     The scale gives the central 90% of the sites about sqrt(n) devices of room across. */
+     The scale gives the central 90% of the sites about sqrt(n) devices of room across, and more where sites are
+     close together (see below), capped at 20000 px per degree (about 180 px per km). */
   function mapProjection(nodes, opts) {
     opts = opts || {};
     var g = nodes.filter(function (n) { return n.lat != null && n.lng != null && isFinite(n.lat) && isFinite(n.lng); });
@@ -513,7 +514,20 @@
     var lats = g.map(function (n) { return +n.lat; }), lngs = g.map(function (n) { return +n.lng; });
     var lat0 = (pct(lats, 0.05) + pct(lats, 0.95)) / 2, lng0 = (pct(lngs, 0.05) + pct(lngs, 0.95)) / 2, cs = Math.cos(lat0 * Math.PI / 180);
     var span = Math.max((pct(lngs, 0.95) - pct(lngs, 0.05)) * cs, pct(lats, 0.95) - pct(lats, 0.05), 0.05);
-    var k = Math.max(300, Math.min(6000, Math.sqrt(g.length) * (opts.edge || 210) * 7 / span));
+    var k = Math.sqrt(g.length) * (opts.edge || 210) * 7 / span;
+    // Crowded towns need a larger scale, or Arrange has to push their icons tens of km away to make room.
+    // Give the typical distinct site about one labelled icon (ROOM px) of space to its nearest neighbour.
+    var ROOM = 170, uniq = {}, pts = [];
+    g.forEach(function (n) { var key = Math.round(n.lat * 1000) + ',' + Math.round(n.lng * 1000); if (!uniq[key]) { uniq[key] = 1; pts.push([+n.lng * cs, +n.lat]); } });
+    if (pts.length >= 3) {
+      var nn = pts.map(function (a) {
+        var m = Infinity;
+        for (var i = 0; i < pts.length; i++) { var b = pts[i]; if (b !== a) { var dd = Math.hypot(a[0] - b[0], a[1] - b[1]); if (dd < m) m = dd; } }
+        return m;
+      });
+      k = Math.max(k, ROOM / Math.max(pct(nn, 0.5), 0.002));
+    }
+    k = Math.max(300, Math.min(20000, k));
     var c = opts.origin || { x: 0, y: 0 };
     return { lng0: +lng0.toFixed(5), lat0: +lat0.toFixed(5), k: Math.round(k), x0: Math.round(c.x), y0: Math.round(c.y) };
   }
