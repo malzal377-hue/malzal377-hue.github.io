@@ -36,6 +36,9 @@ It then opens full-screen with its own icon, like a native app.
   Names match in any order (“Ratna Jenny”). If past transfers are written differently, use **🔍 Find transactions** on the category:
   search any part of the note (e.g. `ratna`) across every month, tick the rows and move them; it can also add that word as a match word.
   Rows recorded as a transfer to one of your accounts can be moved too and become spending.
+- **Sort Other:** Home shows *N transactions are in Other → Sort* (also Settings → Categories → 🗂️ Sort transactions in Other).
+  Everything in Other is grouped by its note (numbers ignored); pick a person, ＋ New person, or any category per group and move them all
+  at once, with undo. Rows wrongly marked as income can be sent to a person or spending category and become spending.
 - **Recurring transactions (monthly bills):** set *Repeat* when adding a transaction, or Plan → Recurring → ＋ Add recurring.
   Rules repeat every week, month (a day such as the 1st; short months use their last day) or year, optionally until an end date.
   *Auto* rules add the transaction on its date when the app is opened (missed dates are caught up, never duplicated);

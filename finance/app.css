@@ -447,3 +447,12 @@ details.table-view th:first-child, details.table-view td:first-child { text-alig
 .sort-banner .sb-m small{color:var(--ink-3);font-size:.78rem}
 .sort-banner .btn{padding:9px 14px;white-space:nowrap}
 .sort-banner .icon-btn{width:32px;height:32px;font-size:.85rem}
+
+/* sort Other */
+.og-list{max-height:56vh;overflow:auto;margin:4px 0 10px}
+.og{padding:12px 2px;border-top:1px solid var(--glass-edge);display:flex;flex-direction:column;gap:8px}
+.og.set .og-m b{color:var(--s1)}
+.og-m{display:flex;flex-direction:column;gap:2px;min-width:0}
+.og-m b{font-weight:600;font-size:.92rem;overflow-wrap:anywhere}
+.og-m small{color:var(--ink-3);font-size:.76rem}
+.og select,.og input{width:100%;height:40px;border-radius:12px;border:1px solid var(--glass-edge);background:var(--glass);color:var(--ink);padding:0 10px;font:inherit}
