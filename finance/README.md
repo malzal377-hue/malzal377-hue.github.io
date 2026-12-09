@@ -19,7 +19,17 @@ It then opens full-screen with its own icon, like a native app.
   automatic insights and the largest expenses. Charts have hover/tap tooltips and a table view.
 - **Plan:** monthly budgets per category with pace tracking, and savings goals with monthly amount needed.
 - Expenses, income and transfers between accounts (cash, bank, credit card, savings, e-wallet, investment).
+- **Import bank statements (PDF):** add past months at once from a bank or credit-card e-statement. The PDF is read on the device
+  (never uploaded); password-protected statements are supported. Each row is shown for review with a suggested category,
+  duplicates are unticked, and the account balance can be set to match the statement's closing balance.
 - 15 currencies, dark and light glass themes, JSON backup/restore, CSV export, sample data.
+
+## How statement import works
+`statement.js` groups the PDF's text into lines and columns, then treats a line that starts with a date and carries an amount as a transaction
+(dates like `01/10/2026`, `01/10/26`, `01/10`, `01 Oct 2026`, `01 OCT`, Malay month names too; follow-on lines extend the description).
+Whether money came in or went out is taken from, in order: a `CR`/`DR` or `+`/`-` marker, the change in the running balance, the
+Debit/Credit (Withdrawal/Deposit) column the amount sits under, then keywords. Rows decided by keywords alone are flagged for checking.
+Scanned (image-only) statements cannot be read.
 
 ## Files
 | File | Purpose |
@@ -28,6 +38,8 @@ It then opens full-screen with its own icon, like a native app.
 | `app.css` | Glass theme (dark + light) |
 | `app.js` | Data, screens, forms, demo data |
 | `charts.js` | Small SVG chart kit (bars, line, donut, tooltips) |
+| `statement.js` | Bank statement PDF reader: finds transaction rows, money in/out, categories |
+| `vendor/pdfjs/` | [pdf.js](https://github.com/mozilla/pdf.js) 6.5.438 (Apache-2.0), loaded only when importing |
 | `sw.js` | Offline cache — bump `VERSION` when releasing changes |
 | `manifest.webmanifest`, `icons/` | Install metadata and icons |
 
