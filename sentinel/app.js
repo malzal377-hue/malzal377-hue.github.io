@@ -522,6 +522,8 @@
     mail: ['M3 5h18v14H3z', 'M3 6l9 7 9-7'],
     db: ['M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z', 'M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6', 'M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3'],
     monitor: ['M3 4h18v12H3z', 'M8 20h8', 'M12 16v4'],
+    play: ['M7 4l13 8-13 8z'],
+    tv: ['M3 5h18v12H3z', 'M8 21h8', 'M12 17v4'],
     router: ['M3 14h18v6H3z', 'M7 17h.01', 'M11 17h.01', 'M8 10a5 5 0 0 1 8 0', 'M5 7a9 9 0 0 1 14 0']
   };
   function ic(name, cls) {
@@ -539,7 +541,8 @@
   var SEV_ORDER = { critical: 0, high: 1, medium: 2, low: 3 };
   function range() { return RANGES[S.settings.range] ? S.settings.range : '24h'; }
 
-  function siteOf(m) {
+  function siteOf(m0) {
+    var m = { site: m0.site, lat: m0.lat, lon: m0.lon, code: typeof m0.code === 'string' ? m0.code : undefined };  // monitor "code" may be an HTTP status
     var s = m.site, SM = window.SentinelMap;
     if (!s) return null;
     if (typeof s === 'object') {
@@ -620,13 +623,13 @@
     logRecords().forEach(function (r) {
       if (!r.alert) return;
       out.push({ id: 'log:' + r.id, title: r.title, detail: LOG_TYPES[r.type][0] + (r.city ? ' · ' + r.city : '') + (r.origin ? ' · from ' + r.origin : ''),
-        severity: r.severity === 'info' ? 'low' : r.severity, asset: r.asset, t: r.t, end: r.resolved ? r.t + 3600000 : null, source: ln, rec: r });
+        severity: r.severity === 'info' ? 'low' : r.severity, asset: r.asset, t: r.t, end: r.resolved ? (r.resolvedAt || r.t + 3600000) : null, source: ln, rec: r });
     });
     var st = S.alertState || {};
     out.forEach(function (a) {
       if (demoOn()) a.id = 'demo:' + a.id;
       var s = st[a.id];
-      a.status = a.soc ? a.statusSrv : a.end ? 'resolved' : s ? s.status : 'open';
+      a.status = a.soc ? a.statusSrv : a.end ? 'resolved' : s ? s.status : a.rec && a.rec.ack ? 'ack' : 'open';
       a.triage = a.soc ? null : s || null;
     });
     var o = { open: 0, ack: 1, resolved: 2 };
@@ -774,7 +777,7 @@
   // ---------- map wiring ----------
   var mapInst = null;
   function hubNode() {
-    var h = CFG.hub; if (!h) return null;
+    var h = CFG.hub || (demoOn() && window.SentinelDemo.sites ? { name: window.SentinelDemo.sites.soc, code: 'SOC' } : null); if (!h) return null;
     var s = siteOf({ site: h });
     return s && isFinite(s.lat) ? { id: '__hub', name: s.name, code: (typeof h === 'object' && h.code) || 'HUB', lat: s.lat, lon: s.lon, status: 'up', hub: true } : null;
   }
@@ -920,7 +923,7 @@
       }).join('') + '</section>' +
       '<section><h3>Encryption evidence</h3><p><strong class="poc-number">3 / 3</strong> · simulated checks passed</p>' +
       '<ul><li>Encrypted transfer completed</li><li>Source and destination hashes matched</li>' +
-      '<li>Transfer blocked with IPsec off</li></ul><p class="poc-note">Lab A ↔ Lab B · AES-GCM example only. No encryption test was run by this dashboard.</p></section>' +
+      '<li>Transfer blocked with IPsec off</li></ul><p class="poc-note">Lumut ↔ SOC ↔ Muara Tuang · AES-GCM example only. No encryption test was run by this dashboard.</p></section>' +
       '</div><footer class="poc-analysis"><h3>What to investigate</h3>' +
       '<p>Review critical and high alerts first. Verify whether the activity was expected.</p>' +
       '<p>' + (total - passed) + ' sample checks failed between 08:00 and 16:00 MYT. Review service logs before assigning a cause. ' +
@@ -1002,6 +1005,256 @@
       hbars(Object.keys(kinds).map(function (k) { return [esc(k), kinds[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 4), '--violet');
   }
 
+  // ---------- showcase: security posture, crypto network, attack scenario, wall display ----------
+  function scoreLabel(s) { return s >= 90 ? ['Secure', 'ok'] : s >= 75 ? ['Guarded', 'teal'] : s >= 60 ? ['Elevated', 'warn'] : ['At risk', 'bad']; }
+  var PEN = { critical: 25, high: 12, medium: 5, low: 2 };
+  function postureScore(assets, alerts, recs) {
+    var enc = assets.filter(function (a) { return a.type === 'encryptor'; });
+    var encS = enc.length ? enc.reduce(function (t, a) { return t + (a.status === 'up' ? 1 : a.status === 'slow' ? 0.5 : 0); }, 0) / enc.length * 100 : 100;
+    var open = alerts.filter(function (a) { return a.status !== 'resolved'; });
+    var alS = Math.max(0, 100 - sum(open.map(function (a) { return (PEN[a.severity] || 2) * (a.status === 'ack' ? 0.5 : 1); })));
+    var avS = assets.length ? assets.filter(function (a) { return a.status === 'up' || a.status === 'slow'; }).length / assets.length * 100 : 100;
+    var day = Date.now() - 86400000, seen = {};
+    recs.forEach(function (r) { if (r.t >= day) seen[r.asset] = 1; });
+    var cvS = assets.length ? assets.filter(function (a) { return seen[a.id] || seen[a.name] || a.status === 'up' || a.status === 'slow'; }).length / assets.length * 100 : 100;
+    var parts = [['Encryption', encS, 30, 'lock'], ['Open alerts', alS, 30, 'alert'], ['Availability', avS, 25, 'server'], ['Log coverage', cvS, 15, 'activity']];
+    var score = Math.round(sum(parts.map(function (p) { return p[1] * p[2]; })) / 100);
+    // 7-day trend: replay the alert component per day; other components as they are now
+    var trend = [];
+    for (var d = 6; d >= 0; d--) {
+      if (!d) { trend.push(score); break; }
+      var end = Date.now() - d * 86400000, st = end - 86400000;
+      var raised = alerts.filter(function (a) { return a.t >= st && a.t < end; });
+      var a2 = Math.max(0, 100 - sum(raised.map(function (a) { return (PEN[a.severity] || 2) * 0.6; })));
+      trend.push(Math.round((encS * 30 + a2 * 30 + Math.min(100, avS + 4) * 25 + cvS * 15) / 100));
+    }
+    return { score: score, parts: parts, trend: trend, open: open };
+  }
+  function gauge(score) {
+    var lb = scoreLabel(score), C = Math.PI * 80, len = C * score / 100;
+    return '<div class="gauge"><svg viewBox="0 0 200 116" role="img" aria-label="Security posture ' + score + ' of 100"><path d="M20 104a80 80 0 0 1 160 0" fill="none" stroke="var(--panel2)" stroke-width="16" stroke-linecap="round"/>' +
+      '<path d="M20 104a80 80 0 0 1 160 0" fill="none" stroke="var(--' + lb[1] + ')" stroke-width="16" stroke-linecap="round" stroke-dasharray="' + len.toFixed(1) + ' ' + C.toFixed(1) + '"/>' +
+      '<text x="100" y="92" text-anchor="middle" class="g-v">' + score + '</text><text x="100" y="111" text-anchor="middle" class="g-s">of 100</text></svg><span class="pill ' + lb[1] + '">' + lb[0] + '</span></div>';
+  }
+  function postureCard(assets, alerts, recs) {
+    var p = postureScore(assets, alerts, recs), c = getComputedStyle(document.documentElement);
+    var issues = p.open.slice().sort(function (a, b) { return SEV_ORDER[a.severity] - SEV_ORDER[b.severity] || b.t - a.t; }).slice(0, 3);
+    var d = p.trend[p.trend.length - 1] - p.trend[0];
+    return '<div class="card posture-card"><div class="pc-gauge"><div class="pc-title">' + ic('shieldCheck') + '<h2>Security posture</h2></div>' + gauge(p.score) + '</div>' +
+      '<div class="pc-parts"><div class="pc-sub">What makes up the score</div>' + p.parts.map(function (x) {
+        var v = Math.round(x[1]), col = v >= 90 ? '--ok' : v >= 70 ? '--warn' : '--bad';
+        return '<div class="pc-row">' + ic(x[3]) + '<span>' + x[0] + ' <small class="dim">' + x[2] + '%</small></span><span class="hb-t"><i style="width:' + Math.max(2, v) + '%;background:var(' + col + ')"></i></span><b>' + v + '</b></div>';
+      }).join('') + '</div>' +
+      '<div class="pc-side"><div class="pc-sub">7-day trend <span class="delta ' + (d >= 0 ? 'ok' : 'bad') + '">' + (d >= 0 ? '▲ ' : '▼ ') + Math.abs(d) + '</span></div>' +
+        '<div class="pc-spark">' + sparkSvg(p.trend, c.getPropertyValue('--teal').trim(), { floor: Math.min.apply(null, p.trend) - 5, min: 100 }) + '</div>' +
+        '<div class="pc-sub">Needs attention</div>' + (issues.length ? '<ul class="pc-issues">' + issues.map(function (a) {
+          return '<li><span class="sev-pill ' + a.severity + '">' + a.severity + '</span><span>' + esc(a.title) + '</span></li>'; }).join('') + '</ul>' : '<p class="ok small">● Nothing open. All clear.</p>') + '</div></div>';
+  }
+  function showBar() {
+    return '<div class="show-bar">' + (demoOn() ? '<button class="btn sm" id="scnBtn"' + (SCN.run ? ' disabled' : '') + '>' + ic('play') + (SCN.run ? 'Scenario running…' : 'Run attack scenario') + '</button>' : '') +
+      '<button class="btn sm ghost" id="kioskBtn">' + ic('tv') + 'Wall display</button></div>';
+  }
+  function bindShow() {
+    var b = $('#scnBtn'); if (b) b.onclick = startScenario;
+    var k = $('#kioskBtn'); if (k) k.onclick = function () { kiosk(true); };
+  }
+
+  // crypto network data (demo extras or derived from assets and logs)
+  function socSiteName() { var h = hubNode(); return h ? h.name : null; }
+  function cryptoNet() {
+    var assets = allAssets(), enc = assets.filter(function (a) { return a.type === 'encryptor'; }), byId = {};
+    enc.forEach(function (a) { byId[a.id] = a; });
+    var x = demoOn() ? demoData().crypto : null, pairs = [];
+    if (x) pairs = x.tunnels.filter(function (p) { return byId[p[0]] && byId[p[1]]; });
+    else for (var i = 0; i < enc.length && enc.length <= 5; i++) for (var j = i + 1; j < enc.length; j++) pairs.push([enc[i].id, enc[j].id]);
+    var oa = openAlerts();
+    var tunnels = pairs.map(function (p) {
+      var a = byId[p[0]], b = byId[p[1]], st = a.status === 'down' || b.status === 'down' ? 'down' : a.status === 'slow' || b.status === 'slow' ? 'slow' : a.status === 'up' && b.status === 'up' ? 'up' : 'pending';
+      return { a: a, b: b, status: st, ms: st === 'down' ? null : Math.max(a.ms || 0, b.ms || 0) };
+    });
+    var tamperRe = /tamper|chassis|zeroi|firmware|power loss|self-test fail/i;
+    var tamper = x ? x.tamper : logRecords().filter(function (r) { return r.type === 'crypto' && tamperRe.test(r.title); }).slice(0, 12).map(function (r) {
+      return { t: r.t, id: r.asset, title: r.title, level: r.severity === 'info' ? 'info' : 'warning', note: r.city || '' }; });
+    return { enc: enc, byId: byId, tunnels: tunnels, keys: x ? x.keys : [], tamper: tamper, oa: oa };
+  }
+  var ST_TXT = { up: 'Up', slow: 'Degraded', down: 'Down', pending: 'Unknown' }, ST_CLS = { up: 'ok', slow: 'warn', down: 'bad', pending: 'dim' }, ST_VAR = { up: '--ok', slow: '--warn', down: '--bad', pending: '--dim' };
+  function siteShort(n) { return String(n || '').replace(/^Pangkalan TLDM /, '').replace(/^Kem /, ''); }
+  function topoSvg(net) {
+    var soc = socSiteName(), enc = net.enc.slice();
+    if (!enc.length) return '<p class="empty">No encryptors registered. Add assets with type <code>encryptor</code>.</p>';
+    var hubE = enc.filter(function (a) { return a.site && soc && a.site.name === soc; })[0] || enc[0], rest = enc.filter(function (a) { return a !== hubE; });
+    var W = 640, H = 345, pos = {};
+    pos[hubE.id] = [W / 2, 92];
+    rest.forEach(function (a, i) { pos[a.id] = [rest.length === 1 ? W / 2 : 110 + i * (W - 220) / (rest.length - 1), 262]; });
+    var s = '<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--info)"/></marker></defs>';
+    net.tunnels.forEach(function (t) {
+      var p = pos[t.a.id], q = pos[t.b.id]; if (!p || !q) return;
+      var mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2 + (p[1] === q[1] ? 18 : 0);
+      s += '<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + q[0] + '" y2="' + q[1] + '" class="tun ' + t.status + '" stroke="var(' + ST_VAR[t.status] + ')"/>' +
+        '<g class="tl"><rect x="' + (mx - 46) + '" y="' + (my - 11) + '" width="92" height="22" rx="11"/><text x="' + mx + '" y="' + (my + 4) + '" text-anchor="middle" fill="var(' + ST_VAR[t.status] + ')">' + (t.status === 'down' ? 'DOWN' : t.ms != null ? t.ms.toLocaleString() + ' ms' : ST_TXT[t.status]) + '</text></g>';
+    });
+    // agent log feeds to the SOC (syslog / SNMP over the management network)
+    rest.forEach(function (a) {
+      var p = pos[a.id], q = pos[hubE.id], dx = p[0] < q[0] ? -60 : p[0] > q[0] ? 60 : 0;
+      s += '<path d="M' + (p[0] + dx * 0.4) + ' ' + (p[1] - 30) + ' Q ' + (p[0] + dx) + ' ' + ((p[1] + q[1]) / 2) + ' ' + (q[0] + dx * 0.5) + ' ' + (q[1] + 26) + '" class="feed" marker-end="url(#arr)"/>';
+    });
+    enc.forEach(function (a) {
+      var p = pos[a.id], hub = a === hubE;
+      s += '<g class="tn ' + a.status + '"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (hub ? 30 : 26) + '" stroke="var(' + ST_VAR[a.status] + ')"/>' +
+        '<g transform="translate(' + (p[0] - 11) + ' ' + (p[1] - 11) + ') scale(0.92)" stroke="var(' + ST_VAR[a.status] + ')" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14v10H5z"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g>' +
+        '<text x="' + p[0] + '" y="' + (p[1] + (hub ? -58 : 46)) + '" text-anchor="middle" class="tn-n">' + esc(hub && soc ? 'SOC server · ' + soc : a.site ? a.site.name : a.name) + '</text>' +
+        '<text x="' + p[0] + '" y="' + (p[1] + (hub ? -42 : 61)) + '" text-anchor="middle" class="tn-s">' + esc(a.id) + ' · ' + ST_TXT[a.status] + '</text></g>';
+    });
+    return '<svg class="topo" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Encrypted network topology">' + s + '</svg>' +
+      '<div class="legend"><span><i style="background:var(--ok)"></i>Tunnel up</span><span><i style="background:var(--warn)"></i>Degraded</span><span><i style="background:var(--bad)"></i>Down</span><span><i class="dash"></i>Agent log feed to SOC (syslog 5514 · SNMP 1162)</span></div>';
+  }
+  function tunnelMatrix(net) {
+    if (net.enc.length < 2) return '<p class="empty">Needs at least two encryptors.</p>';
+    function cell(a, b) {
+      if (a === b) return '<td class="tm-self">—</td>';
+      var t = net.tunnels.filter(function (x) { return (x.a === a && x.b === b) || (x.a === b && x.b === a); })[0];
+      if (!t) return '<td class="tm-na">no tunnel</td>';
+      return '<td class="tm ' + t.status + '"><b>' + ST_TXT[t.status] + '</b><small>' + (t.ms != null ? t.ms.toLocaleString() + ' ms' : 'no traffic') + '</small></td>';
+    }
+    var soc = socSiteName(), nm = function (a) { return esc(a.site ? (a.site.name === soc ? 'SOC' : siteShort(a.site.name)) : a.name); };
+    var up = net.tunnels.filter(function (t) { return t.status === 'up'; }).length;
+    return '<div class="tm-sum"><b>' + up + ' / ' + net.tunnels.length + '</b> tunnels fully up</div><div class="tbl-wrap"><table class="tmatrix"><thead><tr><th></th>' + net.enc.map(function (a) { return '<th>' + nm(a) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      net.enc.map(function (a) { return '<tr><th>' + nm(a) + '</th>' + net.enc.map(function (b) { return cell(a, b); }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+  }
+  function keyTable(net) {
+    if (!net.keys.length) return '<p class="empty">Key and certificate data appears here once the Asperiq central management system forwards key events (rekey, certificate status) to the SOC.</p>';
+    return '<div class="tbl-wrap"><table class="tbl compact"><thead><tr><th>Encryptor</th><th>Site</th><th>Key age</th><th>Next rekey</th><th>Certificate</th><th>Cipher</th></tr></thead><tbody>' + net.keys.map(function (k) {
+      var a = net.byId[k.id] || {}, left = Math.max(0, Math.round((k.nextRekey - Date.now()) / 86400000)), kcls = left <= 3 ? 'bad' : left <= 7 ? 'warn' : 'ok';
+      var ccls = k.certDays <= 30 ? 'bad' : k.certDays <= 90 ? 'warn' : 'ok', pct = Math.min(100, k.keyAge / k.rekeyDays * 100);
+      return '<tr><td><b>' + esc(a.name || k.id) + '</b><div class="mono dim small">' + esc(k.id) + '</div></td><td>' + esc(a.site ? siteShort(a.site.name) : '') + '</td>' +
+        '<td><span class="av"><span class="hb-t"><i style="width:' + Math.max(3, pct).toFixed(0) + '%;background:var(--' + kcls + ')"></i></span>' + k.keyAge + ' d</span></td>' +
+        '<td class="' + kcls + '">in ' + left + ' day' + (left === 1 ? '' : 's') + '</td><td class="' + ccls + '">' + k.certDays + ' days left</td><td class="mono small">' + esc(k.algo) + '<div class="dim">' + esc(k.kx) + '</div></td></tr>';
+    }).join('') + '</tbody></table></div>';
+  }
+  function tamperList(net) {
+    if (!net.tamper.length) return '<p class="empty">No tamper, zeroise or firmware events received.</p>';
+    var cls = { warning: 'warn', ok: 'ok', info: 'info', critical: 'bad' };
+    return '<ul class="tamper">' + net.tamper.slice().sort(function (a, b) { return b.t - a.t; }).map(function (e) {
+      var a = net.byId[e.id] || {};
+      return '<li><span class="t-dot ' + (cls[e.level] || 'info') + '"></span><div><b>' + esc(e.title) + '</b> <span class="dim">· ' + esc(a.name || e.id) + '</span><div class="dim small">' + esc(e.note) + '</div></div><span class="dim small mono">' + ago(e.t) + '</span></li>';
+    }).join('') + '</ul>';
+  }
+  function agentFeeds() {
+    var recs = logRecords(), now = Date.now(), day = now - 86400000, g = {}, soc = socSiteName();
+    allAssets().forEach(function (a) { if (a.site) g[a.site.name] = g[a.site.name] || { name: a.site.name, n: 0, last: 0, b: new Array(24).fill(0), assets: 0 }; if (a.site) g[a.site.name].assets++; });
+    recs.forEach(function (r) {
+      if (r.t < day || !r.city || !g[r.city]) return;
+      var x = g[r.city]; x.n++; if (r.t > x.last) x.last = r.t; x.b[Math.min(23, Math.floor((r.t - day) / 3600000))]++;
+    });
+    var rows = Object.keys(g).map(function (k) { return g[k]; }).sort(function (a, b) { return (a.name === soc) - (b.name === soc) || b.n - a.n; });
+    if (!rows.length) return '<p class="empty">No sites yet.</p>';
+    var c = getComputedStyle(document.documentElement).getPropertyValue('--info').trim();
+    return '<div class="tbl-wrap"><table class="tbl compact"><thead><tr><th>Site</th><th>Role</th><th>Devices</th><th>Events (24h)</th><th>Last event</th><th>Feed</th><th>Activity (24h)</th></tr></thead><tbody>' + rows.map(function (x) {
+      var silent = !x.last || now - x.last > 6 * 3600000;
+      return '<tr><td><b>' + esc(x.name) + '</b></td><td>' + (x.name === soc ? 'SOC server' : 'Agent site') + '</td><td class="mono">' + x.assets + '</td><td class="mono">' + x.n.toLocaleString() + '</td><td class="mono">' + (x.last ? ago(x.last) : '—') + '</td>' +
+        '<td>' + (silent ? '<span class="bad">● Silent</span>' : '<span class="ok">● Receiving</span>') + '</td><td class="feed-spark">' + sparkSvg(x.b, c) + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+  }
+  views.crypto = function () {
+    var net = cryptoNet(), encUp = net.enc.filter(function (a) { return a.status === 'up' || a.status === 'slow'; }).length;
+    var tUp = net.tunnels.filter(function (t) { return t.status === 'up'; }).length;
+    var due = net.keys.filter(function (k) { return k.nextRekey - Date.now() <= 7 * 86400000; }).length, certs = net.keys.filter(function (k) { return k.certDays <= 30; }).length;
+    var tam = net.tamper.filter(function (e) { return e.t >= Date.now() - 30 * 86400000 && e.level !== 'ok'; }).length;
+    function tile(label, v, cls, sub) { return '<div class="card ctile"><span class="dim small">' + label + '</span><b class="' + cls + '">' + v + '</b><span class="dim small">' + sub + '</span></div>'; }
+    return pageHead('Crypto network', 'Encrypted links between ' + (demoOn() ? 'Pangkalan TLDM Lumut, Kem Muara Tuang and the SOC' : 'your sites') + ': tunnels, keys, certificates and device tamper events.', false) + showBar() +
+      '<div class="ctiles">' + tile('Encryptors online', encUp + ' / ' + net.enc.length, encUp < net.enc.length ? 'bad' : 'ok', net.enc.filter(function (a) { return a.status === 'slow'; }).length + ' degraded') +
+        tile('Tunnels up', tUp + ' / ' + net.tunnels.length, tUp < net.tunnels.length ? 'warn' : 'ok', 'site-to-site links') +
+        tile('Rekey due ≤ 7 days', net.keys.length ? due : '—', due ? 'warn' : 'ok', 'session keys') +
+        tile('Certificates ≤ 30 days', net.keys.length ? certs : '—', certs ? 'bad' : 'ok', 'device certificates') +
+        tile('Tamper events (30 d)', tam, tam ? 'warn' : 'ok', 'chassis, power, zeroise') + '</div>' +
+      '<div class="split">' + statCard('lock', 'Encrypted network topology', topoSvg(net), null) + statCard('layers', 'Tunnel matrix', tunnelMatrix(net), null) + '</div>' +
+      '<div class="split">' + statCard('key', 'Key & certificate lifecycle', keyTable(net), null) + statCard('shield', 'Tamper & zeroise events', tamperList(net), ['#/events?type=crypto', 'Crypto events']) + '</div>' +
+      statCard('activity', 'Agent log feeds to the SOC', agentFeeds(), ['#/sources', 'Data sources']);
+  };
+
+  // live attack scenario (demo only): plays a short incident through the real views
+  var SCN = { run: false, step: -1, timer: null, recs: [] };
+  var SCN_IP = '172.16.40.77';
+  var SCN_STEPS = [
+    ['Port scan detected at Kem Muara Tuang', { type: 'detection', severity: 'medium', title: 'Port scan detected from ' + SCN_IP, asset: 'fw-kmt-01', count: 1 }],
+    ['12 failed logins on the Muara Tuang log agent', { type: 'detection', severity: 'high', title: 'Repeated authentication failures (12)', asset: 'agent-kmt-01', alert: true }],
+    ['Firewall blocked the attacking source', { type: 'blocked', severity: 'high', title: 'Brute-force source blocked', asset: 'fw-kmt-01', count: 46 }],
+    ['Encrypted tunnel Kem Muara Tuang ↔ SOC dropped', { type: 'crypto', severity: 'critical', title: 'Encrypted tunnel down: Kem Muara Tuang ↔ SOC', asset: 'iqn-kmt-01', alert: true }, 'down'],
+    ['Email alert sent to the SOC duty officer', null, null, 'mail'],
+    ['Analyst acknowledged the alerts', null, null, 'ack'],
+    ['Source isolated, tunnel re-established, keys renewed', { type: 'crypto', severity: 'info', title: 'Encrypted tunnel established', asset: 'iqn-kmt-01' }, 'up', 'resolve']
+  ];
+  function scnMon(id) { return (demoData().status.monitors || []).filter(function (m) { return m.id === id; })[0]; }
+  function startScenario() {
+    if (SCN.run || !demoOn()) return;
+    SCN.run = true; SCN.step = -1; SCN.recs = [];
+    if (route() !== '' && route() !== 'crypto') location.hash = '#/';
+    scnPanel(); render(); SCN.timer = setInterval(scnNext, 4000); setTimeout(scnNext, 600);
+  }
+  function scnNext() {
+    var s = SCN_STEPS[++SCN.step];
+    if (!s) { clearInterval(SCN.timer); SCN.run = false; scnPanel(); render(); setTimeout(function () { if (!SCN.run) scnPanel(true); }, 15000); return; }
+    var site = window.SentinelDemo.sites.b;
+    if (s[1]) {
+      var r = Object.assign({ id: 'DEMO-S' + Date.now() + SCN.step, t: Date.now(), city: site, origin: s[1].type === 'crypto' ? '' : SCN_IP, alert: false, count: 1 }, s[1]);
+      demoData().logs.unshift(r); SCN.recs.push(r);
+    }
+    var m = scnMon('iqn-kmt-01');
+    if (m && s[2] === 'down') { m.status = 'down'; m.slow = false; m.ms = null; m.error = 'tunnel down'; }
+    if (m && s[2] === 'up') { m.status = 'up'; m.slow = false; m.ms = 66; m.error = null; m.since = Math.floor(Date.now() / 1000); }
+    if (s[3] === 'ack' || s[3] === 'resolve') demoData().logs.forEach(function (r) {
+      if (!r.alert || r.resolved || !(SCN.recs.indexOf(r) >= 0 || /Kem Muara Tuang/.test(r.title))) return;
+      if (s[3] === 'ack') r.ack = true; else { r.resolved = true; r.resolvedAt = Date.now(); }
+    });
+    toast(s[0]);
+    scnPanel();
+    var rt = route(); if (rt === '' || rt === 'crypto' || rt === 'events' || rt === 'alerts' || rt === 'map') render(); else refreshChrome();
+  }
+  function scnPanel(close) {
+    var p = $('#scnPanel');
+    if (close || (!SCN.run && SCN.step < 0)) { if (p) p.remove(); return; }
+    if (!p) { p = document.createElement('div'); p.id = 'scnPanel'; p.className = 'scn-panel'; p.setAttribute('role', 'status'); document.body.appendChild(p); }
+    var done = !SCN.run;
+    p.innerHTML = '<div class="scn-h">' + ic('play') + '<b>Attack scenario</b><span class="demo-tag">Simulated</span><span class="spacer"></span><button class="icon-btn sq" id="scnX" aria-label="Close">' + ic('x') + '</button></div>' +
+      '<div class="scn-sub">Unauthorised access attempt at Kem Muara Tuang · source ' + SCN_IP + '</div><ol class="scn-steps">' +
+      SCN_STEPS.map(function (s, i) { var st = i < SCN.step || (done && i <= SCN.step) ? 'done' : i === SCN.step ? 'now' : ''; return '<li class="' + st + '"><i></i>' + esc(s[0]) + '</li>'; }).join('') + '</ol>' +
+      '<div class="scn-f">' + (done ? '<span class="ok">● Incident contained and resolved</span>' : '<span class="dim">Step ' + (SCN.step + 1) + ' of ' + SCN_STEPS.length + '</span>') + '</div>';
+    $('#scnX').onclick = function () { if (SCN.run) { clearInterval(SCN.timer); SCN.run = false; } scnPanel(true); render(); };
+  }
+
+  // wall display (kiosk): no chrome, large type, rotates pages
+  var KIOSK = { on: false, i: 0, rot: null, scr: null, pages: ['', 'crypto', 'map', 'alerts'] };
+  var KIOSK_NAMES = { '': 'Overview', crypto: 'Crypto network', map: 'Threat map', alerts: 'Alerts' };
+  function kiosk(on) {
+    KIOSK.on = on; document.body.classList.toggle('kiosk', on);
+    clearInterval(KIOSK.rot); clearInterval(KIOSK.scr);
+    var bar = $('#kioskBar');
+    if (!on) { if (bar) bar.remove(); if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {}); render(true); return; }
+    try { if (document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(function () {}); } catch (e) {}
+    if (!bar) { bar = document.createElement('div'); bar.id = 'kioskBar'; bar.className = 'kiosk-bar'; document.body.appendChild(bar); }
+    KIOSK.i = Math.max(0, KIOSK.pages.indexOf(route()));
+    function show() {
+      var r = KIOSK.pages[KIOSK.i]; if (route() !== r) location.hash = '#/' + r; else render(true);
+      kioskBar(); window.scrollTo(0, 0);
+      var t0 = Date.now(); clearInterval(KIOSK.scr);
+      KIOSK.scr = setInterval(function () { var el = Date.now() - t0 - 4000, max = document.documentElement.scrollHeight - innerHeight; if (el > 0 && max > 0) window.scrollTo(0, Math.min(max, max * el / 22000)); }, 120);
+    }
+    show();
+    KIOSK.rot = setInterval(function () { KIOSK.i = (KIOSK.i + 1) % KIOSK.pages.length; show(); }, 30000);
+  }
+  function kioskBar() {
+    var bar = $('#kioskBar'); if (!bar) return;
+    var d = new Date(), oa = openAlerts().length;
+    bar.innerHTML = '<span class="k-brand">' + esc(CFG.appName || 'ATM Nightwatch') + (demoOn() ? ' · POC' : '') + '</span><span class="k-page">' + esc(KIOSK_NAMES[KIOSK.pages[KIOSK.i]]) + '</span>' +
+      '<span class="k-dots">' + KIOSK.pages.map(function (p, i) { return '<i class="' + (i === KIOSK.i ? 'on' : '') + '"></i>'; }).join('') + '</span>' +
+      '<span class="k-al ' + (oa ? 'bad' : 'ok') + '">' + oa + ' open alert' + (oa === 1 ? '' : 's') + '</span><span class="k-clock mono">' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + '</span>' +
+      '<button class="btn sm ghost" id="kioskX">Exit (Esc)</button>';
+    $('#kioskX').onclick = function () { kiosk(false); };
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && KIOSK.on) kiosk(false); });
+  document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && KIOSK.on) kiosk(false); });
+  setInterval(function () { if (KIOSK.on) kioskBar(); }, 1000);
+
   views[''] = function () {
     var r = range(), cur = series(r, 0), prev = series(r, 1), assets = allAssets(), oa = openAlerts(), demo = demoOn();
     var hasLogs = logRecords().length > 0, logEv = sum(cur.logs), blocked = sum(cur.blocked);
@@ -1029,7 +1282,8 @@
       var m = {}; list.forEach(function (r) { if (r[key]) m[r[key]] = (m[r[key]] || 0) + (byCount ? r.count || 1 : 1); });
       return Object.keys(m).map(function (k) { return [esc(k), m[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 6);
     }
-    return pageHead('Security overview', demo ? 'Review simulated events, alerts and PoC evidence.' : 'A live view of your monitored assets, alerts and security activity.', true) +
+    return pageHead('Security overview', demo ? 'POC: two agent sites (Pangkalan TLDM Lumut, Kem Muara Tuang) feeding one SOC server. Simulated data.' : 'A live view of your monitored assets, alerts and security activity.', true) + showBar() +
+      postureCard(assets, allAlerts(), logRecords()) +
       '<div class="kpis six">' +
         (hasLogs ? kpi('activity', 'ok', 'Events monitored', (logEv + checks).toLocaleString(), delta(logEv + checks, sum(prev.logs) + sum(prev.n), prev.start, null), sparkSvg(cur.logs.map(function (x, i) { return x + cur.n[i]; }), col('--ok')), '#/events')
           : kpi('activity', 'ok', 'Health checks run', checks.toLocaleString(), delta(checks, sum(prev.n), prev.start, null), sparkSvg(cur.n, col('--ok')), '#/assets')) +
@@ -1046,7 +1300,7 @@
           '<div class="mini-tiles"><div><b>' + oa.length + '</b><span>Open</span></div><div><b>' + allAlerts().filter(function (a) { return a.status === 'ack'; }).length + '</b><span>Acknowledged</span></div><div><b>' + resolved.length + '</b><span>Resolved</span></div></div>', ['#/alerts', 'Alerts']) +
       '</div>' +
       '<div class="grid3">' +
-        statCard('globe', 'Top threat origins', hbars(top(recsP.filter(function (r) { return r.type === 'blocked' && r.origin; }), 'origin', true), '--threat'), ['#/map', 'Threat map']) +
+        statCard('globe', 'Top blocked sources', hbars(top(recsP.filter(function (r) { return r.type === 'blocked' && r.origin; }), 'origin', true), '--threat'), ['#/map', 'Threat map']) +
         statCard('target', 'Most targeted assets', hbars(top(recsP.filter(function (r) { return r.type === 'blocked' || r.type === 'detection' || r.alert; }), 'asset', false), '--bad'), ['#/assets', 'Assets']) +
         statCard('layers', 'Events by type', hbars(Object.keys(LOG_TYPES).map(function (t) { var n = recsP.filter(function (r) { return r.type === t; }).length; return [LOG_TYPES[t][0], n, recsP.length ? Math.round(n / recsP.length * 100) + '%' : '', TYPE_COL[t]]; }).filter(function (r) { return r[1]; }).sort(function (a, b) { return b[1] - a[1]; })), null) +
       '</div>' +
@@ -1624,7 +1878,7 @@
 
   // ---------- shell: navigation, breadcrumbs, monitor status, search, notifications ----------
   var NAV = [
-    { group: 'Monitoring', items: [['', 'Overview', 'grid'], ['map', 'Threat map', 'globe'], ['traffic', 'Traffic and packets', 'activity'], ['events', 'Event stream', 'activity'], ['alerts', 'Alerts', 'bell']] },
+    { group: 'Monitoring', items: [['', 'Overview', 'grid'], ['map', 'Threat map', 'globe'], ['crypto', 'Crypto network', 'lock'], ['traffic', 'Traffic and packets', 'activity'], ['events', 'Event stream', 'activity'], ['alerts', 'Alerts', 'bell']] },
     { group: 'Workspace', items: [['assets', 'Assets', 'server'], ['sources', 'Data sources', 'plug']] },
     { group: 'SOC', items: [['reports', 'Reports & handover', 'clipboard'], ['rules', 'Detection rules', 'sliders', 'soc'], ['audit-trail', 'Audit trail', 'layers', 'audit']] },
     { group: 'Security tools', items: [['encrypt', 'Encryption', 'lock'], ['audit', 'Device audit', 'shieldCheck'], ['password', 'Password check', 'key'], ['url', 'URL scanner', 'link'], ['integrity', 'File integrity', 'file']] },
@@ -2153,7 +2407,8 @@
   views.traffic = trafficPage;
 
   var binders = {
-    '': function (keep) { bindRange(); if (!keep) bindMap(false); },
+    '': function (keep) { bindRange(); bindShow(); if (!keep) bindMap(false); },
+    crypto: bindShow,
     map: function (keep) { bindRange(); if (!keep) bindMap(true); },
     traffic: bindTraffic, events: bindEvents, alerts: bindAlerts, assets: bindAssets, sources: bindSources, reports: bindReports, rules: bindRules, 'audit-trail': bindAuditTrail,
     audit: bindAudit, password: bindPassword, url: bindUrl, integrity: bindIntegrity, encrypt: bindEncrypt, settings: bindSettings
@@ -2234,11 +2489,12 @@
     if (!demoOn()) return;
     demoData().logs.unshift(window.SentinelDemo.live(Date.now()));
     if (demoData().logs.length > 4000) demoData().logs.pop();
-    var r = route(); if (r === '' || r === 'events' || r === 'map') render(); else refreshChrome();
+    var r = route(); if (r === '' || r === 'events' || r === 'map' || r === 'crypto') render(); else refreshChrome();
   }, 20000);
   updatePageTitle(); render(true); updateTop(); tick();
+  if (new URLSearchParams(location.search).get('kiosk') === '1') kiosk(true);
   setInterval(function () { tick(); updateTop(); }, 1000);
-  setInterval(function () { var r = route(); if (r === '' || r === 'assets' || r === 'map' || r === 'events') render(); }, 30000);
+  setInterval(function () { var r = route(); if (r === '' || r === 'assets' || r === 'map' || r === 'events' || r === 'crypto') render(); }, 30000);
   setInterval(loadCloud, 60000);
 
   var deferred = null;
