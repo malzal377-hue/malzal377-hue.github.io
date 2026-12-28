@@ -1,4 +1,4 @@
 {
- "version": "1.6.0",
- "notes": "Re-organise imported bank statements into categories and people; new Cash withdrawal, Bank fees and Loans & cards categories."
+ "version": "1.7.0",
+ "notes": "New Wallet tab with stacked bank and credit card cards, Investments with value, gain and Update prices, and a new warm look."
 }
