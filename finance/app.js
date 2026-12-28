@@ -434,9 +434,10 @@
 
   /* ---------- state ---------- */
   var S = load();
+  if (!S.settings.warmed) { S.settings.warmed = 1; S.settings.theme = 'warm'; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   refreshCats();
   function blank() {
-    return { v: 1, settings: { currency: 'MYR', theme: 'dark', name: '' }, accounts: [], tx: [], budgets: {}, goals: [], cats: [], recurring: [], started: false };
+    return { v: 1, settings: { currency: 'MYR', theme: 'warm', name: '', warmed: 1 }, accounts: [], tx: [], budgets: {}, goals: [], cats: [], recurring: [], started: false };
   }
   function load() {
     try { var d = JSON.parse(localStorage.getItem(KEY)); if (d && d.v === 1) return d; } catch (e) {}
@@ -494,7 +495,7 @@
       return b + (t.type === 'income' ? t.amount : -t.amount);
     }, a.opening || 0);
   }
-  function netWorth(upto) { return S.accounts.reduce(function (s, a) { return s + acctBalance(a, upto); }, 0); }
+  function netWorth(upto) { return S.accounts.reduce(function (s, a) { return s + (!upto && a.type === 'invest' ? invValue(a) : acctBalance(a, upto)); }, 0); }
   function catSlot(k) { var c = CATS[k]; return c && c.k === 'expense' ? c.s : (c ? c.s : 0); }
   function catColorVar(k) { var s = catSlot(k); return s ? 'var(--s' + s + ')' : 'var(--other)'; }
   function acctName(id) { var a = S.accounts.find(function (x) { return x.id === id; }); return a ? a.name : '—'; }
@@ -605,8 +606,10 @@
   var route = 'home', ui = { month: ym(today()), type: 'all', cat: '', q: '', period: 'month' };
   function go() {
     var h = (location.hash || '#/home').slice(2).split('/');
-    route = ['home', 'activity', 'stats', 'plan'].indexOf(h[0]) >= 0 ? h[0] : 'home';
-    $$('.tabbar a').forEach(function (a) { a.classList.toggle('on', a.dataset.tab === route); if (a.dataset.tab === route) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    route = ['home', 'wallet', 'activity', 'stats', 'plan'].indexOf(h[0]) >= 0 ? h[0] : 'home';
+    if (h[1] === 'invest' || h[1] === 'accounts') ui.wtab = h[1];
+    var tabOn = route === 'plan' ? 'wallet' : route;
+    $$('.tabbar a').forEach(function (a) { a.classList.toggle('on', a.dataset.tab === tabOn); if (a.dataset.tab === tabOn) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     draw();
   }
   function draw() {
@@ -614,13 +617,13 @@
     setupFormat();
     if (S.started) { var added = processRecurring(); if (added) setTimeout(function () { toast('Added ' + added + ' recurring transaction' + (added > 1 ? 's' : '')); }, 300); }
     document.documentElement.setAttribute('data-theme', S.settings.theme);
-    $('meta[name="theme-color"]').setAttribute('content', S.settings.theme === 'light' ? '#eef1fa' : '#0b1020');
+    $('meta[name="theme-color"]').setAttribute('content', { light: '#eef1fa', warm: '#f7f3ee' }[S.settings.theme] || '#0b1020');
     var hr = new Date().getHours();
     $('#greeting').textContent = (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + (S.settings.name ? ', ' + S.settings.name : '');
     $('#subtitle').textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
     $('.tabbar').style.display = S.started ? '' : 'none';
     if (!S.started) return renderWelcome();
-    ({ home: renderHome, activity: renderActivity, stats: renderStats, plan: renderPlan })[route]();
+    ({ home: renderHome, wallet: renderWallet, activity: renderActivity, stats: renderStats, plan: renderPlan })[route]();
   }
 
   /* ---------- welcome ---------- */
@@ -664,8 +667,8 @@
       '<div class="tile glass"><div class="k">Saved this month</div><div class="v num" style="color:' + (inc - exp >= 0 ? 'var(--pos)' : 'var(--neg)') + '">' + esc(signedShort(inc - exp)) + '</div><div class="d">' + (inc ? rate.toFixed(0) + '% of income' : 'No income yet this month') + '</div></div>' +
       '</div>';
     h += upcomingHTML();
-    h += '<section class="card glass"><div class="card-head"><h2>Accounts</h2><button class="link" id="addAcct">+ Add</button></div><p class="sub">Tap an account to edit it</p><div class="hscroll">' +
-      S.accounts.map(function (a) { var t = ACCT_TYPES[a.type] || ACCT_TYPES.bank; return '<button class="acct glass" data-acct="' + a.id + '"><div class="t">' + t[1] + ' ' + esc(t[0]) + '</div><div class="n">' + esc(a.name) + '</div><div class="b num">' + esc(money(acctBalance(a))) + '</div></button>'; }).join('') +
+    h += '<section class="card glass"><div class="card-head"><h2>Accounts</h2><a href="#/wallet">Open wallet</a></div><p class="sub">Tap an account to edit it</p><div class="hscroll">' +
+      S.accounts.map(function (a) { var t = ACCT_TYPES[a.type] || ACCT_TYPES.bank; return '<button class="acct glass" data-acct="' + a.id + '"><div class="t">' + t[1] + ' ' + esc(t[0]) + '</div><div class="n">' + esc(a.name) + '</div><div class="b num">' + esc(money(acctValue(a))) + '</div></button>'; }).join('') +
       '<button class="acct glass add" id="addAcct2">+ New account</button></div></section>';
     h += '<div class="wide-2">';
     h += '<section class="card glass"><div class="card-head"><h2>Recent activity</h2><a href="#/activity">See all</a></div>' + txListHTML(S.tx.slice().sort(byDate).slice(0, 6), false) + '</section>';
@@ -995,7 +998,7 @@
     Object.keys(S.budgets).forEach(function (k) { if (S.budgets[k] > 0) totB += S.budgets[k]; });
     txMonth(m).forEach(function (t) { if (t.type === 'expense' && S.budgets[t.cat] > 0) totS += t.amount; });
     var h = '<div class="view">';
-    h += '<div class="wide-2"><section class="card glass"><div class="card-head"><h2>Recurring</h2><button class="link" id="newRule">+ Add recurring</button></div>';
+    h += '<div class="wide-2"><section class="card glass" id="pl-recurring"><div class="card-head"><h2>Recurring</h2><button class="link" id="newRule">+ Add recurring</button></div>';
     var rules = (S.recurring || []).slice().sort(function (a, b) { return (a.paused ? 1 : 0) - (b.paused ? 1 : 0) || (a.next < b.next ? -1 : 1); });
     var monthly = rules.filter(function (r) { return !r.paused && r.type === 'expense'; }).reduce(function (a, r) { return a + r.amount * (r.freq === 'weekly' ? 52 / 12 : r.freq === 'yearly' ? 1 / 12 : 1); }, 0);
     h += '<p class="sub">' + (rules.length ? 'Fixed costs about <b class="num">' + esc(money(monthly)) + '</b> a month · tap one to change it' : 'Bills, subscriptions and salary that repeat. Add one here, or choose Repeat when adding a transaction.') + '</p>';
@@ -1014,14 +1017,14 @@
           '<button class="btn ghost sug-add" data-sug="' + i + '" aria-label="Add ' + esc(g.note) + ' as recurring">＋</button></li>';
       }).join('') + '</ul>' : '') + '</section></div>';
     h += '<div class="wide-2" style="margin-top:14px">';
-    h += '<section class="card glass"><div class="card-head"><h2>Monthly budgets</h2><span><button class="link" id="planCats" style="margin-right:14px">Categories</button><button class="link" data-newbudget>+ Add budget</button></span></div>';
+    h += '<section class="card glass" id="pl-budgets"><div class="card-head"><h2>Monthly budgets</h2><span><button class="link" id="planCats" style="margin-right:14px">Categories</button><button class="link" data-newbudget>+ Add budget</button></span></div>';
     if (totB) {
       var p = totS / totB, left = daysIn(m) - new Date().getDate() + 1;
       h += '<p class="sub">' + esc(money(totS)) + ' of ' + esc(money(totB)) + ' used · ' + (totB - totS >= 0 ? esc(money((totB - totS) / left)) + ' a day left for ' + left + ' days' : 'over budget') + '</p>' +
         '<div class="bar" style="height:14px;margin-bottom:6px"><i style="width:' + Math.min(100, p * 100) + '%;--c:' + (p > 1 ? 'var(--crit)' : 'linear-gradient(90deg,var(--s1),var(--s7))') + ';background:' + (p > 1 ? 'var(--crit)' : 'linear-gradient(90deg,var(--s1),var(--s7))') + '"></i></div>';
     } else h += '<p class="sub">Set a limit per category; Aurum tracks your pace through the month.</p>';
     h += budgetsHTML(m) + '</section>';
-    h += '<section class="card glass"><div class="card-head"><h2>Savings goals</h2><button class="link" id="newGoal">+ New goal</button></div><p class="sub">Tap a goal to add money or edit it</p>';
+    h += '<section class="card glass" id="pl-goals"><div class="card-head"><h2>Savings goals</h2><button class="link" id="newGoal">+ New goal</button></div><p class="sub">Tap a goal to add money or edit it</p>';
     if (!S.goals.length) h += '<div class="empty"><div class="e">🏁</div>No goals yet. Emergency fund? Holiday? Start one.</div>';
     else h += '<div class="grid">' + S.goals.map(function (g) {
       var p = g.target ? g.saved / g.target : 0, rem = Math.max(0, g.target - g.saved), meta = '';
@@ -1038,6 +1041,7 @@
     $$('[data-editrule]').forEach(function (el) { el.onclick = function () { recSheet((S.recurring || []).find(function (r) { return r.id === el.dataset.editrule; })); }; });
     $$('[data-sug]').forEach(function (b) { b.onclick = function () { var g = sug[+b.dataset.sug]; recSheet(null, { type: g.type, note: g.note, cat: g.cat, acct: g.acct, amount: g.amount, freq: 'monthly', next: firstAfterToday(g.day), auto: !g.varies }); }; });
     $('#newGoal').onclick = function () { goalSheet(); };
+    if (ui.planFocus) { var pf = $('#pl-' + ui.planFocus); ui.planFocus = ''; if (pf) setTimeout(function () { pf.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
     $('#planCats').onclick = manageCatsSheet;
     $$('[data-goal]').forEach(function (el) { el.onclick = function () { goalSheet(S.goals.find(function (g) { return g.id === el.dataset.goal; })); }; });
     bindCommon();
@@ -1057,6 +1061,167 @@
     $$('[data-import]').forEach(function (el) { el.onclick = function () { importSheet(); }; });
     $$('[data-acct]').forEach(function (el) { el.onclick = function () { acctSheet(S.accounts.find(function (a) { return a.id === el.dataset.acct; })); }; });
     ['#addAcct', '#addAcct2'].forEach(function (s) { var b = $(s); if (b) b.onclick = function () { acctSheet(); }; });
+  }
+
+  /* ---------- wallet: stacked account cards and investments ----------
+     Accounts: spending accounts and credit cards as a stack of cards.
+     Investments: what you put in (the account balance) against what it is worth
+     now (a.value, entered with Update prices on a.priceAt; money added or taken
+     out after that date is carried on top). */
+  var INV_KINDS = { retire: ['Retirement', '#7cc4c4'], funds: ['Funds', '#e9967a'], stocks: ['Stocks', '#7dbf9b'], etf: ['ETFs', '#8aaee0'], cash: ['Cash', '#c9c6bf'] };
+  var SKINS = {
+    gold: 'linear-gradient(120deg,#fbe9a8,#f4d272 50%,#dcae45)',
+    rose: 'linear-gradient(120deg,#f4a3ab,#e77885 55%,#f6c0c6)',
+    ocean: 'linear-gradient(120deg,#0f3576,#1d5ea8 55%,#1891ad)',
+    grape: 'linear-gradient(135deg,#25104d,#45208f 55%,#7b3ff0)',
+    night: 'linear-gradient(135deg,#0c0c10,#24242c 60%,#3d3322)',
+    sky: 'linear-gradient(120deg,#6b9ad8,#a3c6ea 55%,#dbe9f6)',
+    peach: 'linear-gradient(120deg,#f6e0c5,#eecfae 55%,#faeede)',
+    ruby: 'linear-gradient(130deg,#8c1119,#c4232d 55%,#e35d63)',
+    ember: 'linear-gradient(130deg,#1a130f,#47291a 55%,#8a4a22)',
+    slate: 'linear-gradient(135deg,#0c1626,#1c2b43 55%,#56677f)',
+    pearl: 'linear-gradient(120deg,#efe9df,#ddd4c5 55%,#f7f3ec)',
+    mint: 'linear-gradient(120deg,#0e5a49,#14866a 55%,#46c59f)',
+    navy: 'linear-gradient(130deg,#0a1d58,#13399b 55%,#3e70e0)'
+  };
+  var LIGHT_SKINS = { gold: 1, rose: 1, sky: 1, peach: 1, pearl: 1 };
+  var SKIN_ORDER = ['gold', 'rose', 'ocean', 'grape', 'night', 'sky', 'peach', 'ruby', 'ember', 'slate', 'pearl', 'mint', 'navy'];
+  /* [name pattern, card colour, logo background, logo text] */
+  var BRANDS = [
+    [/maybank|\bmae\b/i, 'gold', '#ffc800', '#1a1a1a'], [/cimb/i, 'rose', '#d71920', '#fff'], [/touch ?.?n ?.?go|\btng\b/i, 'ocean', '#1f4fd8', '#ffd400'],
+    [/gx ?bank|\bgx\b/i, 'grape', '#140a26', '#b56cff'], [/\buob\b/i, 'sky', '#1747a6', '#fff'], [/public ?bank|\bpbb?\b/i, 'peach', '#ffffff', '#d8232a'],
+    [/\brhb\b/i, 'navy', '#0b3b8c', '#fff'], [/hong ?leong|\bhlb\b/i, 'navy', '#00205b', '#fff'], [/ambank/i, 'ruby', '#ed1c24', '#fff'],
+    [/bank islam|\bbimb\b/i, 'ruby', '#a0004b', '#fff'], [/\bbsn\b/i, 'navy', '#0057b8', '#fff'], [/\bboost\b/i, 'ruby', '#ee2e24', '#fff'],
+    [/\bgrab/i, 'mint', '#00b14f', '#fff'], [/shopee/i, 'ember', '#ee4d2d', '#fff'], [/kwsp|\bepf\b/i, 'pearl', '#ffffff', '#1d3f8f'],
+    [/\basb\b|asnb|\bpnb\b/i, 'night', '#2135d6', '#fff'], [/rakuten/i, 'ruby', '#ffffff', '#bf0000'], [/moomoo|futu/i, 'ember', '#ff6a13', '#fff'],
+    [/stash ?away/i, 'slate', '#0f1f3d', '#fff'], [/tabung haji|lembaga tabung/i, 'mint', '#006b3f', '#fff'], [/\bwise\b/i, 'mint', '#9fe870', '#163300'],
+    [/bank rakyat/i, 'navy', '#003d7c', '#fff'], [/affin/i, 'navy', '#0d2f6e', '#fff'], [/alliance/i, 'ruby', '#7a0a2a', '#fff'],
+    [/ocbc/i, 'ruby', '#e2231a', '#fff'], [/hsbc/i, 'ruby', '#db0011', '#fff'], [/standard chartered|\bscb\b/i, 'mint', '#0473ea', '#fff'],
+    [/aeon/i, 'grape', '#b6007a', '#fff'], [/versa/i, 'grape', '#5b2be0', '#fff'], [/kdi|kenanga/i, 'slate', '#1a4a8a', '#fff']
+  ];
+  var TYPE_SKIN = { cash: 'mint', bank: 'navy', savings: 'peach', ewallet: 'ocean', card: 'night', invest: 'slate' };
+  function brandOf(a) {
+    for (var i = 0; i < BRANDS.length; i++) if (BRANDS[i][0].test(a.name)) return BRANDS[i];
+    return null;
+  }
+  function skinOf(a) { var b = brandOf(a); return a.skin && SKINS[a.skin] ? a.skin : b ? b[1] : TYPE_SKIN[a.type] || 'slate'; }
+  function logoHTML(a) {
+    var b = brandOf(a), t = ACCT_TYPES[a.type] || ACCT_TYPES.bank;
+    var words = a.name.replace(/[^A-Za-z0-9 ]/g, ' ').trim().split(/\s+/).filter(Boolean);
+    var ini = words.length > 1 ? (words[0][0] + words[1][0]) : (words[0] || '?').slice(0, 2);
+    if (!b) return '<span class="wlogo emo" aria-hidden="true">' + t[1] + '</span>';
+    return '<span class="wlogo" aria-hidden="true" style="background:' + b[2] + ';color:' + b[3] + '">' + esc(ini.toUpperCase()) + '</span>';
+  }
+  function hidden() { return !!S.settings.hide; }
+  function mny(v) { return hidden() ? sym + ' ••••' : money(v); }
+  function nextDayOf(day, from) {
+    var f = pd(from), y = f.getFullYear(), m = f.getMonth();
+    for (var i = 0; i < 3; i++) {
+      var last = new Date(y, m + i + 1, 0).getDate(), d = new Date(y, m + i, Math.min(day, last));
+      if (ds(d) >= from) return ds(d);
+    }
+    return from;
+  }
+  function shortDate(s) { return pd(s).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); }
+  function cardChips(a) {
+    var out = '';
+    if (a.stmt) { var st = nextDayOf(a.stmt, today()); out += '<i>Statement ' + esc(shortDate(st)) + '</i>'; }
+    if (a.due) { var du = nextDayOf(a.due, a.stmt ? ds(new Date(pd(nextDayOf(a.stmt, today())).getTime() + 864e5)) : today()); out += '<i>Due ' + esc(shortDate(du)) + '</i>'; }
+    return out ? '<span class="wchips">' + out + '</span>' : '';
+  }
+  function invValue(a) {
+    var bal = acctBalance(a);
+    if (a.value == null || !a.priceAt) return bal;
+    return Math.round((a.value + bal - acctBalance(a, a.priceAt)) * 100) / 100;
+  }
+  function acctValue(a) { return a.type === 'invest' ? invValue(a) : acctBalance(a); }
+  function walletCard(a, amt, sub, extra) {
+    var sk = skinOf(a);
+    return '<button class="wcard sk-' + sk + (LIGHT_SKINS[sk] ? ' lt' : '') + '" data-acct="' + a.id + '" style="--skin:' + SKINS[sk] + '">' +
+      logoHTML(a) + '<span class="wname">' + esc(a.name) + '</span>' +
+      '<span class="wamt num">' + esc(amt) + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + (extra || '') + '</button>';
+  }
+  var WPILLS = [['accounts', '🏦', 'Accounts'], ['invest', '📈', 'Investments'], ['recurring', '🔄', 'Recurring'], ['goals', '🎯', 'Goals'], ['budgets', '🐷', 'Budgets']];
+  function renderWallet() {
+    var tab = ui.wtab === 'invest' ? 'invest' : 'accounts';
+    var h = '<div class="view wallet"><nav class="wpills" aria-label="Wallet sections">' + WPILLS.map(function (p) {
+      var on = p[0] === tab;
+      return '<button class="wpill' + (on ? ' on' : '') + '" data-wtab="' + p[0] + '"' + (on ? ' aria-current="page"' : '') + ' aria-label="' + p[2] + '"><span class="e" aria-hidden="true">' + p[1] + '</span>' + (on ? '<span class="l">' + p[2] + '</span>' : '') + '</button>';
+    }).join('') + '</nav>';
+    h += tab === 'invest' ? investHTML() : accountsHTML();
+    app.innerHTML = h + '</div>';
+    $$('[data-wtab]').forEach(function (b) {
+      b.onclick = function () {
+        var t = b.dataset.wtab;
+        if (t === 'accounts' || t === 'invest') { ui.wtab = t; renderWallet(); return; }
+        ui.planFocus = t; location.hash = '#/plan';
+      };
+    });
+    $('#wEye').onclick = function () { S.settings.hide = !S.settings.hide; save(); renderWallet(); };
+    $('#wSet').onclick = settingsSheet;
+    $('#wAdd').onclick = function () { acctSheet(null, tab === 'invest' ? 'invest' : 'bank'); };
+    $$('[data-addtype]').forEach(function (b) { b.onclick = function () { acctSheet(null, b.dataset.addtype); }; });
+    var nl = $('#wNet'); if (nl) nl.onclick = function () { location.hash = '#/stats'; };
+    var up = $('#invUpd'); if (up) up.onclick = pricesSheet;
+    bindCommon();
+  }
+  function headHTML(label, big, sub) {
+    return '<div class="w-head"><div class="w-main"><div class="w-lblrow"><button class="w-lbl" id="wNet">' + label + ' <span aria-hidden="true">›</span></button>' +
+      '<button class="eye" id="wEye" aria-label="' + (hidden() ? 'Show amounts' : 'Hide amounts') + '" aria-pressed="' + hidden() + '">' +
+      (hidden() ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.9 9.9 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3 3.4M6.6 6.6C4.3 8.2 3 12 3 12s4 6 9 6a8.6 8.6 0 0 0 4.4-1.2"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6.5 5.5 12 5.5 21.5 12 21.5 12 17.5 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>') +
+      '</button></div><div class="w-big num">' + esc(big) + '</div><div class="w-sub">' + sub + '</div></div>' +
+      '<div class="w-acts"><button class="w-gear" id="wSet" aria-label="Settings">⚙️</button><button class="w-plus" id="wAdd" aria-label="Add account">＋</button></div></div>';
+  }
+  function accountsHTML() {
+    var spend = S.accounts.filter(function (a) { return a.type !== 'card' && a.type !== 'invest'; });
+    var cards = S.accounts.filter(function (a) { return a.type === 'card'; });
+    var assets = spend.reduce(function (s, a) { return s + acctBalance(a); }, 0);
+    var debt = cards.reduce(function (s, a) { return s - acctBalance(a); }, 0);
+    var h = headHTML('Net Assets', mny(assets - debt), '<span>Assets <b class="pos num">' + esc(mny(assets)) + '</b></span><span>Debt <b class="neg num">' + esc(mny(debt)) + '</b></span>');
+    h += '<div class="w-sec"><span>Spending</span><b class="pos num">' + esc(mny(assets)) + '</b></div>';
+    h += spend.length ? '<div class="wstack">' + spend.map(function (a) { return walletCard(a, mny(acctBalance(a))); }).join('') + '</div>' : '';
+    h += '<button class="wadd" data-addtype="bank">＋ Add bank, e-wallet or cash</button>';
+    h += '<div class="w-sec"><span>Credit cards</span><b class="neg num">' + (debt > 0 ? '−' : '') + esc(mny(Math.abs(debt))) + '</b></div>';
+    h += cards.length ? '<div class="wstack tall">' + cards.map(function (a) { return walletCard(a, mny(Math.abs(acctBalance(a))), '', cardChips(a)); }).join('') + '</div>' : '';
+    h += '<button class="wadd" data-addtype="card">＋ Add credit card</button>';
+    return h;
+  }
+  function agoLabel(s) {
+    var d = Math.round((pd(today()) - pd(s)) / 864e5);
+    return d <= 0 ? 'Today' : d === 1 ? 'Yesterday' : d < 31 ? d + ' days ago' : shortDate(s);
+  }
+  function investHTML() {
+    var inv = S.accounts.filter(function (a) { return a.type === 'invest'; });
+    var cost = 0, val = 0, by = {};
+    inv.forEach(function (a) { var c = acctBalance(a), v = invValue(a); cost += c; val += v; var k = INV_KINDS[a.ik] ? a.ik : 'funds'; by[k] = (by[k] || 0) + v; });
+    var gain = val - cost, gp = cost ? gain / Math.abs(cost) * 100 : 0;
+    var h = headHTML('Total value', mny(val), inv.length ? 'Gain <b class="' + (gain >= 0 ? 'pos' : 'neg') + ' num">' + (gain >= 0 ? '↗ +' : '↘ −') + Math.abs(gp).toFixed(1) + '%</b>' : 'Add EPF, ASB, unit trusts or a trading account');
+    if (!inv.length) return h + '<div class="card glass empty-inv"><div class="e">📈</div><p>Track what you put in and what it is worth now, with gain or loss for each investment.</p><button class="btn" data-addtype="invest">＋ Add investment</button></div>';
+    var keys = Object.keys(INV_KINDS).filter(function (k) { return by[k] > 0; }), tot = keys.reduce(function (s, k) { return s + by[k]; }, 0) || 1;
+    var priced = inv.filter(function (a) { return a.priceAt; }).map(function (a) { return a.priceAt; }).sort();
+    h += '<section class="card glass inv-sum"><div class="inv-two"><div><small>Invested</small><b class="num">' + esc(mny(cost)) + '</b></div><div><small>Gain</small><b class="num ' + (gain >= 0 ? 'pos' : 'neg') + '">' + (hidden() ? esc(mny(gain)) : (gain >= 0 ? '+' : '−') + esc(money(Math.abs(gain)))) + '</b></div></div>' +
+      '<div class="alloc" role="img" aria-label="Allocation: ' + keys.map(function (k) { return INV_KINDS[k][0] + ' ' + Math.round(by[k] / tot * 100) + '%'; }).join(', ') + '">' + keys.map(function (k) { return '<i style="flex:' + by[k] + ';background:' + INV_KINDS[k][1] + '"></i>'; }).join('') + '</div>' +
+      '<div class="alloc-lg">' + keys.map(function (k) { var p = by[k] / tot * 100; return '<span><i style="background:' + INV_KINDS[k][1] + '"></i>' + INV_KINDS[k][0] + ' ' + (p < 1 ? '&lt;1' : Math.round(p)) + '%</span>'; }).join('') + '</div>' +
+      '<button class="inv-upd" id="invUpd"><span>✏️ Update prices</span><small>' + (priced.length ? 'Oldest price: ' + esc(agoLabel(priced[0])) : 'Not set yet') + ' ›</small></button></section>';
+    h += '<div class="w-sec"><span>Investments</span><b class="pos num">' + esc(mny(val)) + '</b></div><div class="wstack tall">' + inv.map(function (a) {
+      var c = acctBalance(a), v = invValue(a), p = c ? (v - c) / Math.abs(c) * 100 : 0;
+      return walletCard(a, mny(v), a.priceAt && !hidden() ? (p >= 0 ? '+' : '−') + Math.abs(p).toFixed(1) + '%' : '');
+    }).join('') + '</div>';
+    return h + '<button class="wadd" data-addtype="invest">＋ Add investment</button>';
+  }
+  function pricesSheet() {
+    var inv = S.accounts.filter(function (a) { return a.type === 'invest'; });
+    openSheet('<form id="pf"><p class="note">Enter what each investment is worth today, from its app or statement. Leave a box empty to keep it as it is.</p>' +
+      inv.map(function (a) { return '<label class="field"><span>' + esc(a.name) + ' · put in ' + esc(money(acctBalance(a))) + (a.priceAt ? ' · last ' + esc(agoLabel(a.priceAt)) : '') + '</span><input inputmode="decimal" data-price="' + a.id + '" placeholder="' + invValue(a) + '"></label>'; }).join('') +
+      '<div class="btn-row"><button class="btn" type="submit">Save prices</button></div></form>', 'Update prices');
+    $('#pf').onsubmit = function (e) {
+      e.preventDefault(); var n = 0;
+      $$('[data-price]').forEach(function (el) {
+        if (!el.value.trim()) return;
+        var a = S.accounts.find(function (x) { return x.id === el.dataset.price; }); a.value = num(el.value); a.priceAt = today(); n++;
+      });
+      save(); closeSheet(); draw(); toast(n ? 'Updated ' + n + ' price' + (n > 1 ? 's' : '') : 'Nothing changed');
+    };
   }
 
   /* ---------- sheets ---------- */
@@ -1206,21 +1371,52 @@
     return out.slice(0, 40);
   }
 
-  function acctSheet(a) {
-    var edit = !!a; a = a || { name: '', type: 'bank', opening: 0 };
+  function acctSheet(a, presetType) {
+    var edit = !!a; a = a || { name: '', type: presetType || 'bank', opening: 0 };
     var used = edit && S.tx.some(function (t) { return t.acct === a.id || t.to === a.id; });
-    openSheet('<form id="af"><label class="field"><span>Name</span><input id="aName" required maxlength="30" value="' + esc(a.name) + '" placeholder="e.g. Maybank savings" autofocus></label>' +
+    var skin = a.skin || '';
+    function days(sel) { var o = '<option value="">—</option>'; for (var i = 1; i <= 31; i++) o += '<option' + (i === sel ? ' selected' : '') + '>' + i + '</option>'; return o; }
+    openSheet('<form id="af"><div class="wprev" id="aPrev"></div>' +
+      '<label class="field"><span>Name</span><input id="aName" required maxlength="30" value="' + esc(a.name) + '" placeholder="e.g. Maybank, CIMB, Touch \'n Go" autofocus></label>' +
       '<label class="field"><span>Type</span><select id="aType">' + Object.keys(ACCT_TYPES).map(function (k) { return '<option value="' + k + '"' + (k === a.type ? ' selected' : '') + '>' + ACCT_TYPES[k][1] + ' ' + ACCT_TYPES[k][0] + '</option>'; }).join('') + '</select></label>' +
-      '<label class="field"><span>Opening balance (' + esc(sym) + ')</span><input id="aOpen" inputmode="decimal" value="' + (a.opening || 0) + '"></label>' +
-      '<p class="note">For a credit card, enter what you owe as a negative number, e.g. -1200.</p>' +
+      '<div id="aInv"><label class="field"><span>Kind</span><select id="aKind">' + Object.keys(INV_KINDS).map(function (k) { return '<option value="' + k + '"' + (k === (a.ik || 'funds') ? ' selected' : '') + '>' + INV_KINDS[k][0] + '</option>'; }).join('') + '</select></label></div>' +
+      '<label class="field"><span id="aOpenL">Opening balance (' + esc(sym) + ')</span><input id="aOpen" inputmode="decimal" value="' + (a.type === 'card' ? Math.abs(a.opening || 0) : (a.opening || 0)) + '"></label>' +
+      '<div id="aInv2"><label class="field"><span>Worth now (' + esc(sym) + ')</span><input id="aVal" inputmode="decimal" value="' + (a.value != null ? invValue(a) : '') + '" placeholder="Same as invested"></label></div>' +
+      '<div class="two" id="aCard"><label class="field"><span>Statement day</span><select id="aStmt">' + days(a.stmt) + '</select></label><label class="field"><span>Payment due day</span><select id="aDue">' + days(a.due) + '</select></label></div>' +
+      '<div class="field"><span>Card colour</span><div class="skins" role="radiogroup" aria-label="Card colour"><button type="button" class="skin auto' + (!skin ? ' on' : '') + '" data-skin="" aria-label="Automatic">Auto</button>' +
+      SKIN_ORDER.map(function (k) { return '<button type="button" class="skin' + (skin === k ? ' on' : '') + '" data-skin="' + k + '" style="background:' + SKINS[k] + '" aria-label="' + k + '"></button>'; }).join('') + '</div></div>' +
+      '<p class="note" id="aHint"></p>' +
       (edit ? '<p class="note">Current balance: <b class="num">' + esc(money(acctBalance(a))) + '</b></p>' : '') +
       '<div class="btn-row">' + (edit ? '<button type="button" class="btn danger" id="aDel">Delete</button>' : '') + '<button class="btn" type="submit">' + (edit ? 'Save' : 'Add account') + '</button></div></form>', edit ? 'Edit account' : 'New account');
+    function sync() {
+      var ty = $('#aType').value;
+      $('#aInv').hidden = $('#aInv2').hidden = ty !== 'invest';
+      $('#aCard').hidden = ty !== 'card';
+      $('#aOpenL').textContent = (ty === 'card' ? 'Amount owed at start' : ty === 'invest' ? 'Amount invested' : 'Opening balance') + ' (' + sym + ')';
+      $('#aHint').textContent = ty === 'card' ? 'Enter what you owed when you started tracking. Spending on the card adds to it; payments to the card reduce it.' : ty === 'invest' ? 'Amount invested is what you put in. Worth now is today\'s value from the app or statement; use Update prices later to refresh it.' : '';
+      var fake = { id: 'p', name: $('#aName').value.trim() || 'Account name', type: ty, skin: skin };
+      var sk = skinOf(fake);
+      $('#aPrev').innerHTML = '<div class="wcard sk-' + sk + (LIGHT_SKINS[sk] ? ' lt' : '') + '" style="--skin:' + SKINS[sk] + '">' + logoHTML(fake) + '<span class="wname">' + esc(fake.name) + '</span><span class="wamt num"></span></div>';
+    }
+    $('#aType').onchange = sync; $('#aName').oninput = sync;
+    $$('[data-skin]').forEach(function (b) { b.onclick = function () { skin = b.dataset.skin; $$('[data-skin]').forEach(function (x) { x.classList.toggle('on', x === b); }); sync(); }; });
+    sync();
     $('#af').onsubmit = function (e) {
       e.preventDefault();
       var name = $('#aName').value.trim(); if (!name) return;
-      var open = parseFloat(String($('#aOpen').value).replace(/,/g, '.')) || 0;
-      if (edit) { a.name = name; a.type = $('#aType').value; a.opening = Math.round(open * 100) / 100; }
-      else S.accounts.push({ id: uid(), name: name, type: $('#aType').value, opening: Math.round(open * 100) / 100 });
+      var ty = $('#aType').value, open = parseFloat(String($('#aOpen').value).replace(/,/g, '.')) || 0;
+      if (ty === 'card') open = -Math.abs(open);
+      var rec = edit ? a : { id: uid() };
+      rec.name = name; rec.type = ty; rec.opening = Math.round(open * 100) / 100;
+      if (skin) rec.skin = skin; else delete rec.skin;
+      if (ty === 'card') { rec.stmt = +$('#aStmt').value || 0; rec.due = +$('#aDue').value || 0; } else { delete rec.stmt; delete rec.due; }
+      if (ty === 'invest') {
+        rec.ik = $('#aKind').value;
+        var vs = $('#aVal').value.trim();
+        if (vs) { var v = num(vs); if (!edit || a.value == null || Math.abs(v - invValue(a)) > 0.004) { rec.value = v; rec.priceAt = today(); } }
+        else { delete rec.value; delete rec.priceAt; }
+      } else { delete rec.ik; delete rec.value; delete rec.priceAt; }
+      if (!edit) S.accounts.push(rec);
       save(); closeSheet(); draw();
     };
     if (edit) $('#aDel').onclick = function () {
@@ -1495,7 +1691,7 @@
     openSheet(
       '<div class="set-row"><div><b>Your name</b><small>Shown in the greeting</small></div><input id="sName" style="width:150px;height:38px;border-radius:12px;border:1px solid var(--glass-edge);background:var(--glass);padding:0 10px" maxlength="20" value="' + esc(S.settings.name) + '"></div>' +
       '<div class="set-row"><div><b>Currency</b><small>Formatting only; amounts are not converted</small></div><select id="sCur">' + CURRENCIES.map(function (c) { return '<option' + (c === S.settings.currency ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></div>' +
-      '<div class="set-row"><div><b>Appearance</b><small>Glass theme</small></div><div class="seg glass" style="width:170px"><button data-th="dark" class="' + (S.settings.theme === 'dark' ? 'on' : '') + '">Dark</button><button data-th="light" class="' + (S.settings.theme === 'light' ? 'on' : '') + '">Light</button></div></div>' +
+      '<div class="set-row"><div><b>Appearance</b><small>Theme</small></div><div class="seg glass" style="width:210px"><button data-th="warm" class="' + (S.settings.theme === 'warm' ? 'on' : '') + '">Warm</button><button data-th="light" class="' + (S.settings.theme === 'light' ? 'on' : '') + '">Light</button><button data-th="dark" class="' + (S.settings.theme === 'dark' ? 'on' : '') + '">Dark</button></div></div>' +
       '<div class="set-row"><div><b>Categories</b><small>' + ((S.cats || []).length ? (S.cats || []).map(function (c) { return esc(c.e + ' ' + c.n); }).join(', ') : 'Add your own, e.g. a person or a pet') + '</small></div><button class="btn ghost" id="sCats" style="padding:9px 12px">Manage</button></div>' +
       '<div class="set-row"><div><b>Import bank statement</b><small>Add past months from a PDF e-statement</small></div><button class="btn ghost" id="sStmt" style="padding:9px 12px">Import</button></div>' +
       '<div class="set-row"><div><b>Re-organise categories</b><small>Sort imported transactions again, Other first</small></div><button class="btn ghost" id="sRecat" style="padding:9px 12px">Re-organise</button></div>' +
@@ -1547,9 +1743,12 @@
     var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
     function r(a, b) { return Math.round((a + rnd() * (b - a)) * 100) / 100; }
     var cash = { id: uid(), name: 'Wallet', type: 'cash', opening: 300 }, bank = { id: uid(), name: 'Main bank', type: 'bank', opening: 8200 },
-      card = { id: uid(), name: 'Credit card', type: 'card', opening: -450 }, ew = { id: uid(), name: 'E-wallet', type: 'ewallet', opening: 120 },
+      card = { id: uid(), name: 'Credit card', type: 'card', opening: -450, stmt: 20, due: 10 }, ew = { id: uid(), name: 'E-wallet', type: 'ewallet', opening: 120 },
       sav = { id: uid(), name: 'Savings', type: 'savings', opening: 15000 };
-    S.accounts = [bank, cash, card, ew, sav]; S.tx = [];
+    var epf = { id: uid(), name: 'EPF (KWSP)', type: 'invest', ik: 'retire', opening: 72000, value: 82640.35, priceAt: today() },
+      asb = { id: uid(), name: 'ASB', type: 'invest', ik: 'funds', opening: 20000, value: 22480, priceAt: today() },
+      stk = { id: uid(), name: 'Trading account', type: 'invest', ik: 'stocks', opening: 17600, value: 19620, priceAt: today() };
+    S.accounts = [bank, cash, card, ew, sav, epf, asb, stk]; S.tx = [];
     function add(date, type, amount, cat, acct, note) { S.tx.push({ id: uid(), type: type, amount: amount, cat: cat, acct: acct.id, date: date, note: note, ts: 0 }); }
     function move(date, amount, from, to, note) { S.tx.push({ id: uid(), type: 'transfer', amount: amount, cat: 'transfer', acct: from.id, to: to.id, date: date, note: note, ts: 0 }); }
     var end = new Date(), start = new Date(end.getFullYear(), end.getMonth() - 11, 1);
@@ -1603,8 +1802,8 @@
   $('#installBtn').onclick = install;
   $('#settingsBtn').onclick = settingsSheet;
   $('#addBtn').onclick = function () { txSheet(); };
-  var APP_VERSION = '1.6.0', swReg = null;
-  var WHATS_NEW = 'Re-organise: tap Review on Home to sort your imported bank statements into categories and people. New: Cash withdrawal, Bank fees, Loans & cards.';
+  var APP_VERSION = '1.7.0', swReg = null;
+  var WHATS_NEW = 'New Wallet tab: your banks and credit cards as cards, and Investments with value, gain and Update prices. New warm look (change it in Settings).';
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (r) { swReg = r; }).catch(function () {});
   /* Ask the server which version is live; if newer, refresh the cached files and reload. */
   function checkUpdate(manual, btn) {

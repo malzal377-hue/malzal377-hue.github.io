@@ -13,6 +13,12 @@ It then opens full-screen with its own icon, like a native app.
 
 ## Features
 - **Home:** net worth with 30-day sparkline, income / spent / saved for the month (compared with the same days last month), accounts, recent activity, budget status.
+- **Wallet:** pills at the top switch between 🏦 Accounts, 📈 Investments, 🔄 Recurring, 🎯 Goals and 🐷 Budgets.
+  *Accounts* shows Net Assets (spending accounts minus credit card debt) and your banks, e-wallets, cash and credit cards as a stack
+  of coloured cards; credit cards show the next statement and due dates. *Investments* shows total value, invested vs gain,
+  allocation (Retirement, Funds, Stocks, ETFs, Cash) and each investment with its gain %; **Update prices** records what each is
+  worth today. The 👁 button hides amounts. Card colours follow the bank name (Maybank, CIMB, TNG, GXBank, UOB, Public Bank…)
+  or can be picked when editing an account. Plan is reached from these pills or Home.
 - **Activity:** month-by-month list grouped by day, search, filters by type and category; tap to edit, delete with undo.
 - **Stats** (Month / 3 mo / 6 mo / 1 year): income, expenses, net saved, savings rate with change vs the previous period;
   cash-flow bars, spending-by-category donut with table, net-worth trend, daily-spending heatmap, average spend by weekday,
@@ -44,7 +50,7 @@ It then opens full-screen with its own icon, like a native app.
 - **Sort Other:** Home shows *N transactions are in Other → Sort* (also Settings → Categories → 🗂️ Sort transactions in Other).
   Everything in Other is grouped by its note (numbers ignored); pick a person, ＋ New person, or any category per group and move them all
   at once, with undo. Rows wrongly marked as income can be sent to a person or spending category and become spending.
-- **Recurring transactions (monthly bills):** set *Repeat* when adding a transaction, or Plan → Recurring → ＋ Add recurring.
+- **Recurring transactions (monthly bills):** set *Repeat* when adding a transaction, or Wallet → 🔄 Recurring → ＋ Add recurring.
   Rules repeat every week, month (a day such as the 1st; short months use their last day) or year, optionally until an end date.
   *Auto* rules add the transaction on its date when the app is opened (missed dates are caught up, never duplicated);
   *Ask me* rules wait on Home → Upcoming bills with **Paid** / **Skip**. Home shows the next 30 days of bills and income,
