@@ -55,6 +55,78 @@
     [11 * 86400 + 3 * 3600, 'iqn-kmt-01', 'Zeroise test (drill)', 'info', 'Scheduled drill; keys reloaded from CMS']
   ];
 
+
+  // ---------- extended POC data for the SOC modules (cases, intel, vulnerabilities, users, network, compliance) ----------
+  function extras(now, r) {
+    var ms = function (secAgo) { return (now - secAgo) * 1000; };
+    function hex(n) { var o = ''; for (var i = 0; i < n; i++) o += '0123456789abcdef'[Math.floor(r() * 16)]; return o; }
+    var cases = [
+      { id: 'C-1042', title: 'Unauthorised access attempt at Kem Muara Tuang', severity: 'high', status: 'investigating', owner: 'SOC analyst 1', site: KMT, playbook: 'access', created: ms(2 * H + 40 * 60), assets: ['fw-kmt-01', 'agent-kmt-01'], alerts: 2, done: 3,
+        timeline: [[2 * H + 40 * 60, 'Case opened from alert "Repeated authentication failures"'], [2 * H + 31 * 60, 'Source 172.16.40.77 blocked at Muara Tuang firewall'], [2 * H, 'Analyst confirmed no successful login from the source'], [80 * 60, 'Requested switch-port trace from site technician']],
+        evidence: ['Firewall log extract (46 blocked attempts)', 'Agent auth log 08:10–08:40', 'Switch MAC table snapshot'] },
+      { id: 'C-1041', title: 'Encrypted tunnel unstable: Kem Muara Tuang \u2194 SOC', severity: 'high', status: 'contained', owner: 'SOC analyst 2', site: KMT, playbook: 'tunnel', created: ms(3 * H + 10 * 60), assets: ['iqn-kmt-01', 'iqn-soc-01'], alerts: 1, done: 4,
+        timeline: [[3 * H + 10 * 60, 'Tunnel latency above 3,000 ms detected'], [2 * H + 50 * 60, 'Carrier link fault suspected; traffic stays encrypted'], [2 * H + 20 * 60, 'Rekey forced from central management, tunnel stable since']],
+        evidence: ['Encryptor status export', 'Central management event log'] },
+      { id: 'C-1040', title: 'Mobile gateway not responding at Muara Tuang', severity: 'medium', status: 'investigating', owner: 'Duty officer', site: KMT, playbook: 'outage', created: ms(3 * H), assets: ['iqc-kmt-01'], alerts: 1, done: 1,
+        timeline: [[3 * H, 'Health check timeout (9 checks in a row)'], [2 * H, 'Site asked to check power and uplink']], evidence: ['Health check history'] },
+      { id: 'C-1039', title: 'Unrecognised device on Lumut site LAN', severity: 'medium', status: 'new', owner: 'Unassigned', site: LMT, playbook: 'access', created: ms(5 * H), assets: ['sw-lmt-01'], alerts: 1, done: 0,
+        timeline: [[5 * H, 'Switch reported unknown MAC on port Gi1/0/14']], evidence: [] },
+      { id: 'C-1038', title: 'Encryptor chassis opened (planned maintenance)', severity: 'high', status: 'closed', owner: 'SOC analyst 1', site: LMT, playbook: 'tamper', created: ms(2 * D + 5 * H), closed: ms(2 * D + 4 * H), assets: ['iqn-lmt-01'], alerts: 1, done: 5,
+        timeline: [[2 * D + 5 * H, 'Chassis-open event from encryptor'], [2 * D + 4 * H + 50 * 60, 'Matched to work order WO-118'], [2 * D + 4 * H, 'Seal check passed, case closed']], evidence: ['Work order WO-118', 'Seal photo'] },
+      { id: 'C-1037', title: 'Firewall policy changed outside change window', severity: 'medium', status: 'closed', owner: 'SOC analyst 2', site: KMT, playbook: 'change', created: ms(4 * D), closed: ms(4 * D - 3 * H), assets: ['fw-kmt-01'], alerts: 1, done: 4,
+        timeline: [[4 * D, 'Policy change detected 23:14'], [4 * D - 2 * H, 'Change confirmed as emergency fix by network team'], [4 * D - 3 * H, 'Retro change request filed, closed']], evidence: ['Config diff', 'Change request CR-77'] },
+      { id: 'C-1036', title: 'Repeated authentication failures on Lumut log agent', severity: 'high', status: 'closed', owner: 'SOC analyst 1', site: LMT, playbook: 'access', created: ms(6 * D), closed: ms(6 * D - 5 * H), assets: ['agent-lmt-01'], alerts: 1, done: 5,
+        timeline: [[6 * D, 'Alert raised'], [6 * D - 3 * H, 'Expired service password found'], [6 * D - 5 * H, 'Password rotated, closed']], evidence: ['Auth log'] }
+    ];
+    cases.forEach(function (c) { c.timeline = c.timeline.map(function (t) { return [ms(t[0]), t[1]]; }); });
+    var iocs = [
+      ['ip', '172.16.40.77', 'Internal blocklist', 'high', 3 * D, ['scanner', 'brute-force']], ['ip', '10.20.9.14', 'Internal blocklist', 'medium', 9 * D, ['unauthorised']],
+      ['ip', '10.30.12.201', 'Internal blocklist', 'medium', 6 * D, ['scanner']], ['ip', '192.168.88.5', 'Site survey', 'high', 2 * D, ['rogue device']],
+      ['ip', '10.20.4.66', 'Internal blocklist', 'low', 12 * D, ['misconfigured']], ['ip', '172.16.3.19', 'National CERT feed', 'medium', 20 * D, ['c2']],
+      ['domain', 'update-check.example.net', 'National CERT feed', 'high', 15 * D, ['c2', 'malware']], ['domain', 'telemetry.example.org', 'Vendor advisory feed', 'medium', 30 * D, ['beacon']],
+      ['domain', 'login-portal.example.com', 'National CERT feed', 'high', 7 * D, ['phishing']], ['url', 'http://198.51.100.23/fw/upd.bin', 'Vendor advisory feed', 'high', 10 * D, ['fake firmware']],
+      ['hash', hex(64), 'National CERT feed', 'high', 18 * D, ['ransomware']], ['hash', hex(64), 'Vendor advisory feed', 'medium', 25 * D, ['loader']],
+      ['hash', hex(64), 'Internal sandbox', 'low', 40 * D, ['adware']], ['mac', '3c:52:82:aa:19:0e', 'Site survey', 'high', 5 * H, ['rogue device']]
+    ].map(function (x, i) { return { id: 'IOC-' + (300 + i), type: x[0], value: x[1], source: x[2], confidence: x[3], added: ms(x[4]), tags: x[5], active: true }; });
+    var vulns = [
+      ['NW-V-0131', 'Outdated SSH service on management interface', 'high', 8.1, 'sw-lmt-01', 41, 'open', 'Upgrade switch software to the current release'],
+      ['NW-V-0130', 'Weak SNMP community string accepted', 'high', 7.5, 'fw-kmt-01', 12, 'open', 'Move to SNMP v3 or set a strong community'],
+      ['NW-V-0129', 'Encryptor firmware one release behind', 'medium', 5.9, 'iqn-kmt-01', 26, 'open', 'Schedule firmware update with central management'],
+      ['NW-V-0128', 'TLS 1.0 enabled on mobile gateway portal', 'medium', 5.3, 'iqc-kmt-01', 33, 'open', 'Disable TLS 1.0/1.1'],
+      ['NW-V-0127', 'Operating system patches missing (3)', 'critical', 9.1, 'agent-kmt-01', 8, 'open', 'Apply monthly patch bundle'],
+      ['NW-V-0126', 'Mail relay allows unauthenticated relay from LAN', 'medium', 6.4, 'mail-soc-01', 19, 'open', 'Restrict relay to the SOC server only'],
+      ['NW-V-0125', 'Default banner reveals software version', 'low', 3.1, 'fw-lmt-01', 55, 'accepted', 'Risk accepted until next refresh'],
+      ['NW-V-0124', 'Operating system patches missing (1)', 'high', 7.8, 'agent-lmt-01', 15, 'patched', 'Patched'],
+      ['NW-V-0123', 'Web console session timeout too long', 'low', 2.7, 'soc-srv-01', 22, 'patched', 'Set 15-minute timeout'],
+      ['NW-V-0122', 'Central management backup not encrypted', 'high', 7.2, 'iq-cms-01', 37, 'open', 'Enable encrypted backups'],
+      ['NW-V-0121', 'End-of-support switch model', 'medium', 6.0, 'sw-lmt-01', 90, 'open', 'Plan hardware refresh']
+    ].map(function (v) { return { id: v[0], title: v[1], severity: v[2], score: v[3], asset: v[4], found: ms(v[5] * D), age: v[5], status: v[6], fix: v[7] }; });
+    var fw = { 'agent-lmt-01': ['Linux 5.15 LTS', 15, false], 'iqn-lmt-01': ['Firmware 4.3.0', 30, false], 'fw-lmt-01': ['Firewall OS 7.2', 44, false], 'sw-lmt-01': ['Switch OS 15.2', 210, true],
+      'agent-kmt-01': ['Linux 5.15 LTS', 63, false], 'iqn-kmt-01': ['Firmware 4.2.1', 96, false], 'fw-kmt-01': ['Firewall OS 7.2', 51, false], 'iqc-kmt-01': ['Gateway OS 3.8', 120, false],
+      'soc-srv-01': ['Linux 6.1 LTS', 9, false], 'iqn-soc-01': ['Firmware 4.3.0', 30, false], 'iq-cms-01': ['Management 2.6', 40, false], 'mail-soc-01': ['Linux 6.1 LTS', 9, false] };
+    var users = [
+      ['admin.soc', 'SOC administrator', SOCS, true, [0, 0, 0, 0, 0, 0, 0, 2, 5, 6, 4, 3, 2, 4, 5, 3, 2, 1, 0, 0, 0, 0, 0, 0], 0, []],
+      ['op.lumut01', 'Site operator', LMT, false, [0, 0, 0, 0, 0, 0, 1, 3, 4, 3, 2, 2, 1, 3, 3, 2, 1, 0, 0, 0, 0, 0, 0, 0], 1, []],
+      ['op.kmt02', 'Site operator', KMT, false, [0, 0, 2, 3, 0, 0, 0, 2, 3, 2, 2, 1, 1, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0], 12,
+        [[2 * H + 35 * 60, 'Failed logins burst', '12 failures in 9 minutes from 172.16.40.77', 35], [21 * H, 'Off-hours login', 'Logins at 02:00–03:59, outside usual 07:00–17:00', 20], [20 * H, 'New device', 'First login from workstation KMT-WS-19', 10]]],
+      ['tech.vendor', 'Vendor technician', LMT, true, [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 0,
+        [[2 * D + 5 * H, 'Privileged access', 'Maintenance session on Lumut encryptor (work order WO-118)', 8]]],
+      ['svc.backup', 'Service account', SOCS, true, [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 0, []],
+      ['op.kmt05', 'Site operator', KMT, false, [0, 0, 0, 0, 0, 0, 0, 1, 3, 2, 2, 1, 0, 2, 3, 2, 1, 0, 0, 0, 0, 0, 0, 0], 2,
+        [[4 * D, 'Privilege change', 'Added to "fw-admins" group outside a change window', 25], [4 * D - 600, 'Impossible travel', 'Login at Muara Tuang 6 minutes after a login at Lumut', 30]]]
+    ].map(function (u) { var sc = Math.min(100, 8 + u[6].reduce(function (t, a) { return t + a[3]; }, 0) + u[5]); return { user: u[0], role: u[1], site: u[2], privileged: u[3], hours: u[4], failed: u[5], anomalies: u[6].map(function (a) { return { t: ms(a[0]), type: a[1], detail: a[2], score: a[3] }; }), risk: sc }; });
+    function series(base, jitter) { var o = []; for (var i = 0; i < 24; i++) { var hr = (new Date((now - (23 - i) * H) * 1000)).getHours(); o.push(Math.round(base * (hr >= 8 && hr <= 18 ? 1.6 : 0.6) * (0.8 + r() * jitter))); } return o; }
+    var flows = {
+      links: [[LMT, SOCS, series(420, 0.5)], [KMT, SOCS, series(310, 0.6)], [LMT, KMT, series(90, 0.7)]],
+      protocols: [['IPsec ESP (encrypted)', 61], ['HTTPS management', 12], ['Syslog 5514', 9], ['DNS', 5], ['SSH', 4], ['SNMP 1162', 3], ['NTP', 1], ['Other', 5]],
+      talkers: [['iqn-lmt-01', LMT, 9.4], ['iqn-kmt-01', KMT, 7.1], ['soc-srv-01', SOCS, 3.2], ['iq-cms-01', SOCS, 1.9], ['agent-lmt-01', LMT, 0.9], ['agent-kmt-01', KMT, 0.7], ['mail-soc-01', SOCS, 0.2]],
+      blocked: [[445, 'SMB', 212], [23, 'Telnet', 98], [3389, 'RDP', 77], [22, 'SSH (from non-admin)', 41], [161, 'SNMP (wrong community)', 30], [53, 'DNS to outside resolver', 18]],
+      rare: [[2 * H + 38 * 60, '172.16.40.77', 'fw-kmt-01', 'tcp/22, 445, 3389', 'Scan pattern: 1 source, 214 ports', 'high'], [5 * H, '192.168.88.5', 'sw-lmt-01', 'udp/67', 'Unknown device asking for an address', 'medium'],
+        [19 * H, 'agent-kmt-01', 'update-check.example.net', 'dns', 'Lookup of a domain on the threat list (blocked)', 'high'], [2 * D, 'iq-cms-01', 'iqn-lmt-01', 'tcp/443', 'Maintenance session, matches work order', 'info']]
+    };
+    var manual = { 'A.5.9': 'pass', 'A.5.15': 'pass', 'A.7.4': 'partial', 'A.8.13': 'partial', 'A.8.17': 'pass', 'A.6.3': 'partial', 'A.5.30': 'fail' };
+    return { cases: cases, iocs: iocs, vulns: vulns, fw: fw, users: users, flows: flows, manual: manual };
+  }
   function make(nowMs) {
     var now = Math.floor(nowMs / 1000), r = rng(Math.floor(now / D));
     var monitors = [], events = [], incidents = [];
@@ -122,7 +194,7 @@
       tamper: TAMPER.map(function (x) { return { t: (now - x[0]) * 1000, id: x[1], title: x[2], level: x[3], note: x[4] }; }),
       tunnels: [['iqn-lmt-01', 'iqn-soc-01'], ['iqn-kmt-01', 'iqn-soc-01'], ['iqn-lmt-01', 'iqn-kmt-01']]
     };
-    return { status: status, logs: logs, crypto: crypto, name: 'Demo workspace' };
+    return { status: status, logs: logs, crypto: crypto, ext: extras(now, r), name: 'Demo workspace' };
   }
   var liveSeq = 0;
   function live(nowMs) {

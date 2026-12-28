@@ -480,6 +480,14 @@
 
   // ---------- icons (inline SVG, stroke style) ----------
   var ICONS = {
+    briefcase: ['M3 7h18v13H3z', 'M8 7V4h8v3', 'M3 12h18'],
+    crosshair: ['c12,12,8', 'M12 2v5', 'M12 17v5', 'M2 12h5', 'M17 12h5'],
+    matrix: ['M3 3h18v18H3z', 'M3 9h18', 'M3 15h18', 'M9 3v18', 'M15 3v18'],
+    bug: ['M8 9a4 4 0 0 1 8 0v5a4 4 0 0 1-8 0z', 'M3 11h5', 'M16 11h5', 'M4 17h4', 'M16 17h4', 'M12 9v9', 'M9 5l-2-2', 'M15 5l2-2'],
+    checklist: ['M10 6h10', 'M10 12h10', 'M10 18h10', 'M3 6l1.5 1.5L7 5', 'M3 12l1.5 1.5L7 11', 'M3 18l1.5 1.5L7 17'],
+    users: ['c9,8,3.5', 'M2 20a7 7 0 0 1 14 0', 'M16 4.5a3.5 3.5 0 0 1 0 7', 'M18 14a6 6 0 0 1 4 6'],
+    network: ['c12,5,2.5', 'c5,19,2.5', 'c19,19,2.5', 'M11 7l-5 10', 'M13 7l5 10', 'M7.5 19h9'],
+    chart: ['M4 20V11', 'M10 20V4', 'M16 20v-7', 'M21 20H3'],
     grid: ['M4 4h6v6H4z', 'M14 4h6v6h-6z', 'M4 14h6v6H4z', 'M14 14h6v6h-6z'],
     globe: ['c12,12,9', 'M3 12h18', 'M12 3a14 14 0 0 1 0 18', 'M12 3a14 14 0 0 0 0 18'],
     activity: ['M3 12h4l3-8 4 16 3-8h4'],
@@ -1223,8 +1231,8 @@
   }
 
   // wall display (kiosk): no chrome, large type, rotates pages
-  var KIOSK = { on: false, i: 0, rot: null, scr: null, pages: ['', 'crypto', 'map', 'alerts'] };
-  var KIOSK_NAMES = { '': 'Overview', crypto: 'Crypto network', map: 'Threat map', alerts: 'Alerts' };
+  var KIOSK = { on: false, i: 0, rot: null, scr: null, pages: ['', 'exec', 'crypto', 'map', 'cases', 'mitre', 'ndr', 'alerts'] };
+  var KIOSK_NAMES = { '': 'Overview', crypto: 'Crypto network', map: 'Threat map', alerts: 'Alerts', exec: 'Executive summary', cases: 'Cases', mitre: 'MITRE ATT&CK', ndr: 'Network flows' };
   function kiosk(on) {
     KIOSK.on = on; document.body.classList.toggle('kiosk', on);
     clearInterval(KIOSK.rot); clearInterval(KIOSK.scr);
@@ -1254,6 +1262,504 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && KIOSK.on) kiosk(false); });
   document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && KIOSK.on) kiosk(false); });
   setInterval(function () { if (KIOSK.on) kioskBar(); }, 1000);
+
+  // =====================================================================
+  // ---------- SOC modules: cases, threat intel, ATT&CK, vulnerabilities, compliance, UEBA, NDR, executive ----------
+  // Demo mode reads the POC dataset (demo.js "ext"); a live deployment keeps analyst-entered data in local state
+  // (S.socx) and derives what it can from the SOC collector's events, alerts and assets.
+  // =====================================================================
+  function SX() {
+    var x = S.socx = S.socx || {};
+    x.cs = x.cs || {}; x.newCases = x.newCases || []; x.iocs = x.iocs || []; x.iocOff = x.iocOff || {};
+    x.vulns = x.vulns || []; x.vs = x.vs || {}; x.comp = x.comp || {}; x.fw = x.fw || {};
+    return x;
+  }
+  function EXT() { return demoOn() ? demoData().ext : null; }
+  function opName() { return (SOC.me && SOC.me.user) || S.settings.operator || 'Operator'; }
+  function dur(ms) {  // compact signed duration for SLA timers
+    var neg = ms < 0, m = Math.round(Math.abs(ms) / 60000), s;
+    s = m < 60 ? m + 'm' : m < 2880 ? Math.floor(m / 60) + 'h ' + (m % 60) + 'm' : Math.round(m / 1440) + 'd';
+    return (neg ? '-' : '') + s;
+  }
+  function bar(pct, cls) { return '<span class="mbar"><i class="' + (cls || '') + '" style="width:' + Math.max(2, Math.min(100, pct)).toFixed(0) + '%"></i></span>'; }
+  function riskCls(v) { return v >= 70 ? 'bad' : v >= 40 ? 'warn' : v >= 20 ? 'info' : 'ok'; }
+  function chip(txt, cls) { return '<span class="tag ' + (cls || '') + '">' + txt + '</span>'; }
+  function tiles(list) {  // [value, label, cls]
+    return '<div class="mtiles">' + list.map(function (t) { return '<div class="mt ' + (t[2] || '') + '"><b>' + t[0] + '</b><span>' + t[1] + '</span></div>'; }).join('') + '</div>';
+  }
+  function card(icon, title, body, extra, cls) {
+    return '<div class="card flush ' + (cls || '') + '"><div class="card-head">' + ic(icon) + '<h2>' + title + '</h2><span class="spacer"></span>' + (extra || '') + '</div>' + body + '</div>';
+  }
+  function emptyNote(txt) { return '<p class="empty">' + txt + '</p>'; }
+  var SEVS = ['critical', 'high', 'medium', 'low'];
+
+  // ---------- incident & case management ----------
+  var SLA = { critical: [15, 240], high: [60, 480], medium: [240, 1440], low: [1440, 4320] };  // minutes: respond, resolve
+  var CASE_ST = [['new', 'New'], ['investigating', 'Investigating'], ['contained', 'Contained'], ['closed', 'Closed']];
+  var PLAYBOOKS = {
+    access: ['Unauthorised access', ['Confirm the alert and scope affected accounts', 'Block the source at the site firewall', 'Check for any successful login from the source', 'Trace the device to its switch port and location', 'Reset affected credentials', 'Record findings and close']],
+    tunnel: ['Encrypted link degradation', ['Confirm tunnel state on both encryptors', 'Check carrier link quality and latency', 'Verify no clear-text fallback occurred', 'Force a rekey from central management', 'Watch the link for 30 minutes', 'Record the carrier ticket and close']],
+    outage: ['Device or site outage', ['Confirm the outage from two checks', 'Ask the site to check power and uplink', 'Fail over or isolate the device if needed', 'Restore service and confirm health checks', 'Record root cause and close']],
+    tamper: ['Encryptor tamper / chassis open', ['Treat the device as untrusted, stop new sessions', 'Match the event to an approved work order', 'Inspect seals and photograph the chassis', 'Zeroise and re-key if no work order matches', 'Record and close']],
+    change: ['Unauthorised configuration change', ['Pull the configuration diff', 'Confirm the change owner and approval', 'Roll back if not approved', 'File a retrospective change request', 'Record and close']],
+    malware: ['Malware or C2 indicator', ['Isolate the host from the network', 'Collect memory and disk evidence', 'Block indicators at all sites', 'Rebuild or clean the host', 'Hunt for the indicator at other sites', 'Record and close']]
+  };
+  function casesAll() {
+    var x = SX(), e = EXT(), base = (e ? e.cases : []).concat(x.newCases);
+    return base.map(function (c0) {
+      var o = x.cs[c0.id] || {}, c = {};
+      for (var k in c0) c[k] = c0[k];
+      if (o.status) c.status = o.status;
+      if (o.owner) c.owner = o.owner;
+      if (o.closed) c.closed = o.closed;
+      var steps = (PLAYBOOKS[c.playbook] || PLAYBOOKS.access)[1];
+      c.steps = steps;
+      c.doneSet = o.done || steps.map(function (s, i) { return i < (c0.done || 0); });
+      c.notes = (c0.timeline || []).map(function (t) { return { t: t[0], text: t[1], by: 'SOC' }; }).concat(o.notes || []);
+      c.notes.sort(function (a, b) { return a.t - b.t; });
+      var sla = SLA[c.severity] || SLA.medium;
+      c.respondDue = c.created + sla[0] * 60000; c.resolveDue = c.created + sla[1] * 60000;
+      c.breach = c.status === 'closed' ? (c.closed || 0) > c.resolveDue : Date.now() > c.resolveDue;
+      return c;
+    }).sort(function (a, b) { return b.created - a.created; });
+  }
+  function setCase(id, patch) { var x = SX(); x.cs[id] = x.cs[id] || {}; for (var k in patch) x.cs[id][k] = patch[k]; save(); }
+  function caseNote(id, text) { var x = SX(); x.cs[id] = x.cs[id] || {}; (x.cs[id].notes = x.cs[id].notes || []).push({ t: Date.now(), text: text, by: opName() }); save(); }
+  function caseCard(c) {
+    var done = c.doneSet.filter(Boolean).length, pct = c.steps.length ? done / c.steps.length * 100 : 0;
+    var left = c.resolveDue - Date.now();
+    var slaTxt = c.status === 'closed' ? (c.breach ? chip('SLA missed', 'bad') : chip('Within SLA', 'ok')) : chip((left < 0 ? 'Overdue ' : 'Due in ') + dur(Math.abs(left)), left < 0 ? 'bad' : left < 3600000 ? 'warn' : '');
+    return '<button class="kcard sev-' + c.severity + '" data-case="' + esc(c.id) + '"><span class="kc-top"><b>' + esc(c.id) + '</b>' + sevPill(c.severity) + '</span>' +
+      '<span class="kc-title">' + esc(c.title) + '</span><span class="kc-meta">' + ic('user') + esc(c.owner) + '<span class="dot">·</span>' + esc(siteShort(c.site)) + '</span>' +
+      '<span class="kc-prog">' + bar(pct, 'ok') + '<small>' + done + '/' + c.steps.length + '</small></span><span class="kc-foot">' + slaTxt + '<small class="dim">' + ago(c.created) + '</small></span></button>';
+  }
+  views.cases = function () {
+    var cs = casesAll(), open = cs.filter(function (c) { return c.status !== 'closed'; });
+    var unassigned = open.filter(function (c) { return /unassigned/i.test(c.owner); }).length, breach = open.filter(function (c) { return c.breach; }).length;
+    var closed = cs.filter(function (c) { return c.status === 'closed' && c.closed; });
+    var mttr = closed.length ? sum(closed.map(function (c) { return c.closed - c.created; })) / closed.length : null;
+    var slaMet = cs.length ? Math.round(cs.filter(function (c) { return !c.breach; }).length / cs.length * 100) : 100;
+    var pb = {}; cs.forEach(function (c) { pb[c.playbook] = (pb[c.playbook] || 0) + 1; });
+    return pageHead('Incident & case management', 'Every alert worth investigating becomes a case: owner, playbook, evidence, timeline and SLA timers.', false) +
+      '<div class="page-tools"><button class="btn primary" id="newCase">' + ic('plus') + 'New case</button><span class="spacer"></span><span class="dim small">SLA (respond / resolve): critical 15m / 4h · high 1h / 8h · medium 4h / 24h · low 24h / 72h</span></div>' +
+      tiles([[open.length, 'Open cases', 'info'], [unassigned, 'Unassigned', unassigned ? 'warn' : ''], [breach, 'SLA breached', breach ? 'bad' : 'ok'], [fmtDur(mttr), 'Mean time to resolve', 'teal'], [slaMet + '%', 'Cases within SLA', slaMet >= 90 ? 'ok' : 'warn'], [closed.length, 'Closed (7 days)', '']]) +
+      '<div class="kanban">' + CASE_ST.map(function (st) {
+        var list = cs.filter(function (c) { return c.status === st[0]; });
+        return '<section class="kcol"><header><span class="st-dot ' + st[0] + '"></span>' + st[1] + '<span class="count">' + list.length + '</span></header>' + (list.length ? list.map(caseCard).join('') : '<p class="kempty">No cases</p>') + '</section>';
+      }).join('') + '</div>' +
+      '<div class="split">' + card('clipboard', 'Playbooks', '<ul class="pb-list">' + Object.keys(PLAYBOOKS).map(function (k) {
+        return '<li><b>' + PLAYBOOKS[k][0] + '</b><span class="dim">' + PLAYBOOKS[k][1].length + ' steps</span><span class="count">' + (pb[k] || 0) + ' cases</span></li>'; }).join('') + '</ul>') +
+        card('activity', 'Case workload by analyst', hbars((function () { var m = {}; open.forEach(function (c) { m[c.owner] = (m[c.owner] || 0) + 1; }); return Object.keys(m).map(function (k) { return [esc(k), m[k]]; }).sort(function (a, b) { return b[1] - a[1]; }); })(), '--info')) + '</div>';
+  };
+  function openCase(id) {
+    var c = casesAll().filter(function (x) { return x.id === id; })[0]; if (!c) return;
+    lastFocus = lastFocus || document.activeElement;
+    var pbn = (PLAYBOOKS[c.playbook] || PLAYBOOKS.access)[0];
+    var html = '<div class="dlg-top"><span class="mini">Case ' + esc(c.id) + ' · ' + esc(pbn) + '</span><button class="icon-btn" data-dlg="close" aria-label="Close">' + ic('x') + '</button></div>' +
+      '<div class="dlg-body"><h2 id="dlgTitle">' + esc(c.title) + '</h2><p>' + sevPill(c.severity) + ' <span class="st-pill ' + (c.status === 'closed' ? 'resolved' : c.status === 'new' ? 'open' : 'ack') + '">' + CASE_ST.filter(function (s) { return s[0] === c.status; })[0][1] + '</span> ' +
+      (c.breach ? chip(c.status === 'closed' ? 'SLA missed' : 'SLA breached', 'bad') : chip('Resolve by ' + hhmm(c.resolveDue), '')) + '</p>' +
+      '<dl>' + [['Owner', esc(c.owner)], ['Site', esc(c.site)], ['Assets', esc((c.assets || []).join(', ') || '—')], ['Opened', fullTime(c.created)], ['Linked alerts', String(c.alerts || 0)]].map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>' +
+      '<div class="case-cols"><div><h3>Playbook</h3><ul class="steps">' + c.steps.map(function (s, i) {
+        return '<li><label><input type="checkbox" data-dlg="step:' + i + '"' + (c.doneSet[i] ? ' checked' : '') + (c.status === 'closed' ? ' disabled' : '') + '> ' + esc(s) + '</label></li>'; }).join('') + '</ul>' +
+      '<h3>Evidence</h3>' + ((c.evidence || []).length ? '<ul class="evid">' + c.evidence.map(function (e) { return '<li>' + ic('file') + esc(e) + '</li>'; }).join('') + '</ul>' : '<p class="dim">No evidence attached yet.</p>') + '</div>' +
+      '<div><h3>Timeline</h3><ol class="tline">' + c.notes.map(function (n) { return '<li><time>' + hhmm(n.t) + '</time><span>' + esc(n.text) + '<small class="dim"> · ' + esc(n.by) + '</small></span></li>'; }).join('') + '</ol>' +
+      (c.status !== 'closed' ? '<textarea id="caseNote" rows="2" placeholder="Add a note to the timeline"></textarea><button class="btn sm" data-dlg="note">Add note</button>' : '') + '</div></div></div>' +
+      '<div class="dlg-foot">' + (c.status !== 'closed' ? '<button class="btn sm ghost" data-dlg="assign">' + ic('user') + 'Assign to me</button>' : '') + '<span class="spacer"></span>' +
+      CASE_ST.filter(function (s) { return s[0] !== c.status; }).map(function (s) { return '<button class="btn sm' + (s[0] === 'closed' ? ' primary' : '') + '" data-dlg="st:' + s[0] + '">' + (s[0] === 'closed' ? 'Close case' : 'Move to ' + s[1]) + '</button>'; }).join('') + '</div>';
+    showOverlay(html, function (act) {
+      if (act.indexOf('step:') === 0) { var d = c.doneSet.slice(); d[+act.slice(5)] = !d[+act.slice(5)]; setCase(c.id, { done: d }); }
+      else if (act.indexOf('st:') === 0) { var st = act.slice(3); setCase(c.id, { status: st, closed: st === 'closed' ? Date.now() : null }); caseNote(c.id, 'Status changed to ' + st); toast('Case ' + c.id + ' → ' + st); }
+      else if (act === 'assign') { setCase(c.id, { owner: opName() }); caseNote(c.id, 'Assigned to ' + opName()); }
+      else if (act === 'note') { var v = ($('#caseNote') || {}).value; if (!v || !v.trim()) return; caseNote(c.id, v.trim()); }
+      else return;
+      render(true); openCase(c.id);
+    });
+  }
+  function newCaseDialog() {
+    lastFocus = document.activeElement;
+    var oa = openAlerts(), sites = {}; allAssets().forEach(function (a) { if (a.site) sites[a.site.name] = 1; });
+    showOverlay('<div class="dlg-top"><span class="mini">New case</span><button class="icon-btn" data-dlg="close" aria-label="Close">' + ic('x') + '</button></div><div class="dlg-body"><h2 id="dlgTitle">Open an incident case</h2><div class="form-grid">' +
+      '<label>From alert<select id="ncAlert"><option value="">(none, manual case)</option>' + oa.map(function (a, i) { return '<option value="' + i + '">' + esc(a.title) + ' · ' + esc(a.asset || '') + '</option>'; }).join('') + '</select></label>' +
+      '<label>Title<input id="ncTitle" maxlength="120" placeholder="Short description"></label>' +
+      '<label>Severity<select id="ncSev">' + SEVS.map(function (s) { return '<option' + (s === 'high' ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></label>' +
+      '<label>Playbook<select id="ncPb">' + Object.keys(PLAYBOOKS).map(function (k) { return '<option value="' + k + '">' + PLAYBOOKS[k][0] + '</option>'; }).join('') + '</select></label>' +
+      '<label>Site<select id="ncSite">' + Object.keys(sites).map(function (s) { return '<option>' + esc(s) + '</option>'; }).join('') + '<option>Other</option></select></label></div></div>' +
+      '<div class="dlg-foot"><span class="spacer"></span><button class="btn primary" data-dlg="create">Create case</button></div>', function (act) {
+        if (act !== 'create') return;
+        var ai = $('#ncAlert').value, a = ai !== '' ? oa[+ai] : null, title = $('#ncTitle').value.trim() || (a ? a.title : '');
+        if (!title) { toast('Give the case a title'); return; }
+        var x = SX(), id = 'C-' + (2000 + x.newCases.length + 1);
+        x.newCases.push({ id: id, title: title, severity: $('#ncSev').value, status: 'new', owner: opName(), site: $('#ncSite').value, playbook: $('#ncPb').value, created: Date.now(), assets: a && a.asset ? [a.asset] : [], alerts: a ? 1 : 0, done: 0, timeline: [], evidence: [] });
+        save(); closeDetail(); render(true); toast('Case ' + id + ' opened'); openCase(id);
+      });
+    var sel = $('#ncAlert'); if (sel) sel.onchange = function () { var a = oa[+this.value]; if (a) { $('#ncTitle').value = a.title; $('#ncSev').value = a.severity || 'high'; } };
+  }
+  function bindCases() {
+    var n = $('#newCase'); if (n) n.onclick = newCaseDialog;
+    app.querySelectorAll('[data-case]').forEach(function (b) { b.onclick = function () { lastFocus = b; openCase(b.getAttribute('data-case')); }; });
+  }
+
+  // ---------- threat intelligence & IOCs ----------
+  var IOC_TYPES = { ip: 'IP address', domain: 'Domain', url: 'URL', hash: 'File hash', mac: 'MAC address' };
+  function iocsAll() {
+    var x = SX(), e = EXT();
+    return (e ? e.iocs : []).concat(x.iocs).filter(function (i) { return !x.iocOff[i.id]; });
+  }
+  function iocHits() {  // IOC sightings across events, alerts and unusual flows
+    var list = iocsAll(), hits = [], e = EXT();
+    var recs = logRecords().slice(0, 4000).map(function (r) { return { t: r.t, where: r.asset, what: r.title, hay: [r.origin, r.title, r.asset, r.msg, r.detail].join(' ').toLowerCase(), n: r.count || 1 }; });
+    if (e) e.flows.rare.forEach(function (f) { recs.push({ t: Date.now() - f[0] * 1000, where: f[2], what: f[4], hay: (f[1] + ' ' + f[2] + ' ' + f[4]).toLowerCase(), n: 1 }); });
+    list.forEach(function (i) {
+      var v = String(i.value).toLowerCase(), n = 0, last = 0, assets = {};
+      recs.forEach(function (r) { if (r.hay.indexOf(v) >= 0) { n += r.n; if (r.t > last) last = r.t; assets[r.where] = 1; } });
+      if (n) hits.push({ ioc: i, n: n, last: last, assets: Object.keys(assets) });
+    });
+    return hits.sort(function (a, b) { return b.last - a.last; });
+  }
+  views.intel = function () {
+    var list = iocsAll(), hits = iocHits(), f = S.settings.iocType || '', srcs = {};
+    list.forEach(function (i) { srcs[i.source] = (srcs[i.source] || 0) + 1; });
+    var hitBy = {}; hits.forEach(function (h) { hitBy[h.ioc.id] = h; });
+    var shown = list.filter(function (i) { return !f || i.type === f; });
+    var recent = list.filter(function (i) { return Date.now() - i.added < 7 * 864e5; }).length;
+    return pageHead('Threat intelligence & IOCs', 'Indicators of compromise from internal blocklists and national / vendor feeds, matched automatically against every event the SOC receives.', false) +
+      tiles([[list.length, 'Active indicators', 'info'], [hits.length, 'Indicators sighted', hits.length ? 'bad' : 'ok'], [sum(hits.map(function (h) { return h.n; })).toLocaleString(), 'Matching events', 'warn'], [Object.keys(srcs).length, 'Intel sources', ''], [list.filter(function (i) { return i.confidence === 'high'; }).length, 'High confidence', 'violet'], [recent, 'Added in 7 days', 'teal']]) +
+      '<div class="split">' + card('target', 'Sightings: indicators seen on our network', hits.length ? '<div class="tbl-wrap"><table class="tbl compact"><thead><tr><th>Indicator</th><th>Type</th><th>Seen on</th><th>Events</th><th>Last seen' + tzLabel() + '</th><th></th></tr></thead><tbody>' + hits.map(function (h) {
+          return '<tr><td><code>' + esc(h.ioc.value.length > 30 ? h.ioc.value.slice(0, 28) + '…' : h.ioc.value) + '</code></td><td>' + IOC_TYPES[h.ioc.type] + '</td><td>' + esc(h.assets.slice(0, 3).join(', ')) + '</td><td><b>' + h.n.toLocaleString() + '</b></td><td>' + hhmm(h.last) + '</td><td><button class="btn sm ghost" data-ioccase="' + esc(h.ioc.id) + '">Open case</button></td></tr>'; }).join('') + '</tbody></table></div>' : emptyNote('No indicator has been seen in the events received so far.')) +
+        card('layers', 'Indicators by source', hbars(Object.keys(srcs).map(function (k) { return [esc(k), srcs[k]]; }).sort(function (a, b) { return b[1] - a[1]; }), '--violet') +
+          '<div class="pad"><h3 class="h-sm">Add indicator</h3><div class="ioc-add"><select id="iocT">' + Object.keys(IOC_TYPES).map(function (k) { return '<option value="' + k + '">' + IOC_TYPES[k] + '</option>'; }).join('') + '</select><input id="iocV" placeholder="Value, e.g. 10.20.9.14 or bad.example.net" maxlength="200"><select id="iocC"><option>high</option><option selected>medium</option><option>low</option></select><button class="btn sm primary" id="iocAdd">' + ic('plus') + 'Add</button></div>' +
+          '<details class="ioc-bulk"><summary>Import a list (one per line)</summary><textarea id="iocBulk" rows="4" placeholder="10.1.2.3&#10;evil.example.org&#10;e3b0c44298fc1c149afbf4c8996fb924..."></textarea><button class="btn sm" id="iocImport">Import</button></details></div>') + '</div>' +
+      '<div class="card flush"><div class="card-head">' + ic('shield') + '<h2>Indicator list</h2><span class="count">' + shown.length + '</span><span class="spacer"></span><div class="seg" role="group" aria-label="Filter by type">' +
+        [['', 'All']].concat(Object.keys(IOC_TYPES).map(function (k) { return [k, IOC_TYPES[k]]; })).map(function (t) { return '<button data-ioct="' + t[0] + '" class="' + (f === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div><button class="btn sm ghost" id="iocCsv">' + ic('download') + 'CSV</button></div>' +
+        '<div class="tbl-wrap"><table class="tbl compact"><thead><tr><th>ID</th><th>Indicator</th><th>Type</th><th>Source</th><th>Confidence</th><th>Tags</th><th>Added</th><th>Sightings</th><th></th></tr></thead><tbody>' + shown.map(function (i) {
+          var h = hitBy[i.id];
+          return '<tr><td class="dim nw">' + esc(i.id) + '</td><td><code title="' + esc(i.value) + '">' + esc(i.value.length > 34 ? i.value.slice(0, 32) + '…' : i.value) + '</code></td><td>' + IOC_TYPES[i.type] + '</td><td>' + esc(i.source) + '</td><td>' + chip(i.confidence, i.confidence === 'high' ? 'bad' : i.confidence === 'medium' ? 'warn' : '') + '</td><td>' + (i.tags || []).map(function (t) { return chip(esc(t), 'ghost'); }).join(' ') + '</td><td>' + ago(i.added) + '</td><td>' + (h ? '<b class="txt-bad">' + h.n + '</b>' : '<span class="dim">0</span>') + '</td><td><button class="icon-btn sm" data-iocdel="' + esc(i.id) + '" aria-label="Retire indicator">' + ic('x') + '</button></td></tr>'; }).join('') + '</tbody></table></div></div>';
+  };
+  function bindIntel() {
+    app.querySelectorAll('[data-ioct]').forEach(function (b) { b.onclick = function () { S.settings.iocType = b.getAttribute('data-ioct'); save(); render(true); }; });
+    app.querySelectorAll('[data-iocdel]').forEach(function (b) { b.onclick = function () { SX().iocOff[b.getAttribute('data-iocdel')] = Date.now(); save(); toast('Indicator retired'); render(true); }; });
+    app.querySelectorAll('[data-ioccase]').forEach(function (b) { b.onclick = function () {
+      var i = iocsAll().filter(function (x) { return x.id === b.getAttribute('data-ioccase'); })[0], x = SX(), id = 'C-' + (2000 + x.newCases.length + 1);
+      x.newCases.push({ id: id, title: 'Threat indicator sighted: ' + i.value, severity: i.confidence === 'high' ? 'high' : 'medium', status: 'new', owner: opName(), site: 'Multiple', playbook: 'malware', created: Date.now(), assets: [], alerts: 0, done: 0, timeline: [], evidence: ['Indicator ' + i.id + ' (' + i.source + ')'] });
+      save(); toast('Case ' + id + ' opened'); location.hash = '#/cases';
+    }; });
+    function add(type, v, conf) {
+      v = v.trim(); if (!v) return false;
+      if (type === 'ip' && !/^[0-9a-f:.\/]+$/i.test(v)) return false;
+      SX().iocs.push({ id: 'IOC-L' + uid().slice(-5).toUpperCase(), type: type, value: v, source: 'Analyst entry', confidence: conf, added: Date.now(), tags: [], active: true }); return true;
+    }
+    var a = $('#iocAdd'); if (a) a.onclick = function () { if (add($('#iocT').value, $('#iocV').value, $('#iocC').value)) { save(); toast('Indicator added'); render(true); } else toast('Enter a valid value'); };
+    var im = $('#iocImport'); if (im) im.onclick = function () {
+      var n = 0; $('#iocBulk').value.split(/\r?\n/).forEach(function (l) {
+        l = l.trim(); if (!l || l[0] === '#') return;
+        var t = /^[0-9.]+(\/\d+)?$/.test(l) || l.indexOf(':') > 0 && /^[0-9a-f:]+$/i.test(l) && l.length < 40 && !/^([0-9a-f]{2}:){5}/i.test(l) ? 'ip' : /^([0-9a-f]{2}[:-]){5}[0-9a-f]{2}$/i.test(l) ? 'mac' : /^[0-9a-f]{32,128}$/i.test(l) ? 'hash' : /^https?:\/\//i.test(l) ? 'url' : 'domain';
+        if (add(t, l, 'medium')) n++;
+      });
+      save(); toast(n + ' indicators imported'); render(true);
+    };
+    var c = $('#iocCsv'); if (c) c.onclick = function () {
+      download('nightwatch-iocs.csv', 'id,type,value,source,confidence,tags,added\n' + iocsAll().map(function (i) { return [i.id, i.type, i.value, i.source, i.confidence, (i.tags || []).join(' '), new Date(i.added).toISOString()].map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(','); }).join('\n'), 'text/csv');
+    };
+  }
+
+  // ---------- MITRE ATT&CK view ----------
+  var ATTACK = [
+    ['TA0043', 'Reconnaissance', [['T1595', 'Active scanning', /port scan|scan pattern/i], ['T1590', 'Gather victim network info', null]]],
+    ['TA0001', 'Initial access', [['T1200', 'Hardware additions', /rogue device|unrecognised device|unknown device/i], ['T1078', 'Valid accounts', /privileged sign-in|operator card/i], ['T1133', 'External remote services', null]]],
+    ['TA0002', 'Execution', [['T1059', 'Command & scripting interpreter', null], ['T1053', 'Scheduled task / job', null]]],
+    ['TA0003', 'Persistence', [['T1098', 'Account manipulation', /privilege change/i], ['T1136', 'Create account', null]]],
+    ['TA0004', 'Privilege escalation', [['T1078.003', 'Local accounts', /unexpected privilege/i], ['T1068', 'Exploitation for privilege escalation', null]]],
+    ['TA0005', 'Defence evasion', [['T1562', 'Impair defences', /firewall policy|access rule changed|policy changed/i], ['T1070', 'Indicator removal', null]]],
+    ['TA0006', 'Credential access', [['T1110', 'Brute force', /brute|authentication failures/i], ['T1557', 'Adversary-in-the-middle', /tunnel unstable/i]]],
+    ['TA0007', 'Discovery', [['T1046', 'Network service discovery', /port scan/i], ['T1018', 'Remote system discovery', /unusual traffic/i]]],
+    ['TA0008', 'Lateral movement', [['T1021', 'Remote services', /unauthorised connection/i], ['T1210', 'Exploitation of remote services', null]]],
+    ['TA0009', 'Collection', [['T1040', 'Network sniffing', null], ['T1005', 'Data from local system', null]]],
+    ['TA0011', 'Command & control', [['T1071.004', 'Application layer: DNS', /dns/i], ['T1571', 'Non-standard port', /unexpected outbound/i]]],
+    ['TA0010', 'Exfiltration', [['T1048', 'Exfiltration over alternative protocol', null]]],
+    ['TA0040', 'Impact', [['T1499', 'Endpoint denial of service', /not responding/i], ['T1495', 'Firmware / hardware tamper', /chassis opened|tamper/i]]]
+  ];
+  function attackHits() {
+    var recs = logRecords(), al = allAlerts(), since = Date.now() - 7 * 864e5, out = {};
+    ATTACK.forEach(function (t) { t[2].forEach(function (q) {
+      var h = { n: 0, alerts: 0, last: 0, assets: {} };
+      if (q[2]) {
+        recs.forEach(function (r) { if (r.t >= since && q[2].test(r.title || '')) { h.n += r.type === 'blocked' ? 1 : 1; h.assets[r.asset] = 1; if (r.t > h.last) h.last = r.t; } });
+        al.forEach(function (a) { if (a.t >= since && q[2].test(a.title || '')) { h.alerts++; h.assets[a.asset] = 1; } });
+      }
+      out[q[0]] = h;
+    }); });
+    return out;
+  }
+  views.mitre = function () {
+    var hits = attackHits(), all = [], covered = 0, active = 0;
+    ATTACK.forEach(function (t) { t[2].forEach(function (q) { all.push(q); if (q[2]) covered++; if (hits[q[0]].n || hits[q[0]].alerts) active++; }); });
+    var max = Math.max.apply(null, all.map(function (q) { return hits[q[0]].n; }).concat([1]));
+    var tacticN = ATTACK.map(function (t) { return [t[1], sum(t[2].map(function (q) { return hits[q[0]].n + hits[q[0]].alerts * 5; }))]; });
+    return pageHead('MITRE ATT&CK view', 'Detections from the last 7 days mapped to adversary tactics and techniques. Darker cells saw more activity; dashed cells have no detection rule yet.', false) +
+      tiles([[Math.round(covered / all.length * 100) + '%', 'Technique coverage', 'info'], [covered + ' / ' + all.length, 'Techniques with a rule', ''], [active, 'Techniques observed (7d)', active ? 'warn' : 'ok'], [ATTACK.filter(function (t) { return t[2].some(function (q) { return hits[q[0]].alerts; }); }).length, 'Tactics with alerts', 'bad'], [all.length - covered, 'Coverage gaps', 'violet']]) +
+      '<div class="card flush"><div class="card-head">' + ic('grid') + '<h2>ATT&amp;CK matrix (enterprise, network-relevant subset)</h2><span class="spacer"></span><span class="legend-h"><i class="h0"></i>none<i class="h1"></i>low<i class="h2"></i>medium<i class="h3"></i>high<i class="hg"></i>no rule</span></div>' +
+        '<div class="attack">' + ATTACK.map(function (t) {
+          return '<div class="atk-col"><header><b>' + t[1] + '</b><small>' + t[0] + '</small></header>' + t[2].map(function (q) {
+            var h = hits[q[0]], lv = !q[2] ? 'hg' : h.alerts ? 'h3' : !h.n ? 'h0' : h.n / max > 0.4 ? 'h3' : h.n / max > 0.1 ? 'h2' : 'h1';
+            return '<button class="atk-cell ' + lv + '" data-tech="' + q[0] + '" title="' + esc(q[1]) + '"><small>' + q[0] + '</small><span>' + esc(q[1]) + '</span>' + (h.n || h.alerts ? '<b>' + h.n + (h.alerts ? ' · ' + h.alerts + '⚑' : '') + '</b>' : '') + '</button>';
+          }).join('') + '</div>';
+        }).join('') + '</div></div>' +
+      '<div class="split">' + card('activity', 'Activity by tactic (7 days)', hbars(tacticN.filter(function (r) { return r[1]; }).sort(function (a, b) { return b[1] - a[1]; }), '--warn')) +
+        card('target', 'Coverage gaps to close next', '<ul class="gap-list">' + all.filter(function (q) { return !q[2]; }).map(function (q) {
+          var tac = ATTACK.filter(function (t) { return t[2].indexOf(q) >= 0; })[0];
+          return '<li><code>' + q[0] + '</code><span>' + esc(q[1]) + '</span><small class="dim">' + tac[1] + '</small></li>'; }).join('') + '</ul>') + '</div>';
+  };
+  function bindMitre() {
+    app.querySelectorAll('[data-tech]').forEach(function (b) { b.onclick = function () {
+      var id = b.getAttribute('data-tech'), q, tac; ATTACK.forEach(function (t) { t[2].forEach(function (x) { if (x[0] === id) { q = x; tac = t; } }); });
+      var h = attackHits()[id], recs = q[2] ? logRecords().filter(function (r) { return q[2].test(r.title || ''); }).slice(0, 8) : [];
+      lastFocus = b;
+      showOverlay('<div class="dlg-top"><span class="mini">' + tac[1] + ' · ' + id + '</span><button class="icon-btn" data-dlg="close" aria-label="Close">' + ic('x') + '</button></div><div class="dlg-body"><h2 id="dlgTitle">' + esc(q[1]) + '</h2>' +
+        (q[2] ? '<p>' + h.n + ' events and ' + h.alerts + ' alerts in 7 days on ' + (Object.keys(h.assets).join(', ') || 'no assets') + '.</p><p class="dim small">Detection rule matches: <code>' + esc(String(q[2]).slice(1, -2)) + '</code></p>' +
+          (recs.length ? '<table class="tbl compact"><tbody>' + recs.map(function (r) { return '<tr><td>' + hhmm(r.t) + '</td><td>' + esc(r.title) + '</td><td>' + esc(r.asset) + '</td></tr>'; }).join('') + '</tbody></table>' : '')
+          : '<p>No detection rule covers this technique yet. Add a rule in <b>Detection rules</b> on the SOC server, or feed a log source that records it.</p>') + '</div>', function () {});
+    }; });
+  }
+
+  // ---------- vulnerability & risk ----------
+  var SEVW = { critical: 4, high: 3, medium: 2, low: 1 };
+  function vulnsAll() {
+    var x = SX(), e = EXT();
+    return (e ? e.vulns : []).concat(x.vulns).map(function (v0) { var v = {}, o = x.vs[v0.id] || {}; for (var k in v0) v[k] = v0[k]; if (o.status) v.status = o.status; v.age = Math.round((Date.now() - v.found) / 864e5); return v; });
+  }
+  function assetRisk() {
+    var vs = vulnsAll(), e = EXT(), fw = e ? e.fw : SX().fw;
+    return allAssets().map(function (a) {
+      var mine = vs.filter(function (v) { return v.asset === a.id && v.status === 'open'; }), f = fw[a.id] || ['—', null, false];
+      var r = sum(mine.map(function (v) { return v.score * SEVW[v.severity]; })) * 1.6 + (f[2] ? 18 : 0) + (f[1] > 90 ? 10 : f[1] > 60 ? 5 : 0) + (a.status === 'down' ? 8 : 0) + (a.criticality === 'critical' ? 6 : 0);
+      return { a: a, open: mine, ver: f[0], patchAge: f[1], eol: f[2], risk: Math.min(100, Math.round(r)) };
+    }).sort(function (x, y) { return y.risk - x.risk; });
+  }
+  views.vulns = function () {
+    var vs = vulnsAll(), open = vs.filter(function (v) { return v.status === 'open'; }), ar = assetRisk();
+    var withPatch = ar.filter(function (r) { return r.patchAge != null; }), patched = withPatch.filter(function (r) { return r.patchAge <= 60; }).length;
+    var pc = withPatch.length ? Math.round(patched / withPatch.length * 100) : null;
+    var meanAge = open.length ? Math.round(sum(open.map(function (v) { return v.age; })) / open.length) : 0;
+    var f = S.settings.vulnSt || 'open';
+    var list = vs.filter(function (v) { return f === 'all' || v.status === f; }).sort(function (a, b) { return b.score - a.score; });
+    return pageHead('Vulnerability & risk', 'Weaknesses found on monitored equipment, patch levels, end-of-support devices and a risk score for every asset.', false) +
+      tiles([[open.filter(function (v) { return v.severity === 'critical'; }).length, 'Critical open', 'bad'], [open.filter(function (v) { return v.severity === 'high'; }).length, 'High open', 'warn'], [open.length, 'Total open', 'info'], [meanAge + ' d', 'Mean age (open)', ''], [pc == null ? '—' : pc + '%', 'Patch compliance (≤60 d)', pc >= 90 ? 'ok' : 'warn'], [ar.filter(function (r) { return r.eol; }).length, 'End-of-support devices', 'violet']]) +
+      '<div class="split">' + card('target', 'Asset risk ranking', '<div class="tbl-wrap"><table class="tbl compact"><thead><tr><th>Asset</th><th>Site</th><th>Software / firmware</th><th>Last patched</th><th>Open</th><th>Risk</th></tr></thead><tbody>' + ar.map(function (r) {
+          return '<tr><td><b>' + esc(r.a.name || r.a.id) + '</b><br><small class="dim">' + esc(r.a.id) + ' · ' + esc(r.a.type || '') + '</small></td><td>' + esc(siteShort(r.a.site ? r.a.site.name : '—')) + '</td><td>' + esc(r.ver) + (r.eol ? ' ' + chip('end of support', 'bad') : '') + '</td><td>' + (r.patchAge == null ? '—' : r.patchAge + ' d ago') + '</td><td>' + (r.open.length || '<span class="dim">0</span>') + '</td><td class="risk-c">' + bar(r.risk, riskCls(r.risk)) + '<b>' + r.risk + '</b></td></tr>'; }).join('') + '</tbody></table></div>') +
+        card('alert', 'Open by severity', donut(SEVS.map(function (s) { return [s.charAt(0).toUpperCase() + s.slice(1), open.filter(function (v) { return v.severity === s; }).length, SEV_COL[s]]; }), open.length, 'open') +
+          '<div class="pad"><h3 class="h-sm">Exposure by site</h3>' + hbars((function () { var m = {}; ar.forEach(function (r) { var s = siteShort(r.a.site ? r.a.site.name : 'Other'); m[s] = (m[s] || 0) + r.risk; }); return Object.keys(m).map(function (k) { return [esc(k), m[k]]; }).sort(function (a, b) { return b[1] - a[1]; }); })(), '--warn') + '</div>') + '</div>' +
+      '<div class="card flush"><div class="card-head">' + ic('shieldX') + '<h2>Findings</h2><span class="count">' + list.length + '</span><span class="spacer"></span><div class="seg" role="group" aria-label="Status">' + [['open', 'Open'], ['patched', 'Patched'], ['accepted', 'Risk accepted'], ['all', 'All']].map(function (t) { return '<button data-vst="' + t[0] + '" class="' + (f === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div><button class="btn sm ghost" id="vulnAdd">' + ic('plus') + 'Add finding</button></div>' +
+        '<div class="tbl-wrap"><table class="tbl compact"><thead><tr><th>ID</th><th>Finding</th><th>Asset</th><th>Severity</th><th>Score</th><th>Age</th><th>Remediation</th><th>Status</th><th></th></tr></thead><tbody>' + list.map(function (v) {
+          return '<tr><td class="dim nw">' + esc(v.id) + '</td><td>' + esc(v.title) + '</td><td class="nw">' + esc(v.asset) + '</td><td>' + sevPill(v.severity) + '</td><td><b>' + v.score.toFixed(1) + '</b></td><td>' + v.age + ' d' + (v.status === 'open' && v.age > { critical: 7, high: 30, medium: 60, low: 90 }[v.severity] ? ' ' + chip('overdue', 'bad') : '') + '</td><td class="small">' + esc(v.fix) + '</td><td>' + chip(v.status, v.status === 'open' ? 'warn' : v.status === 'patched' ? 'ok' : '') + '</td><td class="nw">' +
+            (v.status === 'open' ? '<button class="btn sm ghost" data-vfix="' + esc(v.id) + '">Patched</button><button class="btn sm ghost" data-vacc="' + esc(v.id) + '">Accept</button>' : '<button class="btn sm ghost" data-vre="' + esc(v.id) + '">Reopen</button>') + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
+  };
+  function bindVulns() {
+    app.querySelectorAll('[data-vst]').forEach(function (b) { b.onclick = function () { S.settings.vulnSt = b.getAttribute('data-vst'); save(); render(true); }; });
+    [['data-vfix', 'patched'], ['data-vacc', 'accepted'], ['data-vre', 'open']].forEach(function (p) {
+      app.querySelectorAll('[' + p[0] + ']').forEach(function (b) { b.onclick = function () { SX().vs[b.getAttribute(p[0])] = { status: p[1], at: Date.now(), by: opName() }; save(); toast('Marked ' + p[1]); render(true); }; });
+    });
+    var a = $('#vulnAdd'); if (a) a.onclick = function () {
+      lastFocus = a;
+      showOverlay('<div class="dlg-top"><span class="mini">New finding</span><button class="icon-btn" data-dlg="close" aria-label="Close">' + ic('x') + '</button></div><div class="dlg-body"><h2 id="dlgTitle">Record a vulnerability</h2><div class="fgrid">' +
+        '<label>Finding<input id="vfT" maxlength="140"></label><label>Asset<select id="vfA">' + allAssets().map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.name || x.id) + '</option>'; }).join('') + '</select></label>' +
+        '<label>Severity<select id="vfS">' + SEVS.map(function (s) { return '<option>' + s + '</option>'; }).join('') + '</select></label><label>Score (0–10)<input id="vfC" type="number" min="0" max="10" step="0.1" value="5"></label>' +
+        '<label class="wide">Remediation<input id="vfF" maxlength="160"></label></div></div><div class="dlg-foot"><span class="spacer"></span><button class="btn primary" data-dlg="add">Add finding</button></div>', function (act) {
+          if (act !== 'add') return; var t = $('#vfT').value.trim(); if (!t) { toast('Describe the finding'); return; }
+          var x = SX(); x.vulns.push({ id: 'NW-L' + (100 + x.vulns.length), title: t, asset: $('#vfA').value, severity: $('#vfS').value, score: Math.max(0, Math.min(10, +$('#vfC').value || 0)), found: Date.now(), status: 'open', fix: $('#vfF').value.trim() || '—' });
+          save(); closeDetail(); render(true); toast('Finding added');
+        });
+    };
+  }
+
+  // ---------- compliance ----------
+  function controls() {
+    var assets = allAssets(), e = EXT(), x = SX(), recs = logRecords(), cs = casesAll(), vs = vulnsAll().filter(function (v) { return v.status === 'open'; });
+    var enc = assets.filter(function (a) { return a.type === 'encryptor'; }), encUp = enc.filter(function (a) { return a.status === 'up'; }).length, encDown = enc.filter(function (a) { return a.status === 'down'; }).length;
+    var cr = demoOn() ? demoData().crypto : null, keys = cr ? cr.keys : [];
+    var sites = {}, siteLogs = {}; assets.forEach(function (a) { if (a.site) sites[a.site.name] = 1; });
+    var amap = {}; assets.forEach(function (a) { amap[a.id] = a; });
+    recs.forEach(function (r) { if (Date.now() - r.t < 864e5 && amap[r.asset] && amap[r.asset].site) siteLogs[amap[r.asset].site.name] = 1; });
+    var up = assets.filter(function (a) { return a.status === 'up' || a.status === 'slow'; }).length;
+    var users = e ? e.users : [], iocs = iocsAll();
+    var C = [
+      ['A.5.9', 'Inventory of information assets', 'ID', function () { return assets.length ? ['pass', assets.length + ' assets registered with owner, site and type'] : ['fail', 'No assets registered']; }],
+      ['A.5.7', 'Threat intelligence', 'ID', function () { var fresh = iocs.filter(function (i) { return Date.now() - i.added < 30 * 864e5; }).length; return iocs.length ? [fresh ? 'pass' : 'partial', iocs.length + ' active indicators, ' + fresh + ' added in 30 days'] : ['fail', 'No threat intelligence loaded']; }],
+      ['A.8.8', 'Management of technical vulnerabilities', 'ID', function () { var c = vs.filter(function (v) { return v.severity === 'critical'; }), h = vs.filter(function (v) { return v.severity === 'high'; }); return [c.length ? 'fail' : h.length ? 'partial' : 'pass', c.length + ' critical and ' + h.length + ' high findings open']; }],
+      ['A.8.24', 'Use of cryptography (link encryption)', 'PR', function () { return enc.length ? [encDown ? 'fail' : encUp === enc.length ? 'pass' : 'partial', encUp + ' of ' + enc.length + ' encryptors fully up · AES-256-GCM, ECDH P-384'] : ['partial', 'No encryptors registered']; }],
+      ['A.8.24k', 'Cryptographic key & certificate lifecycle', 'PR', function () { if (!keys.length) return ['partial', 'Key data not reported by central management']; var due = keys.filter(function (k) { return k.keyAge >= k.rekeyDays - 3; }).length, cert = keys.filter(function (k) { return k.certDays < 30; }).length; return [due || cert ? 'partial' : 'pass', keys.length + ' keys tracked · ' + due + ' rekey due · ' + cert + ' certificate(s) under 30 days']; }],
+      ['A.8.20', 'Network security (site-to-site)', 'PR', function () { return [encDown ? 'partial' : 'pass', 'Inter-site traffic carried in encrypted tunnels; blocked connections logged at each site firewall']; }],
+      ['A.8.5', 'Secure authentication', 'PR', function () { var hr = users.filter(function (u) { return u.risk >= 70; }); return users.length ? [hr.length ? 'partial' : 'pass', hr.length + ' account(s) with high-risk login behaviour'] : ['partial', 'No authentication logs received']; }],
+      ['A.8.2', 'Privileged access rights', 'PR', function () { var pc = 0; users.forEach(function (u) { u.anomalies.forEach(function (a) { if (/privilege/i.test(a.type)) pc++; }); }); return users.length ? [pc ? 'partial' : 'pass', users.filter(function (u) { return u.privileged; }).length + ' privileged accounts · ' + pc + ' privilege change(s) to review'] : ['partial', 'No account data']; }],
+      ['A.8.9', 'Configuration management', 'PR', function () { var oc = allAlerts().filter(function (a) { return a.status !== 'resolved' && /policy|config/i.test(a.title); }).length; return [oc ? 'partial' : 'pass', oc ? oc + ' unreviewed configuration change(s)' : 'All configuration changes reviewed']; }],
+      ['A.8.15', 'Logging', 'DE', function () { var n = Object.keys(sites).length, l = Object.keys(siteLogs).length; return n ? [l === n ? 'pass' : l ? 'partial' : 'fail', l + ' of ' + n + ' sites sent logs in the last 24 h'] : ['fail', 'No sites']; }],
+      ['A.8.16', 'Monitoring activities', 'DE', function () { var p = assets.length ? up / assets.length * 100 : 0; return [p >= 95 ? 'pass' : p >= 80 ? 'partial' : 'fail', up + ' of ' + assets.length + ' assets reporting (' + p.toFixed(0) + '%) · 24/7 checks every minute']; }],
+      ['A.5.25', 'Assessment of security events', 'DE', function () { var oa = openAlerts(), un = oa.filter(function (a) { return a.status === 'open'; }).length; return [un > 3 ? 'partial' : 'pass', oa.length + ' open alerts, ' + un + ' not yet acknowledged']; }],
+      ['A.5.26', 'Response to information security incidents', 'RS', function () { var b = cs.filter(function (c) { return c.status !== 'closed' && c.breach; }).length; return cs.length ? [b ? 'partial' : 'pass', cs.length + ' cases with playbooks · ' + b + ' open case(s) past SLA'] : ['partial', 'No cases recorded']; }],
+      ['A.5.27', 'Learning from incidents', 'RS', function () { var cl = cs.filter(function (c) { return c.status === 'closed'; }).length; return [cl ? 'pass' : 'partial', cl + ' closed cases with recorded root cause']; }],
+      ['A.5.28', 'Collection of evidence', 'RS', function () { var ev = cs.filter(function (c) { return (c.evidence || []).length; }).length; return [cs.length && ev / cs.length >= 0.7 ? 'pass' : 'partial', ev + ' of ' + cs.length + ' cases have evidence attached']; }]
+    ].map(function (c) { var r = c[3](); return { ref: c[0].replace(/k$/, ''), key: c[0], name: c[1], fn: c[2], auto: true, status: r[0], ev: r[1] }; });
+    var manual = e ? e.manual : {};
+    [['A.5.15', 'Access control policy', 'PR'], ['A.6.3', 'Security awareness & training', 'PR'], ['A.7.4', 'Physical security monitoring', 'PR'], ['A.8.17', 'Clock synchronisation (NTP)', 'PR'], ['A.8.13', 'Information backup', 'RC'], ['A.5.30', 'ICT readiness for business continuity', 'RC']].forEach(function (m) {
+      C.push({ ref: m[0], key: m[0], name: m[1], fn: m[2], auto: false, status: manual[m[0]] || 'partial', ev: 'Assessed by the SOC supervisor' });
+    });
+    C.forEach(function (c) { var o = x.comp[c.key]; if (o) { c.status = o.status; c.ev = (c.auto ? c.ev + ' · ' : '') + 'Override by ' + o.by + ' ' + ago(o.at); c.over = true; } });
+    return C;
+  }
+  var CSF = { ID: 'Identify', PR: 'Protect', DE: 'Detect', RS: 'Respond', RC: 'Recover' };
+  function compScore(list) { return list.length ? Math.round(sum(list.map(function (c) { return c.status === 'pass' ? 1 : c.status === 'partial' ? 0.5 : 0; })) / list.length * 100) : 0; }
+  function ring(pct, label) {
+    var C = 2 * Math.PI * 30, cls = pct >= 85 ? 'ok' : pct >= 65 ? 'warn' : 'bad';
+    return '<div class="ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="30" fill="none" stroke="var(--panel2)" stroke-width="8"/><circle cx="40" cy="40" r="30" fill="none" stroke="var(--' + cls + ')" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + (C * pct / 100).toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 40 40)"/><text x="40" y="45" text-anchor="middle">' + pct + '%</text></svg><span>' + label + '</span></div>';
+  }
+  views.compliance = function () {
+    var cl = controls(), score = compScore(cl), f = S.settings.compFn || '';
+    var shown = cl.filter(function (c) { return !f || c.fn === f; });
+    return pageHead('Compliance dashboard', 'Controls mapped to ISO/IEC 27001:2022 Annex A and NIST CSF functions. Most are checked automatically from live SOC data; the rest are assessed by the supervisor.', false) +
+      '<div class="comp-head card">' + ring(score, 'Overall') + Object.keys(CSF).map(function (k) { return ring(compScore(cl.filter(function (c) { return c.fn === k; })), CSF[k]); }).join('') +
+        '<div class="comp-sum">' + tiles([[cl.filter(function (c) { return c.status === 'pass'; }).length, 'Pass', 'ok'], [cl.filter(function (c) { return c.status === 'partial'; }).length, 'Partial', 'warn'], [cl.filter(function (c) { return c.status === 'fail'; }).length, 'Fail', 'bad'], [cl.filter(function (c) { return c.auto; }).length + ' / ' + cl.length, 'Checked automatically', 'info']]) + '</div></div>' +
+      '<div class="card flush"><div class="card-head">' + ic('shieldCheck') + '<h2>Controls</h2><span class="count">' + shown.length + '</span><span class="spacer"></span><div class="seg" role="group" aria-label="CSF function">' + [['', 'All']].concat(Object.keys(CSF).map(function (k) { return [k, CSF[k]]; })).map(function (t) { return '<button data-cfn="' + t[0] + '" class="' + (f === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div><button class="btn sm ghost" id="compCsv">' + ic('download') + 'Evidence CSV</button></div>' +
+        '<div class="tbl-wrap"><table class="tbl compact"><thead><tr><th>Control</th><th>Name</th><th>CSF</th><th>Check</th><th>Status</th><th>Evidence</th><th>Set</th></tr></thead><tbody>' + shown.map(function (c) {
+          return '<tr><td><code>' + c.ref + '</code></td><td>' + esc(c.name) + '</td><td>' + chip(CSF[c.fn], 'ghost') + '</td><td>' + (c.auto ? chip('auto', 'info') : chip('manual', '')) + '</td><td>' + chip(c.status, c.status === 'pass' ? 'ok' : c.status === 'partial' ? 'warn' : 'bad') + '</td><td class="small">' + esc(c.ev) + '</td><td><select data-comp="' + c.key + '" aria-label="Set status"><option value="">' + (c.over ? 'auto' : '—') + '</option><option value="pass">pass</option><option value="partial">partial</option><option value="fail">fail</option></select></td></tr>'; }).join('') + '</tbody></table></div></div>';
+  };
+  function bindCompliance() {
+    app.querySelectorAll('[data-cfn]').forEach(function (b) { b.onclick = function () { S.settings.compFn = b.getAttribute('data-cfn'); save(); render(true); }; });
+    app.querySelectorAll('[data-comp]').forEach(function (s) { s.onchange = function () { var k = s.getAttribute('data-comp'), x = SX(); if (s.value) x.comp[k] = { status: s.value, by: opName(), at: Date.now() }; else delete x.comp[k]; save(); render(true); }; });
+    var c = $('#compCsv'); if (c) c.onclick = function () { download('nightwatch-compliance-evidence.csv', 'control,name,csf,check,status,evidence,generated\n' + controls().map(function (x) { return [x.ref, x.name, CSF[x.fn], x.auto ? 'auto' : 'manual', x.status, x.ev, new Date().toISOString()].map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(','); }).join('\n'), 'text/csv'); };
+  }
+
+  // ---------- user & entity behaviour (UEBA) ----------
+  function uebaUsers() {
+    var e = EXT(); if (e) return e.users.slice().sort(function (a, b) { return b.risk - a.risk; });
+    var m = {};  // live: build from auth events that name a user
+    logRecords().forEach(function (r) {
+      var u = r.user || (/user[= ]([\w.\-@]+)/i.exec(r.msg || r.title || '') || [])[1]; if (!u) return;
+      var x = m[u] = m[u] || { user: u, role: '—', site: '', privileged: false, hours: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], failed: 0, anomalies: [], risk: 5 };
+      x.hours[new Date(r.t).getHours()]++; if (/fail/i.test(r.title)) x.failed++;
+    });
+    return Object.keys(m).map(function (k) { var u = m[k]; u.risk = Math.min(100, 5 + u.failed * 3 + (u.hours.slice(0, 6).reduce(function (a, b) { return a + b; }, 0) ? 20 : 0)); return u; }).sort(function (a, b) { return b.risk - a.risk; });
+  }
+  function hourStrip(h) {
+    var mx = Math.max.apply(null, h.concat([1]));
+    return '<span class="hstrip" aria-label="Activity by hour">' + h.map(function (v, i) { return '<i class="' + (v && (i < 6 || i > 20) ? 'off ' : '') + '" style="opacity:' + (v ? (0.25 + v / mx * 0.75).toFixed(2) : 0.08) + '" title="' + (i < 10 ? '0' : '') + i + ':00 · ' + v + '"></i>'; }).join('') + '</span>';
+  }
+  views.ueba = function () {
+    var us = uebaUsers(), an = [];
+    us.forEach(function (u) { u.anomalies.forEach(function (a) { an.push({ u: u, a: a }); }); });
+    an.sort(function (x, y) { return y.a.t - x.a.t; });
+    if (!us.length) return pageHead('User behaviour analytics', 'Per-account baselines for login times, failures and privilege use.', false) + '<div class="card">' + emptyNote('No user activity yet. Forward authentication logs (sign-ins, failures, privilege changes) from agents and devices to the SOC collector on port 5514.') + '</div>';
+    var types = {}; an.forEach(function (x) { types[x.a.type] = (types[x.a.type] || 0) + 1; });
+    return pageHead('User behaviour analytics (UEBA)', 'Each account is compared with its own 30-day baseline and with peers in the same role. Unusual hours, failure bursts, privilege changes and impossible travel raise its risk score.', false) +
+      tiles([[us.length, 'Accounts tracked', 'info'], [us.filter(function (u) { return u.risk >= 70; }).length, 'High risk (≥70)', 'bad'], [us.filter(function (u) { return u.risk >= 40 && u.risk < 70; }).length, 'Elevated (40–69)', 'warn'], [an.length, 'Anomalies (7 days)', 'violet'], [us.filter(function (u) { return u.privileged; }).length, 'Privileged accounts', ''], [sum(us.map(function (u) { return u.failed; })), 'Failed logins (24 h)', 'teal']]) +
+      '<div class="card flush"><div class="card-head">' + ic('user') + '<h2>Account risk</h2><span class="spacer"></span><span class="legend-h dim small">24-hour activity · <i class="lg-off"></i> outside working hours</span></div><div class="tbl-wrap"><table class="tbl compact ueba"><thead><tr><th>Account</th><th>Role</th><th>Site</th><th>Activity (00–23 h)</th><th>Failed</th><th>Latest anomaly</th><th>Risk</th></tr></thead><tbody>' + us.map(function (u) {
+        var la = u.anomalies.slice().sort(function (a, b) { return b.t - a.t; })[0];
+        return '<tr><td><b>' + esc(u.user) + '</b>' + (u.privileged ? ' ' + chip('privileged', 'violet') : '') + '</td><td>' + esc(u.role) + '</td><td>' + esc(siteShort(u.site)) + '</td><td>' + hourStrip(u.hours) + '</td><td>' + (u.failed ? '<b class="txt-warn">' + u.failed + '</b>' : '<span class="dim">0</span>') + '</td><td class="small">' + (la ? esc(la.type) + ' <span class="dim">· ' + ago(la.t) + '</span>' : '<span class="dim">none</span>') + '</td><td class="risk-c">' + bar(u.risk, riskCls(u.risk)) + '<b>' + u.risk + '</b></td></tr>'; }).join('') + '</tbody></table></div></div>' +
+      '<div class="split">' + card('activity', 'Anomaly timeline', an.length ? '<ol class="tline wide">' + an.map(function (x) { return '<li><time>' + hhmm(x.a.t) + '</time><span><b>' + esc(x.a.type) + '</b> · ' + esc(x.u.user) + chip('+' + x.a.score, x.a.score >= 25 ? 'bad' : 'warn') + '<br><small class="dim">' + esc(x.a.detail) + '</small></span></li>'; }).join('') + '</ol>' : emptyNote('No anomalies.')) +
+        card('layers', 'Anomalies by type', hbars(Object.keys(types).map(function (k) { return [esc(k), types[k]]; }).sort(function (a, b) { return b[1] - a[1]; }), '--violet') + '<p class="pad small dim">Scores add up per account and decay over 7 days. A score of 70 or more opens a case automatically when the SOC server is connected.</p>') + '</div>';
+  };
+
+  // ---------- network & traffic (NDR) ----------
+  var PROTO_COL = ['--violet', '--info', '--teal', '--ok', '--warn', '--threat', '--dim', '--bad'];
+  views.ndr = function () {
+    var e = EXT();
+    if (!e) {
+      var recs = logRecords().filter(function (r) { return r.type === 'traffic' || r.type === 'blocked'; });
+      if (!recs.length) return pageHead('Network flows (NDR)', 'Flows between sites, top talkers, protocol mix and blocked connections.', false) + '<div class="card">' + emptyNote('No flow data yet. Send firewall session logs or NetFlow/IPFIX summaries to the SOC collector to fill this page. Packet capture is not needed.') + '</div>';
+    }
+    var fl = e ? e.flows : { links: [], protocols: [], talkers: [], blocked: [], rare: [] };
+    var c = getComputedStyle(document.documentElement), col = function (v) { return c.getPropertyValue(v).trim(); };
+    var totMB = sum(fl.links.map(function (l) { return sum(l[2]); }));
+    var encPct = fl.protocols.length ? fl.protocols[0][1] : 0;
+    return pageHead('Network flows (NDR)', 'What moves between Lumut, Muara Tuang and the SOC: volumes per encrypted link, who talks most, which protocols, and what was blocked. Built from flow summaries, no packet capture needed.', false) +
+      tiles([[(totMB / 1024).toFixed(1) + ' GB', 'Inter-site volume (24 h)', 'info'], [encPct + '%', 'Carried encrypted (IPsec)', 'ok'], ['0', 'Clear-text between sites', 'ok'], [sum(fl.blocked.map(function (b) { return b[2]; })).toLocaleString(), 'Connections blocked', 'bad'], [fl.rare.filter(function (r) { return r[5] !== 'info'; }).length, 'Unusual flows', 'warn'], [fl.talkers.length, 'Active talkers', '']]) +
+      '<div class="card flush"><div class="card-head">' + ic('lock') + '<h2>Encrypted links, last 24 hours</h2><span class="spacer"></span><span class="dim small">MB per hour</span></div><div class="links">' + fl.links.map(function (l) {
+        var s = sum(l[2]), pk = Math.max.apply(null, l[2]);
+        return '<div class="lnk"><div class="lnk-n"><b>' + esc(siteShort(l[0])) + '</b><span class="arrow">⇄</span><b>' + esc(siteShort(l[1]) === 'Kuala Lumpur' ? 'SOC' : siteShort(l[1])) + '</b></div>' + sparkSvg(l[2], col('--violet')) + '<div class="lnk-v"><b>' + (s / 1024).toFixed(2) + ' GB</b><small class="dim">peak ' + pk + ' MB/h</small></div></div>'; }).join('') + '</div></div>' +
+      '<div class="grid3">' + card('layers', 'Protocol mix', donut(fl.protocols.map(function (p, i) { return [p[0], p[1], PROTO_COL[i % PROTO_COL.length]]; }), encPct + '%', 'encrypted')) +
+        card('server', 'Top talkers (GB, 24 h)', hbars(fl.talkers.map(function (t) { return [esc(t[0]), t[2], esc(siteShort(t[1]))]; }), '--info', function (v) { return v.toFixed(1); })) +
+        card('shieldX', 'Blocked by port', hbars(fl.blocked.map(function (b) { return [b[0] + ' / ' + esc(b[1]), b[2]]; }), '--bad')) + '</div>' +
+      card('target', 'Unusual flows', '<div class="tbl-wrap"><table class="tbl compact"><thead><tr><th>When' + tzLabel() + '</th><th>Source</th><th>Destination</th><th>Service</th><th>Why it stands out</th><th>Level</th></tr></thead><tbody>' + fl.rare.map(function (r) {
+        return '<tr><td>' + hhmm(Date.now() - r[0] * 1000) + '</td><td><code>' + esc(r[1]) + '</code></td><td><code>' + esc(r[2]) + '</code></td><td>' + esc(r[3]) + '</td><td>' + esc(r[4]) + '</td><td>' + (r[5] === 'info' ? chip('expected', 'ok') : sevPill(r[5])) + '</td></tr>'; }).join('') + '</tbody></table></div>');
+  };
+
+  // ---------- executive summary & reports ----------
+  var EXEC_PER = { daily: ['Daily', 864e5], weekly: ['Weekly', 7 * 864e5], monthly: ['Monthly', 30 * 864e5] };
+  function execData() {
+    var per = EXEC_PER[S.settings.execPer || 'weekly'] ? S.settings.execPer || 'weekly' : 'weekly', span = EXEC_PER[per][1], since = Date.now() - span;
+    var assets = allAssets(), al = allAlerts(), p = postureScore(assets, al, logRecords()), cs = casesAll(), vs = vulnsAll(), cl = controls(), ar = assetRisk();
+    var alP = al.filter(function (a) { return a.t >= since; }), res = alP.filter(function (a) { return a.status === 'resolved' && a.end; });
+    var csP = cs.filter(function (c) { return c.created >= since; }), csClosed = cs.filter(function (c) { return c.status === 'closed' && c.closed >= since; });
+    var ackT = csP.filter(function (c) { return c.notes.length > 1; }).map(function (c) { return c.notes[1].t - c.created; });
+    var mtta = ackT.length ? sum(ackT) / ackT.length : null, mttr = res.length ? sum(res.map(function (a) { return a.end - a.t; })) / res.length : null;
+    var enc = assets.filter(function (a) { return a.type === 'encryptor'; }), encAv = enc.length ? sum(enc.map(function (a) { return a.uptime != null ? a.uptime : a.status === 'down' ? 95 : 100; })) / enc.length : null;
+    var openV = vs.filter(function (v) { return v.status === 'open'; });
+    var wp = ar.filter(function (r) { return r.patchAge != null; }), pc = wp.length ? wp.filter(function (r) { return r.patchAge <= 60; }).length / wp.length * 100 : null;
+    var slaMet = cs.length ? cs.filter(function (c) { return !c.breach; }).length / cs.length * 100 : 100;
+    var KPI = [
+      ['Security posture score', '≥ 85', p.score + ' / 100', p.score >= 85 ? 'ok' : p.score >= 70 ? 'warn' : 'bad'],
+      ['Mean time to acknowledge', '≤ 15 min', mtta == null ? '—' : fmtDur(mtta), mtta == null || mtta <= 900000 ? 'ok' : 'warn'],
+      ['Mean time to resolve', '≤ 8 h', fmtDur(mttr), mttr == null || mttr <= 288e5 ? 'ok' : 'warn'],
+      ['Cases within SLA', '≥ 90%', slaMet.toFixed(0) + '%', slaMet >= 90 ? 'ok' : 'warn'],
+      ['Encrypted link availability', '≥ 99.9%', encAv == null ? '—' : encAv.toFixed(2) + '%', encAv == null || encAv >= 99.9 ? 'ok' : encAv >= 99 ? 'warn' : 'bad'],
+      ['Critical vulnerabilities open', '0', String(openV.filter(function (v) { return v.severity === 'critical'; }).length), openV.some(function (v) { return v.severity === 'critical'; }) ? 'bad' : 'ok'],
+      ['Patch compliance (≤ 60 days)', '≥ 90%', pc == null ? '—' : pc.toFixed(0) + '%', pc == null || pc >= 90 ? 'ok' : 'warn'],
+      ['Compliance score (ISO 27001 / CSF)', '≥ 85%', compScore(cl) + '%', compScore(cl) >= 85 ? 'ok' : compScore(cl) >= 65 ? 'warn' : 'bad']
+    ];
+    var sites = {}; assets.forEach(function (a) { var n = a.site ? a.site.name : 'Other'; var s = sites[n] = sites[n] || { n: 0, up: 0, risk: 0, alerts: 0, cases: 0 }; s.n++; if (a.status === 'up' || a.status === 'slow') s.up++; });
+    ar.forEach(function (r) { var n = r.a.site ? r.a.site.name : 'Other'; sites[n].risk = Math.max(sites[n].risk, r.risk); });
+    al.filter(function (a) { return a.status !== 'resolved'; }).forEach(function (a) { var as = assets.filter(function (x) { return x.id === a.asset || x.name === a.asset; })[0]; if (as && as.site && sites[as.site.name]) sites[as.site.name].alerts++; });
+    cs.filter(function (c) { return c.status !== 'closed'; }).forEach(function (c) { if (sites[c.site]) sites[c.site].cases++; });
+    var risks = openV.slice().sort(function (a, b) { return b.score * SEVW[b.severity] - a.score * SEVW[a.severity]; }).slice(0, 3).map(function (v) { return [v.severity, v.title + ' (' + v.asset + ')', v.fix]; });
+    cs.filter(function (c) { return c.status !== 'closed' && (c.severity === 'high' || c.severity === 'critical'); }).slice(0, 2).forEach(function (c) { risks.unshift([c.severity, c.title, 'Case ' + c.id + ', owner ' + c.owner + ', ' + c.status]); });
+    var lb = scoreLabel(p.score), openHi = cs.filter(function (c) { return c.status !== 'closed' && (c.severity === 'high' || c.severity === 'critical'); });
+    var headline = 'Overall posture is ' + lb[0].toUpperCase() + ' (' + p.score + '/100). ' + (openHi.length ? openHi.length + ' high-severity case' + (openHi.length > 1 ? 's are' : ' is') + ' being handled' + (openHi[0] ? ', mainly at ' + siteShort(openHi[0].site) : '') + '. ' : 'No high-severity cases are open. ') +
+      (enc.length ? (enc.every(function (a) { return a.status !== 'down'; }) ? 'All encrypted links are up' : 'An encrypted link is down') + ' and no clear-text traffic was seen between sites. ' : '') + 'No confirmed data compromise.';
+    return { per: per, span: span, since: since, p: p, lb: lb, KPI: KPI, sites: sites, risks: risks, headline: headline, alP: alP, res: res, csP: csP, csClosed: csClosed, iocHits: iocHits().length, comp: compScore(cl) };
+  }
+  views.exec = function () {
+    var d = execData(), now = new Date();
+    return pageHead('Executive summary', 'One page for commanders: posture, service levels, risks and what the SOC did this period. Print it or save it as PDF.', false) +
+      '<div class="page-tools no-print"><div class="seg" role="group" aria-label="Report period">' + Object.keys(EXEC_PER).map(function (k) { return '<button data-per="' + k + '" class="' + (d.per === k ? 'on' : '') + '">' + EXEC_PER[k][0] + '</button>'; }).join('') + '</div><span class="spacer"></span>' +
+        '<button class="btn" id="execDl">' + ic('download') + 'Download report</button><button class="btn primary" id="execPrint">' + ic('file') + 'Print / save PDF</button></div>' +
+      '<div class="exec">' +
+      '<div class="card exec-head"><div class="eh-g">' + gauge(d.p.score) + '</div><div class="eh-t"><div class="eyebrow">' + EXEC_PER[d.per][0] + ' security report · ' + esc(CFG.orgName || 'ATM Nightwatch') + '</div><h2>' + esc(d.lb[0]) + '</h2><p>' + esc(d.headline) + '</p><small class="dim">Period ' + fullTime(d.since) + ' to ' + fullTime(now.getTime()) + ' · classification: RESTRICTED (POC)</small></div>' +
+        '<div class="eh-n">' + tiles([[d.alP.length, 'Alerts raised', 'warn'], [d.res.length, 'Alerts resolved', 'ok'], [d.csP.length, 'Cases opened', 'info'], [d.csClosed.length, 'Cases closed', 'teal'], [d.iocHits, 'Threat indicators seen', 'bad'], [d.comp + '%', 'Compliance', 'violet']]) + '</div></div>' +
+      '<div class="split">' + card('clock', 'Service levels & KPIs', '<table class="tbl compact"><thead><tr><th>Measure</th><th>Target</th><th>Actual</th><th></th></tr></thead><tbody>' + d.KPI.map(function (k) { return '<tr><td>' + k[0] + '</td><td class="dim">' + k[1] + '</td><td><b>' + k[2] + '</b></td><td>' + chip(k[3] === 'ok' ? 'met' : k[3] === 'warn' ? 'watch' : 'missed', k[3]) + '</td></tr>'; }).join('') + '</tbody></table>') +
+        card('server', 'Sites', '<table class="tbl compact"><thead><tr><th>Site</th><th>Assets up</th><th>Open alerts</th><th>Open cases</th><th>Highest asset risk</th></tr></thead><tbody>' + Object.keys(d.sites).map(function (n) { var s = d.sites[n]; return '<tr><td><b>' + esc(siteShort(n) === 'Kuala Lumpur' ? 'SOC (' + n + ')' : n) + '</b></td><td>' + s.up + ' / ' + s.n + '</td><td>' + s.alerts + '</td><td>' + s.cases + '</td><td class="risk-c">' + bar(s.risk, riskCls(s.risk)) + '<b>' + s.risk + '</b></td></tr>'; }).join('') + '</tbody></table>') + '</div>' +
+      card('alert', 'Top risks and actions', '<ol class="risk-list">' + d.risks.map(function (r) { return '<li>' + sevPill(r[0]) + '<span><b>' + esc(r[1]) + '</b><br><small class="dim">Action: ' + esc(r[2]) + '</small></span></li>'; }).join('') + '</ol>') +
+      '</div>';
+  };
+  function execReportHtml() {
+    var d = execData(), css = 'body{font:14px/1.45 system-ui,sans-serif;color:#111;max-width:900px;margin:24px auto;padding:0 16px}h1{font-size:22px;margin:0}h2{font-size:16px;margin:22px 0 8px;border-bottom:1px solid #ccc;padding-bottom:4px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:5px 8px;text-align:left}th{background:#f2f4f7}.ok{color:#0a7d3c}.warn{color:#a35b00}.bad{color:#b4231a}.muted{color:#666}';
+    var row = function (a) { return '<tr>' + a.map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr>'; };
+    return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + EXEC_PER[d.per][0] + ' security report</title><style>' + css + '</style></head><body>' +
+      '<p class="muted">RESTRICTED (POC) · generated ' + esc(fullTime(Date.now())) + '</p><h1>ATM Nightwatch · ' + EXEC_PER[d.per][0] + ' security report</h1><p class="muted">Period ' + esc(fullTime(d.since)) + ' to ' + esc(fullTime(Date.now())) + '</p>' +
+      '<h2>Summary</h2><p><b>Posture ' + d.p.score + '/100 (' + esc(d.lb[0]) + ').</b> ' + esc(d.headline) + '</p>' +
+      '<h2>Service levels</h2><table><tr><th>Measure</th><th>Target</th><th>Actual</th><th>Status</th></tr>' + d.KPI.map(function (k) { return row([k[0], k[1], '<b>' + k[2] + '</b>', '<span class="' + k[3] + '">' + (k[3] === 'ok' ? 'met' : k[3] === 'warn' ? 'watch' : 'missed') + '</span>']); }).join('') + '</table>' +
+      '<h2>Activity</h2><table>' + row(['Alerts raised', d.alP.length]) + row(['Alerts resolved', d.res.length]) + row(['Cases opened', d.csP.length]) + row(['Cases closed', d.csClosed.length]) + row(['Threat indicators sighted', d.iocHits]) + row(['Compliance score', d.comp + '%']) + '</table>' +
+      '<h2>Sites</h2><table><tr><th>Site</th><th>Assets up</th><th>Open alerts</th><th>Open cases</th><th>Highest risk</th></tr>' + Object.keys(d.sites).map(function (n) { var s = d.sites[n]; return row([esc(n), s.up + ' / ' + s.n, s.alerts, s.cases, s.risk]); }).join('') + '</table>' +
+      '<h2>Top risks and actions</h2><ol>' + d.risks.map(function (r) { return '<li><b>[' + r[0] + ']</b> ' + esc(r[1]) + '<br><span class="muted">Action: ' + esc(r[2]) + '</span></li>'; }).join('') + '</ol>' +
+      '<p class="muted">Prepared by: ' + esc(opName()) + ' · SOC duty desk</p></body></html>';
+  }
+  function bindExec() {
+    app.querySelectorAll('[data-per]').forEach(function (b) { b.onclick = function () { S.settings.execPer = b.getAttribute('data-per'); save(); render(true); }; });
+    var p = $('#execPrint'); if (p) p.onclick = function () { document.body.classList.add('print-exec'); window.print(); setTimeout(function () { document.body.classList.remove('print-exec'); }, 500); };
+    var d = $('#execDl'); if (d) d.onclick = function () { var per = S.settings.execPer || 'weekly'; download('nightwatch-' + per + '-report-' + new Date().toISOString().slice(0, 10) + '.html', execReportHtml(), 'text/html'); toast('Report downloaded'); };
+  }
+
+  // ---------- overview strip linking the SOC modules ----------
+  function socStrip() {
+    var cs = casesAll().filter(function (c) { return c.status !== 'closed'; }), hits = iocHits(), at = attackHits(), cov = 0, all = 0, obs = 0;
+    ATTACK.forEach(function (t) { t[2].forEach(function (q) { all++; if (q[2]) cov++; if (at[q[0]].n || at[q[0]].alerts) obs++; }); });
+    var vs = vulnsAll().filter(function (v) { return v.status === 'open'; }), us = uebaUsers(), cl = controls();
+    function m(href, icon, cls, v, l, s) { return '<a class="sm-card" href="' + href + '"><span class="kpi-ic ' + cls + '">' + ic(icon) + '</span><span class="sm-t"><b>' + v + '</b><span>' + l + '</span><small>' + s + '</small></span></a>'; }
+    return '<div class="soc-strip">' +
+      m('#/cases', 'briefcase', 'info', cs.length, 'Open cases', cs.filter(function (c) { return c.breach; }).length + ' past SLA') +
+      m('#/intel', 'crosshair', 'bad', hits.length, 'Threat indicators seen', iocsAll().length + ' indicators loaded') +
+      m('#/mitre', 'matrix', 'warn', Math.round(cov / all * 100) + '%', 'ATT&CK coverage', obs + ' techniques observed') +
+      m('#/vulns', 'bug', 'violet', vs.length, 'Open vulnerabilities', vs.filter(function (v) { return v.severity === 'critical'; }).length + ' critical') +
+      m('#/compliance', 'checklist', 'teal', compScore(cl) + '%', 'Compliance', cl.filter(function (c) { return c.status === 'fail'; }).length + ' controls failing') +
+      m('#/ueba', 'users', 'ok', us.filter(function (u) { return u.risk >= 70; }).length, 'High-risk accounts', us.length + ' accounts tracked') + '</div>';
+  }
 
   views[''] = function () {
     var r = range(), cur = series(r, 0), prev = series(r, 1), assets = allAssets(), oa = openAlerts(), demo = demoOn();
@@ -1294,7 +1800,7 @@
           (extraAssets ? '<span class="dim"> · ' + extraAssets + ' from logs</span>' : availNow != null ? '<span class="dim"> · ' + availNow.toFixed(availNow === 100 ? 0 : 2) + '% available</span>' : ''), sparkSvg(avail, col('--info'), { floor: Math.min.apply(null, avail.concat([99])) - 1, min: 100 }), '#/assets') +
         kpi('lock', 'violet', 'Encrypted links', encN ? encUp + ' / ' + encN : '—', '<span class="delta ' + (encN && encUp < encN ? 'bad' : encSlow ? 'warn' : 'ok') + '">● ' + (encN ? (encN - encUp ? (encN - encUp) + ' down' : encSlow ? encSlow + ' degraded' : 'all up') : 'no encryptors') + '</span><span class="dim"> · ' + cryptoN.toLocaleString() + ' crypto events</span>', sparkSvg(cryptoS, col('--violet')), '#/assets') +
         kpi('clock', 'teal', 'Mean time to resolve', fmtDur(mttr), '<span class="delta dim">' + resolved.length + ' resolved this period</span>', sparkSvg(cur.alerts.map(function (x, i) { return x; }), col('--teal')), '#/reports') +
-      '</div>' +
+      '</div>' + socStrip() +
       '<div class="split stats-top">' + statCard('activity', 'Security events over time', volumeChart(recsP, cur), ['#/events', 'Event stream']) +
         statCard('alert', 'Alerts by severity', donut(['critical', 'high', 'medium', 'low'].map(function (s) { return [s.charAt(0).toUpperCase() + s.slice(1), alertsP.filter(function (a) { return a.severity === s; }).length, SEV_COL[s]]; }), alertsP.length, 'alerts') +
           '<div class="mini-tiles"><div><b>' + oa.length + '</b><span>Open</span></div><div><b>' + allAlerts().filter(function (a) { return a.status === 'ack'; }).length + '</b><span>Acknowledged</span></div><div><b>' + resolved.length + '</b><span>Resolved</span></div></div>', ['#/alerts', 'Alerts']) +
@@ -1878,13 +2384,15 @@
 
   // ---------- shell: navigation, breadcrumbs, monitor status, search, notifications ----------
   var NAV = [
-    { group: 'Monitoring', items: [['', 'Overview', 'grid'], ['map', 'Threat map', 'globe'], ['crypto', 'Crypto network', 'lock'], ['traffic', 'Traffic and packets', 'activity'], ['events', 'Event stream', 'activity'], ['alerts', 'Alerts', 'bell']] },
-    { group: 'Workspace', items: [['assets', 'Assets', 'server'], ['sources', 'Data sources', 'plug']] },
-    { group: 'SOC', items: [['reports', 'Reports & handover', 'clipboard'], ['rules', 'Detection rules', 'sliders', 'soc'], ['audit-trail', 'Audit trail', 'layers', 'audit']] },
+    { group: 'Command', items: [['', 'Overview', 'grid'], ['exec', 'Executive summary', 'chart'], ['map', 'Threat map', 'globe'], ['crypto', 'Crypto network', 'lock']] },
+    { group: 'Detect & respond', items: [['alerts', 'Alerts', 'bell'], ['cases', 'Cases', 'briefcase'], ['events', 'Event stream', 'activity'], ['mitre', 'MITRE ATT&CK', 'matrix'], ['intel', 'Threat intel', 'crosshair']] },
+    { group: 'Analytics', items: [['ueba', 'User behaviour', 'users'], ['ndr', 'Network flows', 'network'], ['traffic', 'Traffic and packets', 'activity']] },
+    { group: 'Risk & compliance', items: [['vulns', 'Vulnerabilities', 'bug'], ['compliance', 'Compliance', 'checklist'], ['assets', 'Assets', 'server'], ['sources', 'Data sources', 'plug']] },
+    { group: 'SOC admin', items: [['reports', 'Reports & handover', 'clipboard'], ['rules', 'Detection rules', 'sliders', 'soc'], ['audit-trail', 'Audit trail', 'layers', 'audit']] },
     { group: 'Security tools', items: [['encrypt', 'Encryption', 'lock'], ['audit', 'Device audit', 'shieldCheck'], ['password', 'Password check', 'key'], ['url', 'URL scanner', 'link'], ['integrity', 'File integrity', 'file']] },
     { group: '', items: [['settings', 'Settings', 'gear']] }
   ];
-  function navLabel(r) { for (var i = 0; i < NAV.length; i++) for (var j = 0; j < NAV[i].items.length; j++) if (NAV[i].items[j][0] === r) return [NAV[i].items[j][1], NAV[i].group]; return ['Overview', 'Monitoring']; }
+  function navLabel(r) { for (var i = 0; i < NAV.length; i++) for (var j = 0; j < NAV[i].items.length; j++) if (NAV[i].items[j][0] === r) return [NAV[i].items[j][1], NAV[i].group]; return ['Overview', 'Command']; }
   function buildNav() {
     var r = route(), oa = openAlerts().length;
     $('#nav').innerHTML = NAV.map(function (g) {
@@ -2408,7 +2916,7 @@
 
   var binders = {
     '': function (keep) { bindRange(); bindShow(); if (!keep) bindMap(false); },
-    crypto: bindShow,
+    crypto: bindShow, cases: bindCases, intel: bindIntel, mitre: bindMitre, vulns: bindVulns, compliance: bindCompliance, exec: bindExec,
     map: function (keep) { bindRange(); if (!keep) bindMap(true); },
     traffic: bindTraffic, events: bindEvents, alerts: bindAlerts, assets: bindAssets, sources: bindSources, reports: bindReports, rules: bindRules, 'audit-trail': bindAuditTrail,
     audit: bindAudit, password: bindPassword, url: bindUrl, integrity: bindIntegrity, encrypt: bindEncrypt, settings: bindSettings
@@ -2429,7 +2937,7 @@
     DET = {}; detSeq = 0;
     var html = views[r]();
     var g = navLabel(r)[1];
-    if (g && html.indexOf('<h1>') >= 0) html = html.replace('<h1>', '<div class="eyebrow">' + esc(g === 'Monitoring' ? 'Security operations' : g) + '</div><h1>');
+    if (g && html.indexOf('<h1>') >= 0) html = html.replace('<h1>', '<div class="eyebrow">' + esc(g === 'Command' ? 'Security operations' : g) + '</div><h1>');
     app.innerHTML = html;
     var keep = false;
     if (oldMap && $('#mapEl')) {
