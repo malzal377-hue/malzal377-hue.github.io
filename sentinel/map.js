@@ -11,7 +11,7 @@
   // ---- gazetteer: "site": "<name>" in monitors.json resolves here (case/punctuation-insensitive) ----
   var PLACES = {
     // Malaysia \u2014 Peninsular
-    'Kuala Lumpur': [3.139, 101.687], 'KL': [3.139, 101.687], 'Putrajaya': [2.926, 101.696], 'Cyberjaya': [2.922, 101.650],
+    'Kuala Lumpur': [3.139, 101.687], 'KL': [3.139, 101.687], 'Mindef KL': [3.139, 101.687], 'MINDEF KL': [3.139, 101.687], 'Putrajaya': [2.926, 101.696], 'Cyberjaya': [2.922, 101.650],
     'Petaling Jaya': [3.107, 101.607], 'PJ': [3.107, 101.607], 'Shah Alam': [3.073, 101.518], 'Subang': [3.130, 101.549],
     'Klang': [3.044, 101.445], 'Sepang': [2.743, 101.700], 'Port Dickson': [2.522, 101.796], 'Seremban': [2.725, 101.938],
     'Gemas': [2.580, 102.611], 'Melaka': [2.189, 102.250], 'Malacca': [2.189, 102.250], 'Johor Bahru': [1.492, 103.741],
@@ -23,8 +23,8 @@
     'Ipoh': [4.597, 101.090], 'Taiping': [4.851, 100.741], 'Lumut': [4.232, 100.629], 'Pangkalan TLDM Lumut': [4.236, 100.616], 'Teluk Intan': [4.025, 101.021],
     'Kuala Kubu Bharu': [3.566, 101.659], 'Rawang': [3.321, 101.577], 'Bentong': [3.522, 101.909], 'Raub': [3.793, 101.857],
     // Malaysia \u2014 Borneo
-    'Kuching': [1.553, 110.359], 'Kem Muara Tuang': [1.468, 110.437], 'Muara Tuang': [1.468, 110.437], 'Sibu': [2.288, 111.830], 'Bintulu': [3.171, 113.041], 'Miri': [4.399, 113.991],
-    'Kota Kinabalu': [5.980, 116.073], 'KK': [5.980, 116.073], 'Sandakan': [5.839, 118.117], 'Tawau': [4.245, 117.891],
+    'Kuching': [1.553, 110.359], 'Sibu': [2.288, 111.830], 'Bintulu': [3.171, 113.041], 'Miri': [4.399, 113.991],
+    'Kota Kinabalu': [5.980, 116.073], 'Kem Lok Kawi': [5.87, 116.06], 'Lok Kawi': [5.87, 116.06], 'KK': [5.980, 116.073], 'Sandakan': [5.839, 118.117], 'Tawau': [4.245, 117.891],
     'Lahad Datu': [5.030, 118.340], 'Labuan': [5.283, 115.243], 'Kudat': [6.883, 116.833], 'Semporna': [4.479, 118.611],
     'Limbang': [4.750, 115.000], 'Sri Aman': [1.237, 111.462],
     // Region

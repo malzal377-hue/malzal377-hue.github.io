@@ -931,7 +931,7 @@
       }).join('') + '</section>' +
       '<section><h3>Encryption evidence</h3><p><strong class="poc-number">3 / 3</strong> · simulated checks passed</p>' +
       '<ul><li>Encrypted transfer completed</li><li>Source and destination hashes matched</li>' +
-      '<li>Transfer blocked with IPsec off</li></ul><p class="poc-note">Lumut ↔ SOC ↔ Muara Tuang · AES-GCM example only. No encryption test was run by this dashboard.</p></section>' +
+      '<li>Transfer blocked with IPsec off</li></ul><p class="poc-note">Lumut ↔ SOC ↔ Lok Kawi · AES-GCM example only. No encryption test was run by this dashboard.</p></section>' +
       '</div><footer class="poc-analysis"><h3>What to investigate</h3>' +
       '<p>Review critical and high alerts first. Verify whether the activity was expected.</p>' +
       '<p>' + (total - passed) + ' sample checks failed between 08:00 and 16:00 MYT. Review service logs before assigning a cause. ' +
@@ -1169,7 +1169,7 @@
     var due = net.keys.filter(function (k) { return k.nextRekey - Date.now() <= 7 * 86400000; }).length, certs = net.keys.filter(function (k) { return k.certDays <= 30; }).length;
     var tam = net.tamper.filter(function (e) { return e.t >= Date.now() - 30 * 86400000 && e.level !== 'ok'; }).length;
     function tile(label, v, cls, sub) { return '<div class="card ctile"><span class="dim small">' + label + '</span><b class="' + cls + '">' + v + '</b><span class="dim small">' + sub + '</span></div>'; }
-    return pageHead('Crypto network', 'Encrypted links between ' + (demoOn() ? 'Pangkalan TLDM Lumut, Kem Muara Tuang and the SOC' : 'your sites') + ': tunnels, keys, certificates and device tamper events.', false) + showBar() +
+    return pageHead('Crypto network', 'Encrypted links between ' + (demoOn() ? 'Pangkalan TLDM Lumut, Kem Lok Kawi and the SOC at Mindef KL' : 'your sites') + ': tunnels, keys, certificates and device tamper events.', false) + showBar() +
       '<div class="ctiles">' + tile('Encryptors online', encUp + ' / ' + net.enc.length, encUp < net.enc.length ? 'bad' : 'ok', net.enc.filter(function (a) { return a.status === 'slow'; }).length + ' degraded') +
         tile('Tunnels up', tUp + ' / ' + net.tunnels.length, tUp < net.tunnels.length ? 'warn' : 'ok', 'site-to-site links') +
         tile('Rekey due ≤ 7 days', net.keys.length ? due : '—', due ? 'warn' : 'ok', 'session keys') +
@@ -1184,13 +1184,13 @@
   var SCN = { run: false, step: -1, timer: null, recs: [] };
   var SCN_IP = '172.16.40.77';
   var SCN_STEPS = [
-    ['Port scan detected at Kem Muara Tuang', { type: 'detection', severity: 'medium', title: 'Port scan detected from ' + SCN_IP, asset: 'fw-kmt-01', count: 1 }],
-    ['12 failed logins on the Muara Tuang log agent', { type: 'detection', severity: 'high', title: 'Repeated authentication failures (12)', asset: 'agent-kmt-01', alert: true }],
-    ['Firewall blocked the attacking source', { type: 'blocked', severity: 'high', title: 'Brute-force source blocked', asset: 'fw-kmt-01', count: 46 }],
-    ['Encrypted tunnel Kem Muara Tuang ↔ SOC dropped', { type: 'crypto', severity: 'critical', title: 'Encrypted tunnel down: Kem Muara Tuang ↔ SOC', asset: 'iqn-kmt-01', alert: true }, 'down'],
+    ['Port scan detected at Kem Lok Kawi', { type: 'detection', severity: 'medium', title: 'Port scan detected from ' + SCN_IP, asset: 'fw-lkw-01', count: 1 }],
+    ['12 failed logins on the Lok Kawi log agent', { type: 'detection', severity: 'high', title: 'Repeated authentication failures (12)', asset: 'agent-lkw-01', alert: true }],
+    ['Firewall blocked the attacking source', { type: 'blocked', severity: 'high', title: 'Brute-force source blocked', asset: 'fw-lkw-01', count: 46 }],
+    ['Encrypted tunnel Kem Lok Kawi ↔ SOC dropped', { type: 'crypto', severity: 'critical', title: 'Encrypted tunnel down: Kem Lok Kawi ↔ SOC', asset: 'iqn-lkw-01', alert: true }, 'down'],
     ['Email alert sent to the SOC duty officer', null, null, 'mail'],
     ['Analyst acknowledged the alerts', null, null, 'ack'],
-    ['Source isolated, tunnel re-established, keys renewed', { type: 'crypto', severity: 'info', title: 'Encrypted tunnel established', asset: 'iqn-kmt-01' }, 'up', 'resolve']
+    ['Source isolated, tunnel re-established, keys renewed', { type: 'crypto', severity: 'info', title: 'Encrypted tunnel established', asset: 'iqn-lkw-01' }, 'up', 'resolve']
   ];
   function scnMon(id) { return (demoData().status.monitors || []).filter(function (m) { return m.id === id; })[0]; }
   function startScenario() {
@@ -1207,11 +1207,11 @@
       var r = Object.assign({ id: 'DEMO-S' + Date.now() + SCN.step, t: Date.now(), city: site, origin: s[1].type === 'crypto' ? '' : SCN_IP, alert: false, count: 1 }, s[1]);
       demoData().logs.unshift(r); SCN.recs.push(r);
     }
-    var m = scnMon('iqn-kmt-01');
+    var m = scnMon('iqn-lkw-01');
     if (m && s[2] === 'down') { m.status = 'down'; m.slow = false; m.ms = null; m.error = 'tunnel down'; }
     if (m && s[2] === 'up') { m.status = 'up'; m.slow = false; m.ms = 66; m.error = null; m.since = Math.floor(Date.now() / 1000); }
     if (s[3] === 'ack' || s[3] === 'resolve') demoData().logs.forEach(function (r) {
-      if (!r.alert || r.resolved || !(SCN.recs.indexOf(r) >= 0 || /Kem Muara Tuang/.test(r.title))) return;
+      if (!r.alert || r.resolved || !(SCN.recs.indexOf(r) >= 0 || /Kem Lok Kawi/.test(r.title))) return;
       if (s[3] === 'ack') r.ack = true; else { r.resolved = true; r.resolvedAt = Date.now(); }
     });
     toast(s[0]);
@@ -1224,7 +1224,7 @@
     if (!p) { p = document.createElement('div'); p.id = 'scnPanel'; p.className = 'scn-panel'; p.setAttribute('role', 'status'); document.body.appendChild(p); }
     var done = !SCN.run;
     p.innerHTML = '<div class="scn-h">' + ic('play') + '<b>Attack scenario</b><span class="demo-tag">Simulated</span><span class="spacer"></span><button class="icon-btn sq" id="scnX" aria-label="Close">' + ic('x') + '</button></div>' +
-      '<div class="scn-sub">Unauthorised access attempt at Kem Muara Tuang · source ' + SCN_IP + '</div><ol class="scn-steps">' +
+      '<div class="scn-sub">Unauthorised access attempt at Kem Lok Kawi · source ' + SCN_IP + '</div><ol class="scn-steps">' +
       SCN_STEPS.map(function (s, i) { var st = i < SCN.step || (done && i <= SCN.step) ? 'done' : i === SCN.step ? 'now' : ''; return '<li class="' + st + '"><i></i>' + esc(s[0]) + '</li>'; }).join('') + '</ol>' +
       '<div class="scn-f">' + (done ? '<span class="ok">● Incident contained and resolved</span>' : '<span class="dim">Step ' + (SCN.step + 1) + ' of ' + SCN_STEPS.length + '</span>') + '</div>';
     $('#scnX').onclick = function () { if (SCN.run) { clearInterval(SCN.timer); SCN.run = false; } scnPanel(true); render(); };
@@ -1669,11 +1669,11 @@
     var c = getComputedStyle(document.documentElement), col = function (v) { return c.getPropertyValue(v).trim(); };
     var totMB = sum(fl.links.map(function (l) { return sum(l[2]); }));
     var encPct = fl.protocols.length ? fl.protocols[0][1] : 0;
-    return pageHead('Network flows (NDR)', 'What moves between Lumut, Muara Tuang and the SOC: volumes per encrypted link, who talks most, which protocols, and what was blocked. Built from flow summaries, no packet capture needed.', false) +
+    return pageHead('Network flows (NDR)', 'What moves between Lumut, Lok Kawi and the SOC: volumes per encrypted link, who talks most, which protocols, and what was blocked. Built from flow summaries, no packet capture needed.', false) +
       tiles([[(totMB / 1024).toFixed(1) + ' GB', 'Inter-site volume (24 h)', 'info'], [encPct + '%', 'Carried encrypted (IPsec)', 'ok'], ['0', 'Clear-text between sites', 'ok'], [sum(fl.blocked.map(function (b) { return b[2]; })).toLocaleString(), 'Connections blocked', 'bad'], [fl.rare.filter(function (r) { return r[5] !== 'info'; }).length, 'Unusual flows', 'warn'], [fl.talkers.length, 'Active talkers', '']]) +
       '<div class="card flush"><div class="card-head">' + ic('lock') + '<h2>Encrypted links, last 24 hours</h2><span class="spacer"></span><span class="dim small">MB per hour</span></div><div class="links">' + fl.links.map(function (l) {
         var s = sum(l[2]), pk = Math.max.apply(null, l[2]);
-        return '<div class="lnk"><div class="lnk-n"><b>' + esc(siteShort(l[0])) + '</b><span class="arrow">⇄</span><b>' + esc(siteShort(l[1]) === 'Kuala Lumpur' ? 'SOC' : siteShort(l[1])) + '</b></div>' + sparkSvg(l[2], col('--violet')) + '<div class="lnk-v"><b>' + (s / 1024).toFixed(2) + ' GB</b><small class="dim">peak ' + pk + ' MB/h</small></div></div>'; }).join('') + '</div></div>' +
+        return '<div class="lnk"><div class="lnk-n"><b>' + esc(siteShort(l[0])) + '</b><span class="arrow">⇄</span><b>' + esc(l[1] === socSiteName() ? 'SOC' : siteShort(l[1])) + '</b></div>' + sparkSvg(l[2], col('--violet')) + '<div class="lnk-v"><b>' + (s / 1024).toFixed(2) + ' GB</b><small class="dim">peak ' + pk + ' MB/h</small></div></div>'; }).join('') + '</div></div>' +
       '<div class="grid3">' + card('layers', 'Protocol mix', donut(fl.protocols.map(function (p, i) { return [p[0], p[1], PROTO_COL[i % PROTO_COL.length]]; }), encPct + '%', 'encrypted')) +
         card('server', 'Top talkers (GB, 24 h)', hbars(fl.talkers.map(function (t) { return [esc(t[0]), t[2], esc(siteShort(t[1]))]; }), '--info', function (v) { return v.toFixed(1); })) +
         card('shieldX', 'Blocked by port', hbars(fl.blocked.map(function (b) { return [b[0] + ' / ' + esc(b[1]), b[2]]; }), '--bad')) + '</div>' +
@@ -1724,7 +1724,7 @@
       '<div class="card exec-head"><div class="eh-g">' + gauge(d.p.score) + '</div><div class="eh-t"><div class="eyebrow">' + EXEC_PER[d.per][0] + ' security report · ' + esc(CFG.orgName || 'ATM Nightwatch') + '</div><h2>' + esc(d.lb[0]) + '</h2><p>' + esc(d.headline) + '</p><small class="dim">Period ' + fullTime(d.since) + ' to ' + fullTime(now.getTime()) + ' · classification: RESTRICTED (POC)</small></div>' +
         '<div class="eh-n">' + tiles([[d.alP.length, 'Alerts raised', 'warn'], [d.res.length, 'Alerts resolved', 'ok'], [d.csP.length, 'Cases opened', 'info'], [d.csClosed.length, 'Cases closed', 'teal'], [d.iocHits, 'Threat indicators seen', 'bad'], [d.comp + '%', 'Compliance', 'violet']]) + '</div></div>' +
       '<div class="split">' + card('clock', 'Service levels & KPIs', '<table class="tbl compact"><thead><tr><th>Measure</th><th>Target</th><th>Actual</th><th></th></tr></thead><tbody>' + d.KPI.map(function (k) { return '<tr><td>' + k[0] + '</td><td class="dim">' + k[1] + '</td><td><b>' + k[2] + '</b></td><td>' + chip(k[3] === 'ok' ? 'met' : k[3] === 'warn' ? 'watch' : 'missed', k[3]) + '</td></tr>'; }).join('') + '</tbody></table>') +
-        card('server', 'Sites', '<table class="tbl compact"><thead><tr><th>Site</th><th>Assets up</th><th>Open alerts</th><th>Open cases</th><th>Highest asset risk</th></tr></thead><tbody>' + Object.keys(d.sites).map(function (n) { var s = d.sites[n]; return '<tr><td><b>' + esc(siteShort(n) === 'Kuala Lumpur' ? 'SOC (' + n + ')' : n) + '</b></td><td>' + s.up + ' / ' + s.n + '</td><td>' + s.alerts + '</td><td>' + s.cases + '</td><td class="risk-c">' + bar(s.risk, riskCls(s.risk)) + '<b>' + s.risk + '</b></td></tr>'; }).join('') + '</tbody></table>') + '</div>' +
+        card('server', 'Sites', '<table class="tbl compact"><thead><tr><th>Site</th><th>Assets up</th><th>Open alerts</th><th>Open cases</th><th>Highest asset risk</th></tr></thead><tbody>' + Object.keys(d.sites).map(function (n) { var s = d.sites[n]; return '<tr><td><b>' + esc(n === socSiteName() ? 'SOC (' + n + ')' : n) + '</b></td><td>' + s.up + ' / ' + s.n + '</td><td>' + s.alerts + '</td><td>' + s.cases + '</td><td class="risk-c">' + bar(s.risk, riskCls(s.risk)) + '<b>' + s.risk + '</b></td></tr>'; }).join('') + '</tbody></table>') + '</div>' +
       card('alert', 'Top risks and actions', '<ol class="risk-list">' + d.risks.map(function (r) { return '<li>' + sevPill(r[0]) + '<span><b>' + esc(r[1]) + '</b><br><small class="dim">Action: ' + esc(r[2]) + '</small></span></li>'; }).join('') + '</ol>') +
       '</div>';
   };
@@ -1788,7 +1788,7 @@
       var m = {}; list.forEach(function (r) { if (r[key]) m[r[key]] = (m[r[key]] || 0) + (byCount ? r.count || 1 : 1); });
       return Object.keys(m).map(function (k) { return [esc(k), m[k]]; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 6);
     }
-    return pageHead('Security overview', demo ? 'POC: two agent sites (Pangkalan TLDM Lumut, Kem Muara Tuang) feeding one SOC server. Simulated data.' : 'A live view of your monitored assets, alerts and security activity.', true) + showBar() +
+    return pageHead('Security overview', demo ? 'POC: two agent sites (Pangkalan TLDM Lumut, Kem Lok Kawi) feeding the SOC server at Mindef KL. Simulated data.' : 'A live view of your monitored assets, alerts and security activity.', true) + showBar() +
       postureCard(assets, allAlerts(), logRecords()) +
       '<div class="kpis six">' +
         (hasLogs ? kpi('activity', 'ok', 'Events monitored', (logEv + checks).toLocaleString(), delta(logEv + checks, sum(prev.logs) + sum(prev.n), prev.start, null), sparkSvg(cur.logs.map(function (x, i) { return x + cur.n[i]; }), col('--ok')), '#/events')
