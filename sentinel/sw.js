@@ -1,6 +1,6 @@
 /* Sentinel service worker: cache the app shell for offline use. Never caches cross-origin traffic (monitor probes, breach API). */
-var VERSION = 'sentinel-19-sites';
-var SHELL = ['./', 'index.html', 'app.css?v=soc-6', 'app.js?v=soc-6', 'crypto.js', 'map.js', 'geo-land.js', 'demo.js?v=soc-6', 'fonts/inter.woff2', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png'];
+var VERSION = 'sentinel-20-traffic';
+var SHELL = ['./', 'index.html', 'app.css?v=soc-7', 'app.js?v=soc-7', 'crypto.js?v=soc-7', 'map.js?v=soc-7', 'geo-land.js?v=soc-7', 'demo.js?v=soc-7', 'fonts/inter.woff2', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
 });
